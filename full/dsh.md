@@ -2,9 +2,25 @@
 
 English | [简体中文](../zh-CN/full/dsh.md) · [Highlight](../dsh.md) | **Full Detail**
 
-> See [dsh/README.md](dsh/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering DeepSeek Harness (`@deepseek-ai/dsh` CLI/Web & `@deepseek-ai/dsh-desktop`, currently tracking prerelease `0.2.3-alpha.2`).
+> See [dsh/README.md](dsh/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering DeepSeek Harness (`@deepseek-ai/dsh` CLI/Web & `@deepseek-ai/dsh-desktop`, currently tracking prerelease `0.2.3-alpha.3`).
 
-## 0.2.3-alpha.2 — Prerelease (2026-11-22)
+## 0.2.3-alpha.3 — Prerelease (2026-11-28)
+
+See [dsh/2026-11-28_0.2.3-alpha.3.md](dsh/2026-11-28_0.2.3-alpha.3.md) for full details.
+
+### Overview
+
+`dsh-v0.2.3-alpha.3` (official GitHub Release `published_at` `2026-11-28 20:36:49 UTC+8` / `2026-11-28T12:36:49Z` UTC; git merge commit `841f76d3c51` at `2026-11-28 19:40:37 +0800`) is the third `0.2.3` **alpha prerelease** succeeding ancestor tag `dsh-v0.2.3-alpha.2` (`4b399c39a6d`, published `2026-11-22 19:00:39 UTC+8`) across `1,150` commits (`183` first-parent commits/merges) and `6,033` changed files (`+249,458 / -32,204` lines; `25` new production/experimental DSH packages + `8` new vendor packages + `7` E2E fixtures, `3` removed packages, `30` added + `3` updated `docs/upgrade-guide` entries; verified strictly from read-only git tag objects and official Release metadata without runtime execution).
+
+### Speech Cloud ASR/TTS, Desktop Native Office Preview, IM/Sidechat, Connectors, React 19 & Core Migrations
+
+- **Speech Cloud ASR/TTS, Desktop Native Office Preview & Standalone IM / Sidechat**: `@deepseek-ai/dsh-experimental-voice-input-bundle` adds `@deepseek-ai/dsh-speech-to-text-deepseek` (`/v1/tools/asr`) and flips its default from `sensevoice-local` to `auto` (`[deepseek-asr, sensevoice-local]`, account-first auth, duration-billed); new optional experimental `@deepseek-ai/dsh-read-aloud-bundle` streams 24 kHz PCM from `POST /v1/tools/tts` (`stella`/`tide`, character-billed, no retries, skips code/tables/formulas); new Desktop-only optional experimental `@deepseek-ai/dsh-office-frame-forwarding-bundle` (`DESKTOP_ONLY_BUNDLES`, macOS/Windows) pairs `@deepseek-ai/dsh-shared-texture` + `@deepseek-ai/dsh-frame-forwarding` + LibreOffice Kit `0.2.4` `openDocument()` for read-only DOCX/XLSX/PPTX native preview and fullscreen slides; CLI-installed `@deepseek-ai/dsh-im-bundle` (`vendor/im/*`, Feishu/Lark WebSocket + disabled-by-default QQ) and `@deepseek-ai/dsh-client-ui-sidechat` (`/side` right-sidebar fork) remain outside `OPTIONAL_BUNDLES`.
+- **Connectors Tab, Custom MCP Rows, Unified GitHub/GitLab Review & Worktree `.git` Grants**: Optional experimental `@deepseek-ai/dsh-client-ui-connectors` (**OFF by default**; auto-enabled when installing official connectors via default-on recommendation cards) adds the Plugins-page Connectors tab and CRUD/probe UI over individual `mcp-manager` server rows (PR #9141); `@deepseek-ai/dsh-forge-gitlab` adds global `listForViewer`/`countForViewer` alongside `forge-github`, local changes gain whole-file stage/unstage/restore and other-worktree `head` reads, and `WorktreeService` mounts `@deepseek-ai/dsh-sandbox-policy-git` for linked-worktree `.git` writes on **macOS and Linux** (ignored on Windows).
+- **React 19, Dynamic UI Plugins, Client Isolation & Composable Tool Registries (`30` New + `3` Updated Upgrade Guides)**: Defaults `tool-fs.applyPatch` to `edit`; upgrades Web/Desktop to **React 19** (`^19.3.1`); converts `ui-slots`/`ui-primitives`/`ui-dockkit` to `immediately: true` dynamic plugins with package-local chunk loading, `__unstable_enable_client_isolation` (`script-realm-iframe` + CSS `@scope`), `ui-responsive`, `useTheme`, and DOM wrapper roots (`[data-slot-item]`/`[data-slot-children]`/`[data-slot-factory]*`); replaces `tool-executor-{native,ptc}` with `tool-registry-{native,ptc}`; renames `dsh-tool-office` → `dsh-tool-document` (`document_*`, Poppler-first PDF rendering, Linux native glibc LibreOffice Kit `0.2.4`); resolves bundle-inserted rows from bundle dependencies (`PR #9038`); adds `cordis-host-runner`/`tool-cordis`/`mcp-manager` to default `sdk`; adds experimental `dsh-environment*`, `writeBytes`, `pi-ai` deployment rows & retryable `INVALID_TOOL_ARGUMENTS`, OTel batch delivery, `schedule` observations, native DeepSeek subagent headers (`x-deepseek-harness-session-type`, `x-deepseek-harness-subagent-parent-session-id` sent even when log upload `enabled: false`), Desktop `stable` channel convergence (`settings.json` v1 + 5-click unlock), `workspace-changes` 3 s timeout, and SQLite schema v3 one-row-per-event storage with 30-day idle cold archiving.
+
+---
+
+## Prior Prerelease: 0.2.3-alpha.2 (2026-11-22)
 
 See [dsh/2026-11-22_0.2.3-alpha.2.md](dsh/2026-11-22_0.2.3-alpha.2.md) for full details.
 

@@ -2,9 +2,21 @@
 
 [English](../cursor.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/cursor.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 446 个历史版本索引（含 426 个桌面版本至 `3.30.14` 与 20 个 iOS 版本至 `ios-1.17.0`；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 447 个历史版本索引（含 427 个桌面版本至 `3.32.10` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含基线 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
 
-## 3.30.14（2026-11-14）
+## 3.32.10（2026-11-26）
+
+核心亮点见 [cursor/2026-11-26_3.32.10.md](cursor/2026-11-26_3.32.10.md)，完整技术细节见 [full/cursor/2026-11-26_3.32.10.md](full/cursor/2026-11-26_3.32.10.md)。_（官方 CDN 发布时间：Windows/macOS 北京时间 `2026-11-26 14:23:54` / `06:23:54` GMT，Ubuntu/Linux 北京时间 `14:28:03` / `06:28:03` GMT；官方尚未发布 `3.32.10` 更新说明。本篇严格对比 **`3.32.4 → 3.32.10`**，**`3.30.14` 并非对比基线**；代码级静态 diff 覆盖 Linux `x86_64` AppImage，Windows/macOS 仅作包身份与同一构建核对。）_
+
+### 核心亮点
+
+- **Agents 窗口切换文案（Beta / 内置切换）**：新增 10 条本地化界面文案（`Restart to Switch to Beta Agents Window`、`Restart to Switch to Built-in Agents Window` 及 `Restarting` 重启进行时变体），用于在 Beta（`molten`）与内置 Agents 窗口之间重启切换——为本补丁版唯一的用户可见多语言文案变化。
+- **向后兼容的云端语音通话协议扩展**：不新增 RPC，仅扩展 3 条既有语音消息：云端语音工具调用新增转向偏好（`prefer_steer`）、幂等键（`idempotency_key`）、消息标识（`message_id`）及交接/挂起状态（`handover`/`parked`）；实时语音会话计划新增情境简报（`situation_brief`）、开场提问（`situation_open_ask`）、近期对话（`recent_conversation`）与关键词表（`keyterms`）。
+- **三个默认关闭的预埋开关与冻结基线**：新增 `composer_stored_chat_guard`（已存储会话冲突/守护进程落后守卫）、`cursor_vscode_db_import`（VS Code 数据库状态导入开关及守护进程导入溯源与导入后检查点模块）与 `desktop_windows_unattended_update`（Windows 无人值守更新开关），全部默认 `false` 且零默认值翻转；Electron `43.8.9`、智能体工具面、MCP、远程控制、移动会话契约及安全基线均未变化。
+
+---
+
+## 较早收录版本：3.30.14（2026-11-14）
 
 核心亮点见 [cursor/2026-11-14_3.30.14.md](cursor/2026-11-14_3.30.14.md)，完整技术细节见 [full/cursor/2026-11-14_3.30.14.md](full/cursor/2026-11-14_3.30.14.md)。_（CDN 发布时间：北京时间 `2026-11-14 04:27` / `2026-11-13 20:27:26` GMT；官方 changelog 尚未收录。）_
 
@@ -16,7 +28,7 @@
 
 ---
 
-## 上一版本：3.30.8（2026-11-12）
+## 较早收录版本：3.30.8（2026-11-12）
 
 核心亮点见 [cursor/2026-11-12_3.30.8.md](cursor/2026-11-12_3.30.8.md)，完整技术细节见 [full/cursor/2026-11-12_3.30.8.md](full/cursor/2026-11-12_3.30.8.md)。_（安装包发布时间：Win/macOS 北京时间 `2026-11-12 06:23`，Linux 北京时间 `2026-11-12 10:26`；官方 changelog 尚未收录。）_
 

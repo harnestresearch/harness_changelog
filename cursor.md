@@ -2,9 +2,21 @@
 
 English | [简体中文](zh-CN/cursor.md) · **Highlight** | [Full Detail](full/cursor.md)
 
-> See [cursor/README.md](cursor/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 446 releases (426 Desktop releases up to `3.30.14` + 20 iOS releases up to `ios-1.17.0`; standalone Android unreleased).
+> See [cursor/README.md](cursor/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 447 releases (427 Desktop releases up to `3.32.10` + 20 iOS releases up to `ios-1.17.0`; intermediate desktop releases between `3.30.14` and `3.32.10`—including baseline `3.32.4`—are not yet cataloged in this repository; standalone Android unreleased).
 
-## 3.30.14 (2026-11-14)
+## 3.32.10 (2026-11-26)
+
+See [cursor/2026-11-26_3.32.10.md](cursor/2026-11-26_3.32.10.md) for highlights, or [full/cursor/2026-11-26_3.32.10.md](full/cursor/2026-11-26_3.32.10.md) for full technical details. _(Official CDN release times: Windows & macOS `2026-11-26 14:23:54` UTC+8 / `06:23:54` GMT, Ubuntu/Linux `2026-11-26 14:28:03` UTC+8 / `06:28:03` GMT; no official release notes published for `3.32.10`. Strictly compares **`3.32.4 → 3.32.10`**; `3.30.14` is **not** the baseline. Code-level static diff covers Linux `x86_64` AppImage; Windows/macOS verified for package identity and shared build commit only.)_
+
+### Highlights
+
+- **Agents Window Switcher Copy (Beta vs. Built-in)**: Adds 10 localized strings (`Restart to Switch to Beta Agents Window`, `Restart to Switch to Built-in Agents Window`, and `Restarting` progress variants) for switching between the beta (`molten`) and built-in Agents Window—the sole user-visible localized copy change in this patch.
+- **Backward-Compatible Cloud Voice-Call Protocol Extensions**: Extends three existing voice-call messages (zero new RPCs): cloud voice tool execution adds steering preference (`prefer_steer`), deduplication (`idempotency_key`), message tracking (`message_id`), and `handover`/`parked` handoff states, while real-time voice session plans gain context fields (`situation_brief`, `situation_open_ask`, `recent_conversation`, `keyterms`).
+- **Three Dormant Default-Off Gates & Frozen Baseline**: Adds `composer_stored_chat_guard` (stored-chat conflict / daemon-lag guard), `cursor_vscode_db_import` (VS Code DB state import gate paired with daemon import-lineage & post-import checkpoint modules), and `desktop_windows_unattended_update` (Windows unattended update switch), all default `false` with zero default flips—while Electron `43.8.9`, agent tools, MCP, Remote Control, mobile contracts, and security remain unchanged.
+
+---
+
+## Earlier Cataloged Release: 3.30.14 (2026-11-14)
 
 See [cursor/2026-11-14_3.30.14.md](cursor/2026-11-14_3.30.14.md) for highlights, or [full/cursor/2026-11-14_3.30.14.md](full/cursor/2026-11-14_3.30.14.md) for full technical details. _(CDN release time: `2026-11-14 04:27` UTC+8 / `2026-11-13 20:27:26` GMT; not yet listed on the official Cursor changelog.)_
 
@@ -16,7 +28,7 @@ See [cursor/2026-11-14_3.30.14.md](cursor/2026-11-14_3.30.14.md) for highlights,
 
 ---
 
-## Previous Release: 3.30.8 (2026-11-12)
+## Earlier Cataloged Release: 3.30.8 (2026-11-12)
 
 See [cursor/2026-11-12_3.30.8.md](cursor/2026-11-12_3.30.8.md) for highlights, or [full/cursor/2026-11-12_3.30.8.md](full/cursor/2026-11-12_3.30.8.md) for full technical details. _(Package release times: Win/macOS `2026-11-12 06:23` UTC+8, Linux `2026-11-12 10:26` UTC+8; not yet listed on the official Cursor changelog.)_
 

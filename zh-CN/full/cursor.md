@@ -2,9 +2,22 @@
 
 [English](../../full/cursor.md) | 简体中文 · [精简版 (Highlight)](../cursor.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 446 个历史版本索引（含 426 个桌面版本至 `3.30.14` 与 20 个 iOS 版本至 `ios-1.17.0`；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 447 个历史版本索引（含 427 个桌面版本至 `3.32.10` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含基线 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
 
-## 3.30.14（2026-11-14）
+## 3.32.10（2026-11-26）
+
+详细改动见 [cursor/2026-11-26_3.32.10.md](cursor/2026-11-26_3.32.10.md)。_（官方 CDN `Last-Modified`：Win/macOS `2026-11-26 06:23:54` GMT / 北京时间 `14:23:54`，Linux `06:28:03` GMT / 北京时间 `14:28:03`；三端统一构建 `0d3b96e46ce65af82ed74bc6f14883b33e1a0597`；官方尚未发布更新说明。本篇严格对比 **`3.32.4 → 3.32.10`**，**`3.30.14` 并非对比基线**；Linux `x86_64` AppImage 为全维度代码级静态 diff 载体，Win/Mac 仅作包身份核验。）_
+
+- **Connect-RPC 协议面几乎全冻结，仅 3 条云端语音消息字段扩展（零新 RPC）**
+  - 服务数（`82`）、Unary RPC（`2,811`）、总方法数（`2,951`）、消息定义（`6,421`）、`aiserver.v1`/`agent.v1` 枚举（`714`/`95`）与动态配置（`297`）全部未变。唯一协议增量为 3 条既有语音消息的可选/重复字段扩展：`ExecuteCloudAgentVoiceToolRequest`（`+no:5 prefer_steer`、`+no:6 idempotency_key`）、`ExecuteCloudAgentVoiceToolResponse`（`+no:2 message_id`、`+no:3 handover`、`+no:4 parked`）与 `RealtimeVoiceSessionPlan`（`+no:15 situation_brief`、`+no:16 situation_open_ask`、`+no:17 recent_conversation`、`+no:18 keyterms`）。
+- **三个默认 `false` 预埋开关（`1,119 → 1,122`）与 `+10` 条 Agents 窗口切换 NLS**
+  - 新增 `composer_stored_chat_guard`（新工作台模块 `storedChatGuard.js`，含 `renderer.composer.stored_chat_guard.{conflict,daemon_behind}` 埋点与 `"Chat has newer messages elsewhere"` / `"Continue from the last saved message"` 提示文案）、`cursor_vscode_db_import`（工作台开关表注册，配套守护进程新增 `storage/session/import-lineage.js` + `POST_IMPORT_CHECKPOINT_KEY` 与 `storage/manifest/legacy-migration-provenance.js`，内嵌模块 `2,496 → 2,498`）及 `desktop_windows_unattended_update`（同步至应用存储并接入 `out/main.js`）。`out/nls.messages.json`（`11,998 → 12,008`）新增的 `10` 条文案全部用于 Beta/内置 Agents 窗口重启切换。
+- **收敛型 Bundle 增量与冻结的运行时/工具/安全面**
+  - Electron `43.8.9` / Chromium `150.0.7871.250` / VS Code `1.147.0` 未变；四个次级 bundle（`mcpProcessMain.js`、`cursor-mcp/dist/main.js`、`workbench.anysphere-ui-automations.js`、`workbench.xai-commerce-prepaid.js`）功能层逐字节相同（仅尾部 37 字节 sourcemap commit 串变化）；`workbench.desktop.main.js` `+52,505` B、`workbench.glass.main.js` `+55,277` B、`out/main.js` `+12,042` B（`827 → 827` 模块引用）、`daemon.cjs` `+35,136` B、`molten` `engine.cjs` `+23,260` B / `host.cjs` `+3,114` B；`ToolCall`（`77`）、Remote Control（`17` 个 RPC、`pairing_proof`）、`x-cursor-checksum`、请求头（`30`）、窗口加固计数及默认 `false` 的 DPoP/DBSC 开关均未变化。
+
+---
+
+## 较早收录版本：3.30.14（2026-11-14）
 
 详细改动见 [cursor/2026-11-14_3.30.14.md](cursor/2026-11-14_3.30.14.md)。_（CDN 发布时间：北京时间 `2026-11-14 04:27` / `2026-11-13 20:27:26` GMT；三端同一生产构建 `5f54c817…`；官方 changelog 尚未收录。）_
 
@@ -17,7 +30,7 @@
 
 ---
 
-## 上一版本：3.30.8（2026-11-12）
+## 较早收录版本：3.30.8（2026-11-12）
 
 详细改动见 [cursor/2026-11-12_3.30.8.md](cursor/2026-11-12_3.30.8.md)。_（安装包发布时间：Win/macOS 北京时间 `2026-11-12 06:23`，Linux 北京时间 `2026-11-12 10:26`；三端同一生产构建 `4a44c846…`；官方 changelog 尚未收录。）_
 

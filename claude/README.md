@@ -2,7 +2,7 @@
 
 English | [简体中文](../zh-CN/claude/README.md) · **Highlight** | [Full Detail](../full/claude/README.md)
 
-Complete multi-platform version history covering **535** unified releases across `mac`, `win`, `ubuntu`, `ios`, and `android` (**245** Desktop releases + **290** Mobile releases).
+Complete multi-platform version history covering **536** unified releases across `mac`, `win`, `ubuntu`, `ios`, and `android` (**245** Desktop releases + **291** Mobile releases).
 
 ## Five-Platform Coverage Overview
 
@@ -12,7 +12,7 @@ Complete multi-platform version history covering **535** unified releases across
 | `win` | Windows (`Anthropic.Claude` Winget, Squirrel & MSIX) | 206 | `0.4.9` → `5.11492.5` | [5.11492.5](2026-11-14_5.11492.5.md) |
 | `ubuntu` | Ubuntu / Debian APT (`claude-desktop`) | 70 | `1.17180.0` → `5.11492.5` | [5.11492.5](2026-11-14_5.11492.5.md) |
 | `ios` | iOS App Store (`com.anthropic.claude`) | 171 | `1.240826.1` → `1.261109.19` | [1.261109.19](2026-11-11_1.261109.19.md) |
-| `android` | Android (`com.anthropic.claude`) | 156 | `1.240805.17` → `1.261125.19` | [1.261125.19](2026-11-27_1.261125.19.md) |
+| `android` | Android (`com.anthropic.claude`) | 157 | `1.240805.17` → `1.261126.19` | [1.261126.19](2026-11-28_1.261126.19.md) |
 
 ## Key Architectural & Feature Milestones
 
@@ -285,6 +285,7 @@ Complete multi-platform version history covering **535** unified releases across
 
 | Version | Platforms | Release Date | Highlights |
 |---|---|---|---|
+| [1.261126.19](2026-11-28_1.261126.19.md) | `android` | 2026-11-28 (Uptodown) | Archived Uptodown third-party Play-split XAPK static diff (`1.261125.19 → 1.261126.19`; live Uptodown container rotated to `c35bc1af…`, exact release time unconfirmed, iOS uncovered, no full `apksigner` verify): quiet minor hotfix with `+3 / −0` `strings.xml` values (`don’t type, send, or leave`, post-sign-in unsaved-change retry, mode-switch failure), `claudeai.code.plan.opened` telemetry, `com.anthropic.claude.api.result.ChangeDroppedAtSignInException` & `com.anthropic.claude.bardhub.HubSendDeadlineException`, test fixture URL cleanup, `1.261125.19` features retained, `config.x86_64.apk` dropped again after returning in `1.261125.19`, `20 → 22` language splits (`+da/fil/ml/mr/tl`, `−bn/fi/gu`), `20` `arm64-v8a`/`armeabi-v7a` `.so` libs unchanged across 4 releases (`1.261123.19`–`1.261126.19`), `+92,660` B DEX, `66` `<uses-permission>` & `83` component names unchanged |
 | [1.261125.19](2026-11-27_1.261125.19.md) | `android` | 2026-11-27 (Uptodown) | Archived Uptodown third-party Play-split XAPK static diff (`1.261124.19 → 1.261125.19`; live Uptodown container rotated to `39662257…`, iOS uncovered, no full `apksigner` verify): usage-credits auto-reload prompts (`code_limit_offer.step`), IAP government photo ID capture guidance (`iap.identity_check.*`, `PurchaseCancellation`), incremental Reflect (`cardinal`) notification/memory/delete copy, GitHub repo-creation flow & error taxonomy (`repository_picker.new_repository.*`), `<1`-min video upload limit, preview play/pause copy, legacy feedback & Ant outline removal, `config.x86_64.apk` return, `21 → 20` language splits, unchanged `arm64-v8a`/`armeabi-v7a` libs (`1.261123.19`–`1.261125.19`), `+0.29` MB DEX, `66` `uses-permission` & `83` components unchanged |
 | [1.261124.19](2026-11-25_1.261124.19.md) | `android` | 2026-11-25 (Uptodown) | Uptodown third-party Play-split XAPK static diff (`1.261123.19 → 1.261124.19`; iOS & `120`–`122` gap uncovered, no full `apksigner` verify): GitHub integration (`connect_github_card.*`, GitHub App install prompts, PR/plan/tool-call approval error taxonomy), ~12 safeguards auto-model-switch strings, `places_list` Places panel, usage sections, `Default tab`, PHI-exclusion project instructions, read-aloud limit, `continue_on_cloud.*` removal, `28 → 21` language splits, `20/20` byte-identical native libs, zero permission/component/API endpoint changes |
 | [1.261113.19](2026-11-14_1.261113.19.md) | `android` | 2026-11-14 | Play-split XAPK static diff (`1.261112.18 → 1.261113.19`): Android 12L `minSdkVersion` `32`, `27 → 30` locale splits, standalone `dictation` (incl. offline) & `readaloud` modules, CCR project sheets / GitHub SSO / 49 bottom-sheet destinations, retired Threads UI, and static promotional-credits/KYC client code |

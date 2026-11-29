@@ -2,9 +2,25 @@
 
 [English](../../full/dsh.md) | 简体中文 · [精简版 (Highlight)](../dsh.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（当前收录预发布版 `0.2.3-alpha.2`）见 [dsh/README.md](dsh/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（当前收录预发布版 `0.2.3-alpha.3`）见 [dsh/README.md](dsh/README.md)。
 
-## 0.2.3-alpha.2 — 预发布版 Prerelease（2026-11-22）
+## 0.2.3-alpha.3 — 预发布版 Prerelease（2026-11-28）
+
+详细改动见 [dsh/2026-11-28_0.2.3-alpha.3.md](dsh/2026-11-28_0.2.3-alpha.3.md)。
+
+### 版本概览
+
+`dsh-v0.2.3-alpha.3`（官方 GitHub Release `published_at` `2026-11-28 20:36:49 UTC+8` / `2026-11-28T12:36:49Z` UTC；早先 git 合并提交 `841f76d3c51` 于 `2026-11-28 19:40:37 +0800`）是承接祖先标签 `dsh-v0.2.3-alpha.2`（`4b399c39a6d`，官方发布于 `2026-11-22 19:00:39 UTC+8`）的第三个 `0.2.3` **Alpha 预发布版**，涵盖 `1,150` 个提交（主线 `183` 个 first-parent 提交/合并）与 `6,033` 个改动文件（`+249,458 / -32,204` 行；新增 `25` 个生产/实验 DSH 包 + `8` 个 vendor 包 + `7` 个 E2E 夹具，移除 `3` 个包，新增 `30` 条并更新 `3` 条 `docs/upgrade-guide`；严格基于只读 git 标签对象与官方 Release 元数据核验，未执行动态运行）。
+
+### 云端语音 ASR/TTS、桌面原生 Office 预览、IM/侧栏对话、连接器、React 19 与底层迁移
+
+- **云端语音 ASR/TTS、桌面原生 Office 预览与独立 IM / 侧栏对话**：`@deepseek-ai/dsh-experimental-voice-input-bundle` 新增 `@deepseek-ai/dsh-speech-to-text-deepseek`（`/v1/tools/asr`）并将默认识别器由 `sensevoice-local` 切为 `auto`（`[deepseek-asr, sensevoice-local]`，账号优先、按时长计费）；新增默认关闭的可选实验包 `@deepseek-ai/dsh-read-aloud-bundle`（`POST /v1/tools/tts` 24 kHz PCM，`stella`/`tide`，按提交字符计费不重试，跳过代码块/表格/公式）；新增桌面端专属可选实验包 `@deepseek-ai/dsh-office-frame-forwarding-bundle`（`DESKTOP_ONLY_BUNDLES`，macOS/Windows），串联 `@deepseek-ai/dsh-shared-texture`、`@deepseek-ai/dsh-frame-forwarding` 与 LibreOffice Kit `0.2.4` `openDocument()` 提供只读 DOCX/XLSX/PPTX 预览与全屏放映；命令行安装的 `@deepseek-ai/dsh-im-bundle`（`vendor/im/*` 飞书/Lark WebSocket + 默认禁用的 QQ）与 `@deepseek-ai/dsh-client-ui-sidechat`（`/side` 右侧栏分支）均不在 `OPTIONAL_BUNDLES` 内。
+- **「连接器」标签页、独立 MCP 行、GitHub/GitLab 统一审阅与工作树 `.git` 授权**：可选实验包 `@deepseek-ai/dsh-client-ui-connectors`（**默认关闭**；通过默认开启的推荐卡片安装官方连接器时同步启用）提供插件页「连接器」标签与自定义 `mcp-manager` 独立条目的增删改测（PR #9141）；`@deepseek-ai/dsh-forge-gitlab` 补齐全局 `listForViewer`/`countForViewer` 并与 `forge-github` 同页展示，本地改动新增整文件暂存/取消暂存/还原与跨工作树 `head` 查看，`WorktreeService` 自动挂载 `@deepseek-ai/dsh-sandbox-policy-git` 在 **macOS 与 Linux** 授予链接工作树 `.git` 写权限（Windows 忽略）。
+- **React 19、动态 UI 插件、客户端隔离与可组合工具注册表（新增 `30` 条、更新 `3` 条升级指南）**：`tool-fs.applyPatch` 默认继承 `edit`；Web/桌面全面升级至 **React 19**（`^19.3.1`）；`ui-slots`/`ui-primitives`/`ui-dockkit` 转为 `immediately: true` 动态插件，支持包内分片加载、`__unstable_enable_client_isolation`（`script-realm-iframe` + CSS `@scope`）、`ui-responsive`、`useTheme` 与 DOM 包裹根节点（`[data-slot-item]`/`[data-slot-children]`/`[data-slot-factory]*`）；以 `tool-registry-{native,ptc}` 取代 `tool-executor-{native,ptc}`；`dsh-tool-office` 更名 `dsh-tool-document`（`document_*`、Poppler 优先 PDF 渲染、Linux 原生 glibc LibreOffice Kit `0.2.4`）；Bundle 行按 Bundle 自身依赖路径解析（PR #9038）；默认 `sdk` 挂载 `cordis-host-runner`/`tool-cordis`/`mcp-manager`；新增实验性 `dsh-environment*`、`writeBytes`、`pi-ai` 部署路由与可重试 `INVALID_TOOL_ARGUMENTS`、OTel 批上报、`schedule` 观测数据、原生 DeepSeek 子代理标头（`x-deepseek-harness-session-type` 与 `x-deepseek-harness-subagent-parent-session-id`，关闭日志上传时仍发送）、桌面端 `stable` 渠道收敛（`settings.json` v1 + 5 连击解锁）、`workspace-changes` 3 秒超时以及 SQLite schema v3 单事件单行存储与 30 天闲置冷归档。
+
+---
+
+## 前序预发布版：0.2.3-alpha.2（2026-11-22）
 
 详细改动见 [dsh/2026-11-22_0.2.3-alpha.2.md](dsh/2026-11-22_0.2.3-alpha.2.md)。
 

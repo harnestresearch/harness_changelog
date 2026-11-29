@@ -2,9 +2,22 @@
 
 English | [简体中文](../zh-CN/full/cursor.md) · [Highlight](../cursor.md) | **Full Detail**
 
-> See [cursor/README.md](cursor/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 446 releases (426 Desktop releases up to `3.30.14` + 20 iOS releases up to `ios-1.17.0`; standalone Android unreleased).
+> See [cursor/README.md](cursor/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 447 releases (427 Desktop releases up to `3.32.10` + 20 iOS releases up to `ios-1.17.0`; intermediate desktop releases between `3.30.14` and `3.32.10`—including baseline `3.32.4`—are not yet cataloged in this repository; standalone Android unreleased).
 
-## 3.30.14 (2026-11-14)
+## 3.32.10 (2026-11-26)
+
+See [cursor/2026-11-26_3.32.10.md](cursor/2026-11-26_3.32.10.md) for full details. _(Official CDN `Last-Modified`: Win/macOS `2026-11-26 06:23:54` GMT / `14:23:54` UTC+8, Linux `06:28:03` GMT / `14:28:03` UTC+8; unified commit `0d3b96e46ce65af82ed74bc6f14883b33e1a0597`; no official release notes published. Strictly compares **`3.32.4 → 3.32.10`**; `3.30.14` is **not** the baseline. Full code-level static diff on Linux `x86_64` AppImage; Win/Mac package identity only.)_
+
+- **Near-Frozen Connect-RPC Surface with Cloud Voice-Call Field Extensions (Zero New RPCs)**
+  - Services (`82`), unary RPCs (`2,811`), total methods (`2,951`), protobuf messages (`6,421`), `aiserver.v1`/`agent.v1` enums (`714`/`95`), and dynamic configs (`297`) are completely unchanged. Sole protocol delta is optional/repeated field extensions on 3 voice messages: `ExecuteCloudAgentVoiceToolRequest` (`+no:5 prefer_steer`, `+no:6 idempotency_key`), `ExecuteCloudAgentVoiceToolResponse` (`+no:2 message_id`, `+no:3 handover`, `+no:4 parked`), and `RealtimeVoiceSessionPlan` (`+no:15 situation_brief`, `+no:16 situation_open_ask`, `+no:17 recent_conversation`, `+no:18 keyterms`).
+- **Three Dormant Default-`false` Feature Gates (`1,119 → 1,122`) & `+10` Agents Window Switcher NLS**
+  - Added `composer_stored_chat_guard` (new workbench module `storedChatGuard.js` with `renderer.composer.stored_chat_guard.{conflict,daemon_behind}` telemetry and `"Chat has newer messages elsewhere"` / `"Continue from the last saved message"` copy), `cursor_vscode_db_import` (workbench gate registration paired with daemon `storage/session/import-lineage.js` + `POST_IMPORT_CHECKPOINT_KEY` and `storage/manifest/legacy-migration-provenance.js`, embedded modules `2,496 → 2,498`), and `desktop_windows_unattended_update` (synced to application storage and wired in `out/main.js`). `out/nls.messages.json` (`11,998 → 12,008`) adds exclusively `10` Beta/Built-in Agents Window restart-switch strings.
+- **Converging Bundle Deltas & Unchanged Runtime / Tool / Security Surfaces**
+  - Electron `43.8.9` / Chromium `150.0.7871.250` / VS Code `1.147.0` unchanged; four secondary bundles (`mcpProcessMain.js`, `cursor-mcp/dist/main.js`, `workbench.anysphere-ui-automations.js`, `workbench.xai-commerce-prepaid.js`) are functionally byte-identical (trailing 37-byte sourcemap commit string only); `workbench.desktop.main.js` `+52,505` B, `workbench.glass.main.js` `+55,277` B, `out/main.js` `+12,042` B (`827 → 827` module refs), `daemon.cjs` `+35,136` B, `molten` `engine.cjs` `+23,260` B / `host.cjs` `+3,114` B; `ToolCall` (`77`), Remote Control (`17` RPCs, `pairing_proof`), `x-cursor-checksum`, headers (`30`), window hardening, and default-`false` DPoP/DBSC gates all unchanged.
+
+---
+
+## Earlier Cataloged Release: 3.30.14 (2026-11-14)
 
 See [cursor/2026-11-14_3.30.14.md](cursor/2026-11-14_3.30.14.md) for full details. _(CDN release time: `2026-11-14 04:27` UTC+8 / `2026-11-13 20:27:26` GMT; unified commit `5f54c817…`; not yet listed on the official Cursor changelog.)_
 
@@ -17,7 +30,7 @@ See [cursor/2026-11-14_3.30.14.md](cursor/2026-11-14_3.30.14.md) for full detail
 
 ---
 
-## Previous Release: 3.30.8 (2026-11-12)
+## Earlier Cataloged Release: 3.30.8 (2026-11-12)
 
 See [cursor/2026-11-12_3.30.8.md](cursor/2026-11-12_3.30.8.md) for full details. _(Package release times: Win/macOS `2026-11-12 06:23` UTC+8, Linux `2026-11-12 10:26` UTC+8; unified commit `4a44c846…`; not yet listed on the official Cursor changelog.)_
 

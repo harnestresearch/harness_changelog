@@ -2,15 +2,15 @@
 
 [English](../claude.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/claude.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 535 个历史版本索引（桌面端 245 个 + 移动端 290 个）见 [claude/README.md](claude/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 536 个历史版本索引（桌面端 245 个 + 移动端 291 个）见 [claude/README.md](claude/README.md)。
 
-## 最新 Android 版本：1.261125.19（Android，2026-11-27 Uptodown 镜像窗口）
+## 最新 Android 版本：1.261126.19（Android，2026-11-28 Uptodown 镜像窗口）
 
-核心亮点见 [claude/2026-11-27_1.261125.19.md](claude/2026-11-27_1.261125.19.md)，完整技术细节见 [full/claude/2026-11-27_1.261125.19.md](full/claude/2026-11-27_1.261125.19.md)。_（发布窗口 `2026-11-26/27`：Uptodown 标注 `"Nov 27, 2026"` + `"Matches the published version"`；Google Play 美区可见 `"Updated on Nov 26, 2026"`［无版本号］，源码将 `1.261125.19` 与 unix `1795755160`［美西 `2026-11-26 20:52:40` / 北京 `2026-11-27 12:52:40`］同簇。基于已归档 **Uptodown 第三方镜像** Play 原签分包 XAPK `1.261124.19 → 1.261125.19`［样本 `801b77ee…`］静态对比；当前 Uptodown 源页已轮换为另一份 `44.03 MB` / `39662257…` 容器且未分析。未做 `apksigner` 全量校验，不涵盖 iOS，未运行 APK，静态在场不代表已放量。）_
+核心亮点见 [claude/2026-11-28_1.261126.19.md](claude/2026-11-28_1.261126.19.md)，完整技术细节见 [full/claude/2026-11-28_1.261126.19.md](full/claude/2026-11-28_1.261126.19.md)。_（不精确发布窗口 `2026-11-26/28`，精确发布时点未确认：Uptodown 标注 `"Nov 28, 2026"`，Google Play 美区仍显示 `"Updated on Nov 26, 2026"` 与 `1.261125.19` 同一未刷新 unix `1795755160` 条目。基于已归档 **Uptodown 第三方镜像** Play 原签分包 XAPK `1.261125.19 → 1.261126.19`［样本 `c0c4f79e…`］静态对比；当前 Uptodown 源页已轮换为另一份 `40.5 MB` / `c35bc1af…` 容器且未分析。未做 `apksigner` 全量校验，不涵盖 iOS，未运行 APK，静态在场不代表已放量。）_
 
-- **Usage Credits 自动续费与 IAP 身份核验指引**：新增用量额度开启与自动扣款文案（`"Turn on usage credits?"`、`"Auto-reload will charge your card when your credits run low."`）及 `claudeai.usage_credits.code_limit_offer.step`；新增政府照片证件采集前置指引（`"Before you start"`、`"An unexpired government photo ID"`、可选自拍）、Google Play 环境检查提示、`claudeai.iap.identity_check.*` 遥测与 `PurchaseCancellation`（仅静态在场）。
-- **Reflect（`cardinal`）增强与 GitHub 代建仓库**：在 `1.261124.19` 既有 Reflect 基础上新增后台撰写通知、记忆前提提示、`"Delete all reflections?"` 与 `claudeai.cardinal.{notify.{offered,answered},recap.read,wait.left}`；新增 `"Create on GitHub"` / `"New repository"` / `"Approve on GitHub"`、`claudeai.code.repository_picker.new_repository.{shown,opened,finished}` 及重名/SSO/权限/结果不确定态错误分类。
-- **短视频限制、旧反馈下线与打包变化**：新增 1 分钟以内视频限制提示与 `"Pause/Play %1$s preview"` 控件文案，移除 `"Conversation outline (Ant only)"` 与旧反馈表单分类文案；已归档 XAPK 维持 `30` 成员，`config.x86_64.apk`（`10` 个 `.so`）自 `1.261113` 时代移除后回归，语言分包 `21 → 20`（`+gu`、`+hi`，`−da`、`−nb`、`−te`），`arm64-v8a`/`armeabi-v7a` 共 `20` 个原生库在 `1.261123.19`–`1.261125.19` 三版未重建，总 DEX 仅增 `+286,852` B（约 `+0.29` MB），`minSdk`/`targetSdk` `32`/`37`、`66` 项 `uses-permission` 权限与 `83` 个组件不变。
+- **安静的小热修（仅新增 3 条英文文案）**：`strings.xml` 仅 `+3 / −0`（按包内原样排印符号摘录）：`"To keep your words, don’t type, send, or leave this chat."`、`"You’re signed in, but your change wasn’t saved. Try it again."` 与 `"Couldn’t change mode in “^1”"`（前序静态分析分别解读为听写保词、登录后未存重试与模式切换失败提示；仅静态在场）。
+- **计划面板遥测、2 个异常类与测试夹具清理**：新增 `claudeai.code.plan.opened` 遥测与两个异常类（`com.anthropic.claude.api.result.ChangeDroppedAtSignInException`、`com.anthropic.claude.bardhub.HubSendDeadlineException`），清理 DEX 池残留测试 URL（`github.com/anthropics/mobile-apps`、`docs.google.com/document/d/example/edit`、示例 artifact UUID），并稳定延续 `1.261125.19` 的全部功能。
+- **分包变动与原生库稳定**：已归档 XAPK 成员 `30 → 31`，`config.x86_64.apk` 在 `1.261125.19` 回归后再次撤出，语言分包 `20 → 22`（`+da`、`+fil`、`+ml`、`+mr`、`+tl`；`−bn`、`−fi`、`−gu`），`arm64-v8a` / `armeabi-v7a` 共 `20` 个原生 `.so` 库连续第四轮逐字节一致（`1.261123.19`–`1.261126.19`，外层 ABI split APK 哈希不同），总 DEX 仅增 `+92,660` B（约 `+0.09` MB），`minSdk`/`targetSdk` `32`/`37`、`66` 项 `<uses-permission>` 权限集合与 `83` 个组件名称不变。
 
 ---
 
@@ -24,13 +24,13 @@
 
 ---
 
-## 上一 Android 版本：1.261124.19（Android，2026-11-25 Uptodown 镜像窗口）
+## 上一 Android 版本：1.261125.19（Android，2026-11-27 Uptodown 镜像窗口）
 
-核心亮点见 [claude/2026-11-25_1.261124.19.md](claude/2026-11-25_1.261124.19.md)，完整技术细节见 [full/claude/2026-11-25_1.261124.19.md](full/claude/2026-11-25_1.261124.19.md)。_（发布窗口约 `2026-11-25/26`，不精确：Uptodown 标注 `Nov 25, 2026` 且附 `"Matches the published version"`，而 `2026-11-26` Play 美区快照仍停留 `"Updated on: Nov 24, 2026"` 且无版本号。基于 **Uptodown 第三方镜像** Play 原签分包 XAPK `1.261123.19 → 1.261124.19` 静态对比，非直接来自 Play 官方下载；未做 `apksigner` 全量校验，不涵盖 iOS 与 `1.261120.19`–`1.261122.*` 缺口，未运行 APK，静态在场不代表已放量。）_
+核心亮点见 [claude/2026-11-27_1.261125.19.md](claude/2026-11-27_1.261125.19.md)，完整技术细节见 [full/claude/2026-11-27_1.261125.19.md](full/claude/2026-11-27_1.261125.19.md)。_（发布窗口 `2026-11-26/27`：Uptodown 标注 `"Nov 27, 2026"` + `"Matches the published version"`；Google Play 美区可见 `"Updated on Nov 26, 2026"`［无版本号］，源码将 `1.261125.19` 与 unix `1795755160`［美西 `2026-11-26 20:52:40` / 北京 `2026-11-27 12:52:40`］同簇。基于已归档 **Uptodown 第三方镜像** Play 原签分包 XAPK `1.261124.19 → 1.261125.19`［样本 `801b77ee…`］静态对比；当前 Uptodown 源页已轮换为另一份 `44.03 MB` / `39662257…` 容器且未分析。未做 `apksigner` 全量校验，不涵盖 iOS，未运行 APK，静态在场不代表已放量。）_
 
-- **GitHub 深度集成与 PR / Plan / 工具调用审批流**：新增 `claudeai.code.connect_github_card.*` 遥测、Claude GitHub App 安装引导、PR/plan/工具调用审批失败分类、组织连接器审批提示、`CollapsedToolsSheetDestination${HostPage,ProductPage,Viewer}` 及云环境配置引导。
-- **Safeguards 换模型文案与 Places 面板**：移动端新增约 12 条面向 biology/cybersecurity/sensitive topics 的 safeguards 自动换模型文案、新增 `claudeai.places_list.*` Places 面板与 `voice.reachability_checked`，并新增 usage 分区、`Default tab` 设置、明示排除 PHI 的项目指令编辑、共享会话链接提示、朗读限额及约 20 条登录/维护/限额错误文案，同时收缩/移除 `continue_on_cloud.*`（`8 → 1`）、`ready_made_card.rated` 与 `money.message_box.*`。
-- **分包与不变量**：XAPK 总条目 `37 → 30`（语言分包 `28 → 21`：`+te`、`−am/fil/hi/ml/mr/sw/ta/tl`），全部 `20` 个原生 `.so` 库逐字节一致，`minSdk`/`targetSdk` `32`/`37`、`66` 项权限与 `83` 个组件不变，**网络 API 端点零增删**。
+- **Usage Credits 自动续费与 IAP 身份核验指引**：新增用量额度开启与自动扣款文案（`"Turn on usage credits?"`、`"Auto-reload will charge your card when your credits run low."`）及 `claudeai.usage_credits.code_limit_offer.step`；新增政府照片证件采集前置指引（`"Before you start"`、`"An unexpired government photo ID"`、可选自拍）、Google Play 环境检查提示、`claudeai.iap.identity_check.*` 遥测与 `PurchaseCancellation`（仅静态在场）。
+- **Reflect（`cardinal`）增强与 GitHub 代建仓库**：在 `1.261124.19` 既有 Reflect 基础上新增后台撰写通知、记忆前提提示、`"Delete all reflections?"` 与 `claudeai.cardinal.{notify.{offered,answered},recap.read,wait.left}`；新增 `"Create on GitHub"` / `"New repository"` / `"Approve on GitHub"`、`claudeai.code.repository_picker.new_repository.{shown,opened,finished}` 及重名/SSO/权限/结果不确定态错误分类。
+- **短视频限制、旧反馈下线与打包变化**：新增 1 分钟以内视频限制提示与 `"Pause/Play %1$s preview"` 控件文案，移除 `"Conversation outline (Ant only)"` 与旧反馈表单分类文案；已归档 XAPK 维持 `30` 成员，`config.x86_64.apk`（`10` 个 `.so`）自 `1.261113` 时代移除后回归，语言分包 `21 → 20`（`+gu`、`+hi`，`−da`、`−nb`、`−te`），`arm64-v8a`/`armeabi-v7a` 共 `20` 个原生库在 `1.261123.19`–`1.261125.19` 三版未重建，总 DEX 仅增 `+286,852` B（约 `+0.29` MB），`minSdk`/`targetSdk` `32`/`37`、`66` 项 `uses-permission` 权限与 `83` 个组件不变。
 
 ---
 

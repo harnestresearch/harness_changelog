@@ -2,15 +2,15 @@
 
 English | [简体中文](../zh-CN/cursor/README.md) · **Highlight** | [Full Detail](../full/cursor/README.md)
 
-Complete multi-platform version history covering all **446** unified releases of Cursor from `0.7.2` (2023-08-11) to `3.30.14` (2026-11-14) across `mac`, `win`, `ubuntu`, `ios`, and `android` (**426** Desktop/Unified releases + **20** Mobile-only releases).
+Complete multi-platform version history covering all **447** unified releases of Cursor from `0.7.2` (2023-08-11) to `3.32.10` (2026-11-26) across `mac`, `win`, `ubuntu`, `ios`, and `android` (**427** Desktop/Unified releases + **20** Mobile-only releases).
 
 ## Five-Platform Coverage Overview
 
 | Platform | Distribution / Package | Tracked Releases | Version Range | Latest Version |
 |---|---|---|---|---|
-| `mac` | macOS (`Cursor.app` CDN & Homebrew Cask) | 425 | `0.7.2` → `3.30.14` | [3.30.14](2026-11-14_3.30.14.md) |
-| `win` | Windows (`Anysphere.Cursor` User/System Setup & Winget) | 272 | `1.1.3` → `3.30.14` | [3.30.14](2026-11-14_3.30.14.md) |
-| `ubuntu` | Ubuntu / Linux (`cursor` APT `.deb` & Official AppImage) | 236 | `0.48.2` → `3.30.14` | [3.30.14](2026-11-14_3.30.14.md) |
+| `mac` | macOS (`Cursor.app` CDN & Homebrew Cask) | 426 | `0.7.2` → `3.32.10` | [3.32.10](2026-11-26_3.32.10.md) |
+| `win` | Windows (`Anysphere.Cursor` User/System Setup & Winget) | 273 | `1.1.3` → `3.32.10` | [3.32.10](2026-11-26_3.32.10.md) |
+| `ubuntu` | Ubuntu / Linux (`cursor` APT `.deb` & Official AppImage) | 237 | `0.48.2` → `3.32.10` | [3.32.10](2026-11-26_3.32.10.md) |
 | `ios` | iOS App Store (`co.anysphere.cursor`) | 20 | `ios-1.0.0` → `ios-1.17.0` | [ios-1.17.0](2026-11-07_ios-1.17.0.md) |
 | `android` | Standalone Cursor Android Client | 0 | _No standalone release yet_ | — |
 
@@ -18,6 +18,7 @@ Complete multi-platform version history covering all **446** unified releases of
 
 | Version | Platforms | Release Date | Highlights |
 |---|---|---|---|
+| [3.32.10](2026-11-26_3.32.10.md) | `mac`, `win`, `ubuntu` | 2026-11-26 | Converging patch (`3.32.4 → 3.32.10`): Beta vs. Built-in Agents Window switcher copy (`+10` NLS), backward-compatible cloud voice-call protocol field extensions (steering/idempotency/handover/session context), and three dormant default-off gates (stored chat conflict guard, VS Code DB import, Windows unattended update); runtime, tools, MCP, Remote Control & security frozen |
 | [3.30.14](2026-11-14_3.30.14.md) | `mac`, `win`, `ubuntu` | 2026-11-14 | Default-off "Deploy App" live web app publishing & local dev-server previews, granular team repository & in-repo path glob rules, Zen Mode tab-bar toggle copy, side-chat subagent metadata, local `~/.grok` config support, and Electron `43.8.9` runtime update |
 | [3.30.8](2026-11-12_3.30.8.md) | `mac`, `win`, `ubuntu` | 2026-11-12 | Enterprise MCP allowlist/denylist client enforcement, Step-Up auth & member session governance, expanded Remote Control actions (checkpoint restore & MCP management) with cryptographic pairing proofs, MCP event-triggered automations, Orbit Airlock container gates, idle update relaunch, and default-off "Grok Build" onboarding |
 | [3.29.15](2026-11-08_3.29.15.md) | `mac`, `win`, `ubuntu` | 2026-11-08 | `TODO` (`mac`, `win`, `ubuntu`) — _highlights pending_ |

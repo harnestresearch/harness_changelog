@@ -2,9 +2,22 @@
 
 [English](../dsh.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/dsh.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（当前收录预发布版 `0.2.3-alpha.2`）见 [dsh/README.md](dsh/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（当前收录预发布版 `0.2.3-alpha.3`）见 [dsh/README.md](dsh/README.md)。
 
-## 0.2.3-alpha.2 — 预发布版 Prerelease（2026-11-22）
+## 0.2.3-alpha.3 — 预发布版 Prerelease（2026-11-28）
+
+承接 `dsh-v0.2.3-alpha.2`（`2026-11-22`）的 `0.2.3` 第三个 Alpha 预发布版本（`dsh-v0.2.3-alpha.3`，官方 GitHub Release `published_at`：`2026-11-28 20:36:49 UTC+8` / `2026-11-28T12:36:49Z` UTC；早先 git 合并提交 `841f76d3c51` 于 `2026-11-28 19:40:37 UTC+8`）。亮点、实验门控/平台边界与迁移要点见 [dsh/2026-11-28_0.2.3-alpha.3.md](dsh/2026-11-28_0.2.3-alpha.3.md)，完整技术细节见 [full/dsh/2026-11-28_0.2.3-alpha.3.md](full/dsh/2026-11-28_0.2.3-alpha.3.md)。_（仅基于只读 git 标签 diff 与官方 Release 元数据核验，未做运行时或构建/测试验证。）_
+
+### 核心亮点
+
+- **语音输入云端识别与实验性语音朗读**：既有可选 **语音输入** 包新增 DeepSeek 云端识别（`/v1/tools/asr`），并将默认值由本地 SenseVoice 改为自动选择（有 DeepSeek 凭据时优先云端并按音频时长计费；保持本地识别须改选 **SenseVoiceSmall (INT8)**）；新增默认关闭的实验性 **语音朗读** 包（`@deepseek-ai/dsh-read-aloud-bundle`），调用 DeepSeek 云端 TTS（`stella`/`tide`，按播放进度分段并按提交字符计费；跳过代码块、表格与公式）。
+- **桌面端 Office 原生只读预览、命令行安装 IM 插件与侧栏对话**：新增仅桌面端可见且默认关闭的 **Office 只读预览** 包（`@deepseek-ai/dsh-office-frame-forwarding-bundle`，macOS/Windows 桌面端原生浏览 DOCX/XLSX/PPTX 与全屏放映）；新增需命令行安装的实验性 `@deepseek-ai/dsh-im-bundle`（**飞书/Lark** WebSocket + 默认禁用的 **QQ**，需显式配置凭据与放行名单）以及 `@deepseek-ai/dsh-client-ui-sidechat`（`/side` 右侧栏分支续聊）。
+- **「连接器」标签页、GitHub/GitLab 统一审阅与工作树提交授权**：新增默认关闭的可选实验包 **连接器** 标签页（`@deepseek-ai/dsh-client-ui-connectors`，通过默认开启的推荐卡片安装官方连接器时亦会自动启用）以管理官方连接器与自定义 MCP 服务器；`@deepseek-ai/dsh-forge-gitlab` 补齐全局 `viewer` 列表与 GitHub PR 集中展示，本地改动支持暂存/还原与跨工作树查看；启用工作树支持后，链接工作树在 **macOS 与 Linux** 上可在 `workspace-write` 模式下直接提交（Windows 进程仍忽略额外可写根目录）。
+- **重大平台、工具与客户端迁移（新增 `30` 条、更新 `3` 条升级指南）**：`apply_patch` 改为默认跟随 `edit` 开启；Web 与桌面客户端升级至 **React 19**（`^19.3.1`）；`ui-slots`/`ui-primitives`/`ui-dockkit` 转为 `immediately: true` 动态插件并支持包内分片加载及按包实验性 JS/样式隔离；可组合 `tool-registry-{native,ptc}` 取代工具执行器；Office 工具更名 `document_*` 并支持 Poppler 优先的 PDF 渲染与 Linux 原生 glibc LibreOffice Kit `0.2.4`；Computer Use 增强应用启动、`showDiff` 与 Windows 跨会话授权及部分无障碍树读取；桌面端更新渠道重置为默认 `stable`（连点当前版本 5 次解锁）；默认 `sdk` 纳入 `cordis_inspect` 与 `mcp-manager`；原生 DeepSeek 推理请求附加子智能体归属标头；可选 SQLite 升级为单事件单行 schema v3 并支持 30 天闲置冷归档。
+
+---
+
+## 前序预发布版：0.2.3-alpha.2（2026-11-22）
 
 承接 `dsh-v0.2.3-alpha.1`（`2026-11-22`）的运行时下限与依赖安全对齐 Alpha 预发布版本（`dsh-v0.2.3-alpha.2`，官方 GitHub Release `published_at`：`2026-11-22 19:00:39 UTC+8` / `2026-11-22T11:00:39Z` UTC；早先 git 合并提交 `4b399c39a6d` 于 `2026-11-22 16:50:28 UTC+8`）。精确 Node.js 版本范围、检查位置与迁移说明见 [dsh/2026-11-22_0.2.3-alpha.2.md](dsh/2026-11-22_0.2.3-alpha.2.md)，完整技术细节见 [full/dsh/2026-11-22_0.2.3-alpha.2.md](full/dsh/2026-11-22_0.2.3-alpha.2.md)。_（仅基于只读 git 标签 diff 与官方 Release 元数据核验，未做运行时或构建/测试验证。）_
 

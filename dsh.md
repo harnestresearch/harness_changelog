@@ -2,9 +2,22 @@
 
 English | [简体中文](zh-CN/dsh.md) · **Highlight** | [Full Detail](full/dsh.md)
 
-> See [dsh/README.md](dsh/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering DeepSeek Harness (`@deepseek-ai/dsh` CLI/Web & `@deepseek-ai/dsh-desktop`, currently tracking prerelease `0.2.3-alpha.2`).
+> See [dsh/README.md](dsh/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering DeepSeek Harness (`@deepseek-ai/dsh` CLI/Web & `@deepseek-ai/dsh-desktop`, currently tracking prerelease `0.2.3-alpha.3`).
 
-## 0.2.3-alpha.2 — Prerelease (2026-11-22)
+## 0.2.3-alpha.3 — Prerelease (2026-11-28)
+
+Prerelease (`dsh-v0.2.3-alpha.3`, official GitHub Release `published_at`: `2026-11-28 20:36:49 UTC+8` / `2026-11-28T12:36:49Z` UTC; git merge commit `841f76d3c51` at `2026-11-28 19:40:37 UTC+8`) succeeding `dsh-v0.2.3-alpha.2` (`2026-11-22`). See [dsh/2026-11-28_0.2.3-alpha.3.md](dsh/2026-11-28_0.2.3-alpha.3.md) for highlights, gating/platform boundaries, and breaking-change summaries, or [full/dsh/2026-11-28_0.2.3-alpha.3.md](full/dsh/2026-11-28_0.2.3-alpha.3.md) for full technical details. _(Read-only git tag diff and official Release metadata only; no runtime execution or build/test verification.)_
+
+### Highlights
+
+- **Voice Input Cloud ASR & Experimental Read-Aloud TTS**: The optional **Voice input** bundle adds DeepSeek cloud transcription (`/v1/tools/asr`) and changes its default from local SenseVoice to Automatic (`deepseek-asr` first when a DeepSeek credential is available, billed by audio duration; switch back to **SenseVoiceSmall (INT8)** to stay local). A new optional experimental **Read aloud** bundle (`@deepseek-ai/dsh-read-aloud-bundle`, **OFF by default**) reads completed replies with DeepSeek cloud TTS (`stella` / `tide`, segment-paced, billed per submitted character; skips code blocks, tables, and formulas).
+- **Desktop Native Office Preview, CLI-Installed IM Plugin & Sidechat**: Adds a Desktop-only optional experimental **Office read-only preview** bundle (`@deepseek-ai/dsh-office-frame-forwarding-bundle`, **OFF by default**, macOS & Windows Desktop) for native DOCX/XLSX/PPTX sidebar/floating previews and fullscreen slides; adds CLI-installed experimental `@deepseek-ai/dsh-im-bundle` (**Feishu/Lark** WebSocket + **QQ** disabled by default; requires explicit allowlists/credentials) and `@deepseek-ai/dsh-client-ui-sidechat` (`/side` right-sidebar fork).
+- **Connectors Tab, Unified GitHub/GitLab Code Review & Linked-Worktree Commits**: Adds an optional experimental **Connectors** tab (`@deepseek-ai/dsh-client-ui-connectors`, **OFF by default**; also enabled when installing connectors from default-on recommendation cards) to manage official connectors and custom MCP servers; adds global GitLab MR viewer lists alongside GitHub PRs, local file stage/unstage/restore and other-worktree inspection, and automatic linked-worktree `.git` write grants in `workspace-write` mode on **macOS and Linux** (Windows still ignores additional writable roots).
+- **Major Platform, Tooling & Client Migrations (`30` New + `3` Updated Upgrade Guides)**: Enables `apply_patch` by default wherever `edit` is enabled; upgrades Web and Desktop clients to **React 19** (`^19.3.1`); turns `ui-slots`/`ui-primitives`/`ui-dockkit` into `immediately: true` dynamic plugins with package-local chunks and opt-in experimental JS/style isolation; replaces tool executors with composable `tool-registry-{native,ptc}`; renames Office tools to `document_*` with Poppler-first PDF rendering and native Linux glibc LibreOffice Kit `0.2.4`; expands Computer Use (`app.launch`, `showDiff`, Windows shared app consent & partial UIA reads); resets Desktop update channels to `stable` by default (5 clicks to unlock); adds `cordis_inspect` and `mcp-manager` to the default `sdk` profile; sends native DeepSeek subagent attribution headers; and upgrades optional SQLite storage to one-row-per-event schema v3 with 30-day idle cold archiving.
+
+---
+
+## Prior Prerelease: 0.2.3-alpha.2 (2026-11-22)
 
 Prerelease (`dsh-v0.2.3-alpha.2`, official GitHub Release `published_at`: `2026-11-22 19:00:39 UTC+8` / `2026-11-22T11:00:39Z` UTC; git merge commit `4b399c39a6d` at `2026-11-22 16:50:28 UTC+8`) succeeding `dsh-v0.2.3-alpha.1` (`2026-11-22`). See [dsh/2026-11-22_0.2.3-alpha.2.md](dsh/2026-11-22_0.2.3-alpha.2.md) for exact Node.js range semantics, enforcement boundaries, and migration guidance, or [full/dsh/2026-11-22_0.2.3-alpha.2.md](full/dsh/2026-11-22_0.2.3-alpha.2.md) for full technical details. _(Read-only git tag diff and official Release metadata only; no runtime execution or build/test verification.)_
 
