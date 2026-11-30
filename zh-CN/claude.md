@@ -2,15 +2,15 @@
 
 [English](../claude.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/claude.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 536 个历史版本索引（桌面端 245 个 + 移动端 291 个）见 [claude/README.md](claude/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 537 个历史版本索引（桌面端 245 个 + 移动端 292 个）见 [claude/README.md](claude/README.md)。
 
-## 最新 Android 版本：1.261126.19（Android，2026-11-28 Uptodown 镜像窗口）
+## 最新 Android 版本：1.261127.19（Android，2026-11-28 Play / 2026-11-29 Uptodown）
 
-核心亮点见 [claude/2026-11-28_1.261126.19.md](claude/2026-11-28_1.261126.19.md)，完整技术细节见 [full/claude/2026-11-28_1.261126.19.md](full/claude/2026-11-28_1.261126.19.md)。_（不精确发布窗口 `2026-11-26/28`，精确发布时点未确认：Uptodown 标注 `"Nov 28, 2026"`，Google Play 美区仍显示 `"Updated on Nov 26, 2026"` 与 `1.261125.19` 同一未刷新 unix `1795755160` 条目。基于已归档 **Uptodown 第三方镜像** Play 原签分包 XAPK `1.261125.19 → 1.261126.19`［样本 `c0c4f79e…`］静态对比；当前 Uptodown 源页已轮换为另一份 `40.5 MB` / `c35bc1af…` 容器且未分析。未做 `apksigner` 全量校验，不涵盖 iOS，未运行 APK，静态在场不代表已放量。）_
+核心亮点见 [claude/2026-11-28_1.261127.19.md](claude/2026-11-28_1.261127.19.md)，完整技术细节见 [full/claude/2026-11-28_1.261127.19.md](full/claude/2026-11-28_1.261127.19.md)。_（Google Play 美区 `"Updated on"` 已刷新为 `"Nov 27, 2026"`，源码附 unix `1795841543`［美西 `2026-11-27 20:52:23` / UTC `2026-11-28 04:52:23` / 北京时间 `2026-11-28 12:52:23`］；Uptodown 标注 `"Nov 29, 2026"` + `"Matches the published version"`。基于已归档 **Uptodown 第三方镜像** Android 12L Play 原签分包 XAPK `1.261126.19 → 1.261127.19`［样本 `89059ea1…`，与变体页 `/android/download/1245523370-x` 逐字节一致］静态对比；Uptodown 主下载页 `/android/download` 展示另一非 12L 变体容器且未分析。未做 `apksigner` 全量校验，不涵盖 iOS，未运行 APK，静态在场不代表已放量。）_
 
-- **安静的小热修（仅新增 3 条英文文案）**：`strings.xml` 仅 `+3 / −0`（按包内原样排印符号摘录）：`"To keep your words, don’t type, send, or leave this chat."`、`"You’re signed in, but your change wasn’t saved. Try it again."` 与 `"Couldn’t change mode in “^1”"`（前序静态分析分别解读为听写保词、登录后未存重试与模式切换失败提示；仅静态在场）。
-- **计划面板遥测、2 个异常类与测试夹具清理**：新增 `claudeai.code.plan.opened` 遥测与两个异常类（`com.anthropic.claude.api.result.ChangeDroppedAtSignInException`、`com.anthropic.claude.bardhub.HubSendDeadlineException`），清理 DEX 池残留测试 URL（`github.com/anthropics/mobile-apps`、`docs.google.com/document/d/example/edit`、示例 artifact UUID），并稳定延续 `1.261125.19` 的全部功能。
-- **分包变动与原生库稳定**：已归档 XAPK 成员 `30 → 31`，`config.x86_64.apk` 在 `1.261125.19` 回归后再次撤出，语言分包 `20 → 22`（`+da`、`+fil`、`+ml`、`+mr`、`+tl`；`−bn`、`−fi`、`−gu`），`arm64-v8a` / `armeabi-v7a` 共 `20` 个原生 `.so` 库连续第四轮逐字节一致（`1.261123.19`–`1.261126.19`，外层 ABI split APK 哈希不同），总 DEX 仅增 `+92,660` B（约 `+0.09` MB），`minSdk`/`targetSdk` `32`/`37`、`66` 项 `<uses-permission>` 权限集合与 `83` 个组件名称不变。
+- **电子表格草稿 / Artifact 结构进场（`BlockDraft.sheet` 与 `SheetDraft*`）**：将 `BlockDraft` 扩展为 `doc` | `sheet` 互斥联合体，新增四条 `anthropic.bard.api.v1alpha` 电子表格 protobuf 模型（`SheetDraft`、`SheetDraftWrite`、`SheetDraftRow`、`SheetDraftCell`［`text` | `number` | `formula` 互斥］）、`draws_sheet_draft=` 客户端能力标记与 `PublishedPageBadge`（`BETA`、`STAFF_ONLY`；仅静态在场）。
+- **Artifact 渲染增强、最新轮次优先、停止错误细化与新遥测**：更新 Markdown Artifact 双向/RTL CSS（`unicode-bidi: plaintext`、逻辑起始边内边距与边框），新增 `prefers-reduced-motion` 与 `input[type=range]` WebView 辅助脚本，引入 `android_code_newest_turns_first`（配套 `newest_messages_only=` / `older_messages_left_out=`）与 `claudeai_artifact_new_card_draws_early`，细化停止请求错误码（`nothing_stopped`、`stop_failed_reply_ended`、`status_still_working`、`left_still_connecting`、`ended_as_stopped`），并新增 `claudeai.code.diff.local_changes_fallback.tapped`、`hosted_page.renderer_gone` 与 `chat.thinking_save`。
+- **新增 `*.claude.com` 白名单路径、资源条目与打包稳定性**：新增 `https://[a-z0-9.-]+\.claude\.com(/.*)?` 正则及固定 SHA-256 摘要校验集（用途静态不可判）与 3 条复用既有用词的 `strings.xml` 条目（`"Message"`、`"Pause"`、`"Resume"`，去重值零新增），移除 `android_read_left_out_code_ahead` 并保留 `1.261126.19` 全部功能。已归档 XAPK 成员 `31 → 29`（语言分包 `22 → 20`：`+fi`、`+nb`、`+sw`；`−da`、`−fil`、`−ml`、`−mr`、`−tl`；`config.x86_64.apk` 连续第二轮缺席），`arm64-v8a` / `armeabi-v7a` 共 `20` 个 `.so` 库连续第五轮逐字节一致（`1.261123.19`–`1.261127.19`），总 DEX 净增 `+120,224` B（约 `+0.12` MB），`aboutlibraries.json` 逐字节一致，`minSdk`/`targetSdk` `32`/`37`、`66` 项 `<uses-permission>` 与 `83` 个组件名称不变。
 
 ---
 
@@ -24,13 +24,13 @@
 
 ---
 
-## 上一 Android 版本：1.261125.19（Android，2026-11-27 Uptodown 镜像窗口）
+## 上一 Android 版本：1.261126.19（Android，2026-11-28 Uptodown 镜像窗口）
 
-核心亮点见 [claude/2026-11-27_1.261125.19.md](claude/2026-11-27_1.261125.19.md)，完整技术细节见 [full/claude/2026-11-27_1.261125.19.md](full/claude/2026-11-27_1.261125.19.md)。_（发布窗口 `2026-11-26/27`：Uptodown 标注 `"Nov 27, 2026"` + `"Matches the published version"`；Google Play 美区可见 `"Updated on Nov 26, 2026"`［无版本号］，源码将 `1.261125.19` 与 unix `1795755160`［美西 `2026-11-26 20:52:40` / 北京 `2026-11-27 12:52:40`］同簇。基于已归档 **Uptodown 第三方镜像** Play 原签分包 XAPK `1.261124.19 → 1.261125.19`［样本 `801b77ee…`］静态对比；当前 Uptodown 源页已轮换为另一份 `44.03 MB` / `39662257…` 容器且未分析。未做 `apksigner` 全量校验，不涵盖 iOS，未运行 APK，静态在场不代表已放量。）_
+核心亮点见 [claude/2026-11-28_1.261126.19.md](claude/2026-11-28_1.261126.19.md)，完整技术细节见 [full/claude/2026-11-28_1.261126.19.md](full/claude/2026-11-28_1.261126.19.md)。_（不精确发布窗口 `2026-11-26/28`，精确发布时点未确认：Uptodown 标注 `"Nov 28, 2026"`，Google Play 美区仍显示 `"Updated on Nov 26, 2026"` 与 `1.261125.19` 同一未刷新 unix `1795755160` 条目。基于已归档 **Uptodown 第三方镜像** Play 原签分包 XAPK `1.261125.19 → 1.261126.19`［样本 `c0c4f79e…`］静态对比；当前 Uptodown 源页已轮换为另一份 `40.5 MB` / `c35bc1af…` 容器且未分析。未做 `apksigner` 全量校验，不涵盖 iOS，未运行 APK，静态在场不代表已放量。）_
 
-- **Usage Credits 自动续费与 IAP 身份核验指引**：新增用量额度开启与自动扣款文案（`"Turn on usage credits?"`、`"Auto-reload will charge your card when your credits run low."`）及 `claudeai.usage_credits.code_limit_offer.step`；新增政府照片证件采集前置指引（`"Before you start"`、`"An unexpired government photo ID"`、可选自拍）、Google Play 环境检查提示、`claudeai.iap.identity_check.*` 遥测与 `PurchaseCancellation`（仅静态在场）。
-- **Reflect（`cardinal`）增强与 GitHub 代建仓库**：在 `1.261124.19` 既有 Reflect 基础上新增后台撰写通知、记忆前提提示、`"Delete all reflections?"` 与 `claudeai.cardinal.{notify.{offered,answered},recap.read,wait.left}`；新增 `"Create on GitHub"` / `"New repository"` / `"Approve on GitHub"`、`claudeai.code.repository_picker.new_repository.{shown,opened,finished}` 及重名/SSO/权限/结果不确定态错误分类。
-- **短视频限制、旧反馈下线与打包变化**：新增 1 分钟以内视频限制提示与 `"Pause/Play %1$s preview"` 控件文案，移除 `"Conversation outline (Ant only)"` 与旧反馈表单分类文案；已归档 XAPK 维持 `30` 成员，`config.x86_64.apk`（`10` 个 `.so`）自 `1.261113` 时代移除后回归，语言分包 `21 → 20`（`+gu`、`+hi`，`−da`、`−nb`、`−te`），`arm64-v8a`/`armeabi-v7a` 共 `20` 个原生库在 `1.261123.19`–`1.261125.19` 三版未重建，总 DEX 仅增 `+286,852` B（约 `+0.29` MB），`minSdk`/`targetSdk` `32`/`37`、`66` 项 `uses-permission` 权限与 `83` 个组件不变。
+- **安静的小热修（仅新增 3 条英文文案）**：`strings.xml` 仅 `+3 / −0`（按包内原样排印符号摘录）：`"To keep your words, don’t type, send, or leave this chat."`、`"You’re signed in, but your change wasn’t saved. Try it again."` 与 `"Couldn’t change mode in “^1”"`（前序静态分析分别解读为听写保词、登录后未存重试与模式切换失败提示；仅静态在场）。
+- **计划面板遥测、2 个异常类与测试夹具清理**：新增 `claudeai.code.plan.opened` 遥测与两个异常类（`com.anthropic.claude.api.result.ChangeDroppedAtSignInException`、`com.anthropic.claude.bardhub.HubSendDeadlineException`），清理 DEX 池残留测试 URL（`github.com/anthropics/mobile-apps`、`docs.google.com/document/d/example/edit`、示例 artifact UUID），并稳定延续 `1.261125.19` 的全部功能。
+- **分包变动与原生库稳定**：已归档 XAPK 成员 `30 → 31`，`config.x86_64.apk` 在 `1.261125.19` 回归后再次撤出，语言分包 `20 → 22`（`+da`、`+fil`、`+ml`、`+mr`、`+tl`；`−bn`、`−fi`、`−gu`），`arm64-v8a` / `armeabi-v7a` 共 `20` 个原生 `.so` 库连续第四轮逐字节一致（`1.261123.19`–`1.261126.19`，外层 ABI split APK 哈希不同），总 DEX 仅增 `+92,660` B（约 `+0.09` MB），`minSdk`/`targetSdk` `32`/`37`、`66` 项 `<uses-permission>` 权限集合与 `83` 个组件名称不变。
 
 ---
 

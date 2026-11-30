@@ -11,7 +11,7 @@ In-depth technical diff changelogs across major AI agent harnesses (`mac`, `win`
 | Harness | Latest Version | Release Date | Latest Technical Summary | Full Technical Index | Highlight Edition |
 |---|---|---|---|---|---|
 | **Antigravity** | `2.36.0` (Hub) / `2.8.0` (IDE) | 2026-11-27 / 2026-11-19 | [antigravity.md](antigravity.md) | [antigravity/](antigravity/README.md) (9 releases) | [../antigravity/](../antigravity/README.md) |
-| **Claude** | `5.11492.5` / `1.261126.19` (`android`) / `1.261109.19` (`ios`) | 2026-11-28 (Uptodown) | [claude.md](claude.md) | [claude/](claude/README.md) (536 releases) | [../claude/](../claude/README.md) |
+| **Claude** | `5.11492.5` / `1.261127.19` (`android`) / `1.261109.19` (`ios`) | 2026-11-28 (Play) | [claude.md](claude.md) | [claude/](claude/README.md) (537 releases) | [../claude/](../claude/README.md) |
 | **ChatGPT / Codex** | `26.1111.2228.0` (`win`) / `26.1111.21308` (`mac`, `ubuntu`) / `1.2026.314` (`android`) / `1.2026.307` (`ios`) | 2026-11-16 (APKPure) | [codex.md](codex.md) | [codex/](codex/README.md) (418 unified releases) | [../codex/](../codex/README.md) |
 | **Cursor** | `3.32.10` / `1.17.0` (`ios`) | 2026-11-26 | [cursor.md](cursor.md) | [cursor/](cursor/README.md) (447 releases) | [../cursor/](../cursor/README.md) |
 | **DSH (DeepSeek Harness)** | `0.2.3-alpha.3` (prerelease) | 2026-11-28 | [dsh.md](dsh.md) | [dsh/](dsh/README.md) (6 releases) | [../dsh/](../dsh/README.md) |
