@@ -14,7 +14,7 @@ Curated multi-platform (`mac`, `win`, `ubuntu`, `ios`, `android`) version change
 |---|---|---|---|---|---|
 | **Antigravity** | `2.36.0` (Hub) / `2.8.0` (IDE) | 2026-11-27 / 2026-11-19 | [antigravity.md](antigravity.md) | [antigravity/](antigravity/README.md) (9 releases) | [full/antigravity/](full/antigravity/README.md) |
 | **Claude** | `5.11492.5` / `1.261127.19` (`android`) / `1.261109.19` (`ios`) | 2026-11-28 (Play) | [claude.md](claude.md) | [claude/](claude/README.md) (537 releases) | [full/claude/](full/claude/README.md) |
-| **ChatGPT / Codex** | `26.1111.2228.0` (`win`) / `26.1111.21308` (`mac`, `ubuntu`) / `1.2026.314` (`android`) / `1.2026.307` (`ios`) | 2026-11-16 (APKPure) | [codex.md](codex.md) | [codex/](codex/README.md) (418 unified releases) | [full/codex/](full/codex/README.md) |
+| **ChatGPT / Codex** | `26.1111.2228.0` (`win`) / `26.1111.21308` (`mac`, `ubuntu`) / `1.2026.328` (`android`) / `1.2026.307` (`ios`) | 2026-11-28 (Play) | [codex.md](codex.md) | [codex/](codex/README.md) (419 unified releases) | [full/codex/](full/codex/README.md) |
 | **Cursor** | `3.32.10` / `1.17.0` (`ios`) | 2026-11-26 | [cursor.md](cursor.md) | [cursor/](cursor/README.md) (447 releases) | [full/cursor/](full/cursor/README.md) |
 | **DSH (DeepSeek Harness)** | `0.2.3-alpha.3` (prerelease) | 2026-11-28 | [dsh.md](dsh.md) | [dsh/](dsh/README.md) (6 releases) | [full/dsh/](full/dsh/README.md) |
 | **Grok Bot** | `1.2.0` / `1.25.0` (`ios`) | 2026-11-17 (Last-Modified) | [grok-bot.md](grok-bot.md) | [grok-bot/](grok-bot/README.md) (115 releases) | [full/grok-bot/](full/grok-bot/README.md) |

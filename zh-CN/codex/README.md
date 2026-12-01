@@ -2,7 +2,7 @@
 
 [English](../../codex/README.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](../full/codex/README.md)
 
-覆盖 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **418** 个统一版本号（`26.x` 桌面端系列 **211** 个版本 + `1.x` 移动端及早期 macOS 系列 **207** 个版本，另含独立分析文档 [android-1.2026.300](2026-10-31_android-1.2026.300.md)）的完整索引。
+覆盖 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **419** 个统一版本号（`26.x` 桌面端系列 **211** 个版本 + `1.x` 移动端及早期 macOS 系列 **208** 个版本，另含独立分析文档 [android-1.2026.300](2026-10-31_android-1.2026.300.md)）的完整索引。
 
 ## 五端覆盖概览
 
@@ -12,7 +12,7 @@
 | `win` | Windows（`OpenAI.ChatGPT` / `OpenAI.Codex` MSIX & Winget） | 14 | `26.1013.4894.0` → `26.1111.2228.0` | [26.1111.2228.0](2026-11-14_26.1111.2228.0.md) |
 | `ubuntu` | Ubuntu / Debian APT（`chatgpt` `.deb`） | 71 | `26.803.81509` → `26.1111.21308` | [26.1111.21308](2026-11-13_26.1111.21308.md) |
 | `ios` | iOS App Store（`com.openai.chat`） | 136 | `1.2024.233` → `1.2026.307` | [1.2026.307](2026-11-09_1.2026.307.md) |
-| `android` | Android（`com.openai.chatgpt`） | 136 | `1.0.0016` → `1.2026.314` | [android-1.2026.314](2026-11-16_android-1.2026.314.md) |
+| `android` | Android（`com.openai.chatgpt`） | 137 | `1.0.0016` → `1.2026.328` | [android-1.2026.328](2026-11-28_android-1.2026.328.md) |
 
 ## `26.x` 桌面端系列索引（`mac` / `win` / `ubuntu`，最新 → 最早）
 
@@ -234,6 +234,7 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心亮点 |
 |---|---|---|---|
+| [android-1.2026.328](2026-11-28_android-1.2026.328.md) | `android` | 2026-11-28（Play） | 归档 XAPK 静态差分（`2632129 → 2632815`，客户端静态就绪）：Android Executor 弃用旧 `exec_server.relay`/`/system/bin/sh` 转向 `OfflineRelay` + RMCP 插件权限（`android_phone_plugin_ids`）、MCP 首次升至 `2026-07-28` 追平桌面端 + `thread/reverted` RPC、Codex Computer Use（`NOVNC`/`WEBRTC`、`DOTS`/`WORK`）全面上安卓、`chatgpt_maltese` 内嵌音频播放落地、新增 `CREDENTIAL_MANAGER_QUERY_CANDIDATE_CREDENTIALS` Passkey 预查、`chatgpt_finance_connections` `+355 KB`、Valdi 硬件密钥库/二维码/`dil_plot`、`/health` 深链、Dots V2 语音与 AI 代拨免责、图内文字编辑/Sketch/Image Checkout 及高校计划 |
 | [android-1.2026.314](2026-11-16_android-1.2026.314.md) | `android` | 2026-11-16（APKPure 归档） | 归档 XAPK 静态差分（`2630718 → 2631431`，仅限客户端静态接线）：`RmcpHttp2Server` + Netty `4.1.140.Final` 与签名 RMCP grant 字符串、MCP Discovery/Skills 类型、`thread/delete` RPC 与移动端 Codex Remote 界面组件串、新增 `CALL_PHONE` / `FOREGROUND_SERVICE_MEDIA_PLAYBACK` 权限与 `DeviceNotificationListener` / `ReadAloudPlaybackService` 清单组件、扫码登录文案及 Wallet/比价/Learning/`"dot"` 静态模块与字符串 |
 | [1.2026.307](2026-11-09_1.2026.307.md) | `ios`、`android` | 2026-11-09 | `TODO`（`ios`、`android`）— _核心亮点待补充_ |
 | [1.2026.300](2026-11-05_1.2026.300.md) | `ios`、`android` | 2026-11-05 | `TODO`（`ios`、`android`）— _核心亮点待补充_ |

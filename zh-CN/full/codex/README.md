@@ -2,7 +2,7 @@
 
 [English](../../../full/codex/README.md) | 简体中文 · [精简版 (Highlight)](../../codex/README.md) | **完整详情 (Full Detail)**
 
-覆盖 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **418** 个统一版本号（`26.x` 桌面端系列 **211** 个版本 + `1.x` 移动端及早期 macOS 系列 **207** 个版本，另含独立分析文档 [android-1.2026.300](2026-10-31_android-1.2026.300.md)）的完整索引。
+覆盖 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **419** 个统一版本号（`26.x` 桌面端系列 **211** 个版本 + `1.x` 移动端及早期 macOS 系列 **208** 个版本，另含独立分析文档 [android-1.2026.300](2026-10-31_android-1.2026.300.md)）的完整索引。
 
 ## 五端覆盖概览
 
@@ -12,7 +12,7 @@
 | `win` | Windows（`OpenAI.ChatGPT` / `OpenAI.Codex` MSIX & Winget） | 14 | `26.1013.4894.0` → `26.1111.2228.0` | [26.1111.2228.0](2026-11-14_26.1111.2228.0.md) |
 | `ubuntu` | Ubuntu / Debian APT（`chatgpt` `.deb`） | 71 | `26.803.81509` → `26.1111.21308` | [26.1111.21308](2026-11-13_26.1111.21308.md) |
 | `ios` | iOS App Store（`com.openai.chat`） | 136 | `1.2024.233` → `1.2026.307` | [1.2026.307](2026-11-09_1.2026.307.md) |
-| `android` | Android（`com.openai.chatgpt`） | 136 | `1.0.0016` → `1.2026.314` | [android-1.2026.314](2026-11-16_android-1.2026.314.md) |
+| `android` | Android（`com.openai.chatgpt`） | 137 | `1.0.0016` → `1.2026.328` | [android-1.2026.328](2026-11-28_android-1.2026.328.md) |
 
 ## `26.x` 桌面端系列索引（`mac` / `win` / `ubuntu`，最新 → 最早）
 
@@ -234,6 +234,7 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心变更摘要 |
 |---|---|---|---|
+| [android-1.2026.328](2026-11-28_android-1.2026.328.md) | `android` | 2026-11-28（Play） | 归档四 split XAPK 静态差分（`1.2026.321` / `2632129` → `1.2026.328` / `2632815`，全量 `10 → 11` DEX 类 `97,341 → 99,337`）：移除 `codex.exec_server.relay.v1.*`（7 类）/`[mcp_servers.android_native]`/`/system/bin/sh`，换入 `OfflineRelay` + RMCP 请求头 + `android_phone_plugin_ids`；MCP 首次新增 `2026-07-28` 追平桌面端、RPC `+thread/reverted`（`91 → 92`）；Codex Computer Use（`+3` 事件 / `+14` 枚举，`NOVNC`/`WEBRTC`）；`chatgpt_maltese`（`529 B → 60.8 KB` 解压、11 类）；`+1` 权限（`CREDENTIAL_MANAGER_QUERY_CANDIDATE_CREDENTIALS`，`87 → 88`）、`+1` 查询（`VOICE_INPUT_SETTINGS`）、`/health` 深链；`valdimodule` `111 → 113`（`chatgpt_finance_connections` `+355.3 KB`、`+chatgpt_followups`、`+dil_plot`）；`libopenai_xplat_export.so` `+153.9 KB`、`protobuf_analytics_events` `739 → 745`、`gpt-*` `9 ↔ 9`（`+6 Astra`/`6 Sol` 标签） |
 | [android-1.2026.314](2026-11-16_android-1.2026.314.md) | `android` | 2026-11-16（APKPure 归档） | 归档四 split XAPK 静态差分（`1.2026.307` / `2630718` → `1.2026.314` / `2631431`，仅限客户端静态接线）：`RmcpHttp2Server` + Netty `4.1.140.Final` 与 `x-codex-rmcp-grant` 字符串、MCP `DiscoverRequest*`/`mcp/skill`、RPC `+thread/delete`（`-thread/realtime/listVoices`）、移动端 `CodexRemote*` Compose 组件、`+2` 项权限（`CALL_PHONE`、`FOREGROUND_SERVICE_MEDIA_PLAYBACK`）、`DeviceNotificationListener` / `ReadAloudPlaybackService`、`valdimodule` `118 → 121`、DEX 类 `91,702 → 94,565` 及样本内 Orbit 3D 资产缩减（保留 `assets/orbit-bundled/{descriptor,metadata}.json`） |
 | [1.2026.307](2026-11-09_1.2026.307.md) | `ios`、`android` | 2026-11-09 | `TODO`（`ios`、`android`）— _详细技术差分待补充_ |
 | [1.2026.300](2026-11-05_1.2026.300.md) | `ios`、`android` | 2026-11-05 | `TODO`（`ios`、`android`）— _详细技术差分待补充_ |

@@ -2,7 +2,7 @@
 
 English | [简体中文](../zh-CN/codex/README.md) · **Highlight** | [Full Detail](../full/codex/README.md)
 
-Complete multi-platform version index covering **418** unified version entries across `mac`, `win`, `ubuntu`, `ios`, and `android` (**211** in the `26.x` unified Codex/ChatGPT Desktop series + **207** in the `1.x` Mobile & pre-unification macOS series, plus standalone [android-1.2026.300](2026-10-31_android-1.2026.300.md)).
+Complete multi-platform version index covering **419** unified version entries across `mac`, `win`, `ubuntu`, `ios`, and `android` (**211** in the `26.x` unified Codex/ChatGPT Desktop series + **208** in the `1.x` Mobile & pre-unification macOS series, plus standalone [android-1.2026.300](2026-10-31_android-1.2026.300.md)).
 
 ## Five-Platform Coverage Overview
 
@@ -12,7 +12,7 @@ Complete multi-platform version index covering **418** unified version entries a
 | `win` | Windows (`OpenAI.ChatGPT` / `OpenAI.Codex` MSIX & Winget) | 14 | `26.1013.4894.0` → `26.1111.2228.0` | [26.1111.2228.0](2026-11-14_26.1111.2228.0.md) |
 | `ubuntu` | Ubuntu / Debian APT (`chatgpt` `.deb`) | 71 | `26.803.81509` → `26.1111.21308` | [26.1111.21308](2026-11-13_26.1111.21308.md) |
 | `ios` | iOS App Store (`com.openai.chat`) | 136 | `1.2024.233` → `1.2026.307` | [1.2026.307](2026-11-09_1.2026.307.md) |
-| `android` | Android (`com.openai.chatgpt`) | 136 | `1.0.0016` → `1.2026.314` | [android-1.2026.314](2026-11-16_android-1.2026.314.md) |
+| `android` | Android (`com.openai.chatgpt`) | 137 | `1.0.0016` → `1.2026.328` | [android-1.2026.328](2026-11-28_android-1.2026.328.md) |
 
 ## `26.x` Desktop Series (`mac` / `win` / `ubuntu`, Newest → Oldest)
 
@@ -234,6 +234,7 @@ Complete multi-platform version index covering **418** unified version entries a
 
 | Version | Platforms | Release Date | Highlights |
 |---|---|---|---|
+| [android-1.2026.328](2026-11-28_android-1.2026.328.md) | `android` | 2026-11-28 (Play) | Static XAPK diff (`2632129 → 2632815`, client readiness only): Android Executor shifts from `exec_server.relay` / `/system/bin/sh` to `OfflineRelay` + RMCP plugin access (`android_phone_plugin_ids`), MCP `2026-07-28` parity + `thread/reverted` RPC, full Codex Computer Use (`NOVNC`/`WEBRTC`, `DOTS`/`WORK`) wiring, materialized `chatgpt_maltese` media player, `CREDENTIAL_MANAGER_QUERY_CANDIDATE_CREDENTIALS` Passkey pre-query, `chatgpt_finance_connections` `+355 KB`, Valdi keystore/QR/`dil_plot`, `/health` deep links, Dots V2 voice & AI-call disclaimer, in-image text editing / Sketch / Image Checkout, and College Plan |
 | [android-1.2026.314](2026-11-16_android-1.2026.314.md) | `android` | 2026-11-16 (APKPure) | Static XAPK diff (`2630718 → 2631431`, client wiring only): `RmcpHttp2Server` + Netty `4.1.140.Final` & signed RMCP grant strings, MCP Discovery/Skills types, `thread/delete` RPC & mobile Codex Remote UI strings, `CALL_PHONE` / `FOREGROUND_SERVICE_MEDIA_PLAYBACK` + `DeviceNotificationListener` / `ReadAloudPlaybackService` manifest entries, QR login copy, Wallet/commerce/learning Valdi modules, and `"dot"` strings |
 | [1.2026.307](2026-11-09_1.2026.307.md) | `ios`, `android` | 2026-11-09 | `TODO` (`ios`, `android`) — _highlights pending_ |
 | [1.2026.300](2026-11-05_1.2026.300.md) | `ios`, `android` | 2026-11-05 | `TODO` (`ios`, `android`) — _highlights pending_ |

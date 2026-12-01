@@ -12,7 +12,7 @@
 |---|---|---|---|---|---|
 | **Antigravity** | `2.36.0`（Hub）/ `2.8.0`（IDE） | 2026-11-27 / 2026-11-19 | [antigravity.md](antigravity.md) | [antigravity/](antigravity/README.md)（共 9 个版本） | [../antigravity/](../antigravity/README.md) |
 | **Claude** | `5.11492.5` / `1.261127.19`（`android`）/ `1.261109.19`（`ios`） | 2026-11-28（Play） | [claude.md](claude.md) | [claude/](claude/README.md)（共 537 个版本） | [../claude/](../claude/README.md) |
-| **ChatGPT / Codex** | `26.1111.2228.0`（`win`）/ `26.1111.21308`（`mac`、`ubuntu`）/ `1.2026.314`（`android`）/ `1.2026.307`（`ios`） | 2026-11-16（APKPure 归档） | [codex.md](codex.md) | [codex/](codex/README.md)（共 418 个统一版本） | [../codex/](../codex/README.md) |
+| **ChatGPT / Codex** | `26.1111.2228.0`（`win`）/ `26.1111.21308`（`mac`、`ubuntu`）/ `1.2026.328`（`android`）/ `1.2026.307`（`ios`） | 2026-11-28（Play） | [codex.md](codex.md) | [codex/](codex/README.md)（共 419 个统一版本） | [../codex/](../codex/README.md) |
 | **Cursor** | `3.32.10` / `1.17.0`（`ios`） | 2026-11-26 | [cursor.md](cursor.md) | [cursor/](cursor/README.md)（共 447 个版本） | [../cursor/](../cursor/README.md) |
 | **DSH (DeepSeek Harness)** | `0.2.3-alpha.3`（预发布） | 2026-11-28 | [dsh.md](dsh.md) | [dsh/](dsh/README.md)（共 6 个版本） | [../dsh/](../dsh/README.md) |
 | **Grok Bot** | `1.2.0` / `1.25.0`（`ios`） | 2026-11-17（包 Last-Modified） | [grok-bot.md](grok-bot.md) | [grok-bot/](grok-bot/README.md)（共 115 个版本） | [../grok-bot/](../grok-bot/README.md) |

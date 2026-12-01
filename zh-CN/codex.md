@@ -2,15 +2,15 @@
 
 [English](../codex.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/codex.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 418 个统一版本索引（`26.x` 桌面端 211 个 + `1.x` 移动端及早期 macOS 207 个）见 [codex/README.md](codex/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 419 个统一版本索引（`26.x` 桌面端 211 个 + `1.x` 移动端及早期 macOS 208 个）见 [codex/README.md](codex/README.md)。
 
-## 最新 Android 版：1.2026.314（Android，2026-11-16 APKPure 归档）
+## 最新 Android 版：1.2026.328（Android，2026-11-28 Play）
 
-核心亮点见 [codex/2026-11-16_android-1.2026.314.md](codex/2026-11-16_android-1.2026.314.md)，完整技术细节见 [full/codex/2026-11-16_android-1.2026.314.md](full/codex/2026-11-16_android-1.2026.314.md)。_（`versionCode 2631431` 的 APKPure 归档日为 `2026-11-16`，对比归档日 `2026-11-10` 的 `1.2026.307` / `2630718`；Google Play 精确发布时间未核实，无官方本版说明。仅限 `base` + `arm64_v8a` + `en` + `mdpi` 四 split 归档样本只读静态对比，不含 iOS 与 `300 → 307`，未运行 APK、未做 `apksigner` 完整密码学验签，客户端静态代码/文案/清单接线不代表功能已放量上线或运行时行为已发生。）_
+核心亮点见 [codex/2026-11-28_android-1.2026.328.md](codex/2026-11-28_android-1.2026.328.md)，完整技术细节见 [full/codex/2026-11-28_android-1.2026.328.md](full/codex/2026-11-28_android-1.2026.328.md)。_（Google Play 美区确认 `1.2026.328`，显示 `"Updated on Nov 27, 2026"`、内嵌时间戳 `1795802002` = 北京时间 `2026-11-28 01:53:22`；APKPure 归档日 `2026-11-28`，对比 `1.2026.321` / `2632129`；Play 无 What's New，官方更新日志无 Android 条目。仅限 `base` + `arm64_v8a` + `en` + `mdpi` 四 split 归档样本只读静态对比，不含 iOS、桌面端与 `314 → 321`，未运行 APK、未做 `apksigner` 完整 RSA 密码学验签，客户端静态就绪不代表线上已开放。）_
 
-- **内嵌 `RmcpHttp2Server`、Netty `4.1.140.Final` 与签名 RMCP Grant 字符串（客户端静态接线）**：新增 `RmcpHttp2Server`、打包 Netty `4.1.140.Final` HTTP/2 组件，并引入签名 RMCP 握手/授权字符串（`x-codex-rmcp-grant`、`use_handle_rmcp`、`/mcp`、`/handle-provider-relay`、`Mcp-Session-Id`；`/backend-api/ps/mcp` 与 `http://127.0.0.1:39801/android-executor/mcp` 在 `1.2026.307` 中已存在，静态字面量在场不证明实际监听）。
-- **MCP Discovery/Skills 类型、`thread/delete` RPC 与移动端 Codex Remote 界面组件串**：`io.modelcontextprotocol` 新增 `DiscoverRequest*`/`DiscoverResult`、`CacheScope` 与 `mcp/skill` 标识；app-server RPC 新增 `thread/delete`（`+` `thread/deleted`、移除 `thread/realtime/listVoices`），12 项 `codex_app` 工具与模型 slug 集合不变；同步引入手机端 Codex Remote 模型菜单、主机管理/重连、会话删除（`CodexRemoteThreadRemovalDialog`）及双端会话冲突提示文案。
-- **清单权限（`CALL_PHONE`、`FOREGROUND_SERVICE_MEDIA_PLAYBACK`）、通知/朗读服务与静态功能模块**：`<uses-permission>` 真正新增仅 `CALL_PHONE` 与 `FOREGROUND_SERVICE_MEDIA_PLAYBACK` 两条；以 `DeviceNotificationListener`（`oai_notifications`）替换 `MediaAccessNotificationListener`，注册 `ReadAloudPlaybackService` / `ReadAloudPauseReceiver` / `NotificationTapActivity`；新增扫码登录文案/资源（`qr_sign_in_available=` 在 `307` 已存在）、Wallet/比价/Learning 模块与 `"dot"` / Gmail OAuth 字符串；本 `2631431` 样本中大部分 3D mesh/runtime 资产未见（DEX 类 `91,702 → 94,565`，仍保留 `assets/orbit-bundled/{descriptor,metadata}.json` 与 `orbit_*` drawable，未见资产去向未证）。
+- **Android Executor 换挡（`OfflineRelay` + 插件权限）与 MCP `2026-07-28` 追平桌面端**：成批移除旧 `codex.exec_server.relay.v1.*`（7 个 Relay protobuf）、`[mcp_servers.android_native]`、`/android-executor/mcp`、`/executor-relay`、`/flora/cca/executor` 与 `/system/bin/sh`，换入 `OfflineRelay`、`MCP-Protocol-Version`/`Mcp-Method`/`Mcp-Name` 请求头、`openai/elicitation`、`RmcpEnvironmentId` 与 `android_phone_plugin_ids`；MCP 协议版本首次新增 `2026-07-28`（追平桌面引擎），app-server RPC 新增 `thread/reverted`（`91 → 92`）。
+- **Codex Computer Use（远程桌面 / 云电脑接管）首次全面上安卓**：新增 3 项 `CodexComputerUse*` protobuf 事件与 14 个枚举类（区分 `NOVNC`/`WEBRTC` 传输与 `DOTS`/`WORK` 体验），配套云电脑休眠/主人唤醒异常类、`/messaging/rooms/{room_id}/browser-activity`、`CalpicoBrowserActivity*` UI 组件、指针资源与 `"Take control"` / `"Return control"` / `"Only the owner can wake this computer."` 等全套接管文案。
+- **Maltese 媒体播放落地、Passkey 预查与 Valdi 原生能力扩展**：`chatgpt_maltese.valdimodule` 由 `529 B` 扩至解压后 `60.8 KB` 并落地 11 个 DEX 类（内嵌音频播放与 Handoff）；新增系统权限 `CREDENTIAL_MANAGER_QUERY_CANDIDATE_CREDENTIALS`（`87 → 88`）接入 `PrepareGetCredentialResponse` 预查 Passkey 并协同 ChatGPT Passwords / 1Password；`chatgpt_finance_connections` 扩容 `+355.3 KB`，Valdi 新增硬件密钥库、原生二维码扫描、`chatgpt_followups` 与 `dil_plot` 绘图几何（`libopenai_xplat_export.so` `+153.9 KB`），同步接线 `/health` 深链、Dots V2 语音即时建链与 AI 代拨免责、图内文字编辑/Sketch/Image Checkout 及高校计划（`gpt-*` 模型 slug `9 ↔ 9` 零增减，DEX 另增 `6 Astra` 与独立 `6 Sol` 短标签）。
 
 ---
 
@@ -40,5 +40,7 @@
   - 支持多账号管理与无缝工作区切换过渡屏、Code Review 置顶与最近 PR 记忆、Pages 多人协作文档、图片内文字直接编辑、宽屏交互图表与 `gpt-5-t-mini` 模型。
 - **Desktop（Linux / macOS）`26.1103.60933`（2026-11-09）** — [精简版](codex/2026-11-09_26.1103.60933.md) · [完整详情](full/codex/2026-11-09_26.1103.60933.md)
   - 修复多账号快速切换时的侧栏状态串写问题，细化企业策略禁用输入框原因提示，支持回复文字批注与选中 Page 作为上下文，并为删除会话增加确认提示。
+- **Android `1.2026.314`（2026-11-16 APKPure 归档）** — [精简版](codex/2026-11-16_android-1.2026.314.md) · [完整详情](full/codex/2026-11-16_android-1.2026.314.md)
+  - 引入 `RmcpHttp2Server`、Netty `4.1.140.Final` 与签名 RMCP grant 字符串、MCP Discovery/Skills 类型、`thread/delete` RPC 与移动端 Codex Remote 组件串，新增 `CALL_PHONE`/`FOREGROUND_SERVICE_MEDIA_PLAYBACK` 权限、`DeviceNotificationListener`/`ReadAloudPlaybackService` 及扫码登录、Wallet/比价/Learning/`"dot"` 静态模块。
 - **Android `1.2026.300`（2026-10-31）** — [精简版](codex/2026-10-31_android-1.2026.300.md) · [完整详情](full/codex/2026-10-31_android-1.2026.300.md)
   - 支持将 Android 手机配对挂载为 Codex 加密远程执行环境并弹出移动端交互式授权确认框，同时上线 Health Connect 健康数据接入、购物助手卡片、浏览器登录接力与 1Password / 验证码自动填充。

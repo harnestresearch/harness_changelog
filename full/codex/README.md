@@ -2,7 +2,7 @@
 
 English | [简体中文](../../zh-CN/full/codex/README.md) · [Highlight](../../codex/README.md) | **Full Detail**
 
-Complete multi-platform version index covering **418** unified version entries across `mac`, `win`, `ubuntu`, `ios`, and `android` (**211** in the `26.x` unified Codex/ChatGPT Desktop series + **207** in the `1.x` Mobile & pre-unification macOS series, plus standalone [android-1.2026.300](2026-10-31_android-1.2026.300.md)).
+Complete multi-platform version index covering **419** unified version entries across `mac`, `win`, `ubuntu`, `ios`, and `android` (**211** in the `26.x` unified Codex/ChatGPT Desktop series + **208** in the `1.x` Mobile & pre-unification macOS series, plus standalone [android-1.2026.300](2026-10-31_android-1.2026.300.md)).
 
 ## Five-Platform Coverage Overview
 
@@ -12,7 +12,7 @@ Complete multi-platform version index covering **418** unified version entries a
 | `win` | Windows (`OpenAI.ChatGPT` / `OpenAI.Codex` MSIX & Winget) | 14 | `26.1013.4894.0` → `26.1111.2228.0` | [26.1111.2228.0](2026-11-14_26.1111.2228.0.md) |
 | `ubuntu` | Ubuntu / Debian APT (`chatgpt` `.deb`) | 71 | `26.803.81509` → `26.1111.21308` | [26.1111.21308](2026-11-13_26.1111.21308.md) |
 | `ios` | iOS App Store (`com.openai.chat`) | 136 | `1.2024.233` → `1.2026.307` | [1.2026.307](2026-11-09_1.2026.307.md) |
-| `android` | Android (`com.openai.chatgpt`) | 136 | `1.0.0016` → `1.2026.314` | [android-1.2026.314](2026-11-16_android-1.2026.314.md) |
+| `android` | Android (`com.openai.chatgpt`) | 137 | `1.0.0016` → `1.2026.328` | [android-1.2026.328](2026-11-28_android-1.2026.328.md) |
 
 ## `26.x` Desktop Series (`mac` / `win` / `ubuntu`, Newest → Oldest)
 
@@ -234,6 +234,7 @@ Complete multi-platform version index covering **418** unified version entries a
 
 | Version | Platforms | Release Date | Key Changes |
 |---|---|---|---|
+| [android-1.2026.328](2026-11-28_android-1.2026.328.md) | `android` | 2026-11-28 (Play) | Static split-XAPK diff (`1.2026.321` / `2632129` → `1.2026.328` / `2632815`, full `10 → 11` DEX `97,341 → 99,337` classes): removes `codex.exec_server.relay.v1.*` (7 types) / `[mcp_servers.android_native]` / `/system/bin/sh` for `OfflineRelay` + RMCP headers + `android_phone_plugin_ids`, MCP `2026-07-28` parity, RPC `+thread/reverted` (`91 → 92`), Codex Computer Use (`+3` events / `+14` enums, `NOVNC`/`WEBRTC`), `chatgpt_maltese` (`529 B → 60.8 KB` uncompressed, 11 classes), `+1` permission (`CREDENTIAL_MANAGER_QUERY_CANDIDATE_CREDENTIALS`, `87 → 88`), `+1` query (`VOICE_INPUT_SETTINGS`), `/health` deep links, `valdimodule` `111 → 113` (`chatgpt_finance_connections` `+355.3 KB`, `+chatgpt_followups`, `+dil_plot`), `libopenai_xplat_export.so` `+153.9 KB`, `protobuf_analytics_events` `739 → 745`, and `gpt-*` `9 ↔ 9` (`+6 Astra`/`6 Sol` labels) |
 | [android-1.2026.314](2026-11-16_android-1.2026.314.md) | `android` | 2026-11-16 (APKPure) | Static split-XAPK diff (`1.2026.307` / `2630718` → `1.2026.314` / `2631431`, static client wiring only): `RmcpHttp2Server` + Netty `4.1.140.Final` & `x-codex-rmcp-grant` strings, MCP `DiscoverRequest*`/`mcp/skill`, RPC `+thread/delete` (`-thread/realtime/listVoices`), mobile `CodexRemote*` Compose UI, `+2` permissions (`CALL_PHONE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`), `DeviceNotificationListener` / `ReadAloudPlaybackService`, `valdimodule` `118 → 121`, `DEX` `91,702 → 94,565`, and reduced sampled 3D Orbit assets (`assets/orbit-bundled/{descriptor,metadata}.json` retained) |
 | [1.2026.307](2026-11-09_1.2026.307.md) | `ios`, `android` | 2026-11-09 | `TODO` (`ios`, `android`) — _detailed diff pending_ |
 | [1.2026.300](2026-11-05_1.2026.300.md) | `ios`, `android` | 2026-11-05 | `TODO` (`ios`, `android`) — _detailed diff pending_ |

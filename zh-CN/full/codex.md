@@ -2,19 +2,18 @@
 
 [English](../../full/codex.md) | 简体中文 · [精简版 (Highlight)](../codex.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 418 个统一版本索引（`26.x` 桌面端 211 个 + `1.x` 移动端及早期 macOS 207 个）见 [codex/README.md](codex/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 419 个统一版本索引（`26.x` 桌面端 211 个 + `1.x` 移动端及早期 macOS 208 个）见 [codex/README.md](codex/README.md)。
 
-## Android 最新版：1.2026.314（Android，2026-11-16 APKPure 归档）
+## Android 最新版：1.2026.328（Android，2026-11-28 Play）
 
-详细改动见 [codex/2026-11-16_android-1.2026.314.md](codex/2026-11-16_android-1.2026.314.md)。_（`com.openai.chatgpt` `versionCode 2631431` 的 APKPure 归档日为 `2026-11-16`，基线 `1.2026.307` / `2630718` 归档日 `2026-11-10`；Google Play 精确发布时间未核实，无官方说明。仅限四 split 归档 XAPK 样本只读静态差分，未运行 APK、未做 `apksigner` 完整密码学验签，提取证书指纹与已存 `2026-11-07` `chat.openai.com` `assetlinks.json` 记录一致。）_
+详细改动见 [codex/2026-11-28_android-1.2026.328.md](codex/2026-11-28_android-1.2026.328.md)。_（Google Play 美区确认 `com.openai.chatgpt` `1.2026.328`，展示 `"Updated on Nov 27, 2026"`、内嵌时间戳 `1795802002` = `2026-11-27T17:53:22Z` / 北京时间 `2026-11-28 01:53:22`；APKPure 归档日 `2026-11-28`，`versionCode 2632815` 对比基线 `1.2026.321` / `2632129`［归档日 `2026-11-22`］；Play 无 What's New，官方更新日志无 Android 条目。仅限四 split 归档 XAPK 全量 `10 → 11` 个 DEX 只读静态差分，未运行 APK、未做 `apksigner` 完整 RSA 验签，全部 4 个 APK 静态签名块均通过 v2+v3 SHA-512 摘要自洽并与当日新抓 `chatgpt.com/.well-known/assetlinks.json` 证书指纹一致。）_
 
-- **Codex / MCP 客户端传输、SDK 与移动端 Remote UI 静态代码接线**
-  - 新增 `com.openai.feature.deviceexecutor.impl.RmcpHttp2Server`（`RmcpHttp2Server$Frame`），首次打包 Netty `4.1.140.Final` HTTP/2 元数据与保留类，并引入签名 RMCP 握手/授权字符串（`x-codex-rmcp-grant`、`use_handle_rmcp`、四类校验错误串及 `/mcp`、`/handle-provider-relay`、`Mcp-Session-Id`；`/backend-api/ps/mcp` 与 `http://127.0.0.1:39801/android-executor/mcp` 在 `1.2026.307` 中已存在，静态串不证明当前实际监听）。
-  - `io.modelcontextprotocol` 新增 `DiscoverRequest*`/`DiscoverResult`、`CacheScope` 与 `mcp/skill` 标识（协议日期常量仍为 `2025-03-26` / `2025-06-18` / `2025-11-25`）；app-server RPC 新增 `thread/delete`（`+` `thread/deleted`）并移除 `thread/realtime/listVoices`，12 项 `codex_app` 工具名与模型 slug 集合零增减；新增移动端 Codex Remote Compose 组件串（`CodexRemoteComposerModelMenuPopup`、`CodexRemoteThreadRemovalDialog`、`X-Codex-Surface`、`codex_remote.json`、`chatgpt_codex_web_routing_free_v2_group`）。
-- **Android 清单权限、平台 Valdi 模块与打包资产差分（DEX 类 `91,702 → 94,565`）**
-  - `<uses-permission>` 真正新增仅 `CALL_PHONE` 与 `FOREGROUND_SERVICE_MEDIA_PLAYBACK`（`+2 / -0`，其余权限 diff 为 XML 重排）；`<application>` 以 `DeviceNotificationListener` 替换 `MediaAccessNotificationListener`，新增 `ReadAloudPlaybackService`、`ReadAloudPauseReceiver`、`NotificationTapActivity` 与 `<meta-data android:name="com.openai.play_features" android:value="orbit"/>`；`<queries>` 新增微信/Viber/Zalo 包可见性及 5 项通知/健康/`http` intent（清单声明不等于实际读通知或拨号）。
-  - `assets/*.valdimodule` 由 `118` 增至 `121`（新增 `oai_notifications`、`chatgpt_commerce_reporting`、`chatgpt_learning`），更新 `chatgpt_wallet_core`，并携带扫码登录文案/资源（`qr_sign_in_available=` 在 `307` 已存在）、`"dot"` / Gmail OAuth 字符串（`https://auth.api.openai.org/api/accounts/authorize`）及多项开关字面量（静态代码/文案存在不代表已向用户开放或计费生效）。
-  - 本 `2631431` 样本中 `libcapture.so` 缩减 `946` KB（`-35.6%`），`assets/{meshes,fitted,orbit-runtime,orbit-thumbnails,orbit-licenses}/` 与 `assets/native-resources.bin` 下大部分 3D 资产未见（`base.apk` 净增 `+1.07` MB），但仍保留 `assets/orbit-bundled/{descriptor,metadata}.json`、`orbit_*` drawable 与 `liborbit_characters_jni.so`（未见资产去向未证）。
+- **Android Executor 换挡、MCP `2026-07-28` 追平桌面端与 Codex Computer Use**
+  - 移除全部 7 个 `codex.exec_server.relay.v1.*` protobuf 类型串、`[mcp_servers.android_native]`、`http://127.0.0.1:39801/android-executor/mcp`、`/executor-relay`、`/flora/cca/executor` 与 `/system/bin/sh`；换入 `com.openai.feature.deviceexecutor.impl.OfflineRelay`、简化本地地址 `http://127.0.0.1:39801`、`MCP-Protocol-Version`/`Mcp-Method`/`Mcp-Name` 请求头、`openai/elicitation`、`RmcpEnvironmentId` 及 `android_phone_plugin_ids` / `LocalPluginAccessState` 工作区手机授权模型。MCP 协议版本首次新增 `2026-07-28`（`7 → 8`，追平桌面引擎），app-server RPC 新增 `thread/reverted`（`91 → 92`）。
+  - Codex Computer Use 首次全面静态上安卓：新增 `+3` 顶层 protobuf 事件（`CodexComputerUse{ControlAction,TakeoverSession,ViewerAction}`）与 `+14` 枚举类（区分 `NOVNC`/`WEBRTC` 传输与 `DOTS`/`WORK` 体验），配套云电脑休眠/主人唤醒异常类（`DotComputer{Asleep,HandoffUnavailable,OwnerWakeRequired}Exception`）、`/messaging/rooms/{room_id}/browser-activity`、`CalpicoBrowserActivity*` Compose 组件、指针图标与全套接管文案。
+- **Maltese 媒体播放、Passkey 预查、Valdi 扩展与包体差分（`10 → 11` DEX，类 `97,341 → 99,337`）**
+  - `chatgpt_maltese.valdimodule` 由 `529` B 扩至 `3,522` B（解压后 `1,292 → 60,764` B）并在 DEX 落地 11 个 API 类（`MaltesePlayer`、`MalteseTrack`、`MaltesePlaybackHandoffResult`），证实为内嵌音乐/音频播放与 Handoff 模块；`<uses-permission>` 新增 `CREDENTIAL_MANAGER_QUERY_CANDIDATE_CREDENTIALS`（`87 → 88`）并接入 `PrepareGetCredentialResponse` 预查 Passkey 候选凭证及 ChatGPT Passwords / 1Password 协同，`<queries>` 新增 `android.settings.VOICE_INPUT_SETTINGS`（`78 → 79`），深链新增 `/health` 与 `/health/`（`177 → 179`）。
+  - `assets/*.valdimodule` `111 → 113`（新增 `chatgpt_followups`、`dil_plot`；`chatgpt_finance_connections` `+355.3` KB / `+126.6%`），Valdi 新增硬件保护密钥桥（`AndroidProtectedKeyStore`）与原生二维码扫描（`QRCodeScannerView`）；11 个 `arm64-v8a` `.so` 仅 `libopenai_xplat_export.so` 变更（`+153,856` B，主因为 `snap::valdi_modules::dil_plot` C++ 绘图几何与 `Valdi::RuntimeProtocol`）；`protobuf_analytics_events.v1.*` `739 → 745`（`+6 / −0`，`+19` 枚举类），`gpt-*` slug 维持 `9 ↔ 9`（DEX 新增 `6 Astra` 与独立 `6 Sol` 短标签），同步接线 Dots V2 语音即时建链、AI 代拨免责、图内文字编辑 / Sketch / Image Checkout、College Plan 与 Microsoft Graph 链接。
 
 ---
 
@@ -55,5 +54,7 @@
   - Codex CLI 升至 `0.167.0-alpha.4.1`、Chromium 升至 `157.0.8103.51`；上线多账号切换与 `desktop-switch-loader`、云端 SSH Portal 响应式状态机、主进程 `automation_update` 处理器、Code Review PR 持久化、Pages 协作文档（DIL）、图片文字编辑与 `gpt-5-t-mini`。
 - **Desktop（Linux）`26.1103.60933`（2026-11-09）** — 详见 [codex/2026-11-09_26.1103.60933.md](codex/2026-11-09_26.1103.60933.md)
   - 账号状态持久化引入世代计数器防切号串写，新增 `codex_desktop:network-online` 通道、`active_turn_mismatch` 错误映射、6 类策略禁用提示、页面批注模块及 `delete_thread` 弹窗确认配置。
+- **Android `1.2026.314`（2026-11-16 APKPure 归档）** — 详见 [codex/2026-11-16_android-1.2026.314.md](codex/2026-11-16_android-1.2026.314.md)
+  - 新增 `RmcpHttp2Server` + Netty `4.1.140.Final` HTTP/2 元数据与签名 RMCP grant 字符串、MCP Discovery/Skills 类型、`thread/delete` RPC、移动端 `CodexRemote*` Compose 组件、`CALL_PHONE`/`FOREGROUND_SERVICE_MEDIA_PLAYBACK` 权限、`DeviceNotificationListener`/`ReadAloudPlaybackService`、`valdimodule` `118 → 121` 及 `libcapture.so` `-35.6%`。
 - **Android `1.2026.300`（2026-10-31）** — 详见 [codex/2026-10-31_android-1.2026.300.md](codex/2026-10-31_android-1.2026.300.md)
   - 首次内建 MCP Kotlin SDK 与本地 Streamable-HTTP MCP 服务器（`android executor`），可将手机自身挂载为 Codex 执行环境；新增 `exec-server` Noise 加密分块中继、Elicitation 作答闭环、Health Connect 集成与移除旧对外 Token 服务。
