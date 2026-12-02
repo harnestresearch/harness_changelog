@@ -2,15 +2,15 @@
 
 English | [简体中文](../../zh-CN/full/cursor/README.md) · [Highlight](../../cursor/README.md) | **Full Detail**
 
-Complete multi-platform version history covering all **447** unified releases of Cursor from `0.7.2` (2023-08-11) to `3.32.10` (2026-11-26) across `mac`, `win`, `ubuntu`, `ios`, and `android` (**427** Desktop/Unified releases + **20** Mobile-only releases).
+Complete multi-platform version history covering all **448** unified releases of Cursor from `0.7.2` (2023-08-11) to `3.32.24` (2026-12-01) across `mac`, `win`, `ubuntu`, `ios`, and `android` (**428** Desktop/Unified releases + **20** Mobile-only releases).
 
 ## Five-Platform Coverage Overview
 
 | Platform | Distribution / Package | Tracked Releases | Version Range | Latest Version |
 |---|---|---|---|---|
-| `mac` | macOS (`Cursor.app` CDN & Homebrew Cask) | 426 | `0.7.2` → `3.32.10` | [3.32.10](2026-11-26_3.32.10.md) |
-| `win` | Windows (`Anysphere.Cursor` User/System Setup & Winget) | 273 | `1.1.3` → `3.32.10` | [3.32.10](2026-11-26_3.32.10.md) |
-| `ubuntu` | Ubuntu / Linux (`cursor` APT `.deb` & Official AppImage) | 237 | `0.48.2` → `3.32.10` | [3.32.10](2026-11-26_3.32.10.md) |
+| `mac` | macOS (`Cursor.app` CDN & Homebrew Cask) | 427 | `0.7.2` → `3.32.24` | [3.32.24](2026-12-01_3.32.24.md) |
+| `win` | Windows (`Anysphere.Cursor` User/System Setup & Winget) | 274 | `1.1.3` → `3.32.24` | [3.32.24](2026-12-01_3.32.24.md) |
+| `ubuntu` | Ubuntu / Linux (`cursor` APT `.deb` & Official AppImage) | 238 | `0.48.2` → `3.32.24` | [3.32.24](2026-12-01_3.32.24.md) |
 | `ios` | iOS App Store (`co.anysphere.cursor`) | 20 | `ios-1.0.0` → `ios-1.17.0` | [ios-1.17.0](2026-11-07_ios-1.17.0.md) |
 | `android` | Standalone Cursor Android Client | 0 | _No standalone release yet_ | — |
 
@@ -18,6 +18,7 @@ Complete multi-platform version history covering all **447** unified releases of
 
 | Version | Platforms | Release Date | Key Changes |
 |---|---|---|---|
+| [3.32.24](2026-12-01_3.32.24.md) | `mac`, `win`, `ubuntu` | 2026-12-01 | Unified commit `35373c21` (`3.32.10 → 3.32.24`, Electron `43.8.9` unchanged; Linux code diff + Win/Mac package identity): Grok Build rebrand (`cursor.desktop` `Name=Grok Build`, `product.json` `displayBrand`/`cliCommandName=grok-build` while runtime stays `cursor`, dual-track `bin/grok-build` + 3 completions, `shellCommandMigration` Repair flow, macOS `GrokBuild-darwin-universal.dmg`, relocated default-off unboxing assets + `glass_grok_build_unboxing_config`); 6 proto field extensions (`host_fires_turn_hooks`, `base_history_known_turns`, `yield_to_turns`/`lacks_blobs`, `for_auth_id`; 82 svcs / 2,811 unary frozen); `+4` default-`false` gates (`1,122→1,126`), `+33` NLS keys (30 extension-signing), new daemon storage/turn-hook modules; zero security policy changes |
 | [3.32.10](2026-11-26_3.32.10.md) | `mac`, `win`, `ubuntu` | 2026-11-26 | Unified commit `0d3b96e4` (`3.32.4 → 3.32.10`, Electron `43.8.9` unchanged; Linux code diff + Win/Mac package identity): field extensions on 3 voice protos (`ExecuteCloudAgentVoiceToolRequest/Response`, `RealtimeVoiceSessionPlan`; 82 svcs / 2,811 unary / 6,421 msgs frozen); `+3` default-`false` gates (`composer_stored_chat_guard` + `storedChatGuard.js`, `cursor_vscode_db_import` + daemon `import-lineage.js`/`legacy-migration-provenance.js`, `desktop_windows_unattended_update`); `+10` Agents Window switcher NLS; 4 secondary bundles functionally byte-identical |
 | [3.30.14](2026-11-14_3.30.14.md) | `mac`, `win`, `ubuntu` | 2026-11-14 | Unified commit `5f54c817` (Electron `43.8.4→43.8.9`); default-off Deploy App (`AppPublishService.getAppsEligibility`, gates `cloud_agent_apps` & `glass_deploy_with_cursor_pill`, `glass_apps_growth_config`, `molten` `apps-publish-CtW5oKQc.js` store & preview cards); `SideChatInfo.subagent_type`; daemon fail-closed `{url, patterns[]}` repo glob governance (`team-repo-rules.js`) & `caller-window.ts`; main-process `grokConfigFiles.js` (`~/.grok/*.toml`) |
 | [3.30.8](2026-11-12_3.30.8.md) | `mac`, `win`, `ubuntu` | 2026-11-12 | Unified commit `4a44c846` (`+111` unary RPCs: `DashboardService` `+56` Step-Up/OAuth/session governance, `GrokBotService` `+48` + gated `"Cursor is now Grok Build"` UI); `ToolCall` `+2` (`manage_access`, `execute`); client MCP allowlist/denylist `mcpSurfaceAccess`, OAuth `429` backoff & `mcp_event` triggers; Remote Control P-256 `pairing_proof` & `AgentHostService` `49→59`; `airlockEngine`, daemon `--environment-file` hardening, and `ai-tracking-worker` SQLite |

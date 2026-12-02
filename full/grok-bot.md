@@ -2,9 +2,19 @@
 
 English | [简体中文](../zh-CN/full/grok-bot.md) · [Highlight](../grok-bot.md) | **Full Detail**
 
-> See [grok-bot/README.md](grok-bot/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 115 historical releases (92 Desktop + 23 iOS; standalone Android unreleased).
+> See [grok-bot/README.md](grok-bot/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 116 historical releases (92 Desktop + 24 Mobile: 23 iOS + 1 Android; earlier Android builds such as `1.27.0` were not previously cataloged in this repository—Android `1.28.0` covers strictly `1.27.0 → 1.28.0`).
 
-## 1.2.0 (2026-11-17, CDN `Last-Modified` UTC+8)
+## Latest Android Release: 1.28.0 (Android, 2026-12-01 Play)
+
+See [grok-bot/2026-12-01_1.28.0.md](grok-bot/2026-12-01_1.28.0.md) for full details. Read-only static diff of APKPure CDN archived split XAPKs **`1.27.0` (`versionCode 3283`, base APK `86,032,192` B) → `1.28.0` (`versionCode 3371`, XAPK `139,178,892` B, base APK `90,792,002` B / `+4.54` MB / `+5.5%`)** (`ai.x.grok.bot`, `minSdk 28 / targetSdk 36`; Google Play US confirms `1.28.0` with `"Updated on Nov 30, 2026"` / embedded Unix `1796085625` = `2026-12-01T00:40:25Z` / `2026-12-01 08:40:25` UTC+8 and generic `"Bug fixes and improvements"` copy; APKPure web-listed SHA-256 unverified due to web anti-bot blocking; structural-level APK Signing Block check confirms v2+v3, Play Source Stamp, `self_consistent: true`, and identical signer certificate `f68872ec…863b74` across `1.26.0`–`1.28.0` without `apksigner`; iOS excluded, APKs not executed, static readiness ≠ server rollout):
+
+- **Health Connect Native Wiring (`<uses-permission>` `46 → 50`, `+1` Activity, `MobileLocalToolRegistry`)**: Adds `android.permission.health.{READ_HEART_RATE,READ_RESTING_HEART_RATE,READ_SLEEP,READ_STEPS}`, sole new manifest component `expo.modules.healthconnectaccess.HealthConnectPrivacyPolicyActivity`, Expo native bridge `healthconnectaccess` (`NativeHealthConnect`, `HealthConnectAccess`/`HealthConnectPermission`, fallback `"Health Connect is not in this build"` in Hermes `#35684`/`#35690`), and `MobileLocalToolRegistry` registration for `ANDROID_READ_HEALTH_TOOL_ID` / `android_read_health` (`0` hits in `1.27.0`), with heart-rate/resting/walking/sleep-stage/steps/distance/mindful metric schemas and read-only consent copy.
+- **Agent Prompt & Protocol Rewrites (Shop Checkout, Meeting Chat, Project Workers, Billing)**: Serializes routine Shop checkout from parallel per-store tasks to one store at a time inside a single helper task with cross-store cart isolation, checkout-lock prompts (`question card` / `Secure Form`), and `"end the checkout"` / Pay-card fallback paths; adds meeting text-chat reading (`chat_only`), silence-first call updates (`"silence is correct"`), and bot leave/caller hang-up branches; expands Project worker monitoring with `tracked tasks` and `useMarkAgentTaskDoneMutation` errors; rewrites Android IAP bridge product-type checks alongside an inactive compile-time **Onside** (`ExpoIapOnside` / `ios.onside.enabled`) scaffold in the shared bundle; and adds `AuthService.*Wipe`, `CursorAuthClient.{bindPoll,redeemSsoCode}`, `DeviceKeyLedger.{prepare,sweep}`, `useRecentPhotos`, `ControlHomeTool`, and `play-services-home*.properties`.
+- **Binary & Localization Footprint**: `6 → 6` `classes*.dex` (`32.91 → 35.90` MB, `+2.99` MB / `+9.1%`), Hermes JS bundle `41.99 → 43.84` MB (`+1.84` MB / `+4.4%`, `90,896 → 94,682` functions), `14 / 17` `arm64-v8a` `.so` libraries byte-identical (rebuilds limited to `libhermesvm.so`, `libreactnative.so`, and `libpairipcore.so` `−16,456` B), Expo Router (`3e108e52…`) and `babygrok-geometry.json` (`44117d5c…`) unchanged, and all `76` localized ICU JSON bundles rebuilt (`≈10.60 → ≈10.94` MB, explaining Teams/Gmail/PagerDuty flat-string reorganization rather than removal).
+
+---
+
+## Latest Desktop Release: 1.2.0 (2026-11-17, CDN `Last-Modified` UTC+8)
 
 See [grok-bot/2026-11-17_1.2.0.md](grok-bot/2026-11-17_1.2.0.md) for full details.
 

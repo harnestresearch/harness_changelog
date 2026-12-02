@@ -2,9 +2,22 @@
 
 [English](../../full/cursor.md) | 简体中文 · [精简版 (Highlight)](../cursor.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 447 个历史版本索引（含 427 个桌面版本至 `3.32.10` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含基线 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 448 个历史版本索引（含 428 个桌面版本至 `3.32.24` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
 
-## 3.32.10（2026-11-26）
+## 3.32.24（2026-12-01）
+
+详细改动见 [cursor/2026-12-01_3.32.24.md](cursor/2026-12-01_3.32.24.md)。_（官方 CDN `Last-Modified`：Win User `2026-11-30 19:48:13` GMT / 北京时间 `2026-12-01 03:48:13`，Win System 与 macOS `19:48:12` GMT / `03:48:12`，Linux `19:52:10` GMT / `03:52:10`；三端统一构建 `35373c21b6adbc9abeeaff77fdc78e2c008ba8a2`；官方尚未发布更新说明。本篇对比 **`3.32.10 → 3.32.24`**；Linux `x86_64` AppImage 为全维度代码级静态 diff 载体，Win/Mac 仅作包身份核验，iOS 不在覆盖范围。）_
+
+- **Grok Build 品牌迁移落地、双轨 CLI 与 Mac 分发信号**
+  - `/usr/share/applications/cursor.desktop` 将 `Name=Cursor → Name=Grok Build`（`Exec`/`Icon`/`StartupWMClass`/`cursor-url-handler.desktop` 保留原身份）；`product.json` 将 `displayBrand` 与 `cliCommandName` 翻转为 `grok-build`（`applicationName: "cursor"` / `nameShort: "Cursor"` 不变）；新增逐字节同 `bin/cursor` 的 `usr/share/cursor/bin/grok-build`（`6,117` B）+ 3 份 bash/zsh 补全，扩展 `shellCommandMigration`（`+repaired`/`+repairNeedsPrivileges` 与悬空链接 Repair 提示），macOS 官方 CDN 包名改为 `GrokBuild-darwin-universal.dmg`，并迁移默认关闭的开箱弹窗素材（`−14` 旧 PNG → `grokBuildUnboxing/media/` `+7` 新素材、侧边栏重放键、四卡片含 *"OpenAI models are back alongside Grok, Claude, and more"*、新增 `glass_grok_build_unboxing_via_in_app_ads` 与 `glass_grok_build_unboxing_config` fallback `launch_at: 2026-11-30T00:00:00Z`——开关均默认 `false`）。
+- **协议计数冻结（仅 6 条可选字段扩展）与 `+4` 默认 `false` 开关（`1,122 → 1,126`）**
+  - 服务数（`82`）、Unary RPC（`2,811`）、总方法数（`2,951`）、消息定义（`desktop` `8,758` / `glass` `9,018`；`aiserver.v1` `6,421`、`agent.v1` `1,141`）与枚举（`766`/`96`）全部冻结。新增字段：`AgentHostTurnOptions.host_fires_turn_hooks`、`SendAgentHostActionRequest.base_history_known_turns`、`glass` 独有 `AgentHostSessionMigrationSourceBegin.{yield_to_turns,lacks_blobs}` 及 `HasSeenAdRequest`/`MarkAdAsSeenRequest.for_auth_id`。新增 4 个默认 `false` 开关（零翻转）：`grok_rebrand_helper_sites_enabled`（bundle 零用点）、`glass_grok_build_unboxing_via_in_app_ads`、`cursor_vscode_db_import_remote`（配套 `out/main.js` `[AgentHostImport]` 远程记账）与 `agent_host_import_lacking_pieces`（配套 `agentHostImportGate.js` + daemon `lacking-pieces.js`）；`out/nls.keys.json` 新增 `+33 / −0` 键（`13,810 → 13,843`），其中 `30` 条为扩展签名拦截解释与操作文案。
+- **Bundle 增量、守护进程新模块与冻结的运行时/工具/安全基线**
+  - Electron `43.8.9` / Chromium `150.0.7871.250` / VS Code `1.147.0` 未变；`workbench.desktop.main.js` `+98,746` B、`workbench.glass.main.js` `+69,776` B、`out/main.js` `+10,900` B、`daemon.cjs` `+22,213` B（新增 `turn-hooks.js`、`async-event-fanout.js`、`subagent-learned-root.js`、`lacking-pieces.js`、`durable-session-store.js`、`session-catalog-index.js` 等）、`molten` `engine.cjs` `+47,716` B / `host.cjs` `+6,049` B；`cursor-mcp`、`anysphere-ui-automations` 与 `xai-commerce-prepaid` 功能层逐字节相同（`mcpProcessMain.js` `+25` B 重打包）；`ToolCall`、Remote Control（`17` RPC）、`x-cursor-checksum`（`raf → Huf`）、`x-` 头（`14`）、窗口加固、API 端点主机（`21`）与 DPoP/DBSC（`45`/`2`）全部未变。
+
+---
+
+## 较早收录版本：3.32.10（2026-11-26）
 
 详细改动见 [cursor/2026-11-26_3.32.10.md](cursor/2026-11-26_3.32.10.md)。_（官方 CDN `Last-Modified`：Win/macOS `2026-11-26 06:23:54` GMT / 北京时间 `14:23:54`，Linux `06:28:03` GMT / 北京时间 `14:28:03`；三端统一构建 `0d3b96e46ce65af82ed74bc6f14883b33e1a0597`；官方尚未发布更新说明。本篇严格对比 **`3.32.4 → 3.32.10`**，**`3.30.14` 并非对比基线**；Linux `x86_64` AppImage 为全维度代码级静态 diff 载体，Win/Mac 仅作包身份核验。）_
 

@@ -2,17 +2,17 @@
 
 English | [简体中文](../zh-CN/antigravity/README.md) · **Highlight** | [Full Detail](../full/antigravity/README.md)
 
-Multi-platform version history for Google **Antigravity** (`https://antigravity.google`) across `mac`, `win`, `ubuntu`, `ios`, and `android`, covering **9** analyzed releases across its two distinct desktop product lines:
-- **Antigravity Desktop (`antigravity-hub`)**: standalone Electron agent client (`2.31.2` → `2.36.0` across `mac`, `win`, `ubuntu`, latest 2026-11-27).
+Multi-platform version history for Google **Antigravity** (`https://antigravity.google`) across `mac`, `win`, `ubuntu`, `ios`, and `android`, covering **10** analyzed releases across its two distinct desktop product lines:
+- **Antigravity Desktop (`antigravity-hub`)**: standalone Electron agent client (`2.31.2` → `2.37.0` across `mac`, `win`, `ubuntu`, latest 2026-11-30).
 - **Antigravity IDE (`Antigravity IDE`)**: Code OSS `1.107.0`-based AI IDE (`2.7.0` → `2.8.0` across `mac`, `win`, `ubuntu`, latest 2026-11-19).
 
 ## Five-Platform Coverage Overview
 
 | Platform | Distribution / Package | Tracked Releases | Version Range | Latest Version |
 |---|---|---|---|---|
-| `mac` | macOS (`Antigravity.dmg` Hub GCS CDN & `Antigravity IDE.app` `darwin-arm` edgedl CDN) | 8 | `2.32.0` → `2.36.0` (Hub) / `ide-2.7.0` → `ide-2.8.0` (IDE) | [2.36.0](2026-11-27_2.36.0.md) / [IDE 2.8.0](2026-11-19_ide-2.8.0.md) |
-| `win` | Windows (`Antigravity` Hub Setup & `Antigravity IDE.exe` `windows-x64` Inno Setup) | 8 | `2.32.0` → `2.36.0` (Hub) / `ide-2.7.0` → `ide-2.8.0` (IDE) | [2.36.0](2026-11-27_2.36.0.md) / [IDE 2.8.0](2026-11-19_ide-2.8.0.md) |
-| `ubuntu` | Ubuntu / Linux (`Antigravity.tar.gz` Hub & `Antigravity IDE.tar.gz` `linux-x64`) | 9 | `2.31.2` → `2.36.0` (Hub) / `ide-2.7.0` → `ide-2.8.0` (IDE) | [2.36.0](2026-11-27_2.36.0.md) / [IDE 2.8.0](2026-11-19_ide-2.8.0.md) |
+| `mac` | macOS (`Antigravity.dmg` Hub GCS CDN & `Antigravity IDE.app` `darwin-arm` edgedl CDN) | 9 | `2.32.0` → `2.37.0` (Hub) / `ide-2.7.0` → `ide-2.8.0` (IDE) | [2.37.0](2026-11-30_2.37.0.md) / [IDE 2.8.0](2026-11-19_ide-2.8.0.md) |
+| `win` | Windows (`Antigravity` Hub Setup & `Antigravity IDE.exe` `windows-x64` Inno Setup) | 9 | `2.32.0` → `2.37.0` (Hub) / `ide-2.7.0` → `ide-2.8.0` (IDE) | [2.37.0](2026-11-30_2.37.0.md) / [IDE 2.8.0](2026-11-19_ide-2.8.0.md) |
+| `ubuntu` | Ubuntu / Linux (`Antigravity.tar.gz` Hub & `Antigravity IDE.tar.gz` `linux-x64`) | 10 | `2.31.2` → `2.37.0` (Hub) / `ide-2.7.0` → `ide-2.8.0` (IDE) | [2.37.0](2026-11-30_2.37.0.md) / [IDE 2.8.0](2026-11-19_ide-2.8.0.md) |
 | `ios` | Standalone Antigravity iOS Client | 0 | _No standalone mobile release tracked_ | — |
 | `android` | Standalone Antigravity Android Client | 0 | _No standalone mobile release tracked_ | — |
 
@@ -20,6 +20,7 @@ Multi-platform version history for Google **Antigravity** (`https://antigravity.
 
 | Version | Platforms | Release Date | Highlights |
 |---|---|---|---|
+| [2.37.0 (Hub)](2026-11-30_2.37.0.md) | `mac`, `win`, `ubuntu` | 2026-11-30 | Ends three-release version-only shell streak (`1,167 → 1,169` files, byte-identical across all 6 targets; build `6712985268387840`, `cl/1033035865` verified on **all 6 targets** closing prior Win LS PE CL gap): adds unannounced **MCP App desktop view stack** (`agy-mcp-app://` scheme + `<webview>` guest replacing `SafeContentFrame` iframes so partners like `figma.com` can allowlist `frame-ancestors`, per-server persistent partitions, direct bridge JSON-RPC relay, `16` MB / `60` s TTL clamping, SSH excluded) and migrates custom window controls to Mendel flag `enable-custom-window-controls`; rebased Go `language_server` (`372 = 372` RPCs unchanged) adds `AgentRemoteSession` attachment/participant protos, remote `PermissionPreset` ceiling enforcement, transcript tail cache (`cli-enable-transcript-mode`), and `enable-model-selector-upgrade-prompts`; official upgrade prompts & Marketplace admin enforcement corroborated in package, while View Usage, drag-in links/conversations, and all 7 fixes belong to Hub webapp/runtime |
 | [2.36.0 (Hub)](2026-11-27_2.36.0.md) | `mac`, `win`, `ubuntu` | 2026-11-27 | Third consecutive version-only Electron shell paired with a rebased functional Go `language_server` (build `5596661662220288`; `darwin-arm` primary diff + six-target spot-checks incl. first `windows-arm64`, Win `x64`/`arm64` LS PEs uncovered): `+34` Connect-RPCs (`338 → 372`, incl. new `JetskiRemoteAgentProxyService` for remote agent management & cloud automation triggers), RemoteControl Mesh transport (+`22.6` KB macOS `agy-desktop-rtc`), `policyguardian/sensitivity`, Proctor J1/C8 rules, Sentry SDK, and `~/.agents/skills` discovery; headline UI/Auto mode/voice-context items & 26 fixes in official notes belong mostly to Hub webapp/server and are not provable statically |
 | [2.35.2 (Hub)](2026-11-25_2.35.2.md) | `mac`, `win`, `ubuntu` | 2026-11-25 (Last-Modified) | Pure maintenance rebuild over `2.35.1` (build `4585983447007232`; `darwin-arm` primary diff + five-target spot-checks incl. first `darwin-x64` & `linux-arm`, Win LS PE/CL uncovered): version-only `app.asar`, same-size/same-baseline Go `language_server` recompile (`cl/1029311855`, zero diff across all five static inventories); official standalone fix ("Switch models while a turn is running") belongs to Hub webapp and is not provable statically |
 | [2.35.1 (Hub)](2026-11-25_2.35.1.md) | `mac`, `win`, `ubuntu` | 2026-11-25 (Last-Modified) | Two-stage static diff (`2.34.0 → 2.35.0` & `2.35.0 → 2.35.1`, kept separate; `darwin-arm` primary, `linux-x64` asar/CL & `windows-x64` embedded asar only; Win LS PE & `darwin-x64` uncovered): `2.35.1` is a maintenance rebuild (version-only `app.asar`, same-baseline LS recompile, zero static footprint for official `2.35.1` webapp items); prior `2.35.0` reorganized `computer/` shell (removing HUD, adding `customWindowControls.js` & `agy-desktop-rtc`) and refactored LS (`AgentRemoteSession` CRUD, `openai_go` SDK, `agentapi` CLI, RPC `380 → 338`, `enable-mcp-apps` / orchestrator / swarm flags) |

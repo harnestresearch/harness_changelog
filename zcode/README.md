@@ -2,15 +2,15 @@
 
 English | [简体中文](../zh-CN/zcode/README.md) · **Highlight** | [Full Detail](../full/zcode/README.md)
 
-Complete multi-platform version history covering all **123** unified releases of ZCode from `0.1.7` (2025-11-27) to `3.18.2` (2026-11-13) across `mac`, `win`, `ubuntu`, `ios`, and `android`.
+Complete multi-platform version history covering all **124** unified releases of ZCode from `0.1.7` (2025-11-27) to `4.1.2` (2026-12-01) across `mac`, `win`, `ubuntu`, `ios`, and `android` (intermediate desktop releases between `3.18.2` and `4.1.2`—including baseline `4.0.0` and unannounced CDN `4.1.0`—are not yet cataloged separately).
 
 ## Five-Platform Coverage Overview
 
 | Platform | Distribution / Package | Tracked Releases | Version Range | Latest Version |
 |---|---|---|---|---|
-| `mac` | macOS (`z-code` / `ZCode.app` CDN & Homebrew Cask) | 74 | `0.1.7` → `3.18.2` | [3.18.2](2026-11-13_3.18.2.md) |
-| `win` | Windows (`ZhipuAI.ZCode` Winget & CDN) | 121 | `0.1.7` → `3.18.2` | [3.18.2](2026-11-13_3.18.2.md) |
-| `ubuntu` | Ubuntu / Linux (`ZCode` `.deb` & AppImage CDN / AUR) | 54 | `2.13.0` → `3.18.2` | [3.18.2](2026-11-13_3.18.2.md) |
+| `mac` | macOS (`z-code` / `ZCode.app` CDN & Homebrew Cask) | 75 | `0.1.7` → `4.1.2` | [4.1.2](2026-12-01_4.1.2.md) |
+| `win` | Windows (`ZhipuAI.ZCode` Winget & CDN) | 122 | `0.1.7` → `4.1.2` | [4.1.2](2026-12-01_4.1.2.md) |
+| `ubuntu` | Ubuntu / Linux (`ZCode` `.deb` & AppImage CDN / AUR) | 55 | `2.13.0` → `4.1.2` | [4.1.2](2026-12-01_4.1.2.md) |
 | `ios` | Standalone ZCode iOS Client | 0 | _No standalone iOS release yet_ | — |
 | `android` | Standalone ZCode Android Client | 0 | _No standalone Android release yet_ | — |
 
@@ -18,6 +18,7 @@ Complete multi-platform version history covering all **123** unified releases of
 
 | Version | Platforms | Release Date | Highlights |
 |---|---|---|---|
+| [4.1.2](2026-12-01_4.1.2.md) | `mac`, `win`, `ubuntu` | 2026-12-01 | Official `4.0.0 → 4.1.2` static diff (promotes across update channels `1`/`2`/`3`; skips unannounced CDN `4.1.0`): bundles Chrome/Edge MV3 browser extension bridge & strict Default Browser setting, unlocks Remote Project Worktrees with centralized Settings → Worktrees page, adds `GLM-5.4` (`1M` context, image/video/PDF) & auto `GLM-5.3-Flash` sub-agent pairing (for both `GLM-5.4` and `GLM-5.3` on Coding Plans), adds background sub-agent `parked` state, paginated >10-page PDF reading, latest-round file change review, 5 new UI languages (`5 → 10`), right-pane new-tab search & multi-type attachment previews (`512 KB` large-text, `.ts` fix), MCP shared project process, Git Commit & Push menu, Windows-exclusive native DigiCert EV update verifier (`zcode-update-signature.exe`), Git `filter.*` hardening, HMAC local HTML preview/write-back validation, lone UTF-16 surrogate sanitization, plus unannounced `uniq` overwrite guard & archive deletion ownership checks |
 | [3.18.2](2026-11-13_3.18.2.md) | `mac`, `win`, `ubuntu` | 2026-11-13 | Official release succeeding `3.17.2` (accumulating `3.18.0`/`3.18.1` preview changes): preserves OS keyring sign-in across data directory migration, adds Linux local private-key login fallback without Secret Service, unlocks standalone Start Plan for unlinked `zai_cn` accounts, and fixes Windows update checks |
 | [3.18.1](2026-11-11_3.18.1.md) | `mac`, `win`, `ubuntu` | 2026-11-11 | Guided macOS microphone permission reset for voice input, macOS font smoothing toggle, narrower sidebar & browser element-picker polish, China web login & updater fixes, and sanitized memory diagnostics in exported logs |
 | [3.18.0](2026-11-10_3.18.0.md) | `mac`, `win`, `ubuntu` | 2026-11-10 | Major feature release: composer voice input, parallel Git Worktree tasks, Extensions marketplace, built-in Design plugin & visual browser click-to-edit, multi-session orchestration, Share Management, and 3 new UI languages |

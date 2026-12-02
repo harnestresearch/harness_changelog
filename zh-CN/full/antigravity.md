@@ -2,9 +2,22 @@
 
 [English](../../full/antigravity.md) | 简体中文 · [精简版 (Highlight)](../antigravity.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（覆盖 **Antigravity Desktop / Hub `2.36.0`** 与 **Antigravity IDE `2.8.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（覆盖 **Antigravity Desktop / Hub `2.37.0`** 与 **Antigravity IDE `2.8.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
 
-## Antigravity Desktop（Hub）2.36.0（2026-11-27）
+## Antigravity Desktop（Hub）2.37.0（2026-11-30）
+
+详细改动见 [antigravity/2026-11-30_2.37.0.md](antigravity/2026-11-30_2.37.0.md)。
+
+- **Electron 壳层结束连续三版纯版本号递增（`1,167 → 1,169` 文件；MCP App 桌面视图栈 + Mendel 门控窗控）**
+  - `app.asar`（`6,760,065` B，SHA-256 `d2bc25ea… → 7781b2aa…`，六端逐字节一致，提取 `20,720,651` B［`+29,995` B］）新增 `dist/mcpAppViews.js`（`19,442` B）与 `dist/mcpAppViewPreload.js`（`1,549` B）并修改 `10` 个壳层文件及 `package.json`（`chrome-devtools-mcp` `1.12.0` 不变）：注册仅绑定每 MCP server `persist:agy-mcp-app-<sha256[:32]>` 分区（永不绑定 `defaultSession`）的 `agy-mcp-app://` 自定义 scheme 与 `<webview>` guest 架构，使 `figma.com` 等合作方页面可放行 `frame-ancestors agy-mcp-app:` 而不再暴露 `127.0.0.1`，配 bridge 页按 origin 校验直连中继 JSON-RPC（`mcp-app:message` / `mcp-app-view:create`，主进程不经手）、attach/guest 双层钳位（`16` MB 上限、`60` 秒 TTL、仅剪贴板写/全屏、USB/HID/串口/蓝牙全拒）及排除 SSH 窗口的 opt-in 自动启用。
+  - `customWindowControls.js` 移除 CLI/env/Insiders 判定转用服务端 Mendel 开关 `enable-custom-window-controls`（`utils.js` `readSyncedBooleanFlag`，默认关、macOS 永关），`loadingOverlay.js` 重写（约 `3.5 → 9` KB）内嵌无脚本、通过 `https://agy-loading.invalid/<action>?token=<token>` 校验的窗控按钮。
+- **Go `language_server` rebase 增量功能版（`2.37.0-6712985268387840`，`cl/1033035865`，基线 `1032292068`）与六端全覆盖**
+  - `language_server` rebase（`darwin-arm` `197,269,424` B `+643,632` B、`linux-x64` `237,142,752` B `+503,832` B、`linux-arm` `223,040,224` B `+589,872` B、`darwin-x64` `205,648,880` B；`strings` `+11,517 / −9,434`），Connect-RPC 维持 `372 = 372` 集合全等（模型 `44`、`*ToolConfig` `65` 与 CUA `19` 全部冻结），特性开关 `231 → 233`（新增 `enable-model-selector-upgrade-prompts`、`cli-enable-transcript-mode`、`disable-prompt_section-work_efficiently` 替换 `enable-work-efficiently-reminder`），新增 `AgentRemoteSessionAttachment`（`0 → 85`）/参与者/消息撤销原型、`enforcePermissionPresetCeiling` 与远程会话 `AdminControls.PermissionPreset` 执法（`beta_management_service_go_proto` `+34`）以及 `TRANSCRIPT_TAIL_CACHE_MAX_BYTES` LRU 缓存。
+  - **六端 LS 一致核验**：**六端均核实为 `cl/1033035865`**，含首次补齐点测的 `windows-x64` 与 `windows-arm64` PE（闭合此前 Windows PE CL 缺口；PE 未做全量 `strings` diff）。官方 `v2.37.0` 说明（`4` 项改进 + `7` 项修复）中升级提示开关与 Marketplace 管理执法面获包内实证，View Usage、拖拽链接/会话及全部 `7` 项修复属 Hub webapp/运行时、静态不可证；签名仅做离线 CMS 链解析。
+
+---
+
+## 前序 Hub 版本：2.36.0（2026-11-27）
 
 详细改动见 [antigravity/2026-11-27_2.36.0.md](antigravity/2026-11-27_2.36.0.md)。
 

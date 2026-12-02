@@ -2,9 +2,24 @@
 
 [English](../../full/zcode.md) | 简体中文 · [精简版 (Highlight)](../zcode.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 123 个历史版本索引（`0.1.7` → `3.18.2`，覆盖桌面三端 `mac` / `win` / `ubuntu`；独立 `ios` / `android` 端暂未发布）见 [zcode/README.md](zcode/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 124 个历史版本索引（`0.1.7` → `4.1.2`，覆盖桌面三端 `mac` / `win` / `ubuntu`；`3.18.2` 至 `4.1.2` 之间的中间版本含基线 `4.0.0` 及 CDN 未公开公告的 `4.1.0` 暂未单独收录；独立 `ios` / `android` 端暂未发布）见 [zcode/README.md](zcode/README.md)。
 
-## 3.18.2（2026-11-13）
+## 4.1.2（2026-12-01）
+
+官方正式版（发布于 `2026-12-01`，静态逆向严格对比 **`4.0.0 → 4.1.2`** 覆盖 Windows `x64` `.exe`、macOS `arm64` `.dmg`/`.zip` 与 Linux `x64` `.AppImage`/`.deb`；构建号 `4.0.0.10870 → 4.1.2.11125`，上游提交 `3bc8a247 → 1452eca4`，Electron `44.7.0` / Chromium `152.0.7977.130` 不变；更新通道 `channel=1/2/3` 全部返回 `4.1.2`，同期 GitHub Releases 仍停在 `v4.0.0`）。详细改动见 [zcode/2026-12-01_4.1.2.md](zcode/2026-12-01_4.1.2.md)。
+
+- **三端一致应用增量与 5 种新界面语言（`app.asar` `+3.62` MB、`zcode.cjs` `+64,461` B）**
+  - 三端 `app.asar` JS/资源增删集合完全一致（`real_add=2,279 / real_rem=2,280 / JS modified=26`），其中 `IntlProvider` 因新增 `es-ES`/`pt-BR`/`id-ID`/`hi-IN`/`tr-TR` 占 `+3,421,646` B（界面语言 `5 → 10`）；`zcode.cjs` 三端及 `.deb`/`.AppImage`、`.zip`/`.dmg` 容器间逐字节相同。
+- **随包 MV3 Chrome/Edge 扩展桥接与严格默认浏览器**
+  - 三端新增 `resources/chrome-extension/`（14 文件，v0.1.3，固定 ID `ofnaepbiekfnncjlhlplgnoiogkcjhpg`，连接 `127.0.0.1:47821–47824` `/zcode-browser-bridge/v1` 中继 CDP 1.3）、主进程 `ChromeExtensionBridgeServer` + 4 条预加载 IPC 及 `browser-use-plugin` `0.5.2 → 0.5.3`（`browserUseDefaultBrowser` 选定 Chrome/Edge 且未连接时严格抛 `backend_unavailable`）。
+- **远程工作树、`GLM-5.4` + `GLM-5.3-Flash` 组合与智能体运行时**
+  - 移除 `worktree.local-only` 限制，新增 `createManagedWorktreeRouter` / `managedWorktreeInventoryService`、`unborn-head` 空首次提交（`ZCode <zcode@users.invalid>`）、`diagnoseExecFailure` 远端 Windows 原生命令行识别与设置「Worktrees」（`+50` 键）；`zcode-builtin.json`（rev `44 → 47`）向全系预设加入 `GLM-5.4`（`1M` 上下文与图像/视频/PDF）；`resolveSubagentDefaultFlashSelection` 在 4 个编程套餐下为 `GLM-5.4`/`GLM-5.3` 默认子智能体组合 `GLM-5.3-Flash`；新增后台子智能体 `parked` 状态机、超 10 页 PDF 分页引用、`WorkspaceFileChangeSummary` 最新一轮审查、`toWellFormedModelRequest` 孤立代理对清洗与 `node-repl-host` `0.7.2` 裸引用提示。
+- **安全加固与官方未公告发现**
+  - Windows 独增 DigiCert EV 签名的原生校验器 `resources/windows-update-signature/zcode-update-signature.exe`（仅导入 `WINTRUST`/`CRYPT32`/`KERNEL32`）替代旧 PowerShell 校验路径，并新增 `remote-no-longer-offers-pending-update`；`host` 与 `zcode.cjs` 在只读 Git 命令前自动探测禁用 `filter.*`；内置浏览器新增 `zcode-html://` HMAC-SHA256 与 `BrowserPreviewSourceUrl` 写回归属校验；另检出官方未明述的 `uniqCommandIsDangerous`、SQLite 迁移 `0027_session_owner_project_path` + `verifyDeletionOwner`、`chokidar` `2026-11-23` 关闭竞态热补丁及 `v4/telemetry/turn-failure` 与 token 计数免脱敏白名单。
+
+---
+
+## 较早收录版本：3.18.2（2026-11-13）
 
 承接上一正式版 [3.17.2](zcode/2026-11-02_3.17.2.md) 的官方正式版（发布于 `2026-11-13`，官方说明累计含预览版 `3.18.0` / `3.18.1`，二进制逆向对比基线为 `3.18.1`）。详细改动见 [zcode/2026-11-13_3.18.2.md](zcode/2026-11-13_3.18.2.md)。
 

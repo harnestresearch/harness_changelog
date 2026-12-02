@@ -2,9 +2,19 @@
 
 [English](../../full/kimi.md) | 简体中文 · [精简版 (Highlight)](../kimi.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 186 个历史版本索引（桌面端 `mac`/`win` 最新 `3.2.29`、iOS 最新 `3.1.8`，独立 Linux 端暂未发布；`3.2.25` 至 `3.2.29` 之间的中间桌面版本尚未全部入录或完成解析）见 [kimi/README.md](kimi/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 187 个历史版本索引（桌面端 `mac`/`win` 最新 `3.2.30`、iOS 最新 `3.1.8`，独立 Linux 端暂未发布；`3.2.25` 至 `3.2.29` 之间的中间桌面版本尚未全部入录或完成解析）见 [kimi/README.md](kimi/README.md)。
 
-## 最新桌面端深度解析版本：3.2.29（2026-11-26，`mac`、`win`）
+## 最新桌面端深度解析版本：3.2.30（2026-11-30，`mac`、`win`）
+
+详细改动见 [kimi/2026-11-30_3.2.30.md](kimi/2026-11-30_3.2.30.md)。基于官方带版本直链的 macOS `arm64`（`com.moonshot.kimichat`，`3.2.29.35 → 3.2.30.36`）与 Windows `x64`（PE `FileVersion` `3.2.29.38 → 3.2.30.39`）双包进行的相邻版本 **`3.2.29`（2026-11-26）→ `3.2.30`（2026-11-30）** 静态差分（跨端 Sentry 构建指纹 `3.2.29+9f88ce6cda → 3.2.30+d24e90d2ad`；macOS Intel 未取样；官方无 Linux 包，记为「无」；iOS/Android 不在范围；未运行目标二进制）：
+
+- **官方未提及的 macOS 包瘦身与全局搜索历史管理 UI**：macOS `arm64` 移除整个 `Resources/resources/runtime/tool-node/`（含 `121,833,600` B `bin/node` + `LICENSE`），使 `kimi_3.2.30.dmg` 净减 `−38,503,935` B（`437,268,271 → 398,764,336` B；Windows 本无该目录，仅增 `+123,872` B），同时改造 `runtime/node` shim（`+62` B）清理 `KIMI_DESKTOP_TOOL_NODE_OPTIONS` 与 `NODE_OPTIONS` 以回退宿主 Node。解码 `zh-CN` 语言包（叶 key `2,862 → 2,867`：`+6 / −1 / ~9`）新增 `globalSearch.{editHistory,finishEditHistory,deleteAllHistory,markAllRead}` 与 `sidebar.{collapseAllProjects,expandAllProjects}`、移除 `globalSearch.clearHistory`、改写 `9` 处搜索文案，并新增 `search-empty.svg`、`search-failed-dark.svg`、`search-failed-light.svg`。
+- **官方 `3.2.30` 条目分层对照**：已坐实（以解码全文 `0 → N` 计数为准）——禁止敏感目录设为项目目录（`protected_workspace_directory` macOS `0 → 4` / Windows `0 → 3` + `protectedRoots` `2 → 3` + `NewProjectDialog`，拦截主目录/系统目录/凭据目录/应用数据目录，与 `unsafe_project_directory` 构成两级守卫）。模块级对应——任务列表与会话导航（`SessionsView`、`TaskCenterPage`、`CanvasTaskSidebar` 等 + 侧栏折叠/展开全部项目键；性能无法静态归因）、PPT 交付与写回权限（`pptx-diff-*`、`pptx-image`、`pptx-renderer.es`、`pptx-slide-render`、`WorkbenchPanel` + 新增 `0 → 1` 父目录同名 pptx 工作区边界守卫串）及远程控制权限（`RemoteControl*`、`ApprovalPrompt`、`permission-flow`）。未锁定——Windows 安装包误用记事本打开（`$PLUGINSDIR` NSIS 载荷逐字节一致、Windows 打开方式 PowerShell 字面量一致、`UpgradePackageDownloader` 结构一致）。
+- **运行时、归档、内核与签名核验边界**：IPC 通道与 `package.json` 依赖均零增删；Electron `43.7.7` / Chromium `150.0.7871.250` 不变；`daimon` `1.0.15 → 1.0.17`（`kernelCommit` `058e4dc16 → 8faa0e168`，`kernel-bundle.mjs` `+24,928` B；Windows 仅 `daimon-core.tar.gz` 更新、`644 → 652` 文件，`git`/`python`/`uv` 未变）；`gateway.asar` 双端同增 `+108,550` B；`app.asar` 增删改计数一致（`899` 删 / `901` 增 / `37` 相同修改路径；归一化模块集 `650` 个仅差 `5` 个 scoped-CSS 哈希）；`runtime/npm.asar` 逐字节未变。签名边界：macOS 主二进制 Team ID `2J9472RW75`，CodeDirectory SHA-256 页哈希重算 `3/3` 吻合（未做 Apple 根信任与公证核验）；Windows 双包指向同一 Sectigo EV 链（北京月之暗面科技有限公司）并带 RFC3161 会签 OID（`1.3.6.1.4.1.311.3.3.1`），未重算 Authenticode PE 摘要。
+
+---
+
+## 前序桌面端深度解析版本：3.2.29（2026-11-26，`mac`、`win`）
 
 详细改动见 [kimi/2026-11-26_3.2.29.md](kimi/2026-11-26_3.2.29.md)。基于官方带版本直链的 macOS `arm64`（`com.moonshot.kimichat`，`3.2.28.27 → 3.2.29.35`）与 Windows `x64`（PE `FileVersion` `3.2.28.33 → 3.2.29.38`）双包进行的 **`3.2.28`（2026-11-18）→ `3.2.29`（2026-11-26）** 静态差分（跨端 Sentry 构建指纹 `3.2.28+e69611da7c → 3.2.29+9f88ce6cda`；`3.2.25` 之后的中间桌面版本尚未全部入仓——仓内无 `3.2.28` 条目，`3.2.26`/`3.2.27` 仍为 `win` 端 `TODO` 占位——因此 `3.2.25` **并非**本对对比基线；macOS Intel 未取样；官方无 Linux 包，记为「无」；iOS/Android 不在范围；未运行目标二进制）：
 

@@ -2,9 +2,19 @@
 
 [English](../../full/grok-bot.md) | 简体中文 · [精简版 (Highlight)](../grok-bot.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 115 个历史版本索引（桌面端 92 个 + iOS 端 23 个；独立 Android 端暂未发布）见 [grok-bot/README.md](grok-bot/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 116 个历史版本索引（桌面端 92 个 + 移动端 24 个：iOS 23 个 + Android 1 个；`1.27.0` 等更早 Android 版本尚未入仓，Android `1.28.0` 仅覆盖 `1.27.0 → 1.28.0`）见 [grok-bot/README.md](grok-bot/README.md)。
 
-## 1.2.0（2026-11-17，官方包 `Last-Modified` 北京时间）
+## 最新 Android 版本：1.28.0（Android，2026-12-01 Play）
+
+详细改动见 [grok-bot/2026-12-01_1.28.0.md](grok-bot/2026-12-01_1.28.0.md)。基于 APKPure CDN 第三方归档拆分 XAPK **`1.27.0`（`versionCode 3283`，基础 APK `86,032,192` B）→ `1.28.0`（`versionCode 3371`，XAPK `139,178,892` B，基础 APK `90,792,002` B / `+4.54` MB / `+5.5%`）** 的只读静态差分（`ai.x.grok.bot`，`minSdk 28 / targetSdk 36`；Google Play 美区确认 `1.28.0`，显示 `"Updated on Nov 30, 2026"` / 内嵌时间戳 `1796085625` = UTC `2026-12-01T00:40:25Z` / 北京时间 `2026-12-01 08:40:25`，What's New 仅为 `"Bug fixes and improvements"`；APKPure 网页触发反自动化校验未能核对公示 SHA-256；APK 签名块结构级核验确认为 v2+v3、含 Play Source Stamp、`self_consistent: true` 且签名证书 `f68872ec…863b74` 与 `1.26.0`–`1.27.0` 逐字节一致，未跑 `apksigner`；不含 iOS，未运行 APK，静态就绪 ≠ 线上放量）：
+
+- **Health Connect 原生接线（`<uses-permission>` `46 → 50`、`+1` Activity、`MobileLocalToolRegistry`）**：新增 `android.permission.health.{READ_HEART_RATE,READ_RESTING_HEART_RATE,READ_SLEEP,READ_STEPS}` 与唯一新增清单组件 `expo.modules.healthconnectaccess.HealthConnectPrivacyPolicyActivity`，落地 Expo 原生模块 `healthconnectaccess`（`NativeHealthConnect`、`HealthConnectAccess`/`HealthConnectPermission`、降级提示 `"Health Connect is not in this build"` 交叉引用 `#35684`/`#35690`）并在 `MobileLocalToolRegistry` 正式注册 `ANDROID_READ_HEALTH_TOOL_ID` / `android_read_health`（`1.27.0` 中 `0` 引用），配套心率/静息/步行均值/睡眠分期/步数/距离/正念指标类型与只读授权文案。
+- **行为面与协议改写（Shop 结账、会议聊天、Project Worker、计费桥）**：例行 Shop 结账由多店并行改为单 helper 串行 + 购物车防交叉污染校验 + 结账锁提示词（须走问题卡或安全表单）及 `"end the checkout"` / Pay 卡片降级；会议转录新增文本聊天读取（`chat_only`）、“沉默优先”播报规则（`"silence is correct"`）与离会/挂断分支；Project worker 监控新增 `tracked tasks` 与 `useMarkAgentTaskDoneMutation` 错误面；Android 内购桥按商品类型重写校验并在双端共享 bundle 中出现未启用的 **Onside**（`ExpoIapOnside` / `ios.onside.enabled`）编译期预留文案；另新增 `AuthService.*Wipe`、`CursorAuthClient.{bindPoll,redeemSsoCode}`、`DeviceKeyLedger.{prepare,sweep}`、`useRecentPhotos`、`ControlHomeTool` 及 `play-services-home*.properties`。
+- **包体结构与本地化噪声**：`6 → 6` 个 `classes*.dex`（`32.91 → 35.90` MB，`+2.99` MB / `+9.1%`），Hermes JS bundle `41.99 → 43.84` MB（`+1.84` MB / `+4.4%`，函数数 `90,896 → 94,682`），`17` 个 `arm64-v8a` 原生库中 `14` 个逐字节不变（仅 `libhermesvm.so`、`libreactnative.so` 与 `libpairipcore.so` `−16,456` B 重建），Expo Router（`3e108e52…`）与 `babygrok-geometry.json`（`44117d5c…`）均未变，全部 `76` 个多语言 ICU JSON 消息包整包重建（`≈10.60 → ≈10.94` MB，甄别 Teams/Gmail/PagerDuty 独立英文串消失属消息包重组而非下线）。
+
+---
+
+## 最新桌面版本：1.2.0（2026-11-17，官方包 `Last-Modified` 北京时间）
 
 详细改动见 [grok-bot/2026-11-17_1.2.0.md](grok-bot/2026-11-17_1.2.0.md)。
 

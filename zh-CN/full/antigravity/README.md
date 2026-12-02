@@ -2,17 +2,17 @@
 
 [English](../../../full/antigravity/README.md) | 简体中文 · [精简版 (Highlight)](../../antigravity/README.md) | **完整详情 (Full Detail)**
 
-覆盖 Google **Antigravity**（`https://antigravity.google`）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端的技术版本演进索引，当前共收录 **9** 个深度逆向版本，分属两条独立桌面产品线：
-- **Antigravity Desktop（`antigravity-hub`）**：内置单体 Go `language_server` 的独立 Electron `44.9.1` 客户端（`2.31.2` → `2.36.0`，覆盖 `mac`、`win`、`ubuntu`，最新 2026-11-27；`2.31.2`–`2.32.1` 以 `linux-x64` 为锚点，`2.32.2`/`2.35.1`/`2.35.2`/`2.36.0` 采用官方 `darwin-arm` 主分析并配合跨端同构建核对）。
+覆盖 Google **Antigravity**（`https://antigravity.google`）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端的技术版本演进索引，当前共收录 **10** 个深度逆向版本，分属两条独立桌面产品线：
+- **Antigravity Desktop（`antigravity-hub`）**：内置单体 Go `language_server` 的独立 Electron `44.9.1` 客户端（`2.31.2` → `2.37.0`，覆盖 `mac`、`win`、`ubuntu`，最新 2026-11-30；`2.31.2`–`2.32.1` 以 `linux-x64` 为锚点，`2.32.2`/`2.35.1`/`2.35.2`/`2.36.0`/`2.37.0` 采用官方 `darwin-arm` 主分析并配合跨端同构建核对）。
 - **Antigravity IDE（`Antigravity IDE`）**：基于 Code OSS `1.107.0` / Electron `39.2.3`、按需下载拉起 `~/.gemini/bin/agy --hub` 的 IDE 产品线（`2.7.0` → `2.8.0`，覆盖 `mac`、`win`、`ubuntu`，最新 2026-11-19）。
 
 ## 五端覆盖概览
 
 | 平台 | 分发渠道 / 包名 | 收录版本数 | 版本范围 | 最新版本 |
 |---|---|---|---|---|
-| `mac` | macOS（`Antigravity.dmg` Hub 官方 GCS 源与 `Antigravity IDE.app` `darwin-arm` 官方 edgedl 源） | 8 | `2.32.0` → `2.36.0`（Hub）/ `ide-2.7.0` → `ide-2.8.0`（IDE） | [2.36.0](2026-11-27_2.36.0.md) / [IDE 2.8.0](2026-11-19_ide-2.8.0.md) |
-| `win` | Windows（`Antigravity` Hub 安装包与 `Antigravity IDE.exe` `windows-x64` Inno Setup 6.x） | 8 | `2.32.0` → `2.36.0`（Hub）/ `ide-2.7.0` → `ide-2.8.0`（IDE） | [2.36.0](2026-11-27_2.36.0.md) / [IDE 2.8.0](2026-11-19_ide-2.8.0.md) |
-| `ubuntu` | Ubuntu / Linux（`Antigravity.tar.gz` Hub 与 `Antigravity IDE.tar.gz` `linux-x64`） | 9 | `2.31.2` → `2.36.0`（Hub）/ `ide-2.7.0` → `ide-2.8.0`（IDE） | [2.36.0](2026-11-27_2.36.0.md) / [IDE 2.8.0](2026-11-19_ide-2.8.0.md) |
+| `mac` | macOS（`Antigravity.dmg` Hub 官方 GCS 源与 `Antigravity IDE.app` `darwin-arm` 官方 edgedl 源） | 9 | `2.32.0` → `2.37.0`（Hub）/ `ide-2.7.0` → `ide-2.8.0`（IDE） | [2.37.0](2026-11-30_2.37.0.md) / [IDE 2.8.0](2026-11-19_ide-2.8.0.md) |
+| `win` | Windows（`Antigravity` Hub 安装包与 `Antigravity IDE.exe` `windows-x64` Inno Setup 6.x） | 9 | `2.32.0` → `2.37.0`（Hub）/ `ide-2.7.0` → `ide-2.8.0`（IDE） | [2.37.0](2026-11-30_2.37.0.md) / [IDE 2.8.0](2026-11-19_ide-2.8.0.md) |
+| `ubuntu` | Ubuntu / Linux（`Antigravity.tar.gz` Hub 与 `Antigravity IDE.tar.gz` `linux-x64`） | 10 | `2.31.2` → `2.37.0`（Hub）/ `ide-2.7.0` → `ide-2.8.0`（IDE） | [2.37.0](2026-11-30_2.37.0.md) / [IDE 2.8.0](2026-11-19_ide-2.8.0.md) |
 | `ios` | 独立 Antigravity iOS 客户端 | 0 | _暂无独立移动端版本_ | — |
 | `android` | 独立 Antigravity Android 客户端 | 0 | _暂无独立移动端版本_ | — |
 
@@ -20,6 +20,7 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心变更摘要 |
 |---|---|---|---|
+| [2.37.0 (Hub)](2026-11-30_2.37.0.md) | `mac`、`win`、`ubuntu` | 2026-11-30 | 结束三连纯版本号壳层（`app.asar` `7781b2aa…`，`1,167 → 1,169` 文件，提取 `+29,995` B，六端逐字节一致；**六端 LS 均核实为 `cl/1033035865` 含 Win `x64`/`arm64` PE**，闭合此前缺口）：新增 `dist/mcpAppViews.js`（`19,442` B）与 `dist/mcpAppViewPreload.js`（`1,549` B）（`agy-mcp-app://` scheme + `<webview>` guest + 每 server 持久 partition + bridge origin 校验 JSON-RPC 中继 + `16` MB / `60` 秒 TTL 钳位，排除 SSH），并将 `customWindowControls.js` 转 Mendel 开关 `enable-custom-window-controls`、重写 `loadingOverlay.js` token 窗控；Go `language_server` rebase（`2.37.0-6712985268387840`，基线 `1032292068`，mac `197,269,424` B `+643,632` B / linux-x64 `237,142,752` B `+503,832` B，`strings` `+11,517/−9,434`），RPC `372 = 372` / 模型 `44` / `*ToolConfig` `65` / CUA `19` 不变，开关 `231 → 233`（`+enable-model-selector-upgrade-prompts`、`+cli-enable-transcript-mode`、`+disable-prompt_section-work_efficiently`），新增 `AgentRemoteSessionAttachment`（`0 → 85`）、`enforcePermissionPresetCeiling` 与 transcript 尾部 LRU 缓存 |
 | [2.36.0 (Hub)](2026-11-27_2.36.0.md) | `mac`、`win`、`ubuntu` | 2026-11-27 | 连续第三个纯版本号壳层（`app.asar` `d2bc25ea…`，六端逐字节一致，首次覆盖 `windows-arm64`［`app-arm64.7z`］，Win `x64`/`arm64` LS PE 未覆盖）+ Go `language_server` rebase 功能更新（`2.36.0-5596661662220288`，`cl/1031268331`，基线 `1030397722`，mac `196,625,792` B `−717,648` B / linux-x64 `236,638,920` B `+6.6` MB，`strings` `+58,899/−58,470`）：Connect-RPC `338 → 372`（`+34`，新服务 `JetskiRemoteAgentProxyService` 覆盖 Agent 生命周期/文件权限/Sidecar/Trigger/Blueprint）、RemoteControl Mesh 传输（`agy-desktop-rtc` `+22,592` B）、`policyguardian/sensitivity`、Proctor J1/C8 规则、`getsentry/sentry_go`（`523` 符号）、`+4` 具名开关（`225 → 231` 对）、`neonccpa → neondefault`（`44` 模型 / `65` `*ToolConfig` / `19` CUA 不变）；`~/.agents/skills` 与自动化授权包内实证，其余多数 UI/策略条目与 26 项修复属 webapp 侧 |
 | [2.35.2 (Hub)](2026-11-25_2.35.2.md) | `mac`、`win`、`ubuntu` | 2026-11-25（包 Last-Modified） | 相对 `2.35.1` 的纯维护版（`2.35.2-4585983447007232`；`darwin-arm` 主分析 + 五端同构建点测，首次覆盖 `darwin-x64` 与 `linux-arm`［`Antigravity-arm64/`］，Win LS PE/CL 未覆盖）：`app.asar`（`e0571155…`，五端一致）仅 `package.json` 版本号更新；Go `language_server` 同大小重编译（mac `197,343,440` B / linux-x64 `230,003,400` B，同基线 `1027784732`，`cl/1029194470 → cl/1029311855`，`strings` `+6,466/−6,307` 噪声，RPC `338`/开关 `225`/模型 `44`/ToolConfig `65`/CUA `19` 零 diff）；官方唯一修复「Switch models while a turn is running」属 Hub webapp，包内静态不可证 |
 | [2.35.1 (Hub)](2026-11-25_2.35.1.md) | `mac`、`win`、`ubuntu` | 2026-11-25（包 Last-Modified） | 两段分列 `darwin-arm` 主静态 diff（`2.34.0 → 2.35.0` 与 `2.35.0 → 2.35.1`，构建号 `6394266482769920` / `4615540875067392`；`linux-x64` asar/LS CL 与 `windows-x64` 内嵌 asar 核对，Win LS PE 与 `darwin-x64` 未覆盖）：段二（`2.35.1`）仅 `app.asar`（`9f0aad72…`）version 变更 + 同基线（`1027784732`）LS 重编译（`cl/1029194470`，`+16.5` KB，五口径零 diff，官方 `2.35.1` 三条无静态落点）；段一（`2.35.0`）LS rebase（`cl/1028447422`，`+428` KB，`strings` `+30,776/−29,097`，RPC `380 → 338`，`AgentRemoteSession` CRUD、`openai/openai_go` `10,475` 符号、开关 `204 → 225`、模型 `42 → 44`），新增 `agy-desktop-rtc`/`customWindowControls.js`/`permissionGuide.js`，撤除壳层 HUD（3 文件） |

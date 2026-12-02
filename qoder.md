@@ -2,9 +2,33 @@
 
 English | [简体中文](zh-CN/qoder.md) · **Highlight** | [Full Detail](full/qoder.md)
 
-> See [qoder/README.md](qoder/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 61 releases (up to `0.5.21` Desktop across `mac`/`win`/`ubuntu`, `1.46.0` iOS, and `2.0.0` Android; intermediate desktop versions between `0.5.13` and `0.5.20` and intermediate Android `0.11.0` were never cataloged in this repository—Android `2.0.0` covers strictly `0.11.0 → 2.0.0`).
+> See [qoder/README.md](qoder/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 63 releases (up to `0.6.1` Desktop across `mac`/`win`/`ubuntu`, `1.46.0` iOS, and `2.0.1` Android; intermediate desktop versions between `0.5.13` and `0.5.20`, unannounced CDN `0.6.0`, and intermediate Android `0.11.0` were never cataloged in this repository—Android `2.0.0` covers strictly `0.11.0 → 2.0.0`).
 
-## Latest Desktop Release: 0.5.21 (macOS / Windows / Linux, 2026-11-27)
+## Latest Desktop Release: 0.6.1 (macOS / Windows / Linux, 2026-12-01)
+
+See [qoder/2026-12-01_0.6.1.md](qoder/2026-12-01_0.6.1.md) for highlights, or [full/qoder/2026-12-01_0.6.1.md](full/qoder/2026-12-01_0.6.1.md) for full technical details. _(Official changelog heading `December 1, 2026` — `Qoder 0.6.1`: "QBot Cloud Companions and Forge Development Experts" / 「QBot 云端搭档与 Forge 研发专家」; updater manifest `releaseDate` `2026-12-01T06:46:42.762Z` macOS / `06:48:51.644Z` Windows / `06:33:53.771Z` Linux; shared build commit `dcbbc677cd532225beb7e21b7a678692a9632b8f`. Covers `0.5.21 → 0.6.1` across versioned `releases/0.6.1/` macOS `arm64`, Windows `x64`, and Linux `amd64` `.deb`, skipping unannounced CDN `0.6.0` [no official changelog entry]; `.rpm`, macOS `x64`, and Linux `arm64`/Kylin ARM64 were not analyzed, `Qoder-win-arm64-user.exe` returned 404, NSIS not disassembled, Android/iOS uncovered, not executed at runtime.)_
+
+### Highlights
+
+- **QBot Cloud Companions & Forge (Beta) Multi-Expert Development**: Strong static evidence for both flagship features—QBot adds `/api/v1/qbot`, `/__qbot-avatar/`, `qoder://qbot` & `qoder://cloudpc/open`, `50+` `QBOT_*` error codes, 3 SQLite migrations, 7 `qbot-*` IPC channels, `393` renderer identifiers, and 10 Working/Idle WebP animation sets; Forge (Beta) bundles hidden mandatory plugin `qoder-forge-team-plugin` `0.2.6` (5 specialist roles + 2 frontend skills), `forge:*` IPC, `35+` `FORGE_*`/`TEAM_STAGE_*`/`LOCAL_FORGE_*` codes, and 4 SQLite migrations.
+- **Unified Workspace, External Dock, Cursor Import & Default Response Style**: Removes `workbench:product-mode-changed`, `toggleProductMode`, and `mode:{coding,general}:*` / `settings.modeConfiguration.*` while adding `externalDock.html`, 6 `development-dock:*` IPC channels, and macOS-exclusive SwiftUI frosted-glass module `Resources/dock/cursor.node`. Also adds Cursor migration (`cursorMigrationMainService`, `cursor-capability:*`, Cursor SQLite `ItemTable` reader) and default Response Style (`20261128-00-agent-response-style.sql`, `concise`/`detailed`).
+- **Settings/Git/Memory Improvements, Fix Boundaries & Unannounced Updates**: Verifies Settings reorganization (`+68 / −36` keys, `Code security`), 3-state Git entry visibility (`Auto`/`Always show`/`Hide`), and per-account cloud memory clearing (`qoder-memory-plugin` `0.1.4` `/api/v1/memories/delete`); the 3 official fixes (Windows/Kylin ARM64 startup, sequential plugin install stall, built-in browser auto-approval/invalid permission rules) have indirect/weak/no string-level evidence. Unannounced additions include `Step-5` (`jmodel`) in `bundle.json`, cross-platform Rust `@napi-rs/keyring` (driving `app.asar` `+18.03`/`+19.42`/`+23.84` MB divergence), macOS `Resources/bin/secure_input.node`, `ApplicationSdk` logs, `collaboration-cli` `0.1.17-beta.4` private discussions, `qoder.sites` `sites-management`, background ANR observability, Agent SDK `1.0.62-alpha.14`, and `qodercli` `1.1.96-hotfix.10`.
+
+---
+
+## Latest Android Release: 2.0.1 (Android, 2026-12-01)
+
+See [qoder/2026-12-01_2.0.1.md](qoder/2026-12-01_2.0.1.md) for highlights, or [full/qoder/2026-12-01_2.0.1.md](full/qoder/2026-12-01_2.0.1.md) for full technical details. _(Date from official CDN rolling `qoder.apk` HTTP `Last-Modified`: `2026-11-30 18:21:23` UTC / `2026-12-01 02:21:23` UTC+8. Official mobile changelog still stops at `0.11.0` [`2026-11-25`] and Google Play still serves `0.11.0`—no official `2.0.1` notes or Play listing exist. Strictly adjacent two-APK static diff `2.0.0` [`versionCode` `75`] → `2.0.1` [`versionCode` `76`], `+40,209` B, same release signing key, zero feature regressions; Desktop and iOS uncovered, not executed at runtime.)_
+
+### Highlights
+
+- **QBot Paid Confirmation & Initialization Billing Gate**: Adds `/api/v1/qbot/paid-confirmation`, four `features/qbot` DTO/adapter classes (`QbotPaidConfirmation`, `QbotInitializationBillingResponse`, and Moshi adapters), initialization billing reminder/web-handoff states (`qbot.setup.billingReminder`/`billingWeb`, `open_billing_web`, `paid_confirmed`/`billing_error`), credit-gate identifiers (`cloud_computer_credits_insufficient`, `dedicated_credit_confirm_required`, `confirm_paid_credits`), `"Continue"` copy (`qbot.initialize_continue`), and `res/raw/qbot_billing_battery.svg`.
+- **QBot Creation Limit & Notification Opt-In Prompt**: Adds `QbotBotCount` (`max_bots`/`total_bots`), creation blocking (`reason=bot_limit`), `"Bot limit reached"` copy, a one-time `"Enable notifications"` opt-in prompt (`qbot_notification_hint` events + `qbot.notification_hint.shown.v1`), and `messageI18n` / `lastMessagePreviewI18n` for server-localized bot notifications.
+- **Deletion & Access-Scope Copy Reversals + Client Polish**: Rewrites `qbot.settings_delete_message` so deleting a QBot leaves delegated tasks, other QBots, and the cloud computer intact (moving the irreversible cloud-computer release warning to a dedicated `qbot.settings_delete_last_bot_message` with `"Delete anyway"` confirmation), changes `qbot.settings_allowed` from `"QBot can access this device"` to `"QBot can access the default cloud environment"`, and adds a `"Go to Home from here"` hint, `ic_qbot_activity_loading.xml`, `allowCloudArtifactExemption`, `<command-name>` parsing, and `LOCALE_CHANGED` handling.
+
+---
+
+## Previous Desktop Release: 0.5.21 (macOS / Windows / Linux, 2026-11-27)
 
 See [qoder/2026-11-27_0.5.21.md](qoder/2026-11-27_0.5.21.md) for highlights, or [full/qoder/2026-11-27_0.5.21.md](full/qoder/2026-11-27_0.5.21.md) for full technical details. _(Official changelog heading `November 27, 2026` — "Everyday Polish" [no standalone `"Qoder 0.5.21"` heading line on the English page, bound via HTML anchors `id="0.5.21"` / `qoder-0521-everyday-polish`, Chinese 「日常优化」, updater manifests, and package metadata]; updater manifest `releaseDate` `2026-11-27T08:03:56.246Z` macOS / `08:14:31.290Z` Windows / `07:54:29.115Z` Linux; shared build commit `eb36b7b303185facdb2ef70f0eaf9f8199b2c413`. Covers adjacent pair `0.5.20 → 0.5.21` on macOS `arm64`, Windows `x64`, and Linux `amd64` `.deb` from versioned `releases/0.5.21/` URLs; `.rpm` manifest/HEAD only, `Qoder-mac-x64.zip` exists on CDN but not downloaded/analyzed, `Qoder-win-arm64-user.exe` returned 404, NSIS not disassembled, Android/iOS uncovered, not executed at runtime.)_
 
@@ -16,7 +40,7 @@ See [qoder/2026-11-27_0.5.21.md](qoder/2026-11-27_0.5.21.md) for highlights, or 
 
 ---
 
-## Latest Android Release: 2.0.0 (Android, 2026-11-27)
+## Previous Android Release: 2.0.0 (Android, 2026-11-27)
 
 See [qoder/2026-11-27_2.0.0.md](qoder/2026-11-27_2.0.0.md) for highlights, or [full/qoder/2026-11-27_2.0.0.md](full/qoder/2026-11-27_2.0.0.md) for full technical details. _(Date from official CDN rolling `qoder.apk` HTTP `Last-Modified`: `2026-11-27 14:44:05` UTC / `22:44:05` UTC+8. Official mobile changelog currently stops at `0.11.0` [`2026-11-25`] with no `2.0.0` entry, and Google Play still serves `0.11.0`—Play's `"Updated on Nov 27, 2026"` is **not** a `2.0.0` listing or release date. Intermediate Android `0.11.0` was never cataloged in this repository, so `0.10.0` is **not** the baseline—this entry covers strictly `0.11.0` [`versionCode` `73`] → `2.0.0` [`versionCode` `75`]; skipping `74` and `1.x` reflects official versioning policy. Pure two-APK static diff; iOS uncovered; not executed at runtime.)_
 

@@ -2,9 +2,21 @@
 
 [English](../kimi.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/kimi.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 186 个历史版本索引（桌面端 `mac`/`win` 最新 `3.2.29`、iOS 最新 `3.1.8`，独立 Linux 端暂未发布；`3.2.25` 至 `3.2.29` 之间的中间桌面版本尚未全部入录或完成解析）见 [kimi/README.md](kimi/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 187 个历史版本索引（桌面端 `mac`/`win` 最新 `3.2.30`、iOS 最新 `3.1.8`，独立 Linux 端暂未发布；`3.2.25` 至 `3.2.29` 之间的中间桌面版本尚未全部入录或完成解析）见 [kimi/README.md](kimi/README.md)。
 
-## 最新桌面端深度解析版本：3.2.29（2026-11-26，`mac`、`win`）
+## 最新桌面端深度解析版本：3.2.30（2026-11-30，`mac`、`win`）
+
+核心亮点见 [kimi/2026-11-30_3.2.30.md](kimi/2026-11-30_3.2.30.md)，完整技术细节见 [full/kimi/2026-11-30_3.2.30.md](full/kimi/2026-11-30_3.2.30.md)。_（官方发布日志标题日期 `2026-11-30`；覆盖官方 macOS `arm64` + Windows `x64` 双包的相邻版本 **`3.2.29 → 3.2.30`** 静态差分。macOS Intel 未取样；官方无 Linux 包，记为「无」；iOS/Android 不在范围；未运行目标二进制。）_
+
+### 核心亮点
+
+- **禁止将敏感目录设为项目目录（已坐实）**：主进程新增 `protected_workspace_directory` 错误码与中英文案（macOS `0 → 4` / Windows `0 → 3`，拦截用户主目录、系统目录、凭据目录与应用数据目录），伴随 `NewProjectDialog` 更新，与既有 `unsafe_project_directory` 构成两级目录守卫。
+- **导航、PPT 与远控权限修复 vs. Windows 记事本修复未锁定**：任务列表与会话导航（`SessionsView`、`TaskCenterPage`、`CanvasTaskSidebar` 等更新 + 新增 `sidebar.collapseAllProjects`/`expandAllProjects`）、PPT 交付与写回权限（`pptx-*` 模块更新 + 新增父目录工作区边界守卫串）及远程控制权限（`RemoteControl*`、`ApprovalPrompt`、`permission-flow`）均为模块级/文案级对应；Windows 安装包误用记事本打开问题已系统性排除 NSIS 载荷、主进程打开方式 PowerShell 脚本与 `UpgradePackageDownloader`，未静态锁定。
+- **官方未提及的 macOS 包瘦身（`−38.5` MB）与全局搜索历史管理 UI**：macOS 整体移除 `runtime/tool-node/`（`121.8` MB `bin/node` + `LICENSE`），并改造 `runtime/node` shim 清理 `KIMI_DESKTOP_TOOL_NODE_OPTIONS` / `NODE_OPTIONS`（`kimi_3.2.30.dmg` 缩减 `38.5` MB）；新增全局搜索历史管理 UI（`globalSearch.*` `+4 / −1 / ~9` 键 + 3 张搜索状态 SVG）。IPC 通道与 `package.json` 依赖均零增删，`daimon` 升至 `1.0.17`（`1.0.15 → 1.0.17`），`gateway.asar` 双端同增 `+108.6` KB。
+
+---
+
+## 前序桌面端深度解析版本：3.2.29（2026-11-26，`mac`、`win`）
 
 核心亮点见 [kimi/2026-11-26_3.2.29.md](kimi/2026-11-26_3.2.29.md)，完整技术细节见 [full/kimi/2026-11-26_3.2.29.md](full/kimi/2026-11-26_3.2.29.md)。_（官方发布日志标题日期 `2026-11-26`，基线 `3.2.28` 日期 `2026-11-18`。`3.2.25` 之后的中间桌面版本尚未全部入录——仓内无 `3.2.28` 条目，`3.2.26`/`3.2.27` 仍为 `win` 端 `TODO` 占位——因此 `3.2.25` **并非**本对基线，本文仅覆盖官方 macOS `arm64` + Windows `x64` 双包的 **`3.2.28 → 3.2.29`** 静态差分。macOS Intel 未取样；官方无 Linux 包，记为「无」；iOS/Android 不在范围；未运行目标二进制。）_
 

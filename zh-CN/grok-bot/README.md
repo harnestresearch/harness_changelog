@@ -2,7 +2,7 @@
 
 [English](../../grok-bot/README.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](../full/grok-bot/README.md)
 
-覆盖 Grok Bot（`co.anysphere.sand`）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **115** 个统一版本号（桌面端 **92** 个版本 + iOS 移动端 **23** 个版本）的完整演进索引。
+覆盖 Grok Bot（`co.anysphere.sand` / Android `ai.x.grok.bot`）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **116** 个统一版本号（桌面端 **92** 个版本 + 移动端 **24** 个版本：iOS **23** 个 + Android **1** 个；`1.27.0` 等更早 Android 版本尚未入仓，Android `1.28.0` 仅覆盖 `1.27.0 → 1.28.0`）的完整演进索引。
 
 ## 五端覆盖概览
 
@@ -12,7 +12,7 @@
 | `win` | Windows（`xAI.GrokBot` Setup & Winget） | 82 | `0.21.0` → `1.2.0` | [1.2.0](2026-11-17_1.2.0.md)（`1.2.0` 仅版本元数据） |
 | `ubuntu` | Ubuntu / Debian（APT / Update API `.deb`） | 38 | `0.30.0` → `1.2.0` | [1.2.0](2026-11-17_1.2.0.md) |
 | `ios` | iOS App Store（`co.anysphere.sand`） | 23 | `1.0` → `1.25.0` | [1.25.0](2026-11-12_1.25.0.md) |
-| `android` | 独立 Grok Bot 客户端（`co.anysphere.sand`） | 0 | _暂无独立发布版本_ | — |
+| `android` | Android（`ai.x.grok.bot` Google Play 与 APKPure） | 1 | `1.28.0` | [1.28.0](2026-12-01_1.28.0.md) |
 
 ## 桌面端版本索引（`mac` / `win` / `ubuntu`，最新 → 最早）
 
@@ -111,10 +111,11 @@
 | [0.17.0](2026-08-12_0.17.0.md) | `mac` | 2026-08-12 | 最初预览时期的例行 macOS 构建，在 0.16.0 发布一天后推出；官方未发布逐版本说明 |
 | [0.16.0](2026-08-11_0.16.0.md) | `mac` | 2026-08-11 | Grok Bot 桌面客户端可追溯的最早发布版本，仅面向 macOS，属于最初预览时期的构建；官方未发布逐版本说明 |
 
-## 移动端版本索引（`ios`，最新 → 最早）
+## 移动端版本索引（`ios` / `android`，最新 → 最早）
 
 | 版本 | 覆盖平台 | 发布日期 | 核心亮点 |
 |---|---|---|---|
+| [1.28.0](2026-12-01_1.28.0.md) | `android` | 2026-12-01（Play） | 静态 XAPK 差分（`1.27.0`［`3283`］→ `1.28.0`［`3371`］，仅客户端接线）：Health Connect 原生接线（`+4` 读权限 `46 → 50`、`healthconnectaccess` 模块与 `HealthConnectPrivacyPolicyActivity`、`MobileLocalToolRegistry` 注册 `android_read_health`），Shop 结账改单 helper 串行并加防串车校验与结账锁提示词，会议转录新增文本聊天读取（`chat_only`）与“沉默优先”播报，Project worker 新增 `tracked tasks` 监控，Android 内购桥按商品类型重写并出现未启用 Onside 脚手架，扩充会话擦除/Vault/相册/家居控制分支 |
 | [1.25.0](2026-11-12_1.25.0.md) | `ios` | 2026-11-12 | 按 App Store 更新说明所述，包含例行错误修复与改进 |
 | [1.24.1](2026-11-06_1.24.1.md) | `ios` | 2026-11-06 | 一般性错误修复与稳定性改进 |
 | [1.19.1](2026-11-05_1.19.1.md) | `ios` | 2026-11-05 | 例行错误修复与稳定性改进 |

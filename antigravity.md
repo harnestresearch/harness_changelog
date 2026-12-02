@@ -2,9 +2,20 @@
 
 English | [简体中文](zh-CN/antigravity.md) · **Highlight** | [Full Detail](full/antigravity.md)
 
-> See [antigravity/README.md](antigravity/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.36.0`)** and **Antigravity IDE (`2.8.0`)**.
+> See [antigravity/README.md](antigravity/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.37.0`)** and **Antigravity IDE (`2.8.0`)**.
 
-## Antigravity Desktop (Hub) 2.36.0 (2026-11-27)
+## Antigravity Desktop (Hub) 2.37.0 (2026-11-30)
+
+See [antigravity/2026-11-30_2.37.0.md](antigravity/2026-11-30_2.37.0.md) for highlights, or [full/antigravity/2026-11-30_2.37.0.md](full/antigravity/2026-11-30_2.37.0.md) for full technical details. _(Electron shell ends three-release version-only streak with MCP App desktop view stack + Mendel-gated custom window controls; rebased incremental Go `language_server`, build `2.37.0-6712985268387840`; `darwin-arm` primary diff + six-target same-build spot-checks closing prior Windows `x64`/`arm64` LS PE changelist gap; offline CMS certificate-chain parse only.)_
+
+### Highlights
+
+- **Unannounced MCP App Desktop View Stack & Mendel-Gated Window Controls**: `app.asar` (`1,167` → `1,169` files, byte-identical across all six targets) adds an **`agy-mcp-app://`** custom scheme and isolated **`<webview>` guest** hosting stack replacing `SafeContentFrame` iframes (letting embedded partner sites like `figma.com` allowlist `frame-ancestors agy-mcp-app:` without exposing `127.0.0.1`), complete with per-MCP-server persistent partitions, direct bridge JSON-RPC relay, `16` MB / `60` s TTL / permission clamping, and automatic enablement for opted-in local Hub apps (excluded on SSH windows). Meanwhile, Windows/Linux **custom window controls** migrate from CLI/env/Insiders toggles to server-synced Mendel flag `enable-custom-window-controls` with token-authenticated frameless loading-overlay buttons.
+- **Rebased Incremental `language_server` & Official `v2.37.0` Notes (`4` Improvements, `7` Fixes)**: Go `language_server` rebases onto baseline `1032292068` (`cl/1033035865` verified across all six targets, `darwin-arm` `+643,632` B) with zero Connect-RPC additions or removals (`372 = 372`) and frozen model (`44`), `*ToolConfig` (`65`), and CUA (`19`) lists, adding `AgentRemoteSession` attachment/participant protos, org `PermissionPreset` ceiling enforcement for remote conversations, transcript tail caching (`cli-enable-transcript-mode`), and named flag `enable-model-selector-upgrade-prompts`. Of the official items, **model selector upgrade prompts** (named gate) and **Marketplace-disabled admin enforcement** (enforcement plane) have package evidence, while **View Usage**, **drag-in links/conversations**, and all **7 fixes** belong to the Hub webapp/runtime and are not provable statically.
+
+---
+
+## Prior Hub Release: 2.36.0 (2026-11-27)
 
 See [antigravity/2026-11-27_2.36.0.md](antigravity/2026-11-27_2.36.0.md) for highlights, or [full/antigravity/2026-11-27_2.36.0.md](full/antigravity/2026-11-27_2.36.0.md) for full technical details. _(Version-only Electron shell + rebased functional Go `language_server`, build `2.36.0-5596661662220288`; `darwin-arm` primary diff + six-target spot-checks incl. first `windows-arm64`, Windows `x64`/`arm64` LS PEs uncovered; offline CMS certificate-chain parse only.)_
 

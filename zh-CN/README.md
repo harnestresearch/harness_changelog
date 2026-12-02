@@ -12,16 +12,16 @@
 
 | Harness | 最新版本 | 发布日期 | 最新核心亮点 | 完整版本索引（精简版） | 完整技术详情（Full Detail） |
 |---|---|---|---|---|---|
-| **Antigravity** | `2.36.0`（Hub）/ `2.8.0`（IDE） | 2026-11-27 / 2026-11-19 | [antigravity.md](antigravity.md) | [antigravity/](antigravity/README.md)（共 9 个版本） | [full/antigravity/](full/antigravity/README.md) |
+| **Antigravity** | `2.37.0`（Hub）/ `2.8.0`（IDE） | 2026-11-30 / 2026-11-19 | [antigravity.md](antigravity.md) | [antigravity/](antigravity/README.md)（共 10 个版本） | [full/antigravity/](full/antigravity/README.md) |
 | **Claude** | `5.11492.5` / `1.261127.19`（`android`）/ `1.261109.19`（`ios`） | 2026-11-28（Play） | [claude.md](claude.md) | [claude/](claude/README.md)（共 537 个版本） | [full/claude/](full/claude/README.md) |
 | **ChatGPT / Codex** | `26.1111.2228.0`（`win`）/ `26.1111.21308`（`mac`、`ubuntu`）/ `1.2026.328`（`android`）/ `1.2026.307`（`ios`） | 2026-11-28（Play） | [codex.md](codex.md) | [codex/](codex/README.md)（共 419 个统一版本） | [full/codex/](full/codex/README.md) |
-| **Cursor** | `3.32.10` / `1.17.0`（`ios`） | 2026-11-26 | [cursor.md](cursor.md) | [cursor/](cursor/README.md)（共 447 个版本） | [full/cursor/](full/cursor/README.md) |
+| **Cursor** | `3.32.24` / `1.17.0`（`ios`） | 2026-12-01 | [cursor.md](cursor.md) | [cursor/](cursor/README.md)（共 448 个版本） | [full/cursor/](full/cursor/README.md) |
 | **DSH (DeepSeek Harness)** | `0.2.3-alpha.3`（预发布） | 2026-11-28 | [dsh.md](dsh.md) | [dsh/](dsh/README.md)（共 6 个版本） | [full/dsh/](full/dsh/README.md) |
-| **Grok Bot** | `1.2.0` / `1.25.0`（`ios`） | 2026-11-17（包 Last-Modified） | [grok-bot.md](grok-bot.md) | [grok-bot/](grok-bot/README.md)（共 115 个版本） | [full/grok-bot/](full/grok-bot/README.md) |
-| **Kimi** | `3.2.29`（`mac`、`win`）/ `3.1.8`（`ios`） | 2026-11-26 | [kimi.md](kimi.md) | [kimi/](kimi/README.md)（共 186 个版本） | [full/kimi/](full/kimi/README.md) |
-| **Qoder** | `0.5.21`（`mac`、`win`、`ubuntu`）/ `1.46.0`（`ios`）/ `2.0.0`（`android`） | 2026-11-27 | [qoder.md](qoder.md) | [qoder/](qoder/README.md)（共 61 个版本） | [full/qoder/](full/qoder/README.md) |
+| **Grok Bot** | `1.2.0` / `1.28.0`（`android`）/ `1.25.0`（`ios`） | 2026-12-01（Play） | [grok-bot.md](grok-bot.md) | [grok-bot/](grok-bot/README.md)（共 116 个版本） | [full/grok-bot/](full/grok-bot/README.md) |
+| **Kimi** | `3.2.30`（`mac`、`win`）/ `3.1.8`（`ios`） | 2026-11-30 | [kimi.md](kimi.md) | [kimi/](kimi/README.md)（共 187 个版本） | [full/kimi/](full/kimi/README.md) |
+| **Qoder** | `0.6.1`（`mac`、`win`、`ubuntu`）/ `1.46.0`（`ios`）/ `2.0.1`（`android`） | 2026-12-01 | [qoder.md](qoder.md) | [qoder/](qoder/README.md)（共 63 个版本） | [full/qoder/](full/qoder/README.md) |
 | **WorkBuddy** | `5.9.4`（国内 `5.11.0`）/ `2.9.1` | 2026-11-13 | [workbuddy.md](workbuddy.md) | [workbuddy/](workbuddy/README.md)（共 133 个版本） | [full/workbuddy/](full/workbuddy/README.md) |
-| **ZCode** | `3.18.2` | 2026-11-13 | [zcode.md](zcode.md) | [zcode/](zcode/README.md)（共 123 个版本） | [full/zcode/](full/zcode/README.md) |
+| **ZCode** | `4.1.2` | 2026-12-01 | [zcode.md](zcode.md) | [zcode/](zcode/README.md)（共 124 个版本） | [full/zcode/](full/zcode/README.md) |
 
 ## 目录结构说明
 

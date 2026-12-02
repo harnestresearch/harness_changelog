@@ -2,9 +2,22 @@
 
 English | [简体中文](../zh-CN/full/antigravity.md) · [Highlight](../antigravity.md) | **Full Detail**
 
-> See [antigravity/README.md](antigravity/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.36.0`)** and **Antigravity IDE (`2.8.0`)**.
+> See [antigravity/README.md](antigravity/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.37.0`)** and **Antigravity IDE (`2.8.0`)**.
 
-## Antigravity Desktop (Hub) 2.36.0 (2026-11-27)
+## Antigravity Desktop (Hub) 2.37.0 (2026-11-30)
+
+See [antigravity/2026-11-30_2.37.0.md](antigravity/2026-11-30_2.37.0.md) for full details.
+
+- **Electron Shell Ends Three-Release Version-Only Streak (`1,167 → 1,169` Files; MCP App View Stack + Mendel Window Controls)**
+  - `app.asar` (`6,760,065` B, SHA-256 `d2bc25ea… → 7781b2aa…`, byte-identical across all six targets, extracted `20,720,651` B [`+29,995` B]) adds `dist/mcpAppViews.js` (`19,442` B) and `dist/mcpAppViewPreload.js` (`1,549` B) and modifies `10` shell files plus `package.json` (`chrome-devtools-mcp` `1.12.0` unchanged): registers custom scheme `agy-mcp-app://` (bound strictly to per-MCP-server `persist:agy-mcp-app-<sha256[:32]>` partitions, never `defaultSession`) with `<webview>` guest isolation so partners such as `figma.com` can allowlist `frame-ancestors agy-mcp-app:` without exposing `127.0.0.1`, direct origin-checked JSON-RPC bridge relay (`mcp-app:message` / `mcp-app-view:create`, main process out of payload path), attach/guest clamping (`16` MB cap, `60` s TTL, clipboard-write/fullscreen only, USB/HID/serial/Bluetooth denied), and opt-in auto-enablement excluding SSH windows.
+  - Migrates `customWindowControls.js` from CLI/env/Insiders checks to server-synced Mendel flag `enable-custom-window-controls` (`utils.js` `readSyncedBooleanFlag`, default off, macOS always off) and rewrites `loadingOverlay.js` (`~3.5 → ~9` KB) with scriptless, token-validated `https://agy-loading.invalid/<action>?token=<token>` window controls.
+- **Rebased Incremental Go `language_server` (`2.37.0-6712985268387840`, `cl/1033035865`, Baseline `1032292068`) & Full Six-Target Coverage**
+  - Rebased `language_server` (`darwin-arm` `197,269,424` B `+643,632` B, `linux-x64` `237,142,752` B `+503,832` B, `linux-arm` `223,040,224` B `+589,872` B, `darwin-x64` `205,648,880` B; `strings` `+11,517 / −9,434`) holds Connect-RPCs strictly equal at `372 = 372` (and keeps `44` models, `65` `*ToolConfig`, and `19` CUA actions frozen), updates flags `231 → 233` (`+enable-model-selector-upgrade-prompts`, `+cli-enable-transcript-mode`, `+disable-prompt_section-work_efficiently` replacing `enable-work-efficiently-reminder`), and adds `AgentRemoteSessionAttachment` (`0 → 85`) / participant / cancel-message protos, `enforcePermissionPresetCeiling` + remote `AdminControls.PermissionPreset` enforcement (`beta_management_service_go_proto` `+34`), and `TRANSCRIPT_TAIL_CACHE_MAX_BYTES` LRU caching.
+  - **Six-target LS parity**: `cl/1033035865` is verified across **all six targets**, including spot-checked `windows-x64` and `windows-arm64` PEs (closing the prior Windows PE CL gap; full PE `strings` diffs not run). Official `v2.37.0` notes (`4` improvements, `7` fixes): upgrade-prompt gate and Marketplace admin enforcement are corroborated in package, whereas View Usage, drag-in links/conversations, and all `7` fixes are Hub webapp/runtime-side and not provable statically; signature inspection was offline CMS chain parsing only.
+
+---
+
+## Prior Hub Release: 2.36.0 (2026-11-27)
 
 See [antigravity/2026-11-27_2.36.0.md](antigravity/2026-11-27_2.36.0.md) for full details.
 

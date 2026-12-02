@@ -2,9 +2,22 @@
 
 English | [简体中文](../zh-CN/full/cursor.md) · [Highlight](../cursor.md) | **Full Detail**
 
-> See [cursor/README.md](cursor/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 447 releases (427 Desktop releases up to `3.32.10` + 20 iOS releases up to `ios-1.17.0`; intermediate desktop releases between `3.30.14` and `3.32.10`—including baseline `3.32.4`—are not yet cataloged in this repository; standalone Android unreleased).
+> See [cursor/README.md](cursor/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 448 releases (428 Desktop releases up to `3.32.24` + 20 iOS releases up to `ios-1.17.0`; intermediate desktop releases between `3.30.14` and `3.32.10`—including `3.32.4`—are not yet cataloged in this repository; standalone Android unreleased).
 
-## 3.32.10 (2026-11-26)
+## 3.32.24 (2026-12-01)
+
+See [cursor/2026-12-01_3.32.24.md](cursor/2026-12-01_3.32.24.md) for full details. _(Official CDN `Last-Modified`: Win user `2026-11-30 19:48:13` GMT / `2026-12-01 03:48:13` UTC+8, Win system & macOS `19:48:12` GMT / `03:48:12` UTC+8, Linux `19:52:10` GMT / `03:52:10` UTC+8; unified commit `35373c21b6adbc9abeeaff77fdc78e2c008ba8a2`; no official release notes published. Compares **`3.32.10 → 3.32.24`**. Full code-level static diff on Linux `x86_64` AppImage; Win/Mac package identity only; iOS out of scope.)_
+
+- **Grok Build Brand Transition, Dual-Track CLI & Mac Distribution Signal**
+  - `/usr/share/applications/cursor.desktop` updates `Name=Cursor → Name=Grok Build` (retaining `Exec`/`Icon`/`StartupWMClass`/`cursor-url-handler.desktop`); `product.json` flips `displayBrand` and `cliCommandName` to `grok-build` while keeping `applicationName: "cursor"` and `nameShort: "Cursor"`; adds byte-identical `usr/share/cursor/bin/grok-build` (`6,117` B) + 3 bash/zsh completion scripts, expands `shellCommandMigration` (`+repaired`/`+repairNeedsPrivileges` + Repair NLS prompt), renames the official macOS CDN download to `GrokBuild-darwin-universal.dmg`, and relocates gated Grok Build unboxing assets (`−14` legacy PNGs → `+7` assets under `grokBuildUnboxing/media/`, sidebar replay key, four cards noting *"OpenAI models are back alongside Grok, Claude, and more"*, optional in-app ads path via `glass_grok_build_unboxing_via_in_app_ads` + `glass_grok_build_unboxing_config` fallback `launch_at: 2026-11-30T00:00:00Z`—all default `false`).
+- **Frozen Protocol Counts with 6 Optional Field Extensions & `+4` Dormant Gates (`1,122 → 1,126`)**
+  - Services (`82`), unary RPCs (`2,811`), total methods (`2,951`), messages (`desktop` `8,758` / `glass` `9,018`; `aiserver.v1` `6,421`, `agent.v1` `1,141`), and enums (`766`/`96`) are unchanged. Field additions: `AgentHostTurnOptions.host_fires_turn_hooks`, `SendAgentHostActionRequest.base_history_known_turns`, `glass`-only `AgentHostSessionMigrationSourceBegin.{yield_to_turns,lacks_blobs}`, and `HasSeenAdRequest`/`MarkAdAsSeenRequest.for_auth_id`. Gates add `grok_rebrand_helper_sites_enabled` (zero bundle call sites), `glass_grok_build_unboxing_via_in_app_ads`, `cursor_vscode_db_import_remote` (paired with `out/main.js` `[AgentHostImport]` remote accounting), and `agent_host_import_lacking_pieces` (paired with `agentHostImportGate.js` + daemon `lacking-pieces.js`), all default `false` with zero flips; `out/nls.keys.json` adds `+33 / −0` keys (`13,810 → 13,843`), led by `30` extension-signature-block explanation/action strings.
+- **Bundle Deltas, Daemon Modules & Frozen Runtime / Tool / Security Surfaces**
+  - Electron `43.8.9` / Chromium `150.0.7871.250` / VS Code `1.147.0` unchanged; `workbench.desktop.main.js` `+98,746` B, `workbench.glass.main.js` `+69,776` B, `out/main.js` `+10,900` B, `daemon.cjs` `+22,213` B (new `turn-hooks.js`, `async-event-fanout.js`, `subagent-learned-root.js`, `lacking-pieces.js`, `durable-session-store.js`, `session-catalog-index.js`, etc.), `molten` `engine.cjs` `+47,716` B / `host.cjs` `+6,049` B; `cursor-mcp`, `anysphere-ui-automations`, and `xai-commerce-prepaid` remain functionally byte-identical (`mcpProcessMain.js` `+25` B repacked); `ToolCall`, Remote Control (`17` RPCs), `x-cursor-checksum` (`raf → Huf`), `x-` headers (`14`), window hardening, API hosts (`21`), and DPoP/DBSC (`45`/`2`) all unchanged.
+
+---
+
+## Earlier Cataloged Release: 3.32.10 (2026-11-26)
 
 See [cursor/2026-11-26_3.32.10.md](cursor/2026-11-26_3.32.10.md) for full details. _(Official CDN `Last-Modified`: Win/macOS `2026-11-26 06:23:54` GMT / `14:23:54` UTC+8, Linux `06:28:03` GMT / `14:28:03` UTC+8; unified commit `0d3b96e46ce65af82ed74bc6f14883b33e1a0597`; no official release notes published. Strictly compares **`3.32.4 → 3.32.10`**; `3.30.14` is **not** the baseline. Full code-level static diff on Linux `x86_64` AppImage; Win/Mac package identity only.)_
 

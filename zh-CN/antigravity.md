@@ -2,9 +2,20 @@
 
 [English](../antigravity.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/antigravity.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（覆盖 **Antigravity Desktop / Hub `2.36.0`** 与 **Antigravity IDE `2.8.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（覆盖 **Antigravity Desktop / Hub `2.37.0`** 与 **Antigravity IDE `2.8.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
 
-## Antigravity Desktop（Hub）2.36.0（2026-11-27）
+## Antigravity Desktop（Hub）2.37.0（2026-11-30）
+
+核心亮点见 [antigravity/2026-11-30_2.37.0.md](antigravity/2026-11-30_2.37.0.md)，完整技术细节见 [full/antigravity/2026-11-30_2.37.0.md](full/antigravity/2026-11-30_2.37.0.md)。_（Electron 壳层结束连续三版纯版本号递增，落地 MCP App 桌面视图栈与 Mendel 门控窗控；后端 Go `language_server` 为 rebase 中增量功能版，构建 `2.37.0-6712985268387840`；`darwin-arm` 主分析 + 六端同构建点测，闭合此前 Windows `x64`/`arm64` LS PE CL 缺口；签名仅离线解析 CMS 链。）_
+
+### 核心亮点
+
+- **官方未单列的 MCP App 桌面视图栈与 Mendel 开关窗控**：`app.asar`（`1,167` → `1,169` 文件，六端逐字节一致）新增 **`agy-mcp-app://`** 自定义 scheme 与独立 **`<webview>` guest** 视图栈替代 `SafeContentFrame` iframe（让 `figma.com` 等合作方页面可放行 `frame-ancestors agy-mcp-app:` 而不再暴露 `127.0.0.1`），配每 MCP server 独立持久 partition、bridge 页直连 JSON-RPC 中继、`16` MB / `60` 秒 TTL / 权限白名单双层钳位，对 opt-in 本地 Hub 应用自动开启且排除 SSH 窗口。同时，Windows/Linux **自定义窗控**从 CLI/env/Insiders 判定转由服务端 Mendel 开关 `enable-custom-window-controls` 控制，加载遮罩内嵌无脚本 token 校验窗控按钮。
+- **后端 rebase 增量更新与官方 `v2.37.0` 说明（`4` 项改进 + `7` 项修复）对照**：Go `language_server` rebase 至基线 `1032292068`（六端全部核实为 `cl/1033035865`，`darwin-arm` `+643,632` B），Connect-RPC `372 = 372` 零增删，模型（`44`）、`*ToolConfig`（`65`）与 CUA（`19`）不变；新增 `AgentRemoteSession` 附件/参与者族原型、远程会话组织 `PermissionPreset` 天花板执法、transcript 尾部缓存（`cli-enable-transcript-mode`）及具名开关 `enable-model-selector-upgrade-prompts`。官方条目中仅**模型选择器升级提示**（开关具名）与**组织禁用 Marketplace 管理**（执法面）包内实证，**View Usage**、**拖拽链接/会话**与全部 **7 项修复**均属 Hub webapp/运行时，静态不可证。
+
+---
+
+## 前序 Hub 版本：2.36.0（2026-11-27）
 
 核心亮点见 [antigravity/2026-11-27_2.36.0.md](antigravity/2026-11-27_2.36.0.md)，完整技术细节见 [full/antigravity/2026-11-27_2.36.0.md](full/antigravity/2026-11-27_2.36.0.md)。_（壳层纯版本号变更 + 后端 Go `language_server` rebase 功能更新，构建 `2.36.0-5596661662220288`；`darwin-arm` 主分析 + 六端同构建点测，首次覆盖 `windows-arm64`，Windows `x64`/`arm64` LS PE 未覆盖；签名仅离线解析 CMS 链。）_
 

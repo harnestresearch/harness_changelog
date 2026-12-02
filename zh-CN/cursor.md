@@ -2,9 +2,21 @@
 
 [English](../cursor.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/cursor.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 447 个历史版本索引（含 427 个桌面版本至 `3.32.10` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含基线 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 448 个历史版本索引（含 428 个桌面版本至 `3.32.24` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
 
-## 3.32.10（2026-11-26）
+## 3.32.24（2026-12-01）
+
+核心亮点见 [cursor/2026-12-01_3.32.24.md](cursor/2026-12-01_3.32.24.md)，完整技术细节见 [full/cursor/2026-12-01_3.32.24.md](full/cursor/2026-12-01_3.32.24.md)。_（官方 CDN 发布时间：Windows `x64` User Setup 北京时间 `2026-12-01 03:48:13` / `2026-11-30 19:48:13` GMT，Windows `x64` System Setup 与 macOS `03:48:12` / `19:48:12` GMT，Ubuntu/Linux `03:52:10` / `19:52:10` GMT；官方尚未发布 `3.32.24` 更新说明。本篇对比 **`3.32.10 → 3.32.24`**；代码级静态 diff 覆盖 Linux `x86_64` AppImage，Windows/macOS 仅作包身份与同一构建核对，iOS 不在覆盖范围。）_
+
+### 核心亮点
+
+- **Grok Build 品牌迁移落地与双轨 CLI**：将桌面可见品牌切换为 **`Grok Build`**（Linux 桌面入口改为 `Name=Grok Build`，`product.json` 中 `displayBrand`/`cliCommandName` 翻转为 `grok-build`），同时保留 `cursor` 运行时身份（应用名、可执行路径、图标、WMClass、数据目录与协议处理器不变）；新增 `grok-build` CLI 与 bash/zsh 补全、悬空壳层命令符号链接 Repair 修复提示，并将官方 macOS 下载包名改为 `GrokBuild-darwin-universal.dmg`。
+- **开箱引导弹窗更新（默认关闭）与扩展签名拦截细粒度文案**：刷新默认关闭的 Grok Build 开箱弹窗（自注 *"Cursor is the app's old name"*，四张卡片提及 *"OpenAI models are back alongside Grok, Claude, and more"*，新增侧边栏重放入口与可选站内广告投放通道），并新增 `+30` 条扩展签名拦截细粒度解释与快捷操作文案（覆盖时钟偏移、损坏下载、自定义/企业市场、离线、HTTP 407 代理认证、TLS、权限/杀软锁、扫描错误及 Remote 远程宿主变体）。
+- **向后兼容的 Agent 宿主字段扩展与冻结基线**：零新 RPC/服务/枚举，仅扩展 6 条可选字段（宿主侧触发 turn hooks、增量历史轮数、迁移让位与缺失 blob 信号、按账号隔离广告已读），配套 `+4` 个默认 `false` 开关（零翻转）与守护进程新存储/事件模块；Electron `43.8.9`、工具面、`cursor-mcp`、远程控制、移动契约及安全策略均保持不变。
+
+---
+
+## 较早收录版本：3.32.10（2026-11-26）
 
 核心亮点见 [cursor/2026-11-26_3.32.10.md](cursor/2026-11-26_3.32.10.md)，完整技术细节见 [full/cursor/2026-11-26_3.32.10.md](full/cursor/2026-11-26_3.32.10.md)。_（官方 CDN 发布时间：Windows/macOS 北京时间 `2026-11-26 14:23:54` / `06:23:54` GMT，Ubuntu/Linux 北京时间 `14:28:03` / `06:28:03` GMT；官方尚未发布 `3.32.10` 更新说明。本篇严格对比 **`3.32.4 → 3.32.10`**，**`3.30.14` 并非对比基线**；代码级静态 diff 覆盖 Linux `x86_64` AppImage，Windows/macOS 仅作包身份与同一构建核对。）_
 

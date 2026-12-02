@@ -2,9 +2,20 @@
 
 English | [简体中文](zh-CN/grok-bot.md) · **Highlight** | [Full Detail](full/grok-bot.md)
 
-> See [grok-bot/README.md](grok-bot/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 115 historical releases (92 Desktop + 23 iOS; standalone Android unreleased).
+> See [grok-bot/README.md](grok-bot/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 116 historical releases (92 Desktop + 24 Mobile: 23 iOS + 1 Android; earlier Android builds such as `1.27.0` were not previously cataloged in this repository—Android `1.28.0` covers strictly `1.27.0 → 1.28.0`).
 
-## 1.2.0 (2026-11-17, CDN `Last-Modified` UTC+8)
+## Latest Android Release: 1.28.0 (Android, 2026-12-01 Play)
+
+See [grok-bot/2026-12-01_1.28.0.md](grok-bot/2026-12-01_1.28.0.md) for highlights, or [full/grok-bot/2026-12-01_1.28.0.md](full/grok-bot/2026-12-01_1.28.0.md) for full technical details. _(Google Play US confirms `ai.x.grok.bot` `1.28.0` with `"Updated on Nov 30, 2026"` / embedded timestamp `1796085625` = `2026-12-01T00:40:25Z` / `2026-12-01 08:40:25` UTC+8 and generic `"Bug fixes and improvements"` copy. Read-only static diff of APKPure CDN third-party archived `arm64-v8a` split XAPKs `1.27.0` [`versionCode 3283`] → `1.28.0` [`versionCode 3371`] only; APKPure web-listed SHA-256 could not be cross-checked due to web anti-bot blocking, signature inspection was structural-level without `apksigner`, iOS is outside scope, APKs were not executed, and static client wiring does not confirm live server rollout.)_
+
+- **Health Connect Native Module & Local Tool Wiring (Headline Change)**: Adds 4 Android Health Connect read permissions (`46 → 50`: `READ_HEART_RATE`, `READ_RESTING_HEART_RATE`, `READ_SLEEP`, `READ_STEPS`), the Expo native module `healthconnectaccess` with `HealthConnectPrivacyPolicyActivity`, and `android_read_health` registration in `MobileLocalToolRegistry` (`0` hits in `1.27.0`), covering heart rate, sleep stages, steps/distance, and mindful minutes with read-only consent copy.
+- **Serialized Shop Checkout & Cross-Store Cart Isolation**: Replaces parallel multi-store checkout tasks with a serialized single-helper-task flow running one store at a time, adding pre-checkout cart isolation guards, checkout-lock structured confirmation prompts, and `"end the checkout"` exit / Pay-card fallback paths.
+- **Meeting Text-Chat Transcript Reading & Silence-First Protocol**: Expands meeting transcript tooling to read typed meeting text chat (`chat_only`), switches call/meeting progress reporting to a silence-first rule until a substantive update or blocker exists, and adds bot leave/drop-off and caller hang-up handling.
+- **Project Worker Tracking, Billing Bridge Rewrite & Cleanup Paths**: Expands Project worker monitoring with `tracked tasks` (`useMarkAgentTaskDoneMutation` errors), rewrites Android IAP bridge validation by product type with an inactive compile-time **Onside** marketplace scaffold in the shared Hermes bundle, adds session-wipe / vault-limit / photo-permission / smart-home temperature (`play-services-home*.properties`) paths, and confirms Teams/Gmail/PagerDuty string shifts reflect full `76`-locale ICU bundle reorganization rather than feature removal.
+
+---
+
+## Latest Desktop Release: 1.2.0 (2026-11-17, CDN `Last-Modified` UTC+8)
 
 See [grok-bot/2026-11-17_1.2.0.md](grok-bot/2026-11-17_1.2.0.md) for highlights, or [full/grok-bot/2026-11-17_1.2.0.md](full/grok-bot/2026-11-17_1.2.0.md) for full technical details.
 

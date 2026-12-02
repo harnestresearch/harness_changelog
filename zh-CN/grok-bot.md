@@ -2,9 +2,20 @@
 
 [English](../grok-bot.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/grok-bot.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 115 个历史版本索引（桌面端 92 个 + iOS 端 23 个；独立 Android 端暂未发布）见 [grok-bot/README.md](grok-bot/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 116 个历史版本索引（桌面端 92 个 + 移动端 24 个：iOS 23 个 + Android 1 个；`1.27.0` 等更早 Android 版本尚未入仓，Android `1.28.0` 仅覆盖 `1.27.0 → 1.28.0`）见 [grok-bot/README.md](grok-bot/README.md)。
 
-## 1.2.0（2026-11-17，官方包 `Last-Modified` 北京时间）
+## 最新 Android 版本：1.28.0（Android，2026-12-01 Play）
+
+核心亮点见 [grok-bot/2026-12-01_1.28.0.md](grok-bot/2026-12-01_1.28.0.md)，完整技术细节见 [full/grok-bot/2026-12-01_1.28.0.md](full/grok-bot/2026-12-01_1.28.0.md)。_（Google Play 美区页面确认 `ai.x.grok.bot` 版本 `1.28.0`，显示 `"Updated on Nov 30, 2026"` / 内嵌时间戳 `1796085625` = UTC `2026-12-01T00:40:25Z` / 北京时间 `2026-12-01 08:40:25`，What's New 仅为笼统模板 `"Bug fixes and improvements"`。仅基于 APKPure CDN 第三方归档 `arm64-v8a` 拆分 XAPK `1.27.0`［`versionCode 3283`］→ `1.28.0`［`versionCode 3371`］只读静态对比；网页触发反自动化校验导致 APKPure 公示 SHA-256 未能核对，签名核验为结构级未跑 `apksigner`，iOS 不在范围，未运行 APK，客户端静态接线不代表服务端已放量。）_
+
+- **Health Connect 原生模块与本地工具真接线（头号变化）**：新增 4 条 Android Health Connect 读权限（`46 → 50`：`READ_HEART_RATE`、`READ_RESTING_HEART_RATE`、`READ_SLEEP`、`READ_STEPS`）、新 Expo 原生模块 `healthconnectaccess` 与 `HealthConnectPrivacyPolicyActivity`，并在 `MobileLocalToolRegistry` 正式注册 `android_read_health`（`1.27.0` 中 `0` 引用），覆盖心率、睡眠分期、步数/距离与正念分钟，配明确只读授权说明。
+- **Shop 结账串行化重构与防购物车交叉污染**：例行购物结账由原先多店并行任务改为单 helper 任务逐店串行执行，每次加购/结账前增加页面与购物车隔离校验，并新增结账锁提示词（变更必须走问题卡或安全表单）、`"end the checkout"` 退出语义与 Pay 卡片降级路径。
+- **会议文本聊天读取与“沉默优先”通话协议**：会议转录工具新增读取会议内文本聊天（含 `chat_only` 参数语义）；通话/会议进度播报收紧为“仅在已有实质增量或阻塞项时发声，否则沉默”，并补齐要求离会与主叫挂断播报分支。
+- **Project Worker 追踪、计费桥重写与收尾分支**：Project worker 监控新增 `tracked tasks` 维度（配套 `useMarkAgentTaskDoneMutation` 错误分支）；按商品类型重写 Android 内购桥并在双端共享 Hermes bundle 中加入未启用的 **Onside** 第三方市场预留脚手架；新增会话擦除封存、Vault 凭据上限、相册权限与智能家居温控（`play-services-home*.properties`）分支；确认 Teams/Gmail/PagerDuty 独立英文串消失源于 `76` 个多语言 ICU 消息包整包重组而非功能下线。
+
+---
+
+## 最新桌面版本：1.2.0（2026-11-17，官方包 `Last-Modified` 北京时间）
 
 核心亮点见 [grok-bot/2026-11-17_1.2.0.md](grok-bot/2026-11-17_1.2.0.md)，完整技术细节见 [full/grok-bot/2026-11-17_1.2.0.md](full/grok-bot/2026-11-17_1.2.0.md)。
 

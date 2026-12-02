@@ -2,9 +2,21 @@
 
 English | [简体中文](zh-CN/kimi.md) · **Highlight** | [Full Detail](full/kimi.md)
 
-> See [kimi/README.md](kimi/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 186 releases (up to `3.2.29` Desktop across `mac` and `win`, and `3.1.8` on iOS; standalone Linux unreleased; intermediate desktop versions between `3.2.25` and `3.2.29` are not all cataloged or analyzed in this repository).
+> See [kimi/README.md](kimi/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 187 releases (up to `3.2.30` Desktop across `mac` and `win`, and `3.1.8` on iOS; standalone Linux unreleased; intermediate desktop versions between `3.2.25` and `3.2.29` are not all cataloged or analyzed in this repository).
 
-## Latest Analyzed Desktop Release: 3.2.29 (2026-11-26, `mac`, `win`)
+## Latest Analyzed Desktop Release: 3.2.30 (2026-11-30, `mac`, `win`)
+
+See [kimi/2026-11-30_3.2.30.md](kimi/2026-11-30_3.2.30.md) for highlights, or [full/kimi/2026-11-30_3.2.30.md](full/kimi/2026-11-30_3.2.30.md) for full technical details. _(Official release-notes heading date `2026-11-30`; adjacent **`3.2.29 → 3.2.30`** static dual-package diff across official macOS `arm64` and Windows `x64` installers. macOS Intel was not sampled; Linux is officially not provided; iOS/Android out of scope; not executed at runtime.)_
+
+### Highlights
+
+- **Sensitive Directory Project Guard (Confirmed Statically)**: Disallows selecting sensitive directories as project folders via newly added `protected_workspace_directory` (`0 → 4` macOS / `0 → 3` Windows, blocking home, system, credential, and app-data folders) alongside `NewProjectDialog` updates, forming a two-tier guard with existing `unsafe_project_directory`.
+- **Navigation, PPT & Remote Control Fixes vs. Unlocated Windows Notepad Fix**: Task list/session navigation (`SessionsView`, `TaskCenterPage`, `CanvasTaskSidebar`, etc. + new `sidebar.collapseAllProjects`/`expandAllProjects` keys), PPT delivery/write-back (`pptx-*` modules + new parent-directory workspace-boundary guard string), and remote control permissions (`RemoteControl*`, `ApprovalPrompt`, `permission-flow`) are corroborated at the module/string level only; the Windows installer Notepad fix is not located statically after ruling out byte-identical NSIS payloads, Windows Open-With PowerShell queries, and `UpgradePackageDownloader`.
+- **Unannounced `−38.5` MB macOS Package Slimming & Global Search History UI**: Removes macOS `runtime/tool-node/` (`121.8` MB `bin/node` + `LICENSE`) and updates the `runtime/node` shim to sanitize `KIMI_DESKTOP_TOOL_NODE_OPTIONS` / `NODE_OPTIONS` (`kimi_3.2.30.dmg` `−38.5` MB); adds global search history management UI (`globalSearch.*` `+4 / −1 / ~9` keys + `3` new search state SVGs). Zero new IPC channels and zero `package.json` dependency changes; `daimon` updates `1.0.15 → 1.0.17` and `gateway.asar` grows `+108.6` KB on both platforms.
+
+---
+
+## Previous Analyzed Desktop Release: 3.2.29 (2026-11-26, `mac`, `win`)
 
 See [kimi/2026-11-26_3.2.29.md](kimi/2026-11-26_3.2.29.md) for highlights, or [full/kimi/2026-11-26_3.2.29.md](full/kimi/2026-11-26_3.2.29.md) for full technical details. _(Official release-notes heading date `2026-11-26`; baseline `3.2.28` date `2026-11-18`. Intermediate desktop versions after `3.2.25` are not all cataloged in this repository—`3.2.28` has no entry yet and `3.2.26`/`3.2.27` remain Windows-only `TODO` placeholders—so `3.2.25` is **not** the baseline; this entry covers strictly the **`3.2.28 → 3.2.29`** static dual-package diff across official macOS `arm64` and Windows `x64` installers. macOS Intel was not sampled; Linux is officially not provided; iOS/Android out of scope; not executed at runtime.)_
 

@@ -2,15 +2,15 @@
 
 [English](../../../full/cursor/README.md) | 简体中文 · [精简版 (Highlight)](../../cursor/README.md) | **完整详情 (Full Detail)**
 
-覆盖 Cursor 自 `0.7.2`（2023-08-11）至 `3.32.10`（2026-11-26）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **447** 个版本条目的完整演进索引（含 **427** 个桌面/跨端版本与 **20** 个移动端独立版本）。
+覆盖 Cursor 自 `0.7.2`（2023-08-11）至 `3.32.24`（2026-12-01）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **448** 个版本条目的完整演进索引（含 **428** 个桌面/跨端版本与 **20** 个移动端独立版本）。
 
 ## 五端覆盖概览
 
 | 平台 | 分发渠道 / 包名 | 收录版本数 | 版本范围 | 最新版本 |
 |---|---|---|---|---|
-| `mac` | macOS（`Cursor.app` 官方 CDN & Homebrew Cask） | 426 | `0.7.2` → `3.32.10` | [3.32.10](2026-11-26_3.32.10.md) |
-| `win` | Windows（`Anysphere.Cursor` 安装包 & Winget） | 273 | `1.1.3` → `3.32.10` | [3.32.10](2026-11-26_3.32.10.md) |
-| `ubuntu` | Ubuntu / Linux（`cursor` 官方 APT `.deb` 源与 AppImage） | 237 | `0.48.2` → `3.32.10` | [3.32.10](2026-11-26_3.32.10.md) |
+| `mac` | macOS（`Cursor.app` 官方 CDN & Homebrew Cask） | 427 | `0.7.2` → `3.32.24` | [3.32.24](2026-12-01_3.32.24.md) |
+| `win` | Windows（`Anysphere.Cursor` 安装包 & Winget） | 274 | `1.1.3` → `3.32.24` | [3.32.24](2026-12-01_3.32.24.md) |
+| `ubuntu` | Ubuntu / Linux（`cursor` 官方 APT `.deb` 源与 AppImage） | 238 | `0.48.2` → `3.32.24` | [3.32.24](2026-12-01_3.32.24.md) |
 | `ios` | iOS App Store（`co.anysphere.cursor`） | 20 | `ios-1.0.0` → `ios-1.17.0` | [ios-1.17.0](2026-11-07_ios-1.17.0.md) |
 | `android` | 独立 Cursor Android 客户端 | 0 | _暂无独立发布版本_ | — |
 
@@ -18,6 +18,7 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心变更摘要 |
 |---|---|---|---|
+| [3.32.24](2026-12-01_3.32.24.md) | `mac`、`win`、`ubuntu` | 2026-12-01 | 三端统一构建 `35373c21`（`3.32.10 → 3.32.24`，Electron `43.8.9` 未升；Linux 代码 diff + Win/Mac 包身份核验）：Grok Build 品牌迁移（`cursor.desktop` `Name=Grok Build`、`product.json` `displayBrand`/`cliCommandName=grok-build` 且运行时保持 `cursor`、双轨 `bin/grok-build` + 3 份补全、`shellCommandMigration` 修复流程、macOS `GrokBuild-darwin-universal.dmg`、默认关闭开箱素材迁移 + `glass_grok_build_unboxing_config`）；6 条协议字段扩展（`host_fires_turn_hooks`、`base_history_known_turns`、`yield_to_turns`/`lacks_blobs`、`for_auth_id`；82 服务 / 2,811 unary 全冻结）；`+4` 默认 `false` 开关（`1,122→1,126`）、`+33` 条 NLS（30 条扩展签名拦截）、daemon 新存储与轮次钩子模块；无安全策略变化 |
 | [3.32.10](2026-11-26_3.32.10.md) | `mac`、`win`、`ubuntu` | 2026-11-26 | 三端统一构建 `0d3b96e4`（`3.32.4 → 3.32.10`，Electron `43.8.9` 未升；Linux 代码 diff + Win/Mac 包身份核验）：3 条语音消息字段扩展（`ExecuteCloudAgentVoiceToolRequest/Response`、`RealtimeVoiceSessionPlan`；82 服务 / 2,811 unary / 6,421 消息其余全冻结）；`+3` 默认 `false` 开关（`composer_stored_chat_guard` + `storedChatGuard.js`、`cursor_vscode_db_import` + daemon `import-lineage.js`/`legacy-migration-provenance.js`、`desktop_windows_unattended_update`）；`+10` 条 Agents 窗口切换 NLS；4 个次级 bundle 功能层逐字节相同 |
 | [3.30.14](2026-11-14_3.30.14.md) | `mac`、`win`、`ubuntu` | 2026-11-14 | 三端统一构建 `5f54c817`（Electron `43.8.4→43.8.9`）；默认关闭的 Deploy App（`AppPublishService.getAppsEligibility`、开关 `cloud_agent_apps` 与 `glass_deploy_with_cursor_pill`、`glass_apps_growth_config`、`molten` `apps-publish-CtW5oKQc.js` 与预览卡片）；`SideChatInfo.subagent_type`；守护进程默认阻断的 `{url, patterns[]}` 仓库 Glob 治理（`team-repo-rules.js`）与 `caller-window.ts`；主进程 `grokConfigFiles.js`（`~/.grok/*.toml`） |
 | [3.30.8](2026-11-12_3.30.8.md) | `mac`、`win`、`ubuntu` | 2026-11-12 | 三端统一构建 `4a44c846`（Unary RPC `+111`：`DashboardService` `+56` Step-Up/OAuth/会话治理、`GrokBotService` `+48` + 默认关闭的 `"Cursor is now Grok Build"` 弹窗）；`ToolCall` `+2`（`manage_access`、`execute`）；客户端 MCP 黑白名单 `mcpSurfaceAccess`、OAuth `429` 退避与 `mcp_event` 自动化触发；远控 P-256 `pairing_proof` 与 `AgentHostService` `49→59`；新增 `airlockEngine`、daemon `--environment-file` 硬化与 `ai-tracking-worker` SQLite |

@@ -2,9 +2,33 @@
 
 [English](../qoder.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/qoder.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 61 个历史版本索引（桌面端 `mac`/`win`/`ubuntu` 最新 `0.5.21`、iOS 最新 `1.46.0`、Android 最新 `2.0.0`；`0.5.13` 至 `0.5.20` 之间的中间桌面版本以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）见 [qoder/README.md](qoder/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 63 个历史版本索引（桌面端 `mac`/`win`/`ubuntu` 最新 `0.6.1`、iOS 最新 `1.46.0`、Android 最新 `2.0.1`；`0.5.13` 至 `0.5.20` 之间的中间桌面版本、无官方 changelog 条目的 `0.6.0` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）见 [qoder/README.md](qoder/README.md)。
 
-## 最新桌面版本：0.5.21（macOS / Windows / Linux，2026-11-27）
+## 最新桌面版本：0.6.1（macOS / Windows / Linux，2026-12-01）
+
+核心亮点见 [qoder/2026-12-01_0.6.1.md](qoder/2026-12-01_0.6.1.md)，完整技术细节见 [full/qoder/2026-12-01_0.6.1.md](full/qoder/2026-12-01_0.6.1.md)。_（官方 changelog 标题 `2026年12月1日` — `Qoder 0.6.1`：「QBot 云端搭档与 Forge 研发专家」/ *"QBot Cloud Companions and Forge Development Experts"*；三端更新清单 `releaseDate` 为 macOS `2026-12-01T06:46:42.762Z` / Windows `06:48:51.644Z` / Linux `06:33:53.771Z`，三端共享构建提交 `dcbbc677cd532225beb7e21b7a678692a9632b8f`。覆盖 `releases/0.6.1/` 的 `0.5.21 → 0.6.1` 三端双包静态差分，跨过 CDN 上无官方 changelog 条目的 `0.6.0`；`.rpm`、macOS `x64` 与 Linux `arm64`/麒麟 ARM64 未下载未分析，`Qoder-win-arm64-user.exe` 返回 404，NSIS 未反汇编，不涵盖 Android/iOS，未运行验证。）_
+
+### 核心亮点
+
+- **QBot 云端搭档与 Forge（Beta）研发专家**：两项旗舰功能均具强静态证据——QBot 新增 `/api/v1/qbot`、`/__qbot-avatar/`、`qoder://qbot` / `qoder://cloudpc/open`、`50+` 条 `QBOT_*` 错误码、3 张 SQLite 迁移、7 条 `qbot-*` 通道、`393` 条渲染层标识与 10 套角色 Working/Idle 动画 WebP；Forge（Beta）三端内置隐藏必装插件 `qoder-forge-team-plugin` `0.2.6`（5 角色 + 2 前端 Skill）、`forge:*` IPC、`35+` 条 `FORGE_*`/`TEAM_STAGE_*`/`LOCAL_FORGE_*` 错误码与 4 张 SQLite 迁移。
+- **统一工作台、外置 Dock、Cursor 导入与默认回答风格**：移除 `workbench:product-mode-changed`、`toggleProductMode` 与 `mode:{coding,general}:*` / `settings.modeConfiguration.*`，新增 `externalDock.html`、6 条 `development-dock:*` IPC 及 macOS 独占 SwiftUI 毛玻璃原生模块 `Resources/dock/cursor.node`。另新增 Cursor 导入（`cursorMigrationMainService`、`cursor-capability:*`、读取 Cursor SQLite `ItemTable`）与新对话默认回答风格（`20261128-00-agent-response-style.sql`、`concise`/`detailed`）。
+- **设置/Git/记忆优化、修复边界与未公告更新**：证实设置重分组（`+68 / −36`，`代码安全`）、Git 入口三档显示（自动/始终显示/隐藏）及按账号隔离与清云留本地（`qoder-memory-plugin` `0.1.4` 新增 `/api/v1/memories/delete`）；三条官方修复（Windows/麒麟 ARM64 启动、连续装插件卡死、内置浏览器自动审批/无效权限规则）因混淆与缺麒麟 ARM64 包仅具间接/弱线索或无新串证据。未公告项含 `bundle.json` 新增 `Step-5`（`jmodel`）、三端 Rust `@napi-rs/keyring`（导致 `app.asar` `+18.03`/`+19.42`/`+23.84` MB 分化）、macOS `Resources/bin/secure_input.node`、`ApplicationSdk` 日志、`collaboration-cli` `0.1.17-beta.4` 私密讨论、`qoder.sites` `sites-management`、后台 ANR 观测、Agent SDK `1.0.62-alpha.14` 与 `qodercli` `1.1.96-hotfix.10`。
+
+---
+
+## 最新 Android 版本：2.0.1（Android，2026-12-01）
+
+核心亮点见 [qoder/2026-12-01_2.0.1.md](qoder/2026-12-01_2.0.1.md)，完整技术细节见 [full/qoder/2026-12-01_2.0.1.md](full/qoder/2026-12-01_2.0.1.md)。_（日期取自官方滚动 CDN `qoder.apk` HTTP `Last-Modified`：`2026-11-30 18:21:23` UTC / 北京时间 `2026-12-01 02:21:23`。官方移动端 changelog 仍停在 `0.11.0`［`2026-11-25`］且 Google Play 仍为 `0.11.0`，`2.0.x` 均无官方日志条目与 Play 上架。相邻双包纯静态差分 `2.0.0`［`versionCode` `75`］→ `2.0.1`［`versionCode` `76`］，`+40,209` B，同官方发布证书，无功能回退；不涵盖桌面端与 iOS，未运行验证。）_
+
+### 核心亮点
+
+- **QBot 付费确认与初始化计费闸门**：新增 `/api/v1/qbot/paid-confirmation`、4 个 `features/qbot` DTO/适配器类（`QbotPaidConfirmation`、`QbotInitializationBillingResponse` 及对应 Moshi 适配器）、初始化计费提醒与外跳计费页流转（`qbot.setup.billingReminder`/`billingWeb`、`open_billing_web`、`paid_confirmed`/`billing_error`）、额度校验标识（`cloud_computer_credits_insufficient`、`dedicated_credit_confirm_required`、`confirm_paid_credits`）、「继续」按钮文案（`qbot.initialize_continue`）及 `res/raw/qbot_billing_battery.svg` 插画。
+- **Bot 数量上限与消息通知提示**：新增 `QbotBotCount`（`max_bots`/`total_bots`）、创建上限拦截（`reason=bot_limit`）与「Bot数量已达上限」文案；新增一次性「开启消息通知」提示（`qbot_notification_hint` 遥测与 `qbot.notification_hint.shown.v1`）及多语言通知字段 `messageI18n`/`lastMessagePreviewI18n`。
+- **删除与访问范围语义反转及细节完善**：`qbot.settings_delete_message` 改写为仅删此 QBot/主对话/产物、不影响委派任务与其他 QBot 和云电脑（删除最后一个 QBot 才以 `qbot.settings_delete_last_bot_message` 警示云电脑同步释放并配「仍要删除」二次确认）；`qbot.settings_allowed` 由「QBot可以访问此设备」改写为「QBot 可以访问默认的云端环境」；另增「这里前往首页」引导条、`ic_qbot_activity_loading.xml`、`allowCloudArtifactExemption`、`<command-name>` 正则解析与 `LOCALE_CHANGED` 监听。
+
+---
+
+## 前序桌面版本：0.5.21（macOS / Windows / Linux，2026-11-27）
 
 核心亮点见 [qoder/2026-11-27_0.5.21.md](qoder/2026-11-27_0.5.21.md)，完整技术细节见 [full/qoder/2026-11-27_0.5.21.md](full/qoder/2026-11-27_0.5.21.md)。_（官方 changelog 标题日期 `November 27, 2026` — 英文 *"Everyday Polish"*［无独立 `"Qoder 0.5.21"` 标题行，由 HTML 锚点 `id="0.5.21"` / `qoder-0521-everyday-polish`、中文「日常优化」、清单与包内版本绑定］；更新清单 `releaseDate` 为 macOS `2026-11-27T08:03:56.246Z` / Windows `08:14:31.290Z` / Linux `07:54:29.115Z`，三端构建提交同为 `eb36b7b303185facdb2ef70f0eaf9f8199b2c413`。覆盖相邻对 `0.5.20 → 0.5.21` 的 `releases/0.5.21/` macOS `arm64`、Windows `x64`、Linux `amd64` `.deb`；`.rpm` 仅记清单与 HEAD 散列、`Qoder-mac-x64.zip` 在 CDN 存在但未取未分析、`Qoder-win-arm64-user.exe` 返回 404、NSIS 未反汇编、不涵盖 Android/iOS、未运行验证。）_
 
@@ -16,7 +40,7 @@
 
 ---
 
-## 最新 Android 版本：2.0.0（Android，2026-11-27）
+## 前序 Android 版本：2.0.0（Android，2026-11-27）
 
 核心亮点见 [qoder/2026-11-27_2.0.0.md](qoder/2026-11-27_2.0.0.md)，完整技术细节见 [full/qoder/2026-11-27_2.0.0.md](full/qoder/2026-11-27_2.0.0.md)。_（日期取自官方滚动 CDN `qoder.apk` HTTP `Last-Modified`：`2026-11-27 14:44:05` UTC / 北京时间 `22:44:05`。官方移动端 changelog 停在 `0.11.0`［`2026-11-25`］、无 `2.0.0` 条目；Google Play 仍为 `0.11.0`，商店 `"Updated on Nov 27, 2026"` **不得**当作 `2.0.0` 上架日或发布日。中间版本 `0.11.0` 从未入仓，`0.10.0` **并非**本对基线——本篇仅覆盖 `0.11.0`［`versionCode` `73`］→ `2.0.0`［`versionCode` `75`］；跳过 `74` 与 `1.x` 属官方版本策略。纯双包静态差分，不涵盖 iOS，未运行验证。）_
 

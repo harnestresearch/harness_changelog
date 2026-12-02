@@ -2,9 +2,21 @@
 
 English | [简体中文](zh-CN/cursor.md) · **Highlight** | [Full Detail](full/cursor.md)
 
-> See [cursor/README.md](cursor/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 447 releases (427 Desktop releases up to `3.32.10` + 20 iOS releases up to `ios-1.17.0`; intermediate desktop releases between `3.30.14` and `3.32.10`—including baseline `3.32.4`—are not yet cataloged in this repository; standalone Android unreleased).
+> See [cursor/README.md](cursor/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 448 releases (428 Desktop releases up to `3.32.24` + 20 iOS releases up to `ios-1.17.0`; intermediate desktop releases between `3.30.14` and `3.32.10`—including `3.32.4`—are not yet cataloged in this repository; standalone Android unreleased).
 
-## 3.32.10 (2026-11-26)
+## 3.32.24 (2026-12-01)
+
+See [cursor/2026-12-01_3.32.24.md](cursor/2026-12-01_3.32.24.md) for highlights, or [full/cursor/2026-12-01_3.32.24.md](full/cursor/2026-12-01_3.32.24.md) for full technical details. _(Official CDN release times: Windows `x64` User Setup `2026-12-01 03:48:13` UTC+8 / `2026-11-30 19:48:13` GMT, Windows `x64` System Setup & macOS `03:48:12` UTC+8 / `19:48:12` GMT, Ubuntu/Linux `03:52:10` UTC+8 / `19:52:10` GMT; no official release notes published for `3.32.24`. Compares **`3.32.10 → 3.32.24`**. Code-level static diff covers Linux `x86_64` AppImage; Windows/macOS verified for package identity and shared build commit only; iOS out of scope.)_
+
+### Highlights
+
+- **Grok Build Brand Transition & Dual-Track CLI**: Switches visible branding to **`Grok Build`** (`Name=Grok Build` desktop entry, `displayBrand`/`cliCommandName` → `grok-build` in `product.json`) while keeping runtime identity (`applicationName`, executable, icon, WMClass, data dir, URL handler) on `cursor`; ships a parallel `grok-build` CLI + bash/zsh completions, dangling shell-symlink Repair prompts, and renames the macOS CDN download to `GrokBuild-darwin-universal.dmg`.
+- **Gated Unboxing Modal Refresh & Granular Extension-Signature Copy**: Updates the default-off Grok Build unboxing modal (*"Cursor is the app's old name"*, four cards noting *"OpenAI models are back alongside Grok, Claude, and more"*, sidebar replay entry, and an optional in-app ads delivery path behind default-`false` gates), and adds `+30` extension-signature-block localized messages (clock skew, corrupt download, custom/org gallery, offline, HTTP 407 proxy auth, TLS, permissions/antivirus lock, scanner errors, Remote variants, and quick-action buttons).
+- **Backward-Compatible Agent Host Field Extensions & Frozen Baseline**: Adds 6 optional proto fields (zero new RPCs/services/enums)—host-fired turn hooks, incremental history turn counts, migration turn-yielding / missing-blob signals, and per-account ad read tracking—plus `+4` default-`false` gates (zero flips) and new daemon storage/event modules, while Electron `43.8.9`, agent tools, `cursor-mcp`, Remote Control, mobile contracts, and security remain unchanged.
+
+---
+
+## Earlier Cataloged Release: 3.32.10 (2026-11-26)
 
 See [cursor/2026-11-26_3.32.10.md](cursor/2026-11-26_3.32.10.md) for highlights, or [full/cursor/2026-11-26_3.32.10.md](full/cursor/2026-11-26_3.32.10.md) for full technical details. _(Official CDN release times: Windows & macOS `2026-11-26 14:23:54` UTC+8 / `06:23:54` GMT, Ubuntu/Linux `2026-11-26 14:28:03` UTC+8 / `06:28:03` GMT; no official release notes published for `3.32.10`. Strictly compares **`3.32.4 → 3.32.10`**; `3.30.14` is **not** the baseline. Code-level static diff covers Linux `x86_64` AppImage; Windows/macOS verified for package identity and shared build commit only.)_
 

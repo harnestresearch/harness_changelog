@@ -2,7 +2,7 @@
 
 English | [简体中文](../../zh-CN/full/grok-bot/README.md) · [Highlight](../../grok-bot/README.md) | **Full Detail**
 
-Complete multi-platform version history covering **115** unified releases of Grok Bot (`co.anysphere.sand`) across `mac`, `win`, `ubuntu`, `ios`, and `android` (**92** Desktop releases + **23** iOS releases).
+Complete multi-platform version history covering **116** unified releases of Grok Bot (`co.anysphere.sand` / Android `ai.x.grok.bot`) across `mac`, `win`, `ubuntu`, `ios`, and `android` (**92** Desktop releases + **24** Mobile releases: **23** iOS + **1** Android; earlier Android releases such as `1.27.0` were not previously cataloged in this repository—Android `1.28.0` covers strictly `1.27.0 → 1.28.0`).
 
 ## Five-Platform Coverage Overview
 
@@ -12,7 +12,7 @@ Complete multi-platform version history covering **115** unified releases of Gro
 | `win` | Windows (`xAI.GrokBot` Setup & Winget) | 82 | `0.21.0` → `1.2.0` | [1.2.0](2026-11-17_1.2.0.md) (`1.2.0` metadata only) |
 | `ubuntu` | Ubuntu / Debian (`.deb` via APT / Update API) | 38 | `0.30.0` → `1.2.0` | [1.2.0](2026-11-17_1.2.0.md) |
 | `ios` | iOS App Store (`co.anysphere.sand`) | 23 | `1.0` → `1.25.0` | [1.25.0](2026-11-12_1.25.0.md) |
-| `android` | Standalone Grok Bot (`co.anysphere.sand`) | 0 | _No standalone Android release yet_ | — |
+| `android` | Android (`ai.x.grok.bot` Google Play & APKPure) | 1 | `1.28.0` | [1.28.0](2026-12-01_1.28.0.md) |
 
 ## Desktop Version Index (`mac` / `win` / `ubuntu`, Newest → Oldest)
 
@@ -111,10 +111,11 @@ Complete multi-platform version history covering **115** unified releases of Gro
 | [0.17.0](2026-08-12_0.17.0.md) | `mac` | 2026-08-12 | Routine preview-era build on macOS; no per-version release notes were published for this build |
 | [0.16.0](2026-08-11_0.16.0.md) | `mac` | 2026-08-11 | Earliest tracked desktop release of the preview era; no per-version release notes were published for this build |
 
-## Mobile Version Index (`ios`, Newest → Oldest)
+## Mobile Version Index (`ios` / `android`, Newest → Oldest)
 
 | Version | Platforms | Release Date | Key Changes |
 |---|---|---|---|
+| [1.28.0](2026-12-01_1.28.0.md) | `android` | 2026-12-01 (Play) | APKPure CDN static XAPK diff (`3283 → 3371`, base APK `+4.54` MB, `6 → 6` DEX `+2.99` MB, Hermes `+1.84` MB / `+3,786` funcs, `14/17` `.so` unchanged): Health Connect native module `healthconnectaccess` + `HealthConnectPrivacyPolicyActivity` + `4` `READ_*` permissions (`46 → 50`) + `android_read_health` in `MobileLocalToolRegistry`; serialized single-helper Shop checkout with cart isolation & checkout-lock prompts; meeting text-chat (`chat_only`) & silence-first protocol; Project worker `tracked tasks`; Android IAP bridge rewrite + compile-time Onside fallback scaffold; `AuthService.*Wipe` / `DeviceKeyLedger` / `play-services-home*.properties`; `76` ICU bundles rebuilt |
 | [1.25.0](2026-11-12_1.25.0.md) | `ios` | 2026-11-12 | Routine bug fixes and improvements |
 | [1.24.1](2026-11-06_1.24.1.md) | `ios` | 2026-11-06 | Routine bug fixes and improvements |
 | [1.19.1](2026-11-05_1.19.1.md) | `ios` | 2026-11-05 | Routine bug fixes and improvements |
