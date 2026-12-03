@@ -2,15 +2,15 @@
 
 [English](../../../full/codex/README.md) | 简体中文 · [精简版 (Highlight)](../../codex/README.md) | **完整详情 (Full Detail)**
 
-覆盖 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **419** 个统一版本号（`26.x` 桌面端系列 **211** 个版本 + `1.x` 移动端及早期 macOS 系列 **208** 个版本，另含独立分析文档 [android-1.2026.300](2026-10-31_android-1.2026.300.md)）的完整索引。
+覆盖 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **421** 个统一版本号（`26.x` 桌面端系列 **213** 个版本 + `1.x` 移动端及早期 macOS 系列 **208** 个版本，另含独立分析文档 [android-1.2026.300](2026-10-31_android-1.2026.300.md)）的完整索引。
 
 ## 五端覆盖概览
 
 | 平台 | 分发渠道 / 包名 | 收录版本数 | 版本范围 | 最新版本 |
 |---|---|---|---|---|
-| `mac` | macOS（`ChatGPT.app` / `Codex.app` Sparkle & Cask） | 299 | `1.2024.136` → `26.1111.21308` | [26.1111.21308](2026-11-13_26.1111.21308.md) |
+| `mac` | macOS（`ChatGPT.app` / `Codex.app` Sparkle & Cask） | 301 | `1.2024.136` → `26.1123.92249` | [26.1123.92249](2026-12-02_26.1123.92249.md) |
 | `win` | Windows（`OpenAI.ChatGPT` / `OpenAI.Codex` MSIX & Winget） | 14 | `26.1013.4894.0` → `26.1111.2228.0` | [26.1111.2228.0](2026-11-14_26.1111.2228.0.md) |
-| `ubuntu` | Ubuntu / Debian APT（`chatgpt` `.deb`） | 71 | `26.803.81509` → `26.1111.21308` | [26.1111.21308](2026-11-13_26.1111.21308.md) |
+| `ubuntu` | Ubuntu / Debian APT（`chatgpt` `.deb`） | 72 | `26.803.81509` → `26.1123.92249` | [26.1123.92249](2026-12-02_26.1123.92249.md) |
 | `ios` | iOS App Store（`com.openai.chat`） | 136 | `1.2024.233` → `1.2026.307` | [1.2026.307](2026-11-09_1.2026.307.md) |
 | `android` | Android（`com.openai.chatgpt`） | 137 | `1.0.0016` → `1.2026.328` | [android-1.2026.328](2026-11-28_android-1.2026.328.md) |
 
@@ -18,6 +18,8 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心变更摘要 |
 |---|---|---|---|
+| [26.1123.92249](2026-12-02_26.1123.92249.md) | `mac`、`ubuntu` | 2026-12-02 | 官方 macOS `arm64` `.zip`（Ed25519 验签通过）与 Linux `amd64` `.deb`（`92249` `gpgv` 验签、`91003` 池回补）静态差分（`26.1123.91003` / `32706` → `26.1123.92249` / `32874`，macOS 增量包 `5.3` MB）：主 bundle `early-bootstrap-916`（`+254` B，两版双平台逐字节同哈希）新增 Statsig 动态配置 `dot_cua_confirmation_policy.text` 配套 `cua_node` `append_dot_policy`（豁免 `gpt-next`、扩展 `aeon` SKU；`@oai/cua` `0.2.8 → 0.2.9`、`@oai/cua-repl` `0.1.6 → 0.1.8`），入口 `early-bootstrap.js`（`+462` B）与 `3` 个 Worker（各 `+81` B）新增 `/dots` 可选 `message_id` Zod Schema，`browser-service.mjs` 移除 `codex/desktopIabPreview`，Codex 引擎（`0.173.0-alpha.4.1`）与 Chromium（`158.0.8127.89`）字节零变化，渲染端与 MCP 工具面零语义变化，macOS `139` 变 / Linux `28` 变（双端零增删） |
+| [26.1123.91003](2026-12-02_26.1123.91003.md) | `mac` | 2026-12-02 | 官方 macOS `arm64` `.zip` 静态差分（`26.1120.50957` / `30866` → `26.1123.91003` / `32706`，Ed25519 验签通过）：渲染端 `14,532` 文件拆入新 `webview.asar`（`374.5` MB，`app.asar` `−93.7%` 至 `25.4` MB，双条目 `ElectronAsarIntegrity`）、Codex 引擎 `0.171.0-alpha.13.2 → 0.173.0-alpha.4.1`（`−8.4` MB，Chromium `158.0.8127.89` 零升级）、主 bundle `916` `+29.4` KB（`+codex_desktop_idle_updates_default_on` / `−codex-app-server-custom-sections`、`client-session` 族、`app-update-observed`）、`app-server-host.js` `−219.2` KB、渲染端主 chunk `+14.9%`、模型 slug `68 → 69`（`+gpt-instant-fallback`）、MCP 工具面零增减、bundle `3,228 → 3,240`（`241` 变 / `+72` / `−60`） |
 | [26.1111.2228.0](2026-11-14_26.1111.2228.0.md) | `win` | 2026-11-14 | 官方 MSIX 静态差分（`26.1106.6628.0 → 26.1111.2228.0`，内部映射 `26.1106.51428 → 26.1111.21308`）：`AppxManifest` `StartupTask` 默认值 `true → false`、Codex PE + WSL ELF `0.169.0-alpha.11.1`、Chromium `157.0.8103.78` + `shared-texture.node`、MCP Apps Web Worker/WebSocket 预加载层、`cua_node` `window3` API、95 个 MCP 工具名无增减及 `+6` 项 gate |
 | [26.1111.21308](2026-11-13_26.1111.21308.md) | `mac`、`ubuntu` | 2026-11-13 | Codex 引擎跨两代升至 `0.169.0-alpha.11.1`（`-26.3` MB、`mcp_lazy_stdio_startup`）、Chromium `157.0.8103.78`、MCP Apps Web Worker 沙箱与 `application-websocket-preload.js`、Claude Code/Cursor 技能导入、云端预览、Worktree 扩展及 `cua_node` `window3` API |
 | [26.1106.51428](2026-11-11_26.1106.51428.md) | `mac`、`ubuntu` | 2026-11-11 | Codex 引擎升至 `0.167.0-alpha.4.1`、多账号管理与无缝切换屏、云端 SSH Portal 状态机、`automation_update` 处理器、Code Review PR 持久化、Pages 协作文档与图片文字编辑 |

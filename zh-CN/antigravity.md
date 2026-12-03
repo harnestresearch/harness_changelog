@@ -2,7 +2,7 @@
 
 [English](../antigravity.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/antigravity.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（覆盖 **Antigravity Desktop / Hub `2.37.0`** 与 **Antigravity IDE `2.8.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（覆盖 **Antigravity Desktop / Hub `2.37.0`** 与 **Antigravity IDE `2.9.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
 
 ## Antigravity Desktop（Hub）2.37.0（2026-11-30）
 
@@ -23,6 +23,18 @@
 
 - **壳层纯版本号递增 + 后端 rebase 功能扩容（`+34` RPC 与 RemoteControl Mesh 传输）**：`app.asar`（`1,167` 文件、`20,690,656` B，六端逐字节一致）仅 `package.json` 版本号升至 `2.36.0`。Go `language_server` rebase 至分支基线 `1030397722`（`cl/1031268331`，`darwin-arm` `−717,648` B，`strings` `+58,899 / −58,470`），新增 `+34` Connect-RPC（`338` → `372`，含新服务 `JetskiRemoteAgentProxyService` 覆盖远程智能体管理、文件/权限、Sidecar 与自动化 Trigger）、RemoteControl **Mesh** 传输（WebChannel 回退，配套 macOS `agy-desktop-rtc` `+22,592` B）、`policyguardian/sensitivity`、Proctor J1/C8 规则、Sentry Go SDK、`4` 个新具名开关及 `neonccpa` → `neondefault`（模型 `44`、`*ToolConfig` `65` 与 CUA `19` 零变化）。
 - **官方 `v2.36.0` 说明（`13` 项改进 + `26` 项修复）—— 包内实证与 webapp 区分**：远程智能体云端自动化桌面授权（RPC/服务面）与 `~/.agents/skills` 自定义技能发现（`~/.gemini` 优先）获 `language_server` 静态实证；标题级 UI/策略条目（*最大化面板浮动 composer*、*Auto mode 跨仓库安全编辑*、*语音通话上下文带入*、*MCP OAuth 离线访问*、*File/Zoom 子菜单*、*子代理 LaTeX 渲染*）与 `26` 项修复主要归属远程 Hub webapp/服务端，无法从静态安装包证实。
+
+---
+
+## Antigravity IDE 2.9.0（2026-11-25）
+
+核心亮点见 [antigravity/2026-11-25_ide-2.9.0.md](antigravity/2026-11-25_ide-2.9.0.md)，完整技术细节见 [full/antigravity/2026-11-25_ide-2.9.0.md](full/antigravity/2026-11-25_ide-2.9.0.md)。_（`extensions/agy` `1.12.0 → 1.13.0` 全部 `5` 个文件均有实质增量［`+146.5` KB］；Code OSS `1.107.0` 基座连续四版冻结，构建号 `2.9.0-4671306730438656`，edgedl `Last-Modified` `2026-11-29`；`darwin-arm` 主分析 + `linux-x64`/`windows-x64` 核对。）_
+
+### 核心亮点
+
+- **键位方案选择器、标准化快捷键与查找快捷键修复**：新增 `antigravity.keybindingScheme`（`"vscode"` 默认方案 vs. `"agy"` 风格方案）、`8` 条统一命名命令（`34 → 42`）、`21 → 38` 条双方案快捷键（`+26 / −9`，`agy` 方案将原生 VS Code Settings 重绑至 `Ctrl+Alt+,` / `Cmd+Option+,`）及键位方案/原生快捷键 iframe 桥，并删除全局 `Alt+Enter` / `Alt+Shift+Enter` 步进绑定以解除对查找框与终端快捷键的抢占。
+- **语音听写宿主接线、文件附加菜单与代理/认证诊断**：新增 `HostMicServer`（拉起运行时 `agy` CLI `mic-serve --addr 127.0.0.1:0` WebSocket `agy-mic.v1`、`MIN_AGY_VERSION="1.1.11"`、`agy-mic-token.` 常时鉴权；采集本体与界面位于运行时 `agy` CLI/webview）、资源管理器/编辑器标签/无选区 **Add to Antigravity Chat**、`NODE_EXTRA_CA_CERTS` / `SSL_CERT_FILE` / `NODE_USE_SYSTEM_CA` 回退传播链与加载页 **“configure server”** 按钮、`3` 条登录遥测、`ANTIGRAVITY_CLI_LOG_DIR` CLI 日志读取及 `agy/dist/extension.js` 首次实质增量（`SUPERCOMPLETE_ACCEPTED` / `TAB_JUMP_ACCEPTED`）。
+- **官方未单列的 Iframe 协议大扩容（`+61` 消息 / `+13` 枚举）与官方条目核对**：同步 iframe proto（`1,848 → 1,909` 消息、`356 → 369` 枚举）新增 `GlicActuatorFrame`、`LiveVideo` 远程浏览器实时画面与输入回传、`agent_tools.proto` 子代理管理协议、视频/图像编辑区元数据及分组模型/思考档位（静态包内仅见定义）；官方 `7` 项改进 + `18` 项修复中 `4` 项改进 + `2` 项修复直接包内实证，语音宿主接线实证，`Ctrl+Alt+[` 轮次跳转键位包内未命中，其余 webview/运行时 UI 项不在静态包面内。
 
 ---
 
@@ -48,7 +60,7 @@
 
 ---
 
-## Antigravity IDE 2.8.0（2026-11-19）
+## 前序 IDE 版本：Antigravity IDE 2.8.0（2026-11-19）
 
 核心亮点见 [antigravity/2026-11-19_ide-2.8.0.md](antigravity/2026-11-19_ide-2.8.0.md)，完整技术细节见 [full/antigravity/2026-11-19_ide-2.8.0.md](full/antigravity/2026-11-19_ide-2.8.0.md)。_（全部代码改动集中于 `extensions/agy` `1.11.0 → 1.12.0`［`+66.9` KB］与 macOS 独有 MSAL 原生库重编译；Code OSS `1.107.0` 基座连续三版冻结，构建号 `2.8.0-6733682917113856`；`darwin-arm` 主分析 + `linux-x64`/`windows-x64` 核对。）_
 

@@ -2,7 +2,7 @@
 
 English | [简体中文](zh-CN/antigravity.md) · **Highlight** | [Full Detail](full/antigravity.md)
 
-> See [antigravity/README.md](antigravity/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.37.0`)** and **Antigravity IDE (`2.8.0`)**.
+> See [antigravity/README.md](antigravity/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.37.0`)** and **Antigravity IDE (`2.9.0`)**.
 
 ## Antigravity Desktop (Hub) 2.37.0 (2026-11-30)
 
@@ -23,6 +23,18 @@ See [antigravity/2026-11-27_2.36.0.md](antigravity/2026-11-27_2.36.0.md) for hig
 
 - **Version-Only Shell Paired with Rebased Backend (`+34` RPCs & RemoteControl Mesh Transport)**: Across all `1,167` extracted `app.asar` files (`20,690,656` B, byte-identical across all six official targets), only `package.json` `version` changes (`2.35.2` → `2.36.0`). Go `language_server` rebases onto branch baseline `1030397722` (`cl/1031268331`, `darwin-arm` `−717,648` B, `strings` `+58,899 / −58,470`), adding `+34` Connect-RPCs (`338` → `372`, incl. new `JetskiRemoteAgentProxyService` for remote agent management, files/permissions, sidecars, and automation triggers), a RemoteControl **Mesh** transport with WebChannel fallback (paired with `+22,592` B macOS `agy-desktop-rtc` growth), `policyguardian/sensitivity`, Proctor J1/C8 rules, Sentry Go SDK, `4` newly named flags, and `neonccpa` → `neondefault` (`44` models, `65` `*ToolConfig`, and `19` CUA actions unchanged).
 - **Official `v2.36.0` Notes (`13` Improvements, `26` Fixes) — Package Evidence vs. Hub Webapp**: Desktop authorization for remote-agent cloud automations (RPC/service layer) and `~/.agents/skills` custom skill discovery (`~/.gemini` precedence) are statically corroborated in `language_server`; headline UI/policy items (*floating composer pill in maximized panels*, *expanded Auto mode edits*, *voice-call spoken context*, *MCP OAuth offline access*, *File/Zoom submenus*, *LaTeX in subagent replies*) and the `26` fixes belong largely to the remotely served Hub webapp/server and are not provable statically from client packages.
+
+---
+
+## Antigravity IDE 2.9.0 (2026-11-25)
+
+See [antigravity/2026-11-25_ide-2.9.0.md](antigravity/2026-11-25_ide-2.9.0.md) for highlights, or [full/antigravity/2026-11-25_ide-2.9.0.md](full/antigravity/2026-11-25_ide-2.9.0.md) for full technical details. _(All `5` files in `extensions/agy` `1.12.0 → 1.13.0` [`+146.5` KB] carry substantive edits; Code OSS `1.107.0` base frozen for a 4th consecutive release, build `2.9.0-4671306730438656`, edgedl `Last-Modified` `2026-11-29`; `darwin-arm` primary diff + `linux-x64`/`windows-x64` cross-checks.)_
+
+### Highlights
+
+- **Keybinding Scheme Selector, Standardized Shortcuts & Find-Shortcut Fix**: Adds `antigravity.keybindingScheme` (`"vscode"` default vs. `"agy"` Antigravity Style), `8` standardized commands (`34 → 42`), `21 → 38` dual-scheme keybindings (`+26 / −9`, rebinding VS Code Settings to `Ctrl+Alt+,` / `Cmd+Option+,` under `agy` style), scheme/native-shortcuts iframe RPCs, and removes global `Alt+Enter` / `Alt+Shift+Enter` step-accept/reject bindings.
+- **Voice Dictation Host Wiring, File Attachments & Proxy/Auth Diagnostics**: Adds `HostMicServer` (`agy` CLI `mic-serve --addr 127.0.0.1:0` WebSocket `agy-mic.v1`, `MIN_AGY_VERSION="1.1.11"`, constant-time `agy-mic-token.` auth; capture & UI reside in runtime `agy` CLI/webview), Explorer/editor-tab/no-selection **Add to Antigravity Chat**, `NODE_EXTRA_CA_CERTS` / `SSL_CERT_FILE` / `NODE_USE_SYSTEM_CA` fallback propagation + loading-page **"configure server"** button, `3` auth telemetry events, `ANTIGRAVITY_CLI_LOG_DIR` CLI log reading, and first substantive `agy/dist/extension.js` edit (`SUPERCOMPLETE_ACCEPTED` / `TAB_JUMP_ACCEPTED`).
+- **Unannounced Iframe Proto Expansion (`+61` Messages / `+13` Enums) & Official Notes Split**: Expands synchronized iframe protos (`1,848 → 1,909` messages, `356 → 369` enums) with `GlicActuatorFrame`, `LiveVideo` remote browser streaming/input, `agent_tools.proto` subagent management, video/image edit-region metadata, and grouped model/thinking configs (definitions only in static IDE package); across `7` improvements + `18` fixes, `4` improvements + `2` fixes are directly corroborated, voice host wiring is corroborated, `Ctrl+Alt+[` turn-navigation chord is absent statically, and webview/runtime UI items lie outside the static package.
 
 ---
 
@@ -48,7 +60,7 @@ See [antigravity/2026-11-25_2.35.1.md](antigravity/2026-11-25_2.35.1.md) for hig
 
 ---
 
-## Antigravity IDE 2.8.0 (2026-11-19)
+## Prior IDE Release: Antigravity IDE 2.8.0 (2026-11-19)
 
 See [antigravity/2026-11-19_ide-2.8.0.md](antigravity/2026-11-19_ide-2.8.0.md) for highlights, or [full/antigravity/2026-11-19_ide-2.8.0.md](full/antigravity/2026-11-19_ide-2.8.0.md) for full technical details. _(All code changes concentrated in `extensions/agy` `1.11.0 → 1.12.0` [`+66.9` KB] + macOS-only MSAL native rebuilds; Code OSS `1.107.0` base frozen for a 3rd consecutive release, build `2.8.0-6733682917113856`; `darwin-arm` primary diff + `linux-x64`/`windows-x64` cross-checks.)_
 

@@ -2,15 +2,15 @@
 
 English | [简体中文](../../zh-CN/full/codex/README.md) · [Highlight](../../codex/README.md) | **Full Detail**
 
-Complete multi-platform version index covering **419** unified version entries across `mac`, `win`, `ubuntu`, `ios`, and `android` (**211** in the `26.x` unified Codex/ChatGPT Desktop series + **208** in the `1.x` Mobile & pre-unification macOS series, plus standalone [android-1.2026.300](2026-10-31_android-1.2026.300.md)).
+Complete multi-platform version index covering **421** unified version entries across `mac`, `win`, `ubuntu`, `ios`, and `android` (**213** in the `26.x` unified Codex/ChatGPT Desktop series + **208** in the `1.x` Mobile & pre-unification macOS series, plus standalone [android-1.2026.300](2026-10-31_android-1.2026.300.md)).
 
 ## Five-Platform Coverage Overview
 
 | Platform | Distribution / Package | Tracked Releases | Version Range | Latest Version |
 |---|---|---|---|---|
-| `mac` | macOS (`ChatGPT.app` / `Codex.app` Sparkle & Cask) | 299 | `1.2024.136` → `26.1111.21308` | [26.1111.21308](2026-11-13_26.1111.21308.md) |
+| `mac` | macOS (`ChatGPT.app` / `Codex.app` Sparkle & Cask) | 301 | `1.2024.136` → `26.1123.92249` | [26.1123.92249](2026-12-02_26.1123.92249.md) |
 | `win` | Windows (`OpenAI.ChatGPT` / `OpenAI.Codex` MSIX & Winget) | 14 | `26.1013.4894.0` → `26.1111.2228.0` | [26.1111.2228.0](2026-11-14_26.1111.2228.0.md) |
-| `ubuntu` | Ubuntu / Debian APT (`chatgpt` `.deb`) | 71 | `26.803.81509` → `26.1111.21308` | [26.1111.21308](2026-11-13_26.1111.21308.md) |
+| `ubuntu` | Ubuntu / Debian APT (`chatgpt` `.deb`) | 72 | `26.803.81509` → `26.1123.92249` | [26.1123.92249](2026-12-02_26.1123.92249.md) |
 | `ios` | iOS App Store (`com.openai.chat`) | 136 | `1.2024.233` → `1.2026.307` | [1.2026.307](2026-11-09_1.2026.307.md) |
 | `android` | Android (`com.openai.chatgpt`) | 137 | `1.0.0016` → `1.2026.328` | [android-1.2026.328](2026-11-28_android-1.2026.328.md) |
 
@@ -18,6 +18,8 @@ Complete multi-platform version index covering **419** unified version entries a
 
 | Version | Platforms | Release Date | Key Changes |
 |---|---|---|---|
+| [26.1123.92249](2026-12-02_26.1123.92249.md) | `mac`, `ubuntu` | 2026-12-02 | Static macOS `arm64` `.zip` (Ed25519 verified) & Linux `amd64` `.deb` (`92249` `gpgv`-verified, `91003` pool-backfilled) diff (`26.1123.91003` / `32706` → `26.1123.92249` / `32874`, `5.3` MB macOS delta): main bundle `early-bootstrap-916` (`+254` B, byte-identical across macOS & Linux on both versions) adds Statsig dynamic config `dot_cua_confirmation_policy.text` paired with `cua_node` `append_dot_policy` (`gpt-next` exempt, `aeon` SKU; `@oai/cua` `0.2.8 → 0.2.9`, `@oai/cua-repl` `0.1.6 → 0.1.8`), `early-bootstrap.js` (`+462` B) & `3` workers (`+81` B each) add optional `/dots` `message_id` Zod schema, `browser-service.mjs` drops `codex/desktopIabPreview`, Codex engine (`0.173.0-alpha.4.1`) & Chromium (`158.0.8127.89`) byte-unchanged, renderer & MCP `0` semantic changes, macOS `139` changed / Linux `28` changed (`0` added / `0` removed) |
+| [26.1123.91003](2026-12-02_26.1123.91003.md) | `mac` | 2026-12-02 | Static macOS `arm64` `.zip` diff (`26.1120.50957` / `30866` → `26.1123.91003` / `32706`, Ed25519 verified): splits renderer (`14,532` files) into `webview.asar` (`374.5` MB; `app.asar` `−93.7%` to `25.4` MB; dual `ElectronAsarIntegrity`), upgrades Codex engine `0.171.0-alpha.13.2 → 0.173.0-alpha.4.1` (`−8.4` MB, Chromium `158.0.8127.89` unchanged), main bundle `916` `+29.4` KB (`+codex_desktop_idle_updates_default_on` / `−codex-app-server-custom-sections`, `client-session` family, `app-update-observed`), `app-server-host.js` `−219.2` KB, primary renderer chunk `+14.9%`, model slugs `68 → 69` (`+gpt-instant-fallback`), `0` MCP tool changes, bundle `3,228 → 3,240` (`241` changed / `+72` / `−60`) |
 | [26.1111.2228.0](2026-11-14_26.1111.2228.0.md) | `win` | 2026-11-14 | Static MSIX diff (`26.1106.6628.0 → 26.1111.2228.0`, internal line `26.1106.51428 → 26.1111.21308`): `AppxManifest` `StartupTask` default `Enabled="true" → "false"`, Codex PE + WSL ELF `0.169.0-alpha.11.1`, Chromium `157.0.8103.78` + `shared-texture.node`, MCP Apps Web Worker/WebSocket preloads, `cua_node` `window3` API, 95 MCP tool names zero additions/removals, and `+6` gates |
 | [26.1111.21308](2026-11-13_26.1111.21308.md) | `mac`, `ubuntu` | 2026-11-13 | Codex engine upgraded to `0.169.0-alpha.11.1` (`-26.3` MB, `mcp_lazy_stdio_startup`), Chromium `157.0.8103.78`, MCP Apps Web Worker sandbox & `application-websocket-preload.js`, Claude Code/Cursor skill import, Cloud Previews, expanded Worktrees, and `cua_node` `window3` API |
 | [26.1106.51428](2026-11-11_26.1106.51428.md) | `mac`, `ubuntu` | 2026-11-11 | Codex engine upgraded to `0.167.0-alpha.4.1`, multi-account management & seamless switch screen, Cloud SSH Portal state machine, `automation_update` handler, Code Review PR persistence, Pages collaborative documents, and in-image text editing |

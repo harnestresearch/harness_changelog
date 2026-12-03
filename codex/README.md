@@ -2,15 +2,15 @@
 
 English | [简体中文](../zh-CN/codex/README.md) · **Highlight** | [Full Detail](../full/codex/README.md)
 
-Complete multi-platform version index covering **419** unified version entries across `mac`, `win`, `ubuntu`, `ios`, and `android` (**211** in the `26.x` unified Codex/ChatGPT Desktop series + **208** in the `1.x` Mobile & pre-unification macOS series, plus standalone [android-1.2026.300](2026-10-31_android-1.2026.300.md)).
+Complete multi-platform version index covering **421** unified version entries across `mac`, `win`, `ubuntu`, `ios`, and `android` (**213** in the `26.x` unified Codex/ChatGPT Desktop series + **208** in the `1.x` Mobile & pre-unification macOS series, plus standalone [android-1.2026.300](2026-10-31_android-1.2026.300.md)).
 
 ## Five-Platform Coverage Overview
 
 | Platform | Distribution / Package | Tracked Releases | Version Range | Latest Version |
 |---|---|---|---|---|
-| `mac` | macOS (`ChatGPT.app` / `Codex.app` Sparkle & Cask) | 299 | `1.2024.136` → `26.1111.21308` | [26.1111.21308](2026-11-13_26.1111.21308.md) |
+| `mac` | macOS (`ChatGPT.app` / `Codex.app` Sparkle & Cask) | 301 | `1.2024.136` → `26.1123.92249` | [26.1123.92249](2026-12-02_26.1123.92249.md) |
 | `win` | Windows (`OpenAI.ChatGPT` / `OpenAI.Codex` MSIX & Winget) | 14 | `26.1013.4894.0` → `26.1111.2228.0` | [26.1111.2228.0](2026-11-14_26.1111.2228.0.md) |
-| `ubuntu` | Ubuntu / Debian APT (`chatgpt` `.deb`) | 71 | `26.803.81509` → `26.1111.21308` | [26.1111.21308](2026-11-13_26.1111.21308.md) |
+| `ubuntu` | Ubuntu / Debian APT (`chatgpt` `.deb`) | 72 | `26.803.81509` → `26.1123.92249` | [26.1123.92249](2026-12-02_26.1123.92249.md) |
 | `ios` | iOS App Store (`com.openai.chat`) | 136 | `1.2024.233` → `1.2026.307` | [1.2026.307](2026-11-09_1.2026.307.md) |
 | `android` | Android (`com.openai.chatgpt`) | 137 | `1.0.0016` → `1.2026.328` | [android-1.2026.328](2026-11-28_android-1.2026.328.md) |
 
@@ -18,6 +18,8 @@ Complete multi-platform version index covering **419** unified version entries a
 
 | Version | Platforms | Release Date | Highlights |
 |---|---|---|---|
+| [26.1123.92249](2026-12-02_26.1123.92249.md) | `mac`, `ubuntu` | 2026-12-02 | Static macOS `arm64` & Linux `amd64` diff (`26.1123.91003` → `26.1123.92249`, build `32874`): small patch (`5.3` MB macOS delta, zero file additions/removals on both platforms) wiring `dot_cua_confirmation_policy` (`append_dot_policy` in `cua_node`, `gpt-next` exempt, `aeon` SKU coverage), adding optional `message_id` on `/dots` deep links across entry and three workers, removing `codex/desktopIabPreview`, restoring cross-platform byte parity for `early-bootstrap-916`, and keeping Codex engine (`0.173.0-alpha.4.1`), Chromium (`158.0.8127.89`), renderer semantics, and MCP tools unchanged |
+| [26.1123.91003](2026-12-02_26.1123.91003.md) | `mac` | 2026-12-02 | Static macOS `arm64` diff (`26.1120.50957` → `26.1123.91003`, build `32706`): splits renderer into new `webview.asar` (`app.asar` `−93.7%`, dual-entry `ElectronAsarIntegrity`), upgrades Codex engine `0.171.0-alpha.13.2 → 0.173.0-alpha.4.1` (Chromium unchanged at `158.0.8127.89`), adds `codex_desktop_idle_updates_default_on` / `client-session` lifecycle / `gpt-instant-fallback`, retires `copy-conversation-path`, and keeps the MCP tool surface unchanged |
 | [26.1111.2228.0](2026-11-14_26.1111.2228.0.md) | `win` | 2026-11-14 | Static MSIX diff (internal `26.1111.21308` line): MSIX `StartupTask` manifest default `Enabled="true" → "false"`, Codex engine `0.169.0-alpha.11.1` & Chromium `157.0.8103.78`, MCP Apps Web Worker/WebSocket preloads, Windows `window3` automation API, and gated/string-level skill import, Cloud Previews & Worktrees |
 | [26.1111.21308](2026-11-13_26.1111.21308.md) | `mac`, `ubuntu` | 2026-11-13 | Claude Code & Cursor skill import, Cloud Previews, expanded Git Worktree settings/modals, automation run inbox, Global Search & Spaces, Web Worker MCP Apps, and lazy local MCP startup |
 | [26.1106.51428](2026-11-11_26.1106.51428.md) | `mac`, `ubuntu` | 2026-11-11 | Multi-account switching with seamless transition screen, Code Review PR pinning, Pages collaborative docs, in-image text editing, wide-mode charts, and gpt-5-t-mini support |

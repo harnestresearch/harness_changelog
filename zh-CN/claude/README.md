@@ -2,17 +2,17 @@
 
 [English](../../claude/README.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](../full/claude/README.md)
 
-覆盖 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **537** 个统一版本号（桌面端 **245** 个版本 + 移动端 **292** 个版本）的完整演进索引。
+覆盖 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **540** 个统一版本号（桌面端 **247** 个版本 + 移动端 **293** 个版本）的完整演进索引。
 
 ## 五端覆盖概览
 
 | 平台 | 分发渠道 / 包名 | 收录版本数 | 版本范围 | 最新版本 |
 |---|---|---|---|---|
-| `mac` | macOS（`Claude.app` / Cask & CDN） | 228 | `0.4.8` → `5.11492.5` | [5.11492.5](2026-11-14_5.11492.5.md) |
-| `win` | Windows（`Anthropic.Claude` Winget、Squirrel 与 MSIX） | 206 | `0.4.9` → `5.11492.5` | [5.11492.5](2026-11-14_5.11492.5.md) |
+| `mac` | macOS（`Claude.app` / Cask & CDN） | 230 | `0.4.8` → `18.19841.1` | [18.19841.1](2026-12-02_18.19841.1.md) |
+| `win` | Windows（`Anthropic.Claude` Winget、Squirrel 与 MSIX） | 208 | `0.4.9` → `18.19841.1` | [18.19841.1](2026-12-02_18.19841.1.md) |
 | `ubuntu` | Ubuntu / Debian APT（`claude-desktop`） | 70 | `1.17180.0` → `5.11492.5` | [5.11492.5](2026-11-14_5.11492.5.md) |
 | `ios` | iOS App Store（`com.anthropic.claude`） | 171 | `1.240826.1` → `1.261109.19` | [1.261109.19](2026-11-11_1.261109.19.md) |
-| `android` | Android（`com.anthropic.claude`） | 158 | `1.240805.17` → `1.261127.19` | [1.261127.19](2026-11-28_1.261127.19.md) |
+| `android` | Android（`com.anthropic.claude`） | 159 | `1.240805.17` → `1.261130.19` | [1.261130.19](2026-12-01_1.261130.19.md) |
 
 ## 关键架构与功能里程碑
 
@@ -30,11 +30,14 @@
 | `3.x` Artifact Shell 网络桥 | [3.1623.0](2026-10-20_3.1623.0.md) | 2026-10-20 | 升级本地办公文档与交互式 Artifact 预览体验 |
 | `4.x` 幻灯片/设计工件与 Google 连接器 | [4.29.0](2026-10-27_4.29.0.md) | 2026-10-27 | 强化客户端完整性保护，后续在 [4.16336.0](2026-11-03_4.16336.0.md) 上线交互式设计/幻灯片 Artifact 与 Gmail/Drive 集成 |
 | `5.x` 内置浏览器扩展生态 | [5.1231.0](2026-11-10_5.1231.0.md) | 2026-11-10 | 内置浏览器支持安装 Chrome 扩展、1Password 登录自动填充与交互式 3D Artifact 预览 |
+| `18.x` Projects 重构、模拟器编排与多语言预览壳 | [18.19841.0](2026-12-01_18.19841.0.md) | 2026-12-01 | 第五次版本纪元切换（`7.x → 18.x`），升级 Electron 45.4.1，上线对话化 Projects、iOS/Android 模拟器编排、Artifact 应用化权限面与 11 语种 `frame-shell` 本地化 |
 
 ## 桌面端版本索引（`mac` / `win` / `ubuntu`，最新 → 最早）
 
 | 版本 | 覆盖平台 | 发布日期 | 核心亮点 |
 |---|---|---|---|
+| [18.19841.1](2026-12-02_18.19841.1.md) | `mac`、`win` | 2026-12-02 | 内置 Agent SDK（`0.3.332 → 0.3.334`）与 CLI 清单（`2.1.332 → 2.1.334`）增量补丁：安全/plist/临时目录/git worktree 加固、SSE 令牌回退、文件索引 Worker 减重（`−95 KB`）及 `docx`/`pptx`/`xlsx` 技能 3 处 Windows 兼容修复；Desktop 本体与前端零改动 |
+| [18.19841.0](2026-12-01_18.19841.0.md) | `mac`、`win` | 2026-12-01 | `7.37095.0 → 18.19841.0`（`7.x → 18.x` 纪元切换）：Projects 对话化重构、iOS/Android 模拟器编排、Artifact 应用化权限面、后台 subagent 生命周期、PR 合并队列状态、消息撤回开关、WSL 能力补全、Electron 45.4.1 与 11 语种 Artifact `frame-shell` 本地化 |
 | [5.11492.5](2026-11-14_5.11492.5.md) | `mac`、`win`、`ubuntu` | 2026-11-14 | 企业受管文件读取策略、Office 文档技能路径穿越与大文档比对安全加固、内嵌引擎会话存储键校验层及 10 语种扩展与订阅文案补齐 |
 | [5.11492.2](2026-11-13_5.11492.2.md) | `mac`、`win`、`ubuntu` | 2026-11-13 | 企业受管配置模板导出、独立沙箱网络权限、SSH 主机级设置、Chrome 逐动作授权提示、连接器 OAuth 模式及 Windows/Linux 安全加固 |
 | [5.1231.2](2026-11-11_5.1231.2.md) | `mac`、`ubuntu` | 2026-11-11 | 支持关联本地设计系统文件夹、新增 Compose 预览、定时任务重名校验及应用更新安装授权提示 |
@@ -285,6 +288,7 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心亮点 |
 |---|---|---|---|
+| [1.261130.19](2026-12-01_1.261130.19.md) | `android` | 2026-12-01（Play） | 已归档 Uptodown Android 12L Play 原签分包 XAPK 静态对比（`1.261127.19 → 1.261130.19`；与 `/android/download/1246824846-x` 逐字节一致，Google Play 美区 unix `1796102538`，Uptodown 标注 `Dec 2`，不含 iOS，未做 `apksigner` 全量校验）：完整短信两步验证（2FA/MFA）客户端链路（`auth/mfa`、`auth/mfa/sms/enroll/{send,verify}`、`TwoStepVerificationSetUpScreen`）、`AppPresenceService/ReportAppPresence` gRPC 在线态服务、`BlockDraft` 从 `2` 扩至 `5` 变体（`doc`/`sheet`/`quiz`/`translation`/`link_preview` + 三枚 `*_while_written` 旗标）、`ToolDisplayContent` 新增 `sidebar_changes` 与 `setting_change`（偏好浏览器）、Claude Code `environment-repositories`/`voice-call-opening`/批量化 `thread_outputs`、Remote Control 桌面防休眠与 CLI 引导（`Prefer CLI?`）+ `claudeai_code_{connect,pull}_clawd` 旗标、通话中文字框遥测与蓝牙/切模型提示、会话已读/未读 + Artifact `"Remove from list"`/`"Report in browser"`/PDF 导出状态、Google Play Age Signals + 3 类 safeguards 分类、`VerifyPurchaseNotice` + `merchant_of_record`、Plaid 多银行向导重构、`NewWindowActivity` 多窗口加固、新增 3 份 LPeg/Pegasus 语法包（`dax`/`stata`/`vb`，`38 → 41`），DEX 净增 `+673,296` B、`strings.xml` 去重值 `+116 / −44`，`config.x86_64.apk` 连续三轮缺席，语言分包 `20 → 17`（`+bn/gu/ml`、`−fi/hi/ko/nb/sv/sw`），`arm64-v8a`/`armeabi-v7a` 共 `20` 个 `.so` 连续第六轮零重建（`1.261123.19`–`1.261130.19`），`66` 项 `<uses-permission>` 与 `83` 个组件名称不变 |
 | [1.261127.19](2026-11-28_1.261127.19.md) | `android` | 2026-11-28（Play） | 已归档 Uptodown Android 12L Play 原签分包 XAPK 静态对比（`1.261126.19 → 1.261127.19`；与 `/android/download/1245523370-x` 逐字节一致，Google Play 美区 unix `1795841543`，Uptodown 标注 `Nov 29`，不含 iOS，未做 `apksigner` 全量校验）：`BlockDraft` 扩展为 `doc`/`sheet` 互斥并新增 `SheetDraft`/`SheetDraftWrite`/`SheetDraftRow`/`SheetDraftCell`、`draws_sheet_draft=` 与 `PublishedPageBadge`（`BETA`/`STAFF_ONLY`），Markdown Artifact 双向/RTL CSS 与 `prefers-reduced-motion`/`input[type=range]` WebView 辅助脚本，新增 `android_code_newest_turns_first` 与 `claudeai_artifact_new_card_draws_early`、停止失败细分码（`nothing_stopped`、`stop_failed_reply_ended`、`status_still_working`、`left_still_connecting`、`ended_as_stopped`）、`claudeai.code.diff.local_changes_fallback.tapped`、`hosted_page.renderer_gone`、`chat.thinking_save`、`*.claude.com` 白名单正则与 SHA-256 校验（用途未确认）、`strings.xml` `+3` 条复用短词条目（`Message`/`Pause`/`Resume`，去重值零新增），移除 `android_read_left_out_code_ahead`，`config.x86_64.apk` 连续两轮缺席，语言分包 `22 → 20`（`+fi/nb/sw`、`−da/fil/ml/mr/tl`），`arm64-v8a`/`armeabi-v7a` 共 `20` 个 `.so` 连续第五轮零重建（`1.261123.19`–`1.261127.19`），DEX 净增 `+120,224` B，`66` 项 `<uses-permission>` 与 `83` 个组件名称不变 |
 | [1.261126.19](2026-11-28_1.261126.19.md) | `android` | 2026-11-28（Uptodown 镜像） | 已归档 Uptodown 第三方 Play 原签分包 XAPK 静态对比（`1.261125.19 → 1.261126.19`；当前源页容器已轮换为 `c35bc1af…`，精确发布时点未确认，不含 iOS，未做 `apksigner` 全量校验）：安静小热修，`strings.xml` 仅 `+3 / −0`（听写保词、登录后未存重试、模式切换失败文案），新增 `claudeai.code.plan.opened` 遥测、`com.anthropic.claude.api.result.ChangeDroppedAtSignInException` 与 `com.anthropic.claude.bardhub.HubSendDeadlineException`，清理测试夹具 URL，稳定延续 `1.261125.19` 功能，`config.x86_64.apk` 在 `1.261125.19` 回归后再撤，语言分包 `20 → 22`（`+da/fil/ml/mr/tl`、`−bn/fi/gu`），`arm64-v8a`/`armeabi-v7a` 共 `20` 个 `.so` 连续第四轮零重建（`1.261123.19`–`1.261126.19`），DEX 仅增 `+92,660` B，`66` 项 `<uses-permission>` 与 `83` 个组件名称不变 |
 | [1.261125.19](2026-11-27_1.261125.19.md) | `android` | 2026-11-27（Uptodown 镜像） | 已归档 Uptodown 第三方 Play 原签分包 XAPK 静态对比（`1.261124.19 → 1.261125.19`；当前源页容器已轮换为 `39662257…`，不含 iOS，未做 `apksigner` 全量校验）：usage credits 自动续费引导（`code_limit_offer.step`）、IAP 政府照片证件采集指引（`iap.identity_check.*`、`PurchaseCancellation`）、Reflect（`cardinal`）后台通知/记忆前提/全删增量文案、GitHub 代建仓库流程与错误分类（`repository_picker.new_repository.*`）、1 分钟以内短视频限制、预览播放控件、移除旧反馈表单与 Ant 大纲文案、`config.x86_64.apk` 回归、语言分包 `21 → 20`、`1.261123.19`–`1.261125.19` 原生库未重建、DEX 仅增 `+0.29` MB、`66` 项 `uses-permission` 与 `83` 个组件不变 |

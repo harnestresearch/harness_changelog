@@ -2,7 +2,27 @@
 
 English | [简体中文](zh-CN/codex.md) · **Highlight** | [Full Detail](full/codex.md)
 
-> See [codex/README.md](codex/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 419 unified releases (211 in `26.x` Desktop + 208 in `1.x` Mobile & pre-unification macOS).
+> See [codex/README.md](codex/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 421 unified releases (213 in `26.x` Desktop + 208 in `1.x` Mobile & pre-unification macOS).
+
+## Latest macOS & Linux Desktop Release: 26.1123.92249 (macOS / Linux, 2026-12-02)
+
+See [codex/2026-12-02_26.1123.92249.md](codex/2026-12-02_26.1123.92249.md) for highlights, or [full/codex/2026-12-02_26.1123.92249.md](full/codex/2026-12-02_26.1123.92249.md) for full technical details. _(Official macOS Sparkle `appcast.xml` `pubDate`: `2026-12-02 10:29:06 UTC` / `18:29:06` UTC+8, build `32874`, `arm64`, minOS `13.0`; Ubuntu/Linux APT `latest` `.deb`: `2026-12-02 18:30:12` UTC+8, HTTP `Last-Modified` `10:29:27 GMT`, `amd64`; no official release notes published. Static diff strictly comparing `26.1123.91003` [`32706`] → `26.1123.92249` [`32874`] across macOS `arm64` `.zip` [raw-message Ed25519 Sparkle verified] and Linux `amd64` `.deb` [`92249` `gpgv`-signed `InRelease` → `Packages` verified; `91003` backfilled directly from the versioned APT pool URL after rolling out of `Packages`]. Intermediate Linux builds between `26.1111.21308` and `26.1123.91003` are not separately cataloged here. Windows `windows-store-update.json` already points to `26.1123.12889.0` / `92249`, but versioned MSIX CDN URLs return `404` and the fixed URL remains on `26.1120.6357.0`. No binaries executed, full `codesign`/notarization not verified, and static wiring does not confirm live rollout.)_
+
+- **Dot CUA Confirmation Policy Wiring (Static Wiring, macOS & Linux)**: Expands main bundle `early-bootstrap-916` (`+254` B, byte-identical across macOS and Linux in both `91003` and `92249`) to read a second Statsig dynamic config `dot_cua_confirmation_policy.text` alongside `dot_cua_captcha_policy`, paired with `cua_node`'s new `append_dot_policy` helper (`@oai/cua` `0.2.8 → 0.2.9`, `@oai/cua-repl` `0.1.6 → 0.1.8`) that injects dot confirmation policy text into `cua.core` / `cua.browser.*` docs, exempts `gpt-next` models, and expands confirmation-policy lookup to the `aeon` product SKU.
+- **Optional `message_id` on `/dots` Deep Links & `codex/desktopIabPreview` Removal**: Extends the strict `https://chatgpt.com/dots?id=…` URL parser in `early-bootstrap.js` (`+462` B) with Zod `{id, messageId?}` validation and injects the identical schema (`+81` B each) into three local workers (`chat-search`, `sqlite-writer`, `thread-catalog-entry`), while removing `codex/desktopIabPreview` from `browser-service.mjs` / `browser-service-core.mjs`.
+- **Small Patch Increment (`5.3` MB Delta) with Zero Engine, Runtime, Renderer Semantic & MCP Changes**: Ships with zero file additions or removals on either platform (`139` changed of `3,240` on macOS; `28` changed of `2,827` on Linux), keeps Codex CLI (`0.173.0-alpha.4.1`) and Chromium (`158.0.8127.89`, Electron main binary byte-identical on Linux) unchanged, confirms Linux dual-ASAR (`app.asar` + `webview.asar`) parity, and leaves primary renderer chunk IPC/RPC/gate/persist/telemetry sets, all `65` locales, model slugs, and the MCP tool surface completely unchanged.
+
+---
+
+## Previous macOS Desktop Release: 26.1123.91003 (macOS, 2026-12-02)
+
+See [codex/2026-12-02_26.1123.91003.md](codex/2026-12-02_26.1123.91003.md) for highlights, or [full/codex/2026-12-02_26.1123.91003.md](full/codex/2026-12-02_26.1123.91003.md) for full technical details. _(Official macOS Sparkle `appcast.xml` `pubDate`: `2026-12-02 01:08:26 UTC` / `09:08:26` UTC+8; build `32706`, `arm64`, minOS `13.0`; no official release notes published. Static diff of official macOS `arm64` `.zip` archives strictly comparing `26.1120.50957` [build `30866`] → `26.1123.91003` [build `32706`], raw-message Ed25519 Sparkle signature verified; intermediate macOS builds between `26.1111.21308` and `26.1120.50957` are not cataloged in this repository, so `26.1111.21308` is not the baseline. Windows `windows-store-update.json` already points to the `91003` line [`26.1123.12123.0`, MSIX not yet analyzed], while Linux APT `dists/stable` remains on `26.1120.50957`. No binaries executed, full `codesign`/notarization not verified, and static wiring does not confirm live rollout.)_
+
+- **ASAR Bundle Split (`app.asar` + New `webview.asar`)**: Splits the `14,532`-file renderer out of `Resources/app.asar` (`402.8` MB → `25.4` MB, `−93.7%`) into a dedicated `Resources/webview.asar` (`374.5` MB) and expands `Info.plist`'s `ElectronAsarIntegrity` to two entries (`Resources/app.asar` + `Resources/webview.asar`), keeping `11,941` of `11,943` shared `webview/` paths byte-identical.
+- **Codex Engine Cross-Minor Upgrade (`0.171.0-alpha.13.2` → `0.173.0-alpha.4.1`) & Unchanged Chromium `158.0.8127.89`**: Jumps the bundled `aarch64-apple-darwin` Codex CLI engine across two minor versions (skipping `0.172.x`, `−8.4` MB) alongside rebuilt `codex-code-mode-host`, `rg`, and the GStreamer voice host stack, while keeping Chromium pinned at `158.0.8127.89` (same-version recompiled/re-signed framework) and removing legacy `app.icns` / `icon-chatgpt.icns`.
+- **Idle Auto-Updates Gate, Client-Session Lifecycle, `gpt-instant-fallback` & Zero MCP Changes**: Adds `codex_desktop_idle_updates_default_on`, `idle-update-installer`, cross-platform `app-update-observed` (retiring `windows-update-observed`), `client-session` lifecycle/telemetry strings, dictation session telemetry, `hosted-git-chunked-output`, `worktree_snapshot`, managed fetch relay trace headers (`cf-ray`, `x-oai-request-id`, `x-request-id`), renderer strings (`artifact-shared-pages`, `app-connect-mfa-requirement`, `genui_widget_voice_session`, `+14.9%` primary chunk), `codex-statsig-bootstrap-v1`/`hast-ops-v1` persistence keys, and sole added model slug `gpt-instant-fallback` (`68 → 69`), while retiring `codex-app-server-custom-sections`, `dictation-keys`, and `copy-conversation-path` across all `65` menu locales; the MCP tool surface (catalog assembly window, IPC/RPC sets, `5` plugin `.mcp.json` manifests, and engine tool strings) shows **zero additions or removals**.
+
+---
 
 ## Latest Android Release: 1.2026.328 (Android, 2026-11-28 Play)
 
@@ -24,18 +44,10 @@ See [codex/2026-11-14_26.1111.2228.0.md](codex/2026-11-14_26.1111.2228.0.md) for
 
 ---
 
-## Latest Linux / macOS Desktop Release: 26.1111.21308 (Linux / macOS, 2026-11-13)
-
-See [codex/2026-11-13_26.1111.21308.md](codex/2026-11-13_26.1111.21308.md) for highlights, or [full/codex/2026-11-13_26.1111.21308.md](full/codex/2026-11-13_26.1111.21308.md) for full technical details.
-
-- **Claude Code & Cursor Skill Import, Cloud Previews & Expanded Worktrees**: Automatically detect and import local custom skills (`SKILL.md`) from Claude Code and Cursor, open and manage live Cloud Previews, and configure Git Worktrees via a dedicated settings page, branch setup modal, move-to-worktree dialog, and linked Git checkouts.
-- **Automation Inbox, Global Search, Spaces & Turn Controls**: Manage background automation runs in an inbox with unread run counters and mark-all-read actions, confirm before stopping active turns, search across workspaces with Global Search, organize Spaces with thumbnails and custom sidebar order, and convert local projects directly into chats.
-- **Richer Interactive MCP Apps, November Connectors & Faster MCP Startup**: Run MCP App widgets with background Web Workers and per-origin permissions, lazily start local stdio MCP servers, and use updated November 2026 DocuSign/HubSpot/Klaviyo connectors, restored Office workbooks, the Quartz app icon, and a redesigned startup shimmer screen.
-
----
-
 ## Recent Releases on Other Platforms
 
+- **Desktop (Linux / macOS) `26.1111.21308` (2026-11-13)** — [Highlight](codex/2026-11-13_26.1111.21308.md) · [Full Detail](full/codex/2026-11-13_26.1111.21308.md)
+  - Claude Code & Cursor skill import, live Cloud Previews, expanded Git Worktree settings/modals, automation run inbox, stop-turn confirmation, Global Search & Spaces, Web Worker MCP Apps, and lazy local MCP startup.
 - **Desktop (macOS / Linux) `26.1106.51428` (2026-11-11)** — [Highlight](codex/2026-11-11_26.1106.51428.md) · [Full Detail](full/codex/2026-11-11_26.1106.51428.md)
   - Multi-account management with seamless workspace switching and tiered sign-out, Code Review PR pinning, Pages collaborative documents, in-image text editing, wide-mode charts, and `gpt-5-t-mini` support.
 - **Desktop (Linux / macOS) `26.1103.60933` (2026-11-09)** — [Highlight](codex/2026-11-09_26.1103.60933.md) · [Full Detail](full/codex/2026-11-09_26.1103.60933.md)

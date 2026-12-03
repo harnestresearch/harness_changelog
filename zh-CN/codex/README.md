@@ -2,15 +2,15 @@
 
 [English](../../codex/README.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](../full/codex/README.md)
 
-覆盖 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **419** 个统一版本号（`26.x` 桌面端系列 **211** 个版本 + `1.x` 移动端及早期 macOS 系列 **208** 个版本，另含独立分析文档 [android-1.2026.300](2026-10-31_android-1.2026.300.md)）的完整索引。
+覆盖 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **421** 个统一版本号（`26.x` 桌面端系列 **213** 个版本 + `1.x` 移动端及早期 macOS 系列 **208** 个版本，另含独立分析文档 [android-1.2026.300](2026-10-31_android-1.2026.300.md)）的完整索引。
 
 ## 五端覆盖概览
 
 | 平台 | 分发渠道 / 包名 | 收录版本数 | 版本范围 | 最新版本 |
 |---|---|---|---|---|
-| `mac` | macOS（`ChatGPT.app` / `Codex.app` Sparkle & Cask） | 299 | `1.2024.136` → `26.1111.21308` | [26.1111.21308](2026-11-13_26.1111.21308.md) |
+| `mac` | macOS（`ChatGPT.app` / `Codex.app` Sparkle & Cask） | 301 | `1.2024.136` → `26.1123.92249` | [26.1123.92249](2026-12-02_26.1123.92249.md) |
 | `win` | Windows（`OpenAI.ChatGPT` / `OpenAI.Codex` MSIX & Winget） | 14 | `26.1013.4894.0` → `26.1111.2228.0` | [26.1111.2228.0](2026-11-14_26.1111.2228.0.md) |
-| `ubuntu` | Ubuntu / Debian APT（`chatgpt` `.deb`） | 71 | `26.803.81509` → `26.1111.21308` | [26.1111.21308](2026-11-13_26.1111.21308.md) |
+| `ubuntu` | Ubuntu / Debian APT（`chatgpt` `.deb`） | 72 | `26.803.81509` → `26.1123.92249` | [26.1123.92249](2026-12-02_26.1123.92249.md) |
 | `ios` | iOS App Store（`com.openai.chat`） | 136 | `1.2024.233` → `1.2026.307` | [1.2026.307](2026-11-09_1.2026.307.md) |
 | `android` | Android（`com.openai.chatgpt`） | 137 | `1.0.0016` → `1.2026.328` | [android-1.2026.328](2026-11-28_android-1.2026.328.md) |
 
@@ -18,6 +18,8 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心亮点 |
 |---|---|---|---|
+| [26.1123.92249](2026-12-02_26.1123.92249.md) | `mac`、`ubuntu` | 2026-12-02 | 官方 macOS `arm64` 与 Linux `amd64` 静态差分（`26.1123.91003` → `26.1123.92249`，构建号 `32874`）：小补丁步版（macOS 增量包 `5.3` MB、双端零增删），新增 `dot_cua_confirmation_policy` 确认策略接线（`cua_node` `append_dot_policy`，豁免 `gpt-next`、扩展 `aeon` SKU）、`/dots` 深链新增可选 `message_id` 并同步注入三本地 Worker、移除 `codex/desktopIabPreview`，恢复 `early-bootstrap-916` 跨平台逐字节锚定，Codex 引擎（`0.173.0-alpha.4.1`）、Chromium（`158.0.8127.89`）、渲染端语义与 MCP 工具面均零变化 |
+| [26.1123.91003](2026-12-02_26.1123.91003.md) | `mac` | 2026-12-02 | 官方 macOS `arm64` 静态差分（`26.1120.50957` → `26.1123.91003`，构建号 `32706`）：渲染端拆入新 `webview.asar`（`app.asar` 缩减 `93.7%`、`ElectronAsarIntegrity` 变双条目）、Codex 引擎跨版升至 `0.173.0-alpha.4.1`（Chromium 维持 `158.0.8127.89`）、新增 `codex_desktop_idle_updates_default_on` / `client-session` 族 / `gpt-instant-fallback`、移除 `copy-conversation-path`，MCP 工具面零增减 |
 | [26.1111.2228.0](2026-11-14_26.1111.2228.0.md) | `win` | 2026-11-14 | 官方 MSIX 静态差分（内部对应 `26.1111.21308` 线）：MSIX `StartupTask` 清单默认值由 `true` 改为 `false`、Codex 引擎 `0.169.0-alpha.11.1` 与 Chromium `157.0.8103.78`、MCP Apps Web Worker/WebSocket 预加载层、Windows `window3` 自动化 API，以及技能导入/云端预览/Worktree 等门控与字符串同步 |
 | [26.1111.21308](2026-11-13_26.1111.21308.md) | `mac`、`ubuntu` | 2026-11-13 | 支持导入 Claude Code 与 Cursor 自定义技能、上线云端预览与新版 Git Worktree 设置流、自动化运行收件箱、全局搜索与 Spaces、MCP 应用多线程与细粒度权限，以及本地 MCP 懒启动 |
 | [26.1106.51428](2026-11-11_26.1106.51428.md) | `mac`、`ubuntu` | 2026-11-11 | 上线多账号管理与无缝切号过渡动画、Code Review 置顶与最近 PR 记忆、Pages 协作文档、图片内文字编辑、宽屏交互图表及 gpt-5-t-mini 模型 |

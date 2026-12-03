@@ -2,7 +2,7 @@
 
 English | [简体中文](../zh-CN/full/antigravity.md) · [Highlight](../antigravity.md) | **Full Detail**
 
-> See [antigravity/README.md](antigravity/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.37.0`)** and **Antigravity IDE (`2.8.0`)**.
+> See [antigravity/README.md](antigravity/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.37.0`)** and **Antigravity IDE (`2.9.0`)**.
 
 ## Antigravity Desktop (Hub) 2.37.0 (2026-11-30)
 
@@ -29,6 +29,20 @@ See [antigravity/2026-11-27_2.36.0.md](antigravity/2026-11-27_2.36.0.md) for ful
 
 ---
 
+## Antigravity IDE 2.9.0 (2026-11-25)
+
+See [antigravity/2026-11-25_ide-2.9.0.md](antigravity/2026-11-25_ide-2.9.0.md) for full details.
+
+- **All `5` `extensions/agy` Files Substantively Updated (`1.12.0` → `1.13.0`, `+146,535` B) on a 4-Release Frozen Base (`2.9.0-4671306730438656`, Edgedl `Last-Modified` `2026-11-29`)**
+  - Across `darwin-arm` (primary diff), `linux-x64`, and `windows-x64` (Code OSS `1.107.0` / `commit: 02182075` / `languageServerCL: 1029435495` / Electron `39.2.3`), 100% of code changes live in all `5` `extensions/agy` files: `vscode/extension.js` (`+100,309` B, `+91 / −1` short literals), `bridge.js` (`+39,503` B), `package.json` (`+5,940` B), `loading_bridge.js` (`+130` B, `configure-server-button`), and the first substantive edit to `dist/extension.js` (`+653` B, `SUPERCOMPLETE_ACCEPTED` / `TAB_JUMP_ACCEPTED`); `out/` (`27` files), `out/jetskiAgent/main.js` (`11,837,046` B, stripped `b674d91f…`, 4th consecutive release), `3` inline LS `FileDescriptorProto` blobs (`351` methods), `agy/package.json.patch`, and `node_modules` JS remain frozen (macOS `13` native diffs = `LC_UUID` relink / CMS resign `2026-11-19 → 11-25`; Windows native/`microsoft-authentication` = exec-ID `4671306730438656` build-path rebuild, Linux `node_modules` zero diff).
+- **Dual Keybinding Scheme, `HostMicServer` Voice Bridge, Auth/Proxy Hardening & `+61` Proto Messages**
+  - Adds `antigravity.keybindingScheme` (`"vscode"` vs. `"agy"`), `+8` commands (`34 → 42`, incl. `addFileToChat`, `inlineDiff.undo/redo`, `searchConversations`, `toggleModelSelector`, `conversation.selectPrevious/Next`), `+26 / −9` keybindings (`21 → 38`, removing global `alt+enter`/`alt+shift+enter` step bindings), `HostMicServer` (`agy` CLI `mic-serve --addr 127.0.0.1:0` WebSocket `agy-mic.v1`, constant-time `agy-mic-token.`, `MIN_AGY_VERSION="1.1.11"`), `NODE_EXTRA_CA_CERTS` / `SSL_CERT_FILE` / `NODE_USE_SYSTEM_CA` fallback chain, `3` auth telemetry events (`16 → 19`), `AGY_REQUIRE_AUTHENTICATED_UI_BOOTSTRAP=1`, and `ANTIGRAVITY_CLI_LOG_DIR` CLI log reading.
+  - Expands `11` of `31` embedded per-file iframe `FileDescriptorProto` blobs (`1,848 → 1,909` messages [`+61`], `356 → 369` enums [`+13`]): `GlicActuatorFrame` (`+11` msgs / `+1` enum), `LiveVideo` remote browser stream & input (`+18` msgs / `+6` enums), new `agent_tools.proto` (`+12` msgs / `+2` enums), `content.proto` video/image edit regions (`+5` msgs / `+3` enums), grouped models / thinking levels (`+3`), Sidecar/Coordinator (`+4` msgs / `+1` enum), plus `Get/SetKeybindingScheme`, `OpenKeyboardShortcuts`, and `Acquire/GetHostMic*` (consumers reside in webview/runtime).
+- **Official `v2.9.0` Notes (`7` Improvements + `18` Fixes) Reconciliation**
+  - `4` improvements + `2` fixes are corroborated directly in package, `1` improvement has host-wiring proof (voice dictation; capture/UI in runtime `agy` CLI `≥1.1.11` and webview), `1` improvement is partially corroborated (`Ctrl+Alt+[` turn-navigation chord has `0` package hits vs. `conversation.selectPrevious/Next` on `alt+up/down` and `agy`-scheme `ctrl+[/]`), `4` fixes have static cues, and remaining webview/runtime UI items lie outside the static package.
+
+---
+
 ## Prior Hub Release: 2.35.2 (2026-11-25, Package `Last-Modified`)
 
 See [antigravity/2026-11-25_2.35.2.md](antigravity/2026-11-25_2.35.2.md) for full details.
@@ -52,7 +66,7 @@ See [antigravity/2026-11-25_2.35.1.md](antigravity/2026-11-25_2.35.1.md) for ful
 
 ---
 
-## Antigravity IDE 2.8.0 (2026-11-19)
+## Prior IDE Release: Antigravity IDE 2.8.0 (2026-11-19)
 
 See [antigravity/2026-11-19_ide-2.8.0.md](antigravity/2026-11-19_ide-2.8.0.md) for full details.
 

@@ -2,7 +2,33 @@
 
 English | [简体中文](../zh-CN/full/codex.md) · [Highlight](../codex.md) | **Full Detail**
 
-> See [codex/README.md](codex/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 419 unified releases (211 in `26.x` Desktop + 208 in `1.x` Mobile & pre-unification macOS).
+> See [codex/README.md](codex/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 421 unified releases (213 in `26.x` Desktop + 208 in `1.x` Mobile & pre-unification macOS).
+
+## Latest macOS & Linux Desktop Release: 26.1123.92249 (macOS / Linux, 2026-12-02)
+
+See [codex/2026-12-02_26.1123.92249.md](codex/2026-12-02_26.1123.92249.md) for full details. _(Official macOS `arm64` `.zip` [`654,174,868 → 654,272,830` B, `+0.01%`, SHA-256 `a67e5722…`, raw-message Ed25519 Sparkle verified, `5.3` MB `32874-32706` delta] and Ubuntu/Debian `amd64` `.deb` [`498,451,430 → 498,642,490` B, `+0.04%`, SHA-256 `9fed7f04…`, `92249` `gpgv`-signed `InRelease` → `Packages` verified; `91003` backfilled directly from the versioned APT pool URL] strictly comparing `26.1123.91003` [`32706`] → `26.1123.92249` [`32874`]; macOS `pubDate` `2026-12-02 10:29:06 UTC` / `18:29:06` UTC+8, Linux `latest` `18:30:12` UTC+8; no official release notes published. Windows `windows-store-update.json` points to `26.1123.12889.0` / `26.1123.92249`, but CDN MSIX endpoints for `26.1123.*` return `404` and the fixed URL remains `26.1120.6357.0`; no full `codesign`/notarization validation or runtime execution.)_
+
+- **Dot CUA Confirmation Policy (`dot_cua_confirmation_policy` / `append_dot_policy`) & `/dots` `message_id`**
+  - Main bundle `early-bootstrap-916` (`4,598,555 → 4,598,809` B, `+254` B; **byte-identical across macOS and Linux in both `91003` and `92249`**, chunk hash `2db3a1aa932649b6 → a10132c76362bf99`, SHA-256 `6d8bbb2c… → 8cf69aec…`) keeps `ipc`/`rpc`/`gate`/`persist`/`slug`/`kebab` identical and adds `+1` `grpc_event` `dot_cua_confirmation_policy`, expanding CUA REPL policy JSON assembly to read `dot_cua_confirmation_policy.text` (with existing NUL-byte guard and `≤20` KB cap); `cua_node` (`@oai/cua` `0.2.8 → 0.2.9`, `@oai/cua-repl` `0.1.6 → 0.1.8`) adds `append_dot_policy(core, request_meta)` in `create_documentation.js` / `create_bootstrap_emitter.js` / `types.d.ts`, exempting `gpt-next` models and expanding confirmation-policy lookup to `aeon` `product_sku`.
+  - Entry `early-bootstrap.js` (`623,633 → 624,095` B, `+462` B) extends strict `https://chatgpt.com/dots?id=…` URL parsing with optional `message_id` (`{id, messageId?}` Zod schema, `grpc_event` +`message_id` ×3), and `3` stable-name workers (`chat-search`, `sqlite-writer`, `thread-catalog-entry`) each grow `+81` B to inject the same schema; `browser-service.mjs` (`+232` B) / `browser-service-core.mjs` (`+232` B) drop `codex/desktopIabPreview`.
+- **Zero Engine/Runtime/Renderer/MCP Semantic Changes & Dual-Platform Package Accounting**
+  - Codex CLI engine (`0.173.0-alpha.4.1`) is byte-identical on both macOS (`290,115,168` B, SHA-256 `07d2b5b3…`) and Linux (`302,656,696` B, SHA-256 `d4ecbfd7…`; `codex-code-mode-host` `62,282,264` B unchanged); Chromium stays at `158.0.8127.89` with Linux `usr/lib/chatgpt/ChatGPT` and `cua_node` native binaries byte-identical (corroborating macOS `Codex Framework` / native changes as routine re-signing).
+  - Dual-ASAR parity confirmed on Linux (`webview.asar` `370,386,625 → 370,637,934` B; `app.asar` `+1,652` B on both platforms); primary renderer chunk `400187` (`−3,737` B on both platforms) has strictly identical `ipc`/`rpc`/`gate`/`date`/`slug`/`persist`/`grpc_event` sets (`kebab` `−3` CSS utility classes), `65/65` locales and full-tree model slugs (`70 ↔ 70`) are unchanged, MCP tool surface (`5` `.mcp.json` untouched) has zero changes, and full package accounting records **zero additions/removals** on both macOS (`3,240 → 3,240`, `139` changed) and Linux (`2,827 → 2,827`, `28` changed, all inside `resources/`).
+
+---
+
+## Previous macOS Desktop Release: 26.1123.91003 (macOS, 2026-12-02)
+
+See [codex/2026-12-02_26.1123.91003.md](codex/2026-12-02_26.1123.91003.md) for full details. _(Official macOS `arm64` `.zip` diff strictly comparing `26.1120.50957` [`30866`, `662,370,089` B, SHA-256 `2c16671f…`] → `26.1123.91003` [`32706`, `654,174,868` B, `−1.2%`, SHA-256 `3de6412f…`]; Sparkle `appcast.xml` `pubDate` `2026-12-02 01:08:26 UTC` / `09:08:26` UTC+8, raw-message Ed25519 full-file signature verified via `SUPublicEDKey`, CMS signing chain identical to `OpenAI OpCo, LLC (2DC432GLL2)`; no official release notes published. Intermediate macOS builds between `26.1111.21308` and `26.1120.50957` are uncataloged, so `26.1111.21308` is not the baseline. Windows `windows-store-update.json` already points to `26.1123.12123.0` / `26.1123.91003` [MSIX unexamined], while Linux APT `dists/stable` remains at `26.1120.50957`, leaving `91003` without cross-platform hash anchoring; no full `codesign`/notarization validation or runtime execution.)_
+
+- **Structural ASAR Split (`app.asar` + `webview.asar`) & Codex Engine `0.171.0-alpha.13.2 → 0.173.0-alpha.4.1`**
+  - Migrates all `14,532` renderer files out of `Resources/app.asar` (`402,834,301` B → `25,384,933` B, `−93.7%`, `15,607 → 773` files) into a new `Resources/webview.asar` (`374,521,443` B, SHA-256 `8e36d10c…`; combined dual-ASAR `−0.7%`), expanding `Contents/Info.plist` `ElectronAsarIntegrity` from `1` to `2` entries (`Resources/app.asar` + `Resources/webview.asar`) and adding `"@oai/analytics": "file:../../../lib/js/oai_js_analytics"` in `package.json`; `11,941` of `11,943` shared `webview/` paths are byte-identical (only `index.html` and `detached-window.html` changed; `+2,589 / −2,891` hash-renamed chunks).
+  - Upgrades `aarch64-apple-darwin` `codex` across two minor lines (`0.171.0-alpha.13.2 → 0.173.0-alpha.4.1`, skipping `0.172.x`, `298,503,808 → 290,115,168` B / `−2.8%`) with synchronized rebuilds of `codex-code-mode-host`, `rg`, and the GStreamer voice host stack (`20+` dylibs), while Chromium stays at `158.0.8127.89` (`SCMRevision` unchanged, `Codex Framework` main binary recompiled at identical `286,409,936` B); full `ChatGPT.app` bundle shifts `3,228 → 3,240` (`241` changed / `+72` / `−60`, removing `app.icns` and `icon-chatgpt.icns`).
+- **Main/Renderer Semantic Diff & Zero MCP Tool Surface Changes**
+  - Main bundle `916` (`+29,359` B) flips gates (`+codex_desktop_idle_updates_default_on` / `−codex-app-server-custom-sections`), adds `client-session` lifecycle/telemetry strings (`client-session-checkpoint` ×6, `client-session-enabled` ×3, `chatgpt_client_session_started` / `inactivity_timeout` / `maximum_duration_reached`), `idle-update-installer`, cross-platform `app-update-observed` (`−windows-update-observed`), `hosted-git-chunked-output`, `chatgpt_dictation_session_started`, and `worktree_snapshot` (`+26 / −0` gRPC events), while removing `dictation-keys` and `copy-conversation-path` (all `65` `native-menu-locales` updated, `zh-CN` `245 → 244`); `early-bootstrap.js` (`+2,621` B) adds relay trace headers (`cf-ray`, `x-oai-request-id`, `x-request-id`, `original-fs`) and `web_search_indexed_default`; `app-server-host.js` contracts `−219,210` B with re-indexed split chunks (`611/818/844 → 266/485/580`).
+  - Renderer primary chunk (`async/49792 → async/400187`, `8,828,120 → 10,144,581` B, `+14.9%`) adds `codex-statsig-bootstrap-v1`/`hast-ops-v1`, `artifact-shared-pages`, `app-connect-mfa-requirement`, `genui_widget_voice_session`, and turn-steering telemetry (`+95 / −11` gRPC events), while full-tree model slugs grow `68 → 69` (sole addition `gpt-instant-fallback`). MCP tool surface is **unchanged**: tool catalog assembly window (`codex_app`/`codex_apps`/`create_thread` and `update_running_summary` `"pet activity pill"`) is verbatim identical, main/renderer IPC & RPC sets are identical, all `5` bundled plugin `.mcp.json` files are unchanged, and engine `0.173.0-alpha.4.1` built-in tool strings match `26.1120.50957`.
+
+---
 
 ## Latest Android Release: 1.2026.328 (Android, 2026-11-28 Play)
 
@@ -32,24 +58,10 @@ See [codex/2026-11-14_26.1111.2228.0.md](codex/2026-11-14_26.1111.2228.0.md) for
 
 ---
 
-## Latest Linux / macOS Desktop Release: 26.1111.21308 (Linux / macOS, 2026-11-13)
-
-See [codex/2026-11-13_26.1111.21308.md](codex/2026-11-13_26.1111.21308.md) for full details.
-
-- **Engine & Runtime Upgrades**
-  - Upgraded the bundled Codex CLI engine across two minor versions to `0.169.0-alpha.11.1` (reducing `resources/codex` by `26.3` MB and `codex-code-mode-host` by `9.2` MB; adding `mcp_lazy_stdio_startup`, `websocket_upgrade`, `skill_namespace`, `execution_scope`, and `approved_plan`).
-  - Upgraded the Chromium runtime to `157.0.8103.78` and introduced the `desktop:native:shared-texture` workspace package (`codex-shared-texture-create`).
-- **MCP Apps Web Worker Sandbox & Application WebSocket Preload**
-  - Expanded `sandbox-preload.js` (`+115` KB) with `workers-module` Web Worker RPC and full stream/fetch structured-clone serialization; added `application-websocket-preload.js` (`55.7` KB) with frame validation and `admission_cancelled` close handling; added per-origin `mcp-app-permission-declarations-v2` persistence.
-- **External Skill Import, Cloud Previews & Expanded Worktrees**
-  - Added two-level `SKILL.md` scanning and synced skill import for `claude-code` and `cursor` (`codex-app-synced-skill-import`), Cloud Preview controls (`codex_desktop_cloud_previews`), expanded Worktree modals/settings (`codex_app_worktrees`) and linked Git checkout attachments, lazy stdio MCP startup, and Windows Store/MSIX installer-takeover telemetry.
-- **Automation Inbox, Global Search, Spaces & Built-in Plugins**
-  - Added the automation run inbox, active-turn stop confirmation, `chatgpt-global-search`, Spaces persistence, November 2026 DocuSign/HubSpot/Klaviyo connectors, 43 new Protobuf analytics events (`1,256 → 1,299`), and Windows `window3` GUI automation in `cua_node`.
-
----
-
 ## Recent Releases on Other Platforms
 
+- **Desktop (Linux / macOS) `26.1111.21308` (2026-11-13)** — see [codex/2026-11-13_26.1111.21308.md](codex/2026-11-13_26.1111.21308.md)
+  - Upgraded Codex CLI to `0.169.0-alpha.11.1` (`-26.3` MB, `mcp_lazy_stdio_startup`) and Chromium to `157.0.8103.78` (`shared-texture.node`), expanded `sandbox-preload.js` (`+115` KB) with Web Worker RPC & added `application-websocket-preload.js`, wired Claude Code/Cursor skill import, Cloud Previews, expanded Worktrees, automation inbox, Global Search, Spaces, and `cua_node` Windows `window3` API.
 - **Desktop (macOS) `26.1106.51428` (2026-11-11)** — see [codex/2026-11-11_26.1106.51428.md](codex/2026-11-11_26.1106.51428.md)
   - Upgraded Codex CLI to `0.167.0-alpha.4.1` and Chromium to `157.0.8103.51`, added multi-account switching with `desktop-switch-loader`, reactive Cloud SSH Portal state machine, main-process `automation_update` handler, Code Review PR persistence, Pages collaborative docs (DIL), in-image text editing, and `gpt-5-t-mini`.
 - **Desktop (Linux) `26.1103.60933` (2026-11-09)** — see [codex/2026-11-09_26.1103.60933.md](codex/2026-11-09_26.1103.60933.md)

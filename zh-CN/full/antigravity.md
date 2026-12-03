@@ -2,7 +2,7 @@
 
 [English](../../full/antigravity.md) | 简体中文 · [精简版 (Highlight)](../antigravity.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（覆盖 **Antigravity Desktop / Hub `2.37.0`** 与 **Antigravity IDE `2.8.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（覆盖 **Antigravity Desktop / Hub `2.37.0`** 与 **Antigravity IDE `2.9.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
 
 ## Antigravity Desktop（Hub）2.37.0（2026-11-30）
 
@@ -29,6 +29,20 @@
 
 ---
 
+## Antigravity IDE 2.9.0（2026-11-25）
+
+详细改动见 [antigravity/2026-11-25_ide-2.9.0.md](antigravity/2026-11-25_ide-2.9.0.md)。
+
+- **`extensions/agy` 全部 `5` 文件实质增量（`1.12.0` → `1.13.0`，`+146,535` B）与四连版冻结基座（`2.9.0-4671306730438656`，edgedl `Last-Modified` `2026-11-29`）**
+  - 跨 `darwin-arm`（主分析）、`linux-x64` 与 `windows-x64`（Code OSS `1.107.0` / `commit: 02182075` / `languageServerCL: 1029435495` / Electron `39.2.3`），全部业务代码改动集中于 `extensions/agy` 全部 `5` 文件：`vscode/extension.js`（`+100,309` B，短字面量 `+91 / −1`）、`bridge.js`（`+39,503` B）、`package.json`（`+5,940` B）、`loading_bridge.js`（`+130` B，`configure-server-button`）以及首次出现实质改动的 `dist/extension.js`（`+653` B，`SUPERCOMPLETE_ACCEPTED` / `TAB_JUMP_ACCEPTED`）；`out/`（`27` 文件）、`out/jetskiAgent/main.js`（`11,837,046` B，剥注释 `b674d91f…`，连续四版）、`3` 个内联 LS `FileDescriptorProto` blob（`351` 方法）、`agy/package.json.patch` 与 `node_modules` JS 面继续冻结（macOS `13` 件原生差异为 `LC_UUID` 重链接 / CMS 重签 `2026-11-19 → 11-25`，Windows 原生件及 `microsoft-authentication` 为执行 ID `4671306730438656` 构建路径重编译，Linux `node_modules` 零差异）。
+- **双键位方案、`HostMicServer` 语音桥、认证/代理加固与 `+61` Proto 消息**
+  - 新增 `antigravity.keybindingScheme`（`"vscode"` vs. `"agy"`）、`+8` 条命令（`34 → 42`，含 `addFileToChat`、`inlineDiff.undo/redo`、`searchConversations`、`toggleModelSelector`、`conversation.selectPrevious/Next`）、`+26 / −9` 条快捷键（`21 → 38`，移除全局 `alt+enter`/`alt+shift+enter` 步进绑定）、`HostMicServer`（拉起 `agy` CLI `mic-serve --addr 127.0.0.1:0` WebSocket `agy-mic.v1`、常时鉴权 `agy-mic-token.`、`MIN_AGY_VERSION="1.1.11"`）、`NODE_EXTRA_CA_CERTS` / `SSL_CERT_FILE` / `NODE_USE_SYSTEM_CA` 回退传播链、`3` 条认证遥测事件（`16 → 19`）、`AGY_REQUIRE_AUTHENTICATED_UI_BOOTSTRAP=1` 及 `ANTIGRAVITY_CLI_LOG_DIR` CLI 日志读取。
+  - `31` 个内嵌 per-file iframe `FileDescriptorProto` blob 中 `11` 个变化（`1,848 → 1,909` 消息［`+61`］、`356 → 369` 枚举［`+13`］）：新增 `GlicActuatorFrame`（`+11` 消息 / `+1` 枚举）、`LiveVideo` 远程浏览器实时流与输入回传（`+18` 消息 / `+6` 枚举）、新文件 `agent_tools.proto`（`+12` 消息 / `+2` 枚举）、`content.proto` 视频/图像编辑区元数据（`+5` 消息 / `+3` 枚举）、分组模型/思考档位（`+3`）、Sidecar/Coordinator（`+4` 消息 / `+1` 枚举）以及 `Get/SetKeybindingScheme`、`OpenKeyboardShortcuts`、`Acquire/GetHostMic*`（消费端在 webview/运行时）。
+- **官方 `v2.9.0` 说明（`7` 项改进 + `18` 项修复）核对**
+  - `4` 项改进与 `2` 项修复包内直接实证，`1` 项改进获宿主接线实证（语音听写；采集与 UI 在运行时 `agy` CLI `≥1.1.11` 与 webview），`1` 项改进部分实证（`Ctrl+Alt+[` 轮次跳转键位包内 `0` 命中，包内为 `conversation.selectPrevious/Next` 绑 `alt+up/down` 及 `agy` 方案 `ctrl+[/]`），`4` 项修复获静态线索，其余 webview/运行时 UI 项不在静态包面内。
+
+---
+
 ## 前序 Hub 版本：2.35.2（2026-11-25，包 `Last-Modified`）
 
 详细改动见 [antigravity/2026-11-25_2.35.2.md](antigravity/2026-11-25_2.35.2.md)。
@@ -52,7 +66,7 @@
 
 ---
 
-## Antigravity IDE 2.8.0（2026-11-19）
+## 前序 IDE 版本：Antigravity IDE 2.8.0（2026-11-19）
 
 详细改动见 [antigravity/2026-11-19_ide-2.8.0.md](antigravity/2026-11-19_ide-2.8.0.md)。
 
