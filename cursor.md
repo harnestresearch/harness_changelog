@@ -2,9 +2,21 @@
 
 English | [简体中文](zh-CN/cursor.md) · **Highlight** | [Full Detail](full/cursor.md)
 
-> See [cursor/README.md](cursor/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 448 releases (428 Desktop releases up to `3.32.24` + 20 iOS releases up to `ios-1.17.0`; intermediate desktop releases between `3.30.14` and `3.32.10`—including `3.32.4`—are not yet cataloged in this repository; standalone Android unreleased).
+> See [cursor/README.md](cursor/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 449 releases (429 Desktop releases up to `3.32.25` + 20 iOS releases up to `ios-1.17.0`; intermediate desktop releases between `3.30.14` and `3.32.10`—including `3.32.4`—are not yet cataloged in this repository; standalone Android unreleased).
 
-## 3.32.24 (2026-12-01)
+## 3.32.25 (2026-12-02)
+
+See [cursor/2026-12-02_3.32.25.md](cursor/2026-12-02_3.32.25.md) for highlights, or [full/cursor/2026-12-02_3.32.25.md](full/cursor/2026-12-02_3.32.25.md) for full technical details. _(Official CDN release times: Windows `x64` User Setup `2026-12-02 06:02:08` UTC+8 / `2026-12-01 22:02:08` GMT, Windows `x64` System Setup & macOS `06:02:07` UTC+8 / `22:02:07` GMT, Ubuntu/Linux `06:06:25` UTC+8 / `22:06:25` GMT; no official release notes published for `3.32.25`. Compares **`3.32.24 → 3.32.25`**. Code-level static diff covers Linux `x86_64` AppImage; Windows/macOS verified for package identity and shared build commit only; iOS out of scope.)_
+
+### Highlights
+
+- **SSH Askpass Security Overhaul & Daemon Exit Log Redaction**: Replaces plaintext env-var SSH askpass secret passing with symlink-safe secret files, per-request nonce + HMAC-SHA256 authentication (`timingSafeEqual`), strict single-principal Windows directory/named-pipe ACLs (blocking reparse points), and automatic secret/PII redaction (`<|SECRET_TEXT_OMITTED|>`) on daemon crash-exit logs.
+- **Enterprise Root CA / Proxy Support & Chat Importer Reliability**: Loads OS system root certificates asynchronously in `agent-host-daemon` (5 s worker-thread timeout + safe fallback) with `HTTP_PROXY`/`HTTPS_PROXY`/`NO_PROXY` routing, migration spool limits, and shell backpressure controls; adds V8-heap-scaled checkpoint read budgets, disk-full detection (`ENOSPC`/SQLite full), crash recovery, and repeated-crash session set-aside in the chat importer.
+- **Remote Extension Host Circuit Breaker, REST MCP Auth & Frozen Baseline**: Stops remote extension host reconnect loops after 3 drops in 5 minutes (sole new NLS prompt + fast Agent Host bridge fail), unifies extension install-block diagnostics across shared/CLI processes, injects Cursor Bearer tokens for Cursor-hosted REST MCP servers, and keeps Electron `43.8.9`, RPCs (`2,951`), gates (`1,126`), dynamic configs (`298`), tools (`74`), and branding unchanged (sole proto addition: `BackgroundComposer.windows_workspace_root_path`).
+
+---
+
+## Earlier Cataloged Release: 3.32.24 (2026-12-01)
 
 See [cursor/2026-12-01_3.32.24.md](cursor/2026-12-01_3.32.24.md) for highlights, or [full/cursor/2026-12-01_3.32.24.md](full/cursor/2026-12-01_3.32.24.md) for full technical details. _(Official CDN release times: Windows `x64` User Setup `2026-12-01 03:48:13` UTC+8 / `2026-11-30 19:48:13` GMT, Windows `x64` System Setup & macOS `03:48:12` UTC+8 / `19:48:12` GMT, Ubuntu/Linux `03:52:10` UTC+8 / `19:52:10` GMT; no official release notes published for `3.32.24`. Compares **`3.32.10 → 3.32.24`**. Code-level static diff covers Linux `x86_64` AppImage; Windows/macOS verified for package identity and shared build commit only; iOS out of scope.)_
 

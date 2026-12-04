@@ -2,9 +2,19 @@
 
 [English](../../full/qoder.md) | 简体中文 · [精简版 (Highlight)](../qoder.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 63 个历史版本索引（桌面端 `mac`/`win`/`ubuntu` 最新 `0.6.1`、iOS 最新 `1.46.0`、Android 最新 `2.0.1`；`0.5.13` 至 `0.5.20` 之间的中间桌面版本、无官方 changelog 条目的 `0.6.0` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）见 [qoder/README.md](qoder/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 64 个历史版本索引（桌面端 `mac`/`win`/`ubuntu` 最新 `0.6.2`、iOS 最新 `1.46.0`、Android 最新 `2.0.1`；`0.5.13` 至 `0.5.20` 之间的中间桌面版本、无官方 changelog 条目的 `0.6.0` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）见 [qoder/README.md](qoder/README.md)。
 
-## 最新桌面版本：0.6.1（macOS / Windows / Linux，2026-12-01）
+## 最新桌面版本：0.6.2（macOS / Windows / Linux，2026-12-02）
+
+详细改动见 [qoder/2026-12-02_0.6.2.md](qoder/2026-12-02_0.6.2.md)。基于严格相邻对 **`0.6.1 → 0.6.2`** 官方带版本路径 `releases/0.6.2/` 三端双包（macOS `arm64` / Windows `x64` / Linux `amd64` `.deb`）的静态对比（官方 changelog `2026-12-02` *"Everyday Polish"*；更新清单 `releaseDate` 为 macOS `2026-12-02T18:57:17.339Z` / Windows `18:45:33.171Z` / Linux `18:39:03.130Z`；三端共享提交 `8f86161f553848381244565b31db4ea6983fa8ca`，`buildNumber` macOS `97042010` / Windows `97042012`；`.rpm` 仅记清单 SHA-256，macOS `x64`、Windows `arm64` 与 Linux `arm64`/麒麟 ARM64 未分析；NSIS 未反汇编；不涵盖 Android/iOS；未运行客户端）：
+
+- **热修包体、三端一致性与零结构变动**：包体差值为 macOS zip `+36,398` B、Windows `.exe` `+94,264` B / `app.zip` `+18,565` B、Linux `.deb` `+477,644` B，三端 `app.asar` 增量高度一致（`+46,966` / `+47,066` / `+46,969` B），worker `obf.mjs` 三端同哈希（`fd790dd0…`）。SQLite 迁移（`163 === 163`）、主进程 IPC（`207 === 207`）、preload API（`8 === 8`）、内置扩展（`13 === 13`）与 `qoder-text` 键集（`842` 键不变，`modelPresentations.revision` `7 → 8`）均零变化；实质变更集中于 `electronMain.js`（`+18,154` B）、两处插件 zip 换包（`qoder-forge-team-plugin` 三端 `−748` B；`qoder-office-xlsx` 仅 macOS/Windows 换包、Linux 未换）与 macOS `Resources/dock/cursor.node`（`+54,336` B）。Electron 维持 `43.8.4`；Agent SDK `1.0.62-alpha.14 → alpha.19`（`dist/` 仅版本号字面量变化）；`qodercli` `1.1.96-hotfix.10 → hotfix.11`（`−16,233` B 源于助手 `_$d1 → _$d` 改名及密钥 `8ZQMflORp0so` 轮换，精确解码串 `13,966 === 13,966` 零增删）。
+- **官方条目与静态证据边界**：强静态证据覆盖 Forge 快速交付 SOP（`qoder-forge-team-plugin 0.2.6` 重写 4 个角色 Markdown 并以 `AskUserQuestion` 收集决策）与 Remote SSH 单次密码缓存（`Remote SSH password cache`、`onPasswordCacheEvent`、`passwordAttemptId`、`unverified-password-method`/`unverified-host`/`proof-unavailable`/`ineligible-route`、`Remote SSH authentication requested`/`connection cancelled`）。部分强证据覆盖 macOS Dock Liquid Glass 与主题色（`cursor.node` 新增 `DockThemeFamily`、`themeFamily`、`orbTint`、`viewDidMoveToWindow`、`bodyHeight(CGFloat)`、`tintTask`，`externalDock.html` 加 `data-surface="external-dock"`；分割线开快速设置静态不可证）及受限 SSH 服务器修复（`SSH_BOOTSTRAP_PROTOCOL_INVALID`、`QODER_INPUT_<id>` heredoc GNU/BSD `base64`、`exec sh -s`）。Thin SSH / 受管 SSH 非 Git side task 仅弱线索；QBot 欢迎语/未读分割线、QBot 附件重试、新本地任务终端中断/RC 完成与内置 Node.js MCP 启动均无新增字符串级证据。
+- **未公告包内实质变化**：主进程 `inputFailed` 新增 `billing.open_url` 计费动作透传（`billingAction{Url,Label,LabelEn,LabelZh}`、遥测 URL `[REDACTED]` 脱敏，并移除硬编码 `https://qoder.com/account/usage`），与移动端 `2.0.1` 付费确认闸门同期演化；Remote Runtime 下载强制 HTTPS（移除 `RUNTIME_DOWNLOAD_{HTTP,TLS}_FAILED`，新增 `RUNTIME_MANIFEST_INVALID`，重写 `curl`/`wget` 探测脚本 exit `38 → 45`，新增 `Remote Runtime relay stage finished`）；新增 `"Remote SSH 服务已经关闭。"` 与 `ApplicationContractValidationError`。
+
+---
+
+## 前序桌面版本：0.6.1（macOS / Windows / Linux，2026-12-01）
 
 详细改动见 [qoder/2026-12-01_0.6.1.md](qoder/2026-12-01_0.6.1.md)。基于 **`0.5.21 → 0.6.1`** 官方带版本路径 `releases/0.6.1/` 三端双包（macOS `arm64` / Windows `x64` / Linux `amd64` `.deb`）的静态对比（官方 changelog `2026年12月1日` — `Qoder 0.6.1`：「QBot 云端搭档与 Forge 研发专家」/ *"QBot Cloud Companions and Forge Development Experts"*；更新清单 `releaseDate` 为 macOS `2026-12-01T06:46:42.762Z` / Windows `06:48:51.644Z` / Linux `06:33:53.771Z`；三端共享提交 `dcbbc677cd532225beb7e21b7a678692a9632b8f`，`buildNumber` macOS `96165751` / Windows `96165755`；跨过 CDN 上无官方 changelog 条目的 `0.6.0`［提交 `2148242f…`］；`.rpm`、macOS `x64` 与 Linux `arm64`/麒麟 ARM64 仅记清单/HEAD 未下载未分析，`Qoder-win-arm64-user.exe` 返回 404，NSIS 未反汇编，不涵盖 Android/iOS，未运行客户端）：
 

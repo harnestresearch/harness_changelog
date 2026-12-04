@@ -2,7 +2,7 @@
 
 [English](../claude.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/claude.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 540 个历史版本索引（桌面端 247 个 + 移动端 293 个）见 [claude/README.md](claude/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 541 个历史版本索引（桌面端 247 个 + 移动端 294 个）见 [claude/README.md](claude/README.md)。
 
 ## 最新桌面版本：18.19841.1（macOS / Windows，2026-12-02）
 
@@ -24,23 +24,23 @@
 
 ---
 
-## 最新 Android 版本：1.261130.19（Android，2026-12-01 Play / 2026-12-02 Uptodown）
+## 最新 Android 版本：1.261201.19（Android，2026-12-02 Play — 待补二进制差分）
+
+状态摘要见 [claude/2026-12-02_1.261201.19.md](claude/2026-12-02_1.261201.19.md)，完整核验与渠道取证见 [full/claude/2026-12-02_1.261201.19.md](full/claude/2026-12-02_1.261201.19.md)。_（Google Play 美区/日区 `"Updated on"` 已刷新为 `"Dec 1, 2026"`，页面 `AF_initDataCallback` 载荷确证 `1.261201.19`、`targetSdk 37`、通用文案 `"Squashed some bugs and improved the overall experience. Yours, Claude"` 与 unix `1796186561`［美西 `2026-12-01 20:42:41` / UTC `2026-12-02 04:42:41` / 北京时间 `2026-12-02 12:42:41`］；`claude.ai/.well-known/assetlinks.json` 官方签名指纹 `30:5A:1E:8A…8B:64:A0` 未变。**截至 `2026-12-03` 因暂缺官方原签 APK/XAPK 而阻塞**：未执行二进制/DEX/资源差分，不伪造任何代码差异；不涵盖 iOS、Desktop 与 Web。）_
+
+- **Google Play 上架已独立证真（北京时间 `2026-12-02 12:42:41`）**：实查 Google Play 页面元数据确认 `1.261201.19` 已发布（`targetSdk 37`，仅显示通用 bug 修复文案，无版本专属官方更新说明）。
+- **全部可核验原签渠道尚未同步**：Uptodown 仍停在 `1.261130.19`（其 12 月 3 日刷新的 Android 12L XAPK `1247254338`［`41.28 MB`］经拉取并离线逐字节核验，内嵌 base `com.anthropic.claude.apk` 与 `1.261130.19` 逐字节完全相同，仅补齐 8 个语言分包）；Malavida（`1.261130.19`）、Soft112（`1.261127.19`）、APKCombo（`1.261124.19`）均滞后，Aptoide/APKMirror/APKPure 及其他次级镜像均未收录，非官方篡改 MOD 站已明确拒绝采用。
+- **解阻条件**：待 Uptodown（优先 Android 12L 分包变体）或其他可核验公开渠道收录与 `assetlinks.json` 指纹一致的 `1.261201.19` 官方原签安装包后，再相对 `1.261130.19` 补全静态差分。
+
+---
+
+## 上一 Android 版本（最新已完成差分）：1.261130.19（Android，2026-12-01 Play / 2026-12-02 Uptodown）
 
 核心亮点见 [claude/2026-12-01_1.261130.19.md](claude/2026-12-01_1.261130.19.md)，完整技术细节见 [full/claude/2026-12-01_1.261130.19.md](full/claude/2026-12-01_1.261130.19.md)。_（Google Play 美区 `"Updated on"` 已刷新为 `"Nov 30, 2026"`，源码附 unix `1796102538`［美西 `2026-11-30 21:22:18` / UTC `2026-12-01 05:22:18` / 北京时间 `2026-12-01 13:22:18`］；Uptodown 标注 `"Dec 2, 2026"` + `"Matches the published version"`。基于已归档 **Uptodown 第三方镜像** Android 12L Play 原签分包 XAPK `1.261127.19 → 1.261130.19`［样本 `bd63f5fc…`，与变体页 `/android/download/1246824846-x` 逐字节一致］静态对比；Uptodown 主下载页 `/android/download/1246784640` 展示另一 API 10 变体且未分析。未做 `apksigner` 全量校验，不涵盖 iOS，未运行 APK，静态在场不代表已放量。）_
 
 - **短信两步验证（2FA / MFA）、在线态 gRPC 服务与 `BlockDraft` `2 → 5` 变体**：新增完整客户端短信两步验证注册/校验链路（`auth/mfa`、`auth/mfa/sms/enroll/{send,verify}`、`TwoStepVerificationSetUpScreen` 及 6 位验证码/SSO/企业限制提示）；新增 `AppPresenceService/ReportAppPresence` gRPC 在线态上报服务；将 `BlockDraft` 扩至 5 种互斥变体（`doc`、`sheet`、`quiz`、`translation`、`link_preview` + 三枚 `*_while_written` 旗标），并新增 `sidebar_changes`（`ADD_TO_SECTION`/`MOVE`/`PIN`/`UNPIN`）与 `setting_change`（偏好浏览器）工具展示载荷（仅静态在场）。
 - **Claude Code / Remote Control / Clawd、语音文字输入、会话已读状态与 Artifact PDF 导出**：新增 `v1/code/environment-repositories`、`v1/code/sessions/{sessionId}/voice-call-opening`、批量化 `thread_outputs`、Remote Control 桌面防休眠/CLI 引导文案（`Prefer CLI?`）与 `claudeai_code_{connect,pull}_clawd` 旗标；语音通话新增通话中文字框遥测、蓝牙/静音检测与单次通话切模型提示；接入 `"Mark as read"` / `"Mark as unread"` 会话已读状态、Artifact `"Remove from list"`（`frame/viewed/{id}`）/重命名/`"Report in browser"` 及 PDF 导出进度/取消/损坏提示。
 - **年龄信号、支付核验、多窗口加固、Pegasus 语法包与原生库稳定**：深化 Google Play Age Signals 授权/状态读取并新增 `biology`/`cybersecurity`/`general safeguards` 分类文案，新增 `VerifyPurchaseNotice` + `Organization.merchant_of_record`，重构个人财务 Plaid 多银行向导，加固 `NewWindowActivity` 多窗口任务隔离，并新增 3 份 LPeg/Pegasus 语法包（`dax`、`stata`、`vb`，`38 → 41`，`aboutlibraries.json` 新增 `LPeg`/`R8`）。base APK 净增 `+676.2` KB（DEX `+673,296` B；`strings.xml` 去重值 `+116 / −44`），`arm64-v8a`/`armeabi-v7a` 共 `20` 个 `.so` 连续第六轮零重建（`1.261123.19`–`1.261130.19`），`config.x86_64.apk` 连续三轮缺席，语言分包 `20 → 17`（`+bn/gu/ml`、`−fi/hi/ko/nb/sv/sw`），`minSdk`/`targetSdk` `32`/`37`、`66` 项 `<uses-permission>` 与 `83` 个组件名称不变。
-
----
-
-## 上一 Android 版本：1.261127.19（Android，2026-11-28 Play / 2026-11-29 Uptodown）
-
-核心亮点见 [claude/2026-11-28_1.261127.19.md](claude/2026-11-28_1.261127.19.md)，完整技术细节见 [full/claude/2026-11-28_1.261127.19.md](full/claude/2026-11-28_1.261127.19.md)。_（Google Play 美区 `"Updated on"` 已刷新为 `"Nov 27, 2026"`，源码附 unix `1795841543`［美西 `2026-11-27 20:52:23` / UTC `2026-11-28 04:52:23` / 北京时间 `2026-11-28 12:52:23`］；Uptodown 标注 `"Nov 29, 2026"` + `"Matches the published version"`。基于已归档 **Uptodown 第三方镜像** Android 12L Play 原签分包 XAPK `1.261126.19 → 1.261127.19`［样本 `89059ea1…`，与变体页 `/android/download/1245523370-x` 逐字节一致］静态对比；Uptodown 主下载页 `/android/download` 展示另一非 12L 变体容器且未分析。未做 `apksigner` 全量校验，不涵盖 iOS，未运行 APK，静态在场不代表已放量。）_
-
-- **电子表格草稿 / Artifact 结构进场（`BlockDraft.sheet` 与 `SheetDraft*`）**：将 `BlockDraft` 扩展为 `doc` | `sheet` 互斥联合体，新增四条 `anthropic.bard.api.v1alpha` 电子表格 protobuf 模型（`SheetDraft`、`SheetDraftWrite`、`SheetDraftRow`、`SheetDraftCell`［`text` | `number` | `formula` 互斥］）、`draws_sheet_draft=` 客户端能力标记与 `PublishedPageBadge`（`BETA`、`STAFF_ONLY`；仅静态在场）。
-- **Artifact 渲染增强、最新轮次优先、停止错误细化与新遥测**：更新 Markdown Artifact 双向/RTL CSS（`unicode-bidi: plaintext`、逻辑起始边内边距与边框），新增 `prefers-reduced-motion` 与 `input[type=range]` WebView 辅助脚本，引入 `android_code_newest_turns_first`（配套 `newest_messages_only=` / `older_messages_left_out=`）与 `claudeai_artifact_new_card_draws_early`，细化停止请求错误码（`nothing_stopped`、`stop_failed_reply_ended`、`status_still_working`、`left_still_connecting`、`ended_as_stopped`），并新增 `claudeai.code.diff.local_changes_fallback.tapped`、`hosted_page.renderer_gone` 与 `chat.thinking_save`。
-- **新增 `*.claude.com` 白名单路径、资源条目与打包稳定性**：新增 `https://[a-z0-9.-]+\.claude\.com(/.*)?` 正则及固定 SHA-256 摘要校验集（用途静态不可判）与 3 条复用既有用词的 `strings.xml` 条目（`"Message"`、`"Pause"`、`"Resume"`，去重值零新增），移除 `android_read_left_out_code_ahead` 并保留 `1.261126.19` 全部功能。已归档 XAPK 成员 `31 → 29`（语言分包 `22 → 20`：`+fi`、`+nb`、`+sw`；`−da`、`−fil`、`−ml`、`−mr`、`−tl`；`config.x86_64.apk` 连续第二轮缺席），`arm64-v8a` / `armeabi-v7a` 共 `20` 个 `.so` 库连续第五轮逐字节一致（`1.261123.19`–`1.261127.19`），总 DEX 净增 `+120,224` B（约 `+0.12` MB），`aboutlibraries.json` 逐字节一致，`minSdk`/`targetSdk` `32`/`37`、`66` 项 `<uses-permission>` 与 `83` 个组件名称不变。
 
 ---
 

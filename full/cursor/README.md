@@ -2,15 +2,15 @@
 
 English | [简体中文](../../zh-CN/full/cursor/README.md) · [Highlight](../../cursor/README.md) | **Full Detail**
 
-Complete multi-platform version history covering all **448** unified releases of Cursor from `0.7.2` (2023-08-11) to `3.32.24` (2026-12-01) across `mac`, `win`, `ubuntu`, `ios`, and `android` (**428** Desktop/Unified releases + **20** Mobile-only releases).
+Complete multi-platform version history covering all **449** unified releases of Cursor from `0.7.2` (2023-08-11) to `3.32.25` (2026-12-02) across `mac`, `win`, `ubuntu`, `ios`, and `android` (**429** Desktop/Unified releases + **20** Mobile-only releases).
 
 ## Five-Platform Coverage Overview
 
 | Platform | Distribution / Package | Tracked Releases | Version Range | Latest Version |
 |---|---|---|---|---|
-| `mac` | macOS (`Cursor.app` CDN & Homebrew Cask) | 427 | `0.7.2` → `3.32.24` | [3.32.24](2026-12-01_3.32.24.md) |
-| `win` | Windows (`Anysphere.Cursor` User/System Setup & Winget) | 274 | `1.1.3` → `3.32.24` | [3.32.24](2026-12-01_3.32.24.md) |
-| `ubuntu` | Ubuntu / Linux (`cursor` APT `.deb` & Official AppImage) | 238 | `0.48.2` → `3.32.24` | [3.32.24](2026-12-01_3.32.24.md) |
+| `mac` | macOS (`Cursor.app` CDN & Homebrew Cask) | 428 | `0.7.2` → `3.32.25` | [3.32.25](2026-12-02_3.32.25.md) |
+| `win` | Windows (`Anysphere.Cursor` User/System Setup & Winget) | 275 | `1.1.3` → `3.32.25` | [3.32.25](2026-12-02_3.32.25.md) |
+| `ubuntu` | Ubuntu / Linux (`cursor` APT `.deb` & Official AppImage) | 239 | `0.48.2` → `3.32.25` | [3.32.25](2026-12-02_3.32.25.md) |
 | `ios` | iOS App Store (`co.anysphere.cursor`) | 20 | `ios-1.0.0` → `ios-1.17.0` | [ios-1.17.0](2026-11-07_ios-1.17.0.md) |
 | `android` | Standalone Cursor Android Client | 0 | _No standalone release yet_ | — |
 
@@ -18,6 +18,7 @@ Complete multi-platform version history covering all **448** unified releases of
 
 | Version | Platforms | Release Date | Key Changes |
 |---|---|---|---|
+| [3.32.25](2026-12-02_3.32.25.md) | `mac`, `win`, `ubuntu` | 2026-12-02 | Unified commit `d3b7354f` (`3.32.24 → 3.32.25`, Electron `43.8.9` unchanged; Linux code diff + Win/Mac package identity): `molten/engine.cjs` (`+51.7 KB`) SSH askpass rewrite (`MOLTEN_GLASS_ASKPASS_SECRET_FILE` `O_NOFOLLOW`, 16B nonce + HMAC-SHA256 + `timingSafeEqual`, 64 KiB cap, Windows PowerShell anti-`ReparsePoint` & single-ACE `MG_ASKPASS_DIR`/`MG_ASKPASS_PIPE` DACL) + daemon crash-exit log redaction (`<|SECRET_TEXT_OMITTED|>`); `daemon.cjs` (`+7.4 KB`) async worker-thread `system-certificates.ts` + `routeNodeHttpThroughEnvProxy` + spool caps (`128` blobs / `1 MiB`); `import-process.cjs` (`+19.0 KB`) V8-heap-scaled `CheckpointReadBudget`, `ENOSPC`/`SQLITE_FULL` & crash set-aside; remote extension host 3-in-5-min circuit breaker (`+1` NLS), `checkAllowedToInstall` (`sharedProcessMain`/`cliProcessMain` `+37.5 KB` w/ `marked`), `plugin-mcp-host.cjs` REST MCP Bearer auth, sole proto field `BackgroundComposer.windows_workspace_root_path` (82 svcs / 2,951 RPCs / 1,126 gates / 298 configs / 74 tools frozen), and native `file_service`/`crepectl` git/index fixes |
 | [3.32.24](2026-12-01_3.32.24.md) | `mac`, `win`, `ubuntu` | 2026-12-01 | Unified commit `35373c21` (`3.32.10 → 3.32.24`, Electron `43.8.9` unchanged; Linux code diff + Win/Mac package identity): Grok Build rebrand (`cursor.desktop` `Name=Grok Build`, `product.json` `displayBrand`/`cliCommandName=grok-build` while runtime stays `cursor`, dual-track `bin/grok-build` + 3 completions, `shellCommandMigration` Repair flow, macOS `GrokBuild-darwin-universal.dmg`, relocated default-off unboxing assets + `glass_grok_build_unboxing_config`); 6 proto field extensions (`host_fires_turn_hooks`, `base_history_known_turns`, `yield_to_turns`/`lacks_blobs`, `for_auth_id`; 82 svcs / 2,811 unary frozen); `+4` default-`false` gates (`1,122→1,126`), `+33` NLS keys (30 extension-signing), new daemon storage/turn-hook modules; zero security policy changes |
 | [3.32.10](2026-11-26_3.32.10.md) | `mac`, `win`, `ubuntu` | 2026-11-26 | Unified commit `0d3b96e4` (`3.32.4 → 3.32.10`, Electron `43.8.9` unchanged; Linux code diff + Win/Mac package identity): field extensions on 3 voice protos (`ExecuteCloudAgentVoiceToolRequest/Response`, `RealtimeVoiceSessionPlan`; 82 svcs / 2,811 unary / 6,421 msgs frozen); `+3` default-`false` gates (`composer_stored_chat_guard` + `storedChatGuard.js`, `cursor_vscode_db_import` + daemon `import-lineage.js`/`legacy-migration-provenance.js`, `desktop_windows_unattended_update`); `+10` Agents Window switcher NLS; 4 secondary bundles functionally byte-identical |
 | [3.30.14](2026-11-14_3.30.14.md) | `mac`, `win`, `ubuntu` | 2026-11-14 | Unified commit `5f54c817` (Electron `43.8.4→43.8.9`); default-off Deploy App (`AppPublishService.getAppsEligibility`, gates `cloud_agent_apps` & `glass_deploy_with_cursor_pill`, `glass_apps_growth_config`, `molten` `apps-publish-CtW5oKQc.js` store & preview cards); `SideChatInfo.subagent_type`; daemon fail-closed `{url, patterns[]}` repo glob governance (`team-repo-rules.js`) & `caller-window.ts`; main-process `grokConfigFiles.js` (`~/.grok/*.toml`) |

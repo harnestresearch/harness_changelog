@@ -2,7 +2,7 @@
 
 [English](../../full/claude.md) | 简体中文 · [精简版 (Highlight)](../claude.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 540 个历史版本索引（桌面端 247 个 + 移动端 293 个）见 [claude/README.md](claude/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 541 个历史版本索引（桌面端 247 个 + 移动端 294 个）见 [claude/README.md](claude/README.md)。
 
 ## 最新桌面版本：18.19841.1（macOS / Windows，2026-12-02）
 
@@ -33,23 +33,23 @@
 
 ---
 
-## 最新 Android 版本：1.261130.19（Android，2026-12-01 Play / 2026-12-02 Uptodown）
+## 最新 Android 版本：1.261201.19（Android，2026-12-02 Play — 待补二进制差分）
+
+完整核验与渠道取证见 [claude/2026-12-02_1.261201.19.md](claude/2026-12-02_1.261201.19.md)。**`阻塞 / 待补二进制差分`**（`1.261130.19` → `1.261201.19`；不涵盖 iOS、Desktop 与 Web；未执行二进制/DEX/资源差分，亦不伪造任何代码差异）：
+
+- **Google Play 元数据与官方签名身份（`2026-12-03` 实测）**：Google Play 美区/日区（`hl=en&gl=us`、`gl=jp`）显示 `"Updated on: Dec 1, 2026"`，原始 HTML `AF_initDataCallback` 确证版本号 `1.261201.19`、SDK 载荷 `[[[37]],[[[26,"8.0"]]]]`、通用文案 `"Squashed some bugs and improved the overall experience. Yours, Claude"` 与精确时间戳 `[1796186561, 510000000]`（美西 `2026-12-01 20:42:41` / UTC `2026-12-02T04:42:41Z` / 北京时间 `2026-12-02 12:42:41`）；`claude.ai/.well-known/assetlinks.json` 官方签名指纹 `30:5A:1E:8A…8B:64:A0` 保持不变。
+- **公开镜像全渠道核验与 Uptodown 逐字节排错**：Uptodown 仍停留在 `1.261130.19`；对其 12 月 3 日刷新的 Android 12L XAPK（`file-id 1247254338`、`/android/download/1247254338-x`、`41.28 MB`、SHA-256 `3d6f9a74…a1f1`、标 `"Matches the published version"`）离线核验，其内嵌 base `com.anthropic.claude.apk` SHA-256 为 `edf79a04…76a26d2`——**与 `1.261130.19` 逐字节完全相同**，体积与条目增长（`40.14 → 41.28 MB`，`26 → 34` 成员）仅因补齐 `8` 个语言分包（`fi`、`sv`、`mr`、`da`、`fil`、`tl`、`nb`、`ta`）。Malavida（`1.261130.19`）、Soft112（`1.261127.19`）、APKCombo（`1.261124.19`）均滞后；Aptoide API 返回 `APP-1`；APKMirror/APKPure 返回 Cloudflare 挑战且公开索引对 `com.anthropic.claude` 零命中；其余次级镜像无收录；非官方篡改 MOD 站（`claude-ai.apktodo.io`）已明确拒绝采用。
+- **解阻条件**：基线 `1.261130.19`（`versionCode` `26113019`、`minSdk 32`/`targetSdk 37`）就绪，仅缺 `1.261201.19` 官方原签 APK/XAPK（距 Play 上架不足 21 小时，Uptodown 历史同步滞后约 1–3 天），待原签包（优先 Uptodown Android 12L 分包变体）公开归档后补齐静态差分。
+
+---
+
+## 上一 Android 版本（最新已完成差分）：1.261130.19（Android，2026-12-01 Play / 2026-12-02 Uptodown）
 
 详细改动见 [claude/2026-12-01_1.261130.19.md](claude/2026-12-01_1.261130.19.md)。基于两份已归档 **Uptodown 第三方镜像** Android 12L Play 原签分包 XAPK（`1.261127.19`［`versionCode` `26112719`］→ `1.261130.19`［`versionCode` `26113019`］；Google Play 美区 `"Updated on"` 已刷新为 `"Nov 30, 2026"`，源码附 unix `1796102538`［美西 `2026-11-30 21:22:18` / UTC `2026-12-01 05:22:18` / 北京时间 `2026-12-01 13:22:18`］；Uptodown 标注 `"Dec 2, 2026"` + `"Matches the published version"`；分析样本 SHA-256 `bd63f5fc…8c48ac` 与 Android 12L 变体页 `/android/download/1246824846-x` 逐字节一致，主下载页 `/android/download/1246784640` 展示另一 API 10 变体；第 11 个同签 Play-split 归档版［SHA-256 `305a1e8a…818b64a0`］；未做 `apksigner` 全量校验，不含 iOS，未运行 APK）的只读静态差分：
 
 - **打包、原生库与清单**：XAPK 成员 `29 → 26`（`config.x86_64.apk` 连续第三轮缺席，语言分包 `20 → 17`：`+bn`、`+gu`、`+ml`；`−fi`、`−hi`、`−ko`、`−nb`、`−sv`、`−sw`）；`arm64-v8a` / `armeabi-v7a` 共 `20` 个 `.so` 连续第六轮零重建（`1.261123.19`–`1.261130.19`，外层 ABI split 容器哈希不同）；base APK `1,241 → 1,244` 条目（`+5 / −2`：`+assets/pegasus/{dax,stata,vb}.bin`［`38 → 41`］、`META-INF/services/p24.b3,p25.b → p29.b3,p30.b`），`resources.arsc` `759,044 → 764,868` B（`+5,824` B），`cds_icon_symbols.ttf` `+1,100` B，`res/raw/aboutlibraries.json` `+341` B（`325 → 327`：新增 `br.puc-rio.inf:lpeg`［MIT］与 `com.android.tools:r8-in-wire`［BSD-3-Clause］）；全部 `6` 个 DEX 重编译合计 `+673,296` B（`61,497,384 → 62,170,680` B；`classes4.dex` `−1,001,564` B、`classes6.dex` `+1,312,308` B）；`minSdk`/`targetSdk` `32`/`37`、`66` 项 `<uses-permission>` 与 `83` 个组件名称不变（`NewWindowActivity` 新增多窗口 `configChanges`、`autoRemoveFromRecents="true"` 与 `relinquishTaskIdentity="true"`）。
 - **2FA/MFA、在线态 gRPC、`BlockDraft` `2 → 5`、Code/语音与已读/PDF 差分（DEX 去重池原始 `171,233 → 171,204` / 过滤 R8 混淆后实义 `+902 / −1,306`；`strings.xml` 去重值 `6,777 → 6,849`，`+116 / −44`）**：新增 SMS 2FA/MFA（`GET auth/mfa`、`POST auth/mfa/sms/enroll/{send,verify}`、`com.anthropic.claude.api.mfa.*`、`TwoStepVerificationSetUpScreen`、5 条 `two_step_verification.*` 事件）；新增 `anthropic.claudeai_presence.api.v1alpha.AppPresenceService/ReportAppPresence`；`BlockDraft` 扩至 `doc|sheet|quiz|translation|link_preview`（新增 `LinkPreviewDraft` 与三枚 `*_while_written` 旗标），`ToolDisplayContent` 新增 `SidebarChangesDisplay`/`SidebarChange` 与 `SettingChangeDisplay`；新增 `v1/code/environment-repositories`、`v1/code/sessions/{sessionId}/voice-call-opening`、批量化 `v1/code/channels/{channel_id}/thread_outputs`、Remote Control 防休眠/CLI 引导（`prefer_cli_tapped`）、`claudeai_code_{connect,pull}_clawd`、通话中文字框遥测（`voice.text_box.*` / `voice.typed_message.*`）、`ChatReadAction`/`ReadStateResponse`、`frame/viewed/{id}` 删除与 `claudeai_artifact_pdf_working_state`。
 - **合规、多银行 Plaid、旗标（`+32 / −16`）与移除面**：新增 `claudeai_play_age_signals_access_enabled`（`age.sharing.consent.intent`、`age.signals.status`）与 3 类 safeguards 分类、`VerifyPurchaseNotice` + `Organization.merchant_of_record`、Plaid 多银行向导重构（`plaidscreens.opening`、`linked_institutions.*`）、`Reflect`（`ReflectionSections`/`TimeSpentFocus`）、扩写 `NewWindowActivity`（`24 → 119` 行）及合计 `32` 项新旗标；移除旧 Artifact 预览骨架（`CodeArtifactBoot`/`ReadyMadeLook`）、Cowork Auto 默认权限告知、`ProjectsLimitsConfig`、`claudeai_walkie_talkie`、4 条 thinking 进度文案与约 30 条 `@Preview`/占位串，同时延续 `1.261126.19`/`1.261127.19` 全部特性。
-
----
-
-## 上一 Android 版本：1.261127.19（Android，2026-11-28 Play / 2026-11-29 Uptodown）
-
-详细改动见 [claude/2026-11-28_1.261127.19.md](claude/2026-11-28_1.261127.19.md)。基于两份已归档 **Uptodown 第三方镜像** Android 12L Play 原签分包 XAPK（`1.261126.19`［`versionCode` `26112619`］→ `1.261127.19`［`versionCode` `26112719`］；Google Play 美区 `"Updated on"` 已刷新为 `"Nov 27, 2026"`，源码附 unix `1795841543`［美西 `2026-11-27 20:52:23` / UTC `2026-11-28 04:52:23` / 北京时间 `2026-11-28 12:52:23`］；Uptodown 标注 `"Nov 29, 2026"` + `"Matches the published version"`；分析样本 SHA-256 `89059ea1…87ab2b` 与 Android 12L 变体页 `/android/download/1245523370-x` 逐字节一致，主下载页 `/android/download` 展示另一非 12L 变体；第 10 个同签 Play-split 归档版［SHA-256 `305a1e8a…818b64a0`］；未做 `apksigner` 全量校验，不含 iOS，未运行 APK）的只读静态差分：
-
-- **打包与清单**：XAPK 成员 `31 → 29`（`config.x86_64.apk` 连续第二轮缺席，语言分包 `22 → 20`：`+fi`、`+nb`、`+sw`；`−da`、`−fil`、`−ml`、`−mr`、`−tl`）；`arm64-v8a` / `armeabi-v7a` 共 `20` 个 `.so` 连续第五轮零重建（`1.261123.19`–`1.261127.19`，外层 ABI split 容器哈希不同）；base APK `1,241` 条目（`+0 / −0`；全部 `6` 个 `META-INF/services/` 文件与 `res/raw/aboutlibraries.json`［`336,980` B］逐字节一致），`resources.arsc` `758,868 → 759,044` B（`+176` B），`baseline.prof{,m}` `+486/+68` B；全部 `6` 个 DEX 重编译合计 `+120,224` B（`61,377,160 → 61,497,384` B，`classes6.dex` `+143,088` B）；`minSdk`/`targetSdk` `32`/`37`、`66` 项 `<uses-permission>` 与 `83` 个组件名称不变（清单差异仅版本号与 2 处 widget label 资源 ID）。
-- **电子表格草稿、遥测、旗标与 WebView 差分（DEX 去重池 `171,058 → 171,233`，`+1,482 / −1,307`，净 `+175`）**：`anthropic.bard.api.v1alpha.BlockDraft` 扩展为 `doc` | `sheet` 互斥并新增 `SheetDraft`、`SheetDraftWrite`、`SheetDraftRow`、`SheetDraftCell`（`text` | `number` | `formula`）、`ClientCapabilities.draws_sheet_draft=` 与 `PublishedPageBadge`（`BETA`、`STAFF_ONLY`）；新增 `claudeai.code.diff.local_changes_fallback.tapped`、`hosted_page.renderer_gone`（`is_foreground`、`did_crash`）、`chat.thinking_save`、停止失败细分码（`nothing_stopped`、`stop_failed_reply_ended`、`status_still_working`、`left_still_connecting`、`ended_as_stopped`）、旗标 `android_code_newest_turns_first`（配套 `ReadConversationRequest.newest_messages_only=` / `ReadConversationResponse.older_messages_left_out=`）与 `claudeai_artifact_new_card_draws_early`，以及 Markdown BiDi/RTL CSS 与 `prefers-reduced-motion` / `input[type=range]` WebView 辅助脚本。
-- **`*.claude.com` 白名单路径、`strings.xml` 与移除面**：新增 `https://[a-z0-9.-]+\.claude\.com(/.*)?` 及固定 SHA-256 摘要校验集（用途静态不可判）；`strings.xml` 新增 `3` 条复用既有用词的条目（`8,448 → 8,451`，去重值 `6,777 → 6,777`：`"Message"`、`"Pause"`、`"Resume"`）；移除 `android_read_left_out_code_ahead` 基线预读路径并稳定保留 `1.261126.19` 全部功能。
 
 ---
 

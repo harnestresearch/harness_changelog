@@ -2,7 +2,7 @@
 
 [English](../../claude/README.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](../full/claude/README.md)
 
-覆盖 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **540** 个统一版本号（桌面端 **247** 个版本 + 移动端 **293** 个版本）的完整演进索引。
+覆盖 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **541** 个统一版本号（桌面端 **247** 个版本 + 移动端 **294** 个版本）的完整演进索引。
 
 ## 五端覆盖概览
 
@@ -12,7 +12,7 @@
 | `win` | Windows（`Anthropic.Claude` Winget、Squirrel 与 MSIX） | 208 | `0.4.9` → `18.19841.1` | [18.19841.1](2026-12-02_18.19841.1.md) |
 | `ubuntu` | Ubuntu / Debian APT（`claude-desktop`） | 70 | `1.17180.0` → `5.11492.5` | [5.11492.5](2026-11-14_5.11492.5.md) |
 | `ios` | iOS App Store（`com.anthropic.claude`） | 171 | `1.240826.1` → `1.261109.19` | [1.261109.19](2026-11-11_1.261109.19.md) |
-| `android` | Android（`com.anthropic.claude`） | 159 | `1.240805.17` → `1.261130.19` | [1.261130.19](2026-12-01_1.261130.19.md) |
+| `android` | Android（`com.anthropic.claude`） | 160 | `1.240805.17` → `1.261201.19` | [1.261201.19](2026-12-02_1.261201.19.md) |
 
 ## 关键架构与功能里程碑
 
@@ -288,6 +288,7 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心亮点 |
 |---|---|---|---|
+| [1.261201.19](2026-12-02_1.261201.19.md) | `android` | 2026-12-02（Play） | **待补二进制差分（截至 `2026-12-03` 暂缺官方原签 APK/XAPK）**：Google Play 美区/日区 `AF_initDataCallback` 确证 `1.261201.19`（`targetSdk 37`、通用 bug 修复文案、unix `1796186561` = 北京时间 `2026-12-02 12:42:41`）上架且 `claude.ai/.well-known/assetlinks.json` 官方签名指纹（`30:5A:1E:8A…8B:64:A0`）未变；Uptodown 仍停在 `1.261130.19`（12 月 3 日刷新 12L 文件 `1247254338` 经逐字节核验实为 `1.261130.19` 同 base APK 补齐 8 个语言分包），其余可核验镜像均滞后或未收录，非官方 MOD 站已拒绝采用；未伪造任何代码差异 |
 | [1.261130.19](2026-12-01_1.261130.19.md) | `android` | 2026-12-01（Play） | 已归档 Uptodown Android 12L Play 原签分包 XAPK 静态对比（`1.261127.19 → 1.261130.19`；与 `/android/download/1246824846-x` 逐字节一致，Google Play 美区 unix `1796102538`，Uptodown 标注 `Dec 2`，不含 iOS，未做 `apksigner` 全量校验）：完整短信两步验证（2FA/MFA）客户端链路（`auth/mfa`、`auth/mfa/sms/enroll/{send,verify}`、`TwoStepVerificationSetUpScreen`）、`AppPresenceService/ReportAppPresence` gRPC 在线态服务、`BlockDraft` 从 `2` 扩至 `5` 变体（`doc`/`sheet`/`quiz`/`translation`/`link_preview` + 三枚 `*_while_written` 旗标）、`ToolDisplayContent` 新增 `sidebar_changes` 与 `setting_change`（偏好浏览器）、Claude Code `environment-repositories`/`voice-call-opening`/批量化 `thread_outputs`、Remote Control 桌面防休眠与 CLI 引导（`Prefer CLI?`）+ `claudeai_code_{connect,pull}_clawd` 旗标、通话中文字框遥测与蓝牙/切模型提示、会话已读/未读 + Artifact `"Remove from list"`/`"Report in browser"`/PDF 导出状态、Google Play Age Signals + 3 类 safeguards 分类、`VerifyPurchaseNotice` + `merchant_of_record`、Plaid 多银行向导重构、`NewWindowActivity` 多窗口加固、新增 3 份 LPeg/Pegasus 语法包（`dax`/`stata`/`vb`，`38 → 41`），DEX 净增 `+673,296` B、`strings.xml` 去重值 `+116 / −44`，`config.x86_64.apk` 连续三轮缺席，语言分包 `20 → 17`（`+bn/gu/ml`、`−fi/hi/ko/nb/sv/sw`），`arm64-v8a`/`armeabi-v7a` 共 `20` 个 `.so` 连续第六轮零重建（`1.261123.19`–`1.261130.19`），`66` 项 `<uses-permission>` 与 `83` 个组件名称不变 |
 | [1.261127.19](2026-11-28_1.261127.19.md) | `android` | 2026-11-28（Play） | 已归档 Uptodown Android 12L Play 原签分包 XAPK 静态对比（`1.261126.19 → 1.261127.19`；与 `/android/download/1245523370-x` 逐字节一致，Google Play 美区 unix `1795841543`，Uptodown 标注 `Nov 29`，不含 iOS，未做 `apksigner` 全量校验）：`BlockDraft` 扩展为 `doc`/`sheet` 互斥并新增 `SheetDraft`/`SheetDraftWrite`/`SheetDraftRow`/`SheetDraftCell`、`draws_sheet_draft=` 与 `PublishedPageBadge`（`BETA`/`STAFF_ONLY`），Markdown Artifact 双向/RTL CSS 与 `prefers-reduced-motion`/`input[type=range]` WebView 辅助脚本，新增 `android_code_newest_turns_first` 与 `claudeai_artifact_new_card_draws_early`、停止失败细分码（`nothing_stopped`、`stop_failed_reply_ended`、`status_still_working`、`left_still_connecting`、`ended_as_stopped`）、`claudeai.code.diff.local_changes_fallback.tapped`、`hosted_page.renderer_gone`、`chat.thinking_save`、`*.claude.com` 白名单正则与 SHA-256 校验（用途未确认）、`strings.xml` `+3` 条复用短词条目（`Message`/`Pause`/`Resume`，去重值零新增），移除 `android_read_left_out_code_ahead`，`config.x86_64.apk` 连续两轮缺席，语言分包 `22 → 20`（`+fi/nb/sw`、`−da/fil/ml/mr/tl`），`arm64-v8a`/`armeabi-v7a` 共 `20` 个 `.so` 连续第五轮零重建（`1.261123.19`–`1.261127.19`），DEX 净增 `+120,224` B，`66` 项 `<uses-permission>` 与 `83` 个组件名称不变 |
 | [1.261126.19](2026-11-28_1.261126.19.md) | `android` | 2026-11-28（Uptodown 镜像） | 已归档 Uptodown 第三方 Play 原签分包 XAPK 静态对比（`1.261125.19 → 1.261126.19`；当前源页容器已轮换为 `c35bc1af…`，精确发布时点未确认，不含 iOS，未做 `apksigner` 全量校验）：安静小热修，`strings.xml` 仅 `+3 / −0`（听写保词、登录后未存重试、模式切换失败文案），新增 `claudeai.code.plan.opened` 遥测、`com.anthropic.claude.api.result.ChangeDroppedAtSignInException` 与 `com.anthropic.claude.bardhub.HubSendDeadlineException`，清理测试夹具 URL，稳定延续 `1.261125.19` 功能，`config.x86_64.apk` 在 `1.261125.19` 回归后再撤，语言分包 `20 → 22`（`+da/fil/ml/mr/tl`、`−bn/fi/gu`），`arm64-v8a`/`armeabi-v7a` 共 `20` 个 `.so` 连续第四轮零重建（`1.261123.19`–`1.261126.19`），DEX 仅增 `+92,660` B，`66` 项 `<uses-permission>` 与 `83` 个组件名称不变 |

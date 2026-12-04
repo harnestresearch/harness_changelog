@@ -2,15 +2,15 @@
 
 [English](../../../full/qoder/README.md) | 简体中文 · [精简版 (Highlight)](../../qoder/README.md) | **完整详情 (Full Detail)**
 
-覆盖 Qoder 自 `1.24.1`（2026-07-16）至 `0.6.1` 桌面端（2026-12-01）/ `2.0.1` Android（2026-12-01）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **63** 个版本条目的完整演进索引（含 **32** 个桌面/跨端版本与 **31** 个移动端独立版本；中间桌面版本 `0.5.14`、`0.5.16`–`0.5.19` 与无官方 changelog 条目的 `0.6.0` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）。
+覆盖 Qoder 自 `1.24.1`（2026-07-16）至 `0.6.2` 桌面端（2026-12-02）/ `2.0.1` Android（2026-12-01）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **64** 个版本条目的完整演进索引（含 **33** 个桌面/跨端版本与 **31** 个移动端独立版本；中间桌面版本 `0.5.14`、`0.5.16`–`0.5.19` 与无官方 changelog 条目的 `0.6.0` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）。
 
 ## 五端覆盖概览
 
 | 平台 | 分发渠道 / 包名 | 收录版本数 | 版本范围 | 最新版本 |
 |---|---|---|---|---|
-| `mac` | macOS（`Qoder.app` 官方 CDN & Homebrew Cask） | 32 | `0.1.0` → `0.6.1` | [0.6.1](2026-12-01_0.6.1.md) |
-| `win` | Windows（`Alibaba.Qoder` 官方安装包 & Winget） | 30 | `0.1.0` → `0.6.1` | [0.6.1](2026-12-01_0.6.1.md) |
-| `ubuntu` | Ubuntu / Linux（`Qoder-linux-amd64.deb` 与 `.rpm` 官方源） | 30 | `0.1.0` → `0.6.1` | [0.6.1](2026-12-01_0.6.1.md) |
+| `mac` | macOS（`Qoder.app` 官方 CDN & Homebrew Cask） | 33 | `0.1.0` → `0.6.2` | [0.6.2](2026-12-02_0.6.2.md) |
+| `win` | Windows（`Alibaba.Qoder` 官方安装包 & Winget） | 31 | `0.1.0` → `0.6.2` | [0.6.2](2026-12-02_0.6.2.md) |
+| `ubuntu` | Ubuntu / Linux（`Qoder-linux-amd64.deb` 与 `.rpm` 官方源） | 31 | `0.1.0` → `0.6.2` | [0.6.2](2026-12-02_0.6.2.md) |
 | `ios` | iOS App Store（`com.qoder.mobile` 国际版与 `com.qoder.app.cn` 国内版） | 27 | `1.24.1` → `1.46.0` | [1.46.0](2026-11-12_1.46.0.md) |
 | `android` | Android（`com.qoder.mobile` 官方 APK CDN 与 Play） | 4 | `0.9.0` → `2.0.1` | [2.0.1](2026-12-01_2.0.1.md) |
 
@@ -18,6 +18,7 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心变更摘要 |
 |---|---|---|---|
+| [0.6.2](2026-12-02_0.6.2.md) | `mac`、`win`、`ubuntu` | 2026-12-02 | 官方 `0.6.1 → 0.6.2` 三端静态差分（Electron `43.8.4`，commit `8f86161f553848381244565b31db4ea6983fa8ca`，*"Everyday Polish"*）：`app.asar` `+46,966`/`+47,066`/`+46,969` B（`electronMain.js` `+18,154` B），SQLite（`163`）/IPC（`207`）/preload API（`8`）/扩展（`13`）/`qoder-text`（`842` 键，rev `7 → 8`）全零变化；`qoder-forge-team-plugin 0.2.6` 三端换包（`−748` B，重写 4 个角色 SOP + `AskUserQuestion`），`qoder-office-xlsx` 仅 macOS/Windows 换包；macOS `Resources/dock/cursor.node` `+54,336` B（`DockThemeFamily`/`themeFamily`/`orbTint`/`viewDidMoveToWindow`）+ `externalDock.html` `data-surface="external-dock"`；Remote SSH 密码缓存（`onPasswordCacheEvent`/`passwordAttemptId`/`unverified-*`）与受限 SSH bootstrap（`SSH_BOOTSTRAP_PROTOCOL_INVALID`/`QODER_INPUT_<id>`/`exec sh -s`）；未公告 `billing.open_url` 透传（`[REDACTED]` 脱敏）、Remote Runtime 强制 HTTPS（`RUNTIME_MANIFEST_INVALID`，exit `38 → 45`）、Agent SDK `1.0.62-alpha.14 → alpha.19`（`dist/` 仅版本字面量差）与 `qodercli` `1.1.96-hotfix.11`（`−16,233` B 源于 `_$d1 → _$d` + 密钥 `8ZQMflORp0so`，`13,966 === 13,966` 零增删）；其余修复与 QBot 欢迎语静态不可证 |
 | [0.6.1](2026-12-01_0.6.1.md) | `mac`、`win`、`ubuntu` | 2026-12-01 | 官方 `0.5.21 → 0.6.1` 三端静态差分（Electron `43.8.4`，commit `dcbbc677cd532225beb7e21b7a678692a9632b8f`，跨过无公告 `0.6.0`）：`app.asar` 增 `+18.03`/`+19.42`/`+23.84` MB（渲染资源 `+16.28` MB + `out/main/chunks/` 引入 Rust `@napi-rs/keyring`，Linux 含 `gnu`+`musl` 双份 `+6.34` MB）、preload IPC `+38/−1`、新增 `11` 张 SQLite 迁移（`152 → 163`）、QBot（`/api/v1/qbot`、`50+` `QBOT_*` 码、10 套 WebP）、Forge（`qoder-forge-team-plugin` `0.2.6`、`35+` 码）、统一工作台与 macOS `Resources/dock/cursor.node` + `secure_input.node`、Cursor 导入（`ItemTable`）、回答风格、设置 `+68/−36` 与 Git 三档显示、`qoder-memory-plugin` `0.1.4`（`/api/v1/memories/delete`），及未公告 `Step-5`（`jmodel`）、`ApplicationSdk`、`collaboration-cli` `0.1.17-beta.4`、`qoder.sites` `sites-management`、后台 ANR、Agent SDK `1.0.62-alpha.14` 与 `qodercli` `1.1.96-hotfix.10`（worker 仅 `+1/−1` Skill 防注入文案）；三条官方修复均静态不可证实 |
 | [0.5.21](2026-11-27_0.5.21.md) | `mac`、`win`、`ubuntu` | 2026-11-27 | 官方 `0.5.20 → 0.5.21` 三端静态差分（Electron `43.8.4`，commit `eb36b7b303185facdb2ef70f0eaf9f8199b2c413`）：渲染层新增 `appHubError`/`loadingSyncSources`/`streamable_http`，主进程新增 `cloud-configuration:{list-apphub-items,sync-apphub-vault}` 与 2 条 `SDK JobToken` 遥测，Agent SDK `1.0.62-alpha.9 → alpha.10`、`qoderCliVersion` `1.1.96-hotfix.8 → hotfix.9`，worker 字符串表 `13,966` 条零增删；报告记录 `app.asar` `+13,300` B（`electronMain.js` `+9,814` B）与 `context-plugin`/`office-xlsx` 换包；代理诊断重跑提示与四项官方修复静态无法核验 |
 | [0.5.20](2026-11-25_0.5.20.md) | `mac`、`win`、`ubuntu` | 2026-11-25 | 官方 `0.5.18 → 0.5.20` 三端静态差分（Electron `43.8.4`；跨过未分析的 `0.5.19`；中间 `0.5.14`/`0.5.16`–`0.5.18` 尚未入仓）：`14` 条 `cloud-session:*` IPC + 扩展 `automations.*` IPC 与 `+6` `AUTOMATION_TASK_*` 错误码（`2 → 8`）、`19` 条 `automationPeer.*` 键 + `automations.read.v1`/`manage.v1` + `file-transfer.cjs`、`chat-session-recovery:*` + `20261119-00-chat-session-restart-resumption.sql`、`auth.deviceAccountBlocked.*` + `"Enterprise VPC sign-in"`、归档按组文案与 `fontSizeExtraLarge`/`uiScaleExtraLarge`、`20261121-00`/`01` 自动化迁移与 `20261123-01-async-question-order-clock`、`qodercli` `1.1.86-hotfix.19 → 1.1.96-hotfix.8`（`−826,457` B）、Agent SDK `1.0.62-alpha.2 → alpha.9`、`qoder.knowledge.center` 拆为 `wiki`+`qmind`、`@ali/qoder-text-sdk` `0.5.2`、`@qoder-space/in-app-browser` 及未公告的 Qwen/`statusline`/图标改动 |

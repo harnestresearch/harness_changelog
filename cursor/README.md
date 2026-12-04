@@ -2,15 +2,15 @@
 
 English | [简体中文](../zh-CN/cursor/README.md) · **Highlight** | [Full Detail](../full/cursor/README.md)
 
-Complete multi-platform version history covering all **448** unified releases of Cursor from `0.7.2` (2023-08-11) to `3.32.24` (2026-12-01) across `mac`, `win`, `ubuntu`, `ios`, and `android` (**428** Desktop/Unified releases + **20** Mobile-only releases).
+Complete multi-platform version history covering all **449** unified releases of Cursor from `0.7.2` (2023-08-11) to `3.32.25` (2026-12-02) across `mac`, `win`, `ubuntu`, `ios`, and `android` (**429** Desktop/Unified releases + **20** Mobile-only releases).
 
 ## Five-Platform Coverage Overview
 
 | Platform | Distribution / Package | Tracked Releases | Version Range | Latest Version |
 |---|---|---|---|---|
-| `mac` | macOS (`Cursor.app` CDN & Homebrew Cask) | 427 | `0.7.2` → `3.32.24` | [3.32.24](2026-12-01_3.32.24.md) |
-| `win` | Windows (`Anysphere.Cursor` User/System Setup & Winget) | 274 | `1.1.3` → `3.32.24` | [3.32.24](2026-12-01_3.32.24.md) |
-| `ubuntu` | Ubuntu / Linux (`cursor` APT `.deb` & Official AppImage) | 238 | `0.48.2` → `3.32.24` | [3.32.24](2026-12-01_3.32.24.md) |
+| `mac` | macOS (`Cursor.app` CDN & Homebrew Cask) | 428 | `0.7.2` → `3.32.25` | [3.32.25](2026-12-02_3.32.25.md) |
+| `win` | Windows (`Anysphere.Cursor` User/System Setup & Winget) | 275 | `1.1.3` → `3.32.25` | [3.32.25](2026-12-02_3.32.25.md) |
+| `ubuntu` | Ubuntu / Linux (`cursor` APT `.deb` & Official AppImage) | 239 | `0.48.2` → `3.32.25` | [3.32.25](2026-12-02_3.32.25.md) |
 | `ios` | iOS App Store (`co.anysphere.cursor`) | 20 | `ios-1.0.0` → `ios-1.17.0` | [ios-1.17.0](2026-11-07_ios-1.17.0.md) |
 | `android` | Standalone Cursor Android Client | 0 | _No standalone release yet_ | — |
 
@@ -18,6 +18,7 @@ Complete multi-platform version history covering all **448** unified releases of
 
 | Version | Platforms | Release Date | Highlights |
 |---|---|---|---|
+| [3.32.25](2026-12-02_3.32.25.md) | `mac`, `win`, `ubuntu` | 2026-12-02 | Security hardening & stability hotfix (`3.32.24 → 3.32.25`): `molten` SSH askpass rewritten (symlink-safe secret file + nonce/HMAC-SHA256 + Windows single-ACE directory/named-pipe ACLs) with daemon crash-exit log redaction, async OS root CA loading & `HTTP_PROXY`/`HTTPS_PROXY`/`NO_PROXY` routing in `agent-host-daemon`, V8-heap-scaled chat importer budgets + disk-full/crash circuit breaking, 3-in-5-min remote extension host disconnect circuit breaker (`+1` NLS) & unified install-block diagnostics, and automatic Bearer auth for Cursor-hosted REST MCP; runtime, RPCs, gates, tools & branding frozen |
 | [3.32.24](2026-12-01_3.32.24.md) | `mac`, `win`, `ubuntu` | 2026-12-01 | Grok Build brand transition (`3.32.10 → 3.32.24`): desktop entry renamed to `Grok Build`, dual-track `grok-build` CLI + bash/zsh completions & dangling-link Repair prompt, macOS CDN renamed to `GrokBuild-darwin-universal.dmg`, refreshed default-off unboxing modal (+ in-app ads delivery path), `+30` granular extension signature-block messages, 6 backward-compatible proto fields & `+4` dormant gates; runtime, tools, MCP, Remote Control & security frozen |
 | [3.32.10](2026-11-26_3.32.10.md) | `mac`, `win`, `ubuntu` | 2026-11-26 | Converging patch (`3.32.4 → 3.32.10`): Beta vs. Built-in Agents Window switcher copy (`+10` NLS), backward-compatible cloud voice-call protocol field extensions (steering/idempotency/handover/session context), and three dormant default-off gates (stored chat conflict guard, VS Code DB import, Windows unattended update); runtime, tools, MCP, Remote Control & security frozen |
 | [3.30.14](2026-11-14_3.30.14.md) | `mac`, `win`, `ubuntu` | 2026-11-14 | Default-off "Deploy App" live web app publishing & local dev-server previews, granular team repository & in-repo path glob rules, Zen Mode tab-bar toggle copy, side-chat subagent metadata, local `~/.grok` config support, and Electron `43.8.9` runtime update |

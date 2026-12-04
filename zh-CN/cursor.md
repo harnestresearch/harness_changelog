@@ -2,9 +2,21 @@
 
 [English](../cursor.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/cursor.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 448 个历史版本索引（含 428 个桌面版本至 `3.32.24` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 449 个历史版本索引（含 429 个桌面版本至 `3.32.25` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
 
-## 3.32.24（2026-12-01）
+## 3.32.25（2026-12-02）
+
+核心亮点见 [cursor/2026-12-02_3.32.25.md](cursor/2026-12-02_3.32.25.md)，完整技术细节见 [full/cursor/2026-12-02_3.32.25.md](full/cursor/2026-12-02_3.32.25.md)。_（官方 CDN 发布时间：Windows `x64` User Setup 北京时间 `2026-12-02 06:02:08` / `2026-12-01 22:02:08` GMT，Windows `x64` System Setup 与 macOS `06:02:07` / `22:02:07` GMT，Ubuntu/Linux `06:06:25` / `22:06:25` GMT；官方尚未发布 `3.32.25` 更新说明。本篇对比 **`3.32.24 → 3.32.25`**；代码级静态 diff 覆盖 Linux `x86_64` AppImage，Windows/macOS 仅作包身份与同一构建核对，iOS 不在覆盖范围。）_
+
+### 核心亮点
+
+- **SSH Askpass 安全重做与守护进程退出日志脱敏**：废弃环境变量直传明文密钥，改为防符号链接劫持的受控密钥文件 + 随机 nonce + HMAC-SHA256 恒定时间校验，在 Windows 端强制目录与命名管道单主体 ACL 并拒绝重解析点，并新增守护进程异常退出日志自动脱敏（`<|SECRET_TEXT_OMITTED|>`）。
+- **企业系统根证书/代理路由与聊天导入器可靠性加固**：本地 `agent-host-daemon` 新增独立工作线程异步加载系统根证书（5 秒超时安全降级）、`HTTP_PROXY`/`HTTPS_PROXY`/`NO_PROXY` 环境代理路由、迁移 spool 批处理上限及 Shell 背压抑制；聊天导入器引入按 V8 堆动态缩放的检查点预算、磁盘满检测（`ENOSPC`/SQLite 满）、中断恢复与反复崩溃会话暂时搁置。
+- **远端扩展宿主熔断、REST MCP 鉴权与冻结基线**：远端扩展宿主 5 分钟内失联 3 次即触发熔断提示（本版唯一新增 NLS 词条）并令 Agent Host 桥接快速失败；跨共享/CLI 进程统一扩展安装拦截分类；Cursor 托管 REST MCP 自动附加 Bearer 令牌；Electron `43.8.9`、RPC（`2,951`）、开关（`1,126`）、动态配置（`298`）、工具（`74`）与品牌面整体冻结（唯一新增协议字段：`BackgroundComposer.windows_workspace_root_path`）。
+
+---
+
+## 较早收录版本：3.32.24（2026-12-01）
 
 核心亮点见 [cursor/2026-12-01_3.32.24.md](cursor/2026-12-01_3.32.24.md)，完整技术细节见 [full/cursor/2026-12-01_3.32.24.md](full/cursor/2026-12-01_3.32.24.md)。_（官方 CDN 发布时间：Windows `x64` User Setup 北京时间 `2026-12-01 03:48:13` / `2026-11-30 19:48:13` GMT，Windows `x64` System Setup 与 macOS `03:48:12` / `19:48:12` GMT，Ubuntu/Linux `03:52:10` / `19:52:10` GMT；官方尚未发布 `3.32.24` 更新说明。本篇对比 **`3.32.10 → 3.32.24`**；代码级静态 diff 覆盖 Linux `x86_64` AppImage，Windows/macOS 仅作包身份与同一构建核对，iOS 不在覆盖范围。）_
 

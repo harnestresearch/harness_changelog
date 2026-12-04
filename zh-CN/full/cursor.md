@@ -2,9 +2,22 @@
 
 [English](../../full/cursor.md) | 简体中文 · [精简版 (Highlight)](../cursor.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 448 个历史版本索引（含 428 个桌面版本至 `3.32.24` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 449 个历史版本索引（含 429 个桌面版本至 `3.32.25` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
 
-## 3.32.24（2026-12-01）
+## 3.32.25（2026-12-02）
+
+详细改动见 [cursor/2026-12-02_3.32.25.md](cursor/2026-12-02_3.32.25.md)。_（官方 CDN `Last-Modified`：Win User `2026-12-01 22:02:08` GMT / 北京时间 `2026-12-02 06:02:08`，Win System 与 macOS `22:02:07` GMT / `06:02:07`，Linux `22:06:25` GMT / `06:06:25`；三端统一构建 `d3b7354f6e7809088c6623719f50cfbdf33a048f`；官方尚未发布更新说明。本篇对比 **`3.32.24 → 3.32.25`**；Linux `x86_64` AppImage 为全维度代码级静态 diff 载体，Win/Mac 仅作包身份核验，iOS 不在覆盖范围。）_
+
+- **SSH Askpass 安全重构、Windows DACL 加固与退出日志脱敏（`molten/engine.cjs` `+51,744` B）**
+  - 废弃环境变量 `MOLTEN_GLASS_ASKPASS_SECRET` 明文传参，改为受控文件 `MOLTEN_GLASS_ASKPASS_SECRET_FILE`（`O_RDONLY | O_NOFOLLOW` + `fstatSync(fd).isFile()`）+ 16 字节随机 `nonce` + 双向 `HMAC-SHA256`（`crypto.timingSafeEqual`）+ `MAX_REPLY = 64 KiB`。Windows 侧经 PowerShell（`-noprofile -noninteractive`，15 秒超时）强制对 `MG_ASKPASS_DIR` 与命名管道 `MG_ASKPASS_PIPE` 拒绝 `ReparsePoint`、校验 Owner SID、剥离继承 ACL（`SetAccessRuleProtection($true, $false)`）并强断言单条 Allow 规则（`Assert-SingleAllow`）；同步新增 8 项环境变量净化、按 PID 存活清理遗留 `askpass-/ap-<pid>-*` 及守护进程异常退出日志脱敏（`lifecycle/last-exit.json` + 尾 8 行/每行 ≤200 字符，`<|SECRET_TEXT_OMITTED|>` 及 IP/主机/用户擦除）。
+- **守护进程系统根证书/代理栈、导入器预算与远端宿主/MCP 修复**
+  - `daemon.cjs`（`+7,448` B）新增 `src/net/system-certificates.ts`（独立 `worker_threads` 线程 + 5 秒超时读取 `tls.getCACertificates("system")` 并注入 `tls.setDefaultCACertificates`，失败安全降级）、`routeNodeHttpThroughEnvProxy`（`HTTP_PROXY`/`HTTPS_PROXY`/`NO_PROXY`）、迁移 spool 批处理上限（`128` blobs / `1 MiB`）与 `outputSuppressionOptions`。`import-process.cjs`（`+18,953` B）引入按 V8 堆缩放的 `CheckpointReadBudget`（`omitForBudget`）、`ENOSPC`/`SQLITE_FULL` 检测、`inFlight` 恢复、反复崩溃会话暂时搁置（`forgetExpiredImporterCrashes`）与 Windows `file://localhost/...` 路径修复（`out/main.js` `−59` B 修复 `state === "done" && remaining !== 0` 误拒续导）。`workbench.desktop`/`glass.main.js`（`+5,350`/`+5,345` B）新增远端扩展宿主 5 分钟 3 次失联熔断（唯一新增 NLS 键 `extensionService.remoteConnectionLossExhausted` + `waitForAgentHostBridgeBounded` 快速失败）与 `checkAllowedToInstall` 拦截分类（`sharedProcessMain.js`/`cliProcessMain.js` 同步引入连带打入 `marked`，各 `+37,491` B）；`molten/plugin-mcp-host.cjs`（`+1,603` B）新增 `applyRestMcpCursorAuthHeader`（匹配 `restMcpHost` 时自动附带 `Bearer <cursorAccessToken>` + `restartCursorHosted`）。
+- **协议/开关/工具基线近全冻结与原生二进制微调**
+  - 服务（`82`）、Unary RPC（`2,811`）、总方法（`2,951`）、消息（`desktop` `8,758` / `glass` `9,018`）、枚举（`766`/`96`）、特性开关（`1,126`，零翻转）、动态配置（`298`，零默认值变更）、`ToolCall`（`74`）、Electron `43.8.9` / Chromium `150.0.7871.250`、窗口加固计数、`x-cursor-checksum`（`Huf → Vuf`）、`x-cursor-*` 头（`28`）、API 主机与 DPoP/DBSC（`30`/`2`）全部不变；唯一协议字段扩展为 `aiserver.v1.BackgroundComposer + no:91 windows_workspace_root_path`（`cloudWindowsRoot`）。原生二进制更新：`file_service.linux-x64-gnu.node`（`+36,864` B，浅克隆 merge-base 临时目录、`--submodule=diff`、`bare_cleanup.rs`）与 `crepectl`（`+1,984` B，索引 `u32` 偏移边界校验）；归档总文件数 `12,659 → 12,659`（零增删）。
+
+---
+
+## 较早收录版本：3.32.24（2026-12-01）
 
 详细改动见 [cursor/2026-12-01_3.32.24.md](cursor/2026-12-01_3.32.24.md)。_（官方 CDN `Last-Modified`：Win User `2026-11-30 19:48:13` GMT / 北京时间 `2026-12-01 03:48:13`，Win System 与 macOS `19:48:12` GMT / `03:48:12`，Linux `19:52:10` GMT / `03:52:10`；三端统一构建 `35373c21b6adbc9abeeaff77fdc78e2c008ba8a2`；官方尚未发布更新说明。本篇对比 **`3.32.10 → 3.32.24`**；Linux `x86_64` AppImage 为全维度代码级静态 diff 载体，Win/Mac 仅作包身份核验，iOS 不在覆盖范围。）_
 

@@ -2,9 +2,21 @@
 
 English | [简体中文](zh-CN/qoder.md) · **Highlight** | [Full Detail](full/qoder.md)
 
-> See [qoder/README.md](qoder/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 63 releases (up to `0.6.1` Desktop across `mac`/`win`/`ubuntu`, `1.46.0` iOS, and `2.0.1` Android; intermediate desktop versions between `0.5.13` and `0.5.20`, unannounced CDN `0.6.0`, and intermediate Android `0.11.0` were never cataloged in this repository—Android `2.0.0` covers strictly `0.11.0 → 2.0.0`).
+> See [qoder/README.md](qoder/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 64 releases (up to `0.6.2` Desktop across `mac`/`win`/`ubuntu`, `1.46.0` iOS, and `2.0.1` Android; intermediate desktop versions between `0.5.13` and `0.5.20`, unannounced CDN `0.6.0`, and intermediate Android `0.11.0` were never cataloged in this repository—Android `2.0.0` covers strictly `0.11.0 → 2.0.0`).
 
-## Latest Desktop Release: 0.6.1 (macOS / Windows / Linux, 2026-12-01)
+## Latest Desktop Release: 0.6.2 (macOS / Windows / Linux, 2026-12-02)
+
+See [qoder/2026-12-02_0.6.2.md](qoder/2026-12-02_0.6.2.md) for highlights, or [full/qoder/2026-12-02_0.6.2.md](full/qoder/2026-12-02_0.6.2.md) for full technical details. _(Official changelog *"Everyday Polish"* on `2026-12-02`; updater manifest `releaseDate` `2026-12-02T18:57:17.339Z` macOS / `18:45:33.171Z` Windows / `18:39:03.130Z` Linux; shared build commit `8f86161f553848381244565b31db4ea6983fa8ca`. Strictly adjacent static diff `0.6.1 → 0.6.2` across versioned `releases/0.6.2/` macOS `arm64`, Windows `x64`, and Linux `amd64` `.deb`; `.rpm` manifest SHA-256 only, macOS `x64`, Windows `arm64`, and Linux `arm64`/Kylin ARM64 not analyzed, NSIS not disassembled, Android/iOS uncovered, not executed at runtime.)_
+
+### Highlights
+
+- **Forge (Beta) Fast-Track Delivery, Remote SSH Password Cache & macOS Dock Liquid Glass**: Hotfix/polish release (`+36`–`+478` KB package delta; zero SQLite/IPC/preload-API/extension changes). Swaps `qoder-forge-team-plugin` `0.2.6` (`−748` B) across all three platforms, rewriting 4 role SOPs around fast-track low-risk delivery, shortest-path execution, and `AskUserQuestion` cards; adds main-process Remote SSH single-pass password caching (`Remote SSH password cache`, `passwordAttemptId`, `unverified-*` state machine); and rebuilds macOS `Resources/dock/cursor.node` (`+54,336` B) with `DockThemeFamily`, `themeFamily`, `orbTint`, and `viewDidMoveToWindow`.
+- **Official Fixes & Evidence Boundaries**: Restricted SSH server fixes are backed by a new multiplexed SSH bootstrap protocol (`SSH_BOOTSTRAP_PROTOCOL_INVALID`, `QODER_INPUT_<id>` heredoc with GNU/BSD `base64` dual support, `exec sh -s`); Thin SSH / managed-SSH side tasks have weak clues only; QBot welcome language matching, QBot attachment retry, local-task terminal interruption / RC completion, and built-in Node.js MCP startup have no new string-level static evidence.
+- **Unannounced Billing Passthrough, HTTPS-Only Remote Runtime & Runtime Bumps**: Main process parses `billing.open_url` error actions into bilingual fields with `[REDACTED]` URL telemetry (evolving alongside Android `2.0.1`), tightens Remote Runtime downloads to HTTPS-only (`RUNTIME_MANIFEST_INVALID`, rewritten `curl`/`wget` probe, staged relay logs), bumps Agent SDK `1.0.62-alpha.14 → alpha.19` (version literals only in `dist/`), and bumps `qodercli` `1.1.96-hotfix.10 → hotfix.11` with an identical `13,966`-entry decoded worker string table (`8ZQMflORp0so` key rotation, `_$d1 → _$d` rename).
+
+---
+
+## Previous Desktop Release: 0.6.1 (macOS / Windows / Linux, 2026-12-01)
 
 See [qoder/2026-12-01_0.6.1.md](qoder/2026-12-01_0.6.1.md) for highlights, or [full/qoder/2026-12-01_0.6.1.md](full/qoder/2026-12-01_0.6.1.md) for full technical details. _(Official changelog heading `December 1, 2026` — `Qoder 0.6.1`: "QBot Cloud Companions and Forge Development Experts" / 「QBot 云端搭档与 Forge 研发专家」; updater manifest `releaseDate` `2026-12-01T06:46:42.762Z` macOS / `06:48:51.644Z` Windows / `06:33:53.771Z` Linux; shared build commit `dcbbc677cd532225beb7e21b7a678692a9632b8f`. Covers `0.5.21 → 0.6.1` across versioned `releases/0.6.1/` macOS `arm64`, Windows `x64`, and Linux `amd64` `.deb`, skipping unannounced CDN `0.6.0` [no official changelog entry]; `.rpm`, macOS `x64`, and Linux `arm64`/Kylin ARM64 were not analyzed, `Qoder-win-arm64-user.exe` returned 404, NSIS not disassembled, Android/iOS uncovered, not executed at runtime.)_
 
