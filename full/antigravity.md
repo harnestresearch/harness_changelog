@@ -2,9 +2,22 @@
 
 English | [简体中文](../zh-CN/full/antigravity.md) · [Highlight](../antigravity.md) | **Full Detail**
 
-> See [antigravity/README.md](antigravity/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.37.0`)** and **Antigravity IDE (`2.9.0`)**.
+> See [antigravity/README.md](antigravity/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.38.0`)** and **Antigravity IDE (`2.9.0`)**.
 
-## Antigravity Desktop (Hub) 2.37.0 (2026-11-30)
+## Antigravity Desktop (Hub) 2.38.0 (2026-12-03)
+
+See [antigravity/2026-12-03_2.38.0.md](antigravity/2026-12-03_2.38.0.md) for full details.
+
+- **Major Electron Shell Feature Release (`1,169 → 1,192` Files; `+23` New / `41` Modified) — Chrome Cookie Import, Browser Controls & Computer Use Overhaul**
+  - `app.asar` (`7,237,899` B [`+477,834` B], SHA-256 `7781b2aa… → 2c503f76…`, byte-identical across all six targets, extracted `21,192,485` B [`+471,834` B]; `chrome-devtools-mcp` `1.12.0` unchanged) adds an unannounced `10`-file **local Chrome cookie import stack** (`chromeCookie{Cdp,Decrypt,Importer,ImportIpc,Sqlite,Writer}.js`, `chromePaths.js`, `chromeProfileGate.js`, `siteSuffixes.js`, `webviewCookieSites.js`; Mendel flag `enable-browser-chrome-cookie-import`, fail-closed personal/signed-out Chrome Stable profile gate, live CDP + SQLite/decrypt with Windows `v20` requiring live CDP, `187` `google.*` ccTLD exclusion, CHIPS-preserving import) plus official `webviewCookieSites.js` (`persist:hub-browser-*` per-site cookie list/delete/clear) and `wcvBrowserRegistry.js` three-layer tab muting.
+  - Adds `13` Computer Use files (`computer/{actuatorGrants,appConsent,appPolicyHooks,appPolicyStore,appTiers,computerTray,desktopTrayController,windowsComputerDriver}.js`, `computerActuator/{appAdmission,axDiff,parkedOps}.js`, `desktopHost/{agentCursor,appLock}.js`): unannounced **Windows CUA scaffolding** (`agy-desktop-helper.exe` C++ prototype, `enable-agy-hub-cua-windows`, `confinement = 0` returning `CONFINEMENT_OUTDATED`), menu-bar tray (`enable-agy-hub-cua-tray`), three-tier app admission + HMAC-SHA256 `safeStorage` policy store + single-use consent cards, dual-authorized `parkedOps`, AX snapshot diffing (`enable-agy-hub-cua-ax-diff`), and macOS `agy-desktop-helper` (`1,296,608 → 2,399,664` B, `+85%`) `AppLock`/`AgentCursor`; also corroborates official WSL proxy (`wsl.js` `+407` lines, `AGY_WSL_ENV_EXPORTS` + `resolveProxy`) and Edit/View menu (`menu.js` `resolvePageCommandTarget`) fixes.
+- **Rebased Go `language_server` (`2.38.0-4725664708952064`, `cl/1035709027`, Baseline `1034952883`, `+4.24` MB) & Quantitative Windows PE Signing Audit**
+  - Rebased `language_server` (`darwin-arm` `201,510,416` B `+4,240,992` B, `darwin-x64` `210,167,104` B, `linux-x64` `241,951,720` B `+4,808,968` B, `linux-arm` `227,562,472` B `+4,522,248` B, `windows-x64` `219,926,168` B, `windows-arm64` `208,195,224` B; `strings` `+34,222 / −16,104`) verified at `cl/1035709027` across all six targets: expands Connect-RPCs `371 → 379` (`+12 / −5`: `AgentRemoteSession` attachment/participant completion, `RemoteUserCredential` CRUD incl. `SetGeminiApiKey`/`GetGeminiApiKeyStatus`, `GetChatskiNotificationCount`, `PreviewAgentRemoteTopicRoute`, `StreamModelResponse`; removes `GetCascadeMemories`, `DeleteCascadeMemory`, `GetAllCustomAgentConfigs`, `SendAllQueuedMessages`, `SendStepsToBackground`), updates flags (`+6 / −1` true keys incl. `enable-holiday-frost`, `enable-settings-search`, `enable-command-assessor → disable-command-assessor`), expands CUA enums `19 → 21` (`AX_KEY`, `CLICK_REF`), and corroborates continuing automations, `GetOrganizationName` (`×3`), and `MDMPermissionPresetCeiling` while keeping models and `*ToolConfig` (`65`) unchanged.
+  - **Windows inner PE signing (`2/9` → `9/9`) & timing discrepancy**: Offline Authenticode audit across both `windows-x64` and `windows-arm64` confirms all `9/9` inner PEs (`Antigravity.exe`, `language_server.exe`, bundled DLLs/tools) now carry Google LLC / DigiCert PKCS#7 signatures (up from `2/9` Microsoft redistributables in `2.37.0`; offline parse only, no chain validation). Six-target GCS `Last-Modified` (`2026-12-04 07:17 UTC+8`) trails the listed `2026-12-03 14:09 UTC+8` download-page time by ~17h, with embedded binary timestamps at `2026-12-04 06:14–06:51 UTC+8`.
+
+---
+
+## Prior Hub Release: 2.37.0 (2026-11-30)
 
 See [antigravity/2026-11-30_2.37.0.md](antigravity/2026-11-30_2.37.0.md) for full details.
 

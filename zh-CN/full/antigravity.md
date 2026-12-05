@@ -2,9 +2,22 @@
 
 [English](../../full/antigravity.md) | 简体中文 · [精简版 (Highlight)](../antigravity.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（覆盖 **Antigravity Desktop / Hub `2.37.0`** 与 **Antigravity IDE `2.9.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（覆盖 **Antigravity Desktop / Hub `2.38.0`** 与 **Antigravity IDE `2.9.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
 
-## Antigravity Desktop（Hub）2.37.0（2026-11-30）
+## Antigravity Desktop（Hub）2.38.0（2026-12-03）
+
+详细改动见 [antigravity/2026-12-03_2.38.0.md](antigravity/2026-12-03_2.38.0.md)。
+
+- **Electron 壳层大功能版本（`1,169 → 1,192` 文件；`+23` 新文件 / `41` 修改）—— Chrome Cookie 导入栈、浏览器控制与桌面控制大版本**
+  - `app.asar`（`7,237,899` B［`+477,834` B］，SHA-256 `7781b2aa… → 2c503f76…`，六端逐字节一致，提取 `21,192,485` B［`+471,834` B］；`chrome-devtools-mcp` `1.12.0` 不变）新增未公告的 `10` 文件**本地 Chrome Cookie 导入栈**（`chromeCookie{Cdp,Decrypt,Importer,ImportIpc,Sqlite,Writer}.js`、`chromePaths.js`、`chromeProfileGate.js`、`siteSuffixes.js`、`webviewCookieSites.js`；Mendel 开关 `enable-browser-chrome-cookie-import`，fail-closed 个人/未登录 Chrome Stable profile 门控、活 CDP + SQLite 解密且 Windows `v20` 需活 CDP、`187` 个 `google.*` ccTLD 排除、保留 CHIPS 导入），并实证官方 `webviewCookieSites.js`（`persist:hub-browser-*` 按站列/删/清空）与 `wcvBrowserRegistry.js` 三层标签静音模型。
+  - 新增 `13` 个桌面控制文件（`computer/{actuatorGrants,appConsent,appPolicyHooks,appPolicyStore,appTiers,computerTray,desktopTrayController,windowsComputerDriver}.js`、`computerActuator/{appAdmission,axDiff,parkedOps}.js`、`desktopHost/{agentCursor,appLock}.js`）：首次落地官方未单列的 **Windows CUA 脚手架**（C++ 原型 `agy-desktop-helper.exe`、`enable-agy-hub-cua-windows`、`confinement = 0` 全拒返回 `CONFINEMENT_OUTDATED`）、菜单栏托盘（`enable-agy-hub-cua-tray`）、三档应用准入 + HMAC-SHA256 `safeStorage` 持久策略库 + 一次性同意卡、双授权 `parkedOps`、AX 快照差分（`enable-agy-hub-cua-ax-diff`）及 macOS `agy-desktop-helper`（`1,296,608 → 2,399,664` B，`+85%`）`AppLock`/`AgentCursor`；同步实证官方 WSL 代理修复（`wsl.js` `+407` 行、`AGY_WSL_ENV_EXPORTS` + `resolveProxy`）与 Edit/View 菜单误中修复（`menu.js` `resolvePageCommandTarget`）。
+- **Go `language_server` rebase 大功能版（`2.38.0-4725664708952064`，`cl/1035709027`，基线 `1034952883`，`+4.24` MB）与 Windows 内层 PE 全签定量实锤**
+  - `language_server`（`darwin-arm` `201,510,416` B `+4,240,992` B、`darwin-x64` `210,167,104` B、`linux-x64` `241,951,720` B `+4,808,968` B、`linux-arm` `227,562,472` B `+4,522,248` B、`windows-x64` `219,926,168` B、`windows-arm64` `208,195,224` B；`strings` `+34,222 / −16,104`）六端均核实为 `cl/1035709027`：Connect-RPC 增至 `379`（`371 → 379`，`+12 / −5`：补齐 `AgentRemoteSession` 附件/参与者、新增 `RemoteUserCredential` 族含 `SetGeminiApiKey`/`GetGeminiApiKeyStatus`、`GetChatskiNotificationCount`、`PreviewAgentRemoteTopicRoute`、`StreamModelResponse`，撤除 `GetCascadeMemories`/`DeleteCascadeMemory`/`GetAllCustomAgentConfigs`/`SendAllQueuedMessages`/`SendStepsToBackground`），真开关键 `+6 / −1`（含 `enable-holiday-frost`、`enable-settings-search` 及 `enable-command-assessor → disable-command-assessor` 换极改名），CUA 枚举 `19 → 21`（`AX_KEY`、`CLICK_REF`），并实证自动化同会话续跑、`GetOrganizationName`（`×3`）与 `MDMPermissionPresetCeiling`，模型目录与 `*ToolConfig`（`65`）保持冻结。
+  - **Windows 内层 PE 签名（`2/9` → `9/9`）与发布时间差异**：`windows-x64` 与 `windows-arm64` 离线 Authenticode 普查证实内层 `9/9` PE（`Antigravity.exe`、`language_server.exe` 及全部随包 DLL/工具）均带 Google LLC / DigiCert PKCS#7 签名（`2.37.0` 仅 `2/9` 微软再分发件有签；仅离线解析、不验链）。六端 GCS 入桶（`2026-12-04 07:17 UTC+8`）晚于下载页标注（`2026-12-03 14:09 UTC+8`）约 17 小时，二进制内嵌时间戳落在 `2026-12-04 06:14–06:51 UTC+8`。
+
+---
+
+## 前序 Hub 版本：2.37.0（2026-11-30）
 
 详细改动见 [antigravity/2026-11-30_2.37.0.md](antigravity/2026-11-30_2.37.0.md)。
 

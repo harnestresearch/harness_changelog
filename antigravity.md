@@ -2,9 +2,20 @@
 
 English | [简体中文](zh-CN/antigravity.md) · **Highlight** | [Full Detail](full/antigravity.md)
 
-> See [antigravity/README.md](antigravity/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.37.0`)** and **Antigravity IDE (`2.9.0`)**.
+> See [antigravity/README.md](antigravity/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.38.0`)** and **Antigravity IDE (`2.9.0`)**.
 
-## Antigravity Desktop (Hub) 2.37.0 (2026-11-30)
+## Antigravity Desktop (Hub) 2.38.0 (2026-12-03)
+
+See [antigravity/2026-12-03_2.38.0.md](antigravity/2026-12-03_2.38.0.md) for highlights, or [full/antigravity/2026-12-03_2.38.0.md](full/antigravity/2026-12-03_2.38.0.md) for full technical details. _(Major Electron shell drop [`+23` new files / `41` modified] + rebased Go `language_server` [`+4.24` MB, build `2.38.0-4725664708952064`]; `darwin-arm` primary diff + six-target same-build spot-checks + Windows inner PE signing audit [`2/9` → `9/9`]; GCS `Last-Modified` `2026-12-04 07:17 UTC+8` trails listed `2026-12-03 14:09 UTC+8` download time by ~17h; offline signature parse only.)_
+
+### Highlights
+
+- **Unannounced Chrome Cookie Import Stack, Built-in Browser Controls & Computer Use Overhaul (`+23` New Shell Files)**: `app.asar` (`1,169` → `1,192` files, byte-identical across all six targets) lands an unannounced **local Chrome cookie import stack** (`10` files, Mendel-gated via `enable-browser-chrome-cookie-import`: fail-closed personal/signed-out Chrome Stable profile gate, live CDP + SQLite/decrypt two-tier extraction with Windows `v20` requiring live CDP, `187` `google.*` ccTLD exclusion, CHIPS-preserving import), **built-in browser per-site cookie controls & three-layer tab muting** (official #4 & #5, strictly scoped to `persist:hub-browser-*`), and a sweeping **Computer Use overhaul** (`13` new files: unannounced **Windows CUA scaffolding** [`windowsComputerDriver.js` + C++ `agy-desktop-helper.exe`, `confinement = 0`, `enable-agy-hub-cua-windows`], menu-bar tray, three-tier app admission + HMAC-signed persistent policy store, dual-authorized `parkedOps`, AX snapshot diffing, and macOS `agy-desktop-helper` [`+85%`] `AppLock`/`AgentCursor`).
+- **Official `v2.38.0` Notes (`12` Improvements, `22` Fixes) & Rebased `language_server` (`+4.24` MB, RPC `371` → `379`)**: Quantitatively proves the **Windows installed-file signing fix** (`2/9` → `9/9` inner PEs signed on both `x64` & `arm64`), alongside shell fixes for **WSL corporate proxy setup** (`AGY_WSL_ENV_EXPORTS` + `resolveProxy`) and **Edit/View menu targeting** (`resolvePageCommandTarget`). Rebased Go `language_server` (baseline `1034952883`, `cl/1035709027` verified across all six targets) expands Connect-RPCs `371 → 379` (`+12 / −5`: full `AgentRemoteSession` attachment/participant RPCs, `RemoteUserCredential` CRUD incl. BYOK `SetGeminiApiKey`, `GetChatskiNotificationCount`, `PreviewAgentRemoteTopicRoute`, `StreamModelResponse`; removes `CascadeMemory` family & `3` others), corroborates continuing automations, `GetOrganizationName` (`×3`), `MDMPermissionPresetCeiling`, and flags `enable-settings-search` / `enable-holiday-frost`, adds CUA `AX_KEY`/`CLICK_REF` (`19 → 21`), and keeps models, `*ToolConfig` (`65`), Electron `44.9.1`, and `chrome-devtools-mcp` `1.12.0` unchanged.
+
+---
+
+## Prior Hub Release: 2.37.0 (2026-11-30)
 
 See [antigravity/2026-11-30_2.37.0.md](antigravity/2026-11-30_2.37.0.md) for highlights, or [full/antigravity/2026-11-30_2.37.0.md](full/antigravity/2026-11-30_2.37.0.md) for full technical details. _(Electron shell ends three-release version-only streak with MCP App desktop view stack + Mendel-gated custom window controls; rebased incremental Go `language_server`, build `2.37.0-6712985268387840`; `darwin-arm` primary diff + six-target same-build spot-checks closing prior Windows `x64`/`arm64` LS PE changelist gap; offline CMS certificate-chain parse only.)_
 

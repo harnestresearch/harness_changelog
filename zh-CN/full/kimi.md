@@ -2,9 +2,19 @@
 
 [English](../../full/kimi.md) | 简体中文 · [精简版 (Highlight)](../kimi.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 187 个历史版本索引（桌面端 `mac`/`win` 最新 `3.2.30`、iOS 最新 `3.1.8`，独立 Linux 端暂未发布；`3.2.25` 至 `3.2.29` 之间的中间桌面版本尚未全部入录或完成解析）见 [kimi/README.md](kimi/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 188 个历史版本索引（桌面端 `mac`/`win` 最新 `3.2.31`、iOS 最新 `3.1.8`，独立 Linux 端暂未发布；`3.2.25` 至 `3.2.29` 之间的中间桌面版本尚未全部入录或完成解析）见 [kimi/README.md](kimi/README.md)。
 
-## 最新桌面端深度解析版本：3.2.30（2026-11-30，`mac`、`win`）
+## 最新桌面端深度解析版本：3.2.31（2026-12-04，`mac`、`win`）
+
+详细改动见 [kimi/2026-12-04_3.2.31.md](kimi/2026-12-04_3.2.31.md)。基于官方带版本直链的 macOS `arm64`（`com.moonshot.kimichat`，`3.2.30.36 → 3.2.31.39`）与 Windows `x64`（PE `FileVersion` `3.2.30.39 → 3.2.31.42`）双包进行的相邻版本 **`3.2.30`（2026-11-30）→ `3.2.31`（2026-12-04）** 静态差分（跨端 Sentry 构建指纹 `3.2.30+d24e90d2ad → 3.2.31+9670f8df8d`；macOS Intel 未取样；官方无 Linux 包，记为「无」；iOS/Android 不在范围；未运行目标二进制）：
+
+- **官方未提及的 `daimon` `1.0.17 → 1.0.19` 实质升级、配额加油包与 `−7.6` MB WASM 去重**：内嵌 `daimon` 升至 `1.0.19`（`kernelCommit` `8faa0e168 → b48cd2aed`，`kernel-bundle.mjs` `+984,433` B，`sensitive` `74 → 77`、`permission mode` `15 → 18`；Windows `daimon-core.tar.gz` `+1.69` MB、`daimon-python.tar.gz` `+12` KB，`git`/`uv` 未变）。新增配额加油包（`subscriptionOpenBooster` `0 → 8`、通道 `kimi-agent:enable-booster`、`quota.enableBooster*`）、动态步数上限（`kimi-agent:step-limit-changed`、`stepLimitAbEligible`）、BYOK 断连横幅及全量解码 `zh-CN`（主分块 `+12 / −2 / ~2` + 副分块 `~3`），并下线 `TurnUsageCard` / `use-work-turn-usage`。双端移除 `app.asar` 内冗余 `out/renderer/occt/occt-import-js.wasm`（`−7,604,031` B，未打包正本不变；`kimi_3.2.31.dmg` `−2,585,324` B、`kimi_3.2.31.exe` `+402,208` B）并同版本重建 `restic` `0.19.1`。
+- **官方 `3.2.31` 条目分层对照**：串级坐实（双端解码全文 `0 ↔ N` 镜像计数）——插件状态变化重载会话旧机制移除（`kimiPlugin.reloadActiveSessions` `3 → 0`、`session reload …` `4 → 0`、`plugin-local-loader` 更新）与手动改名标题同步（`onConversationTitlesChanged` `0 → 5`、`onApprovedConversationTitle` `0 → 3/4`）。模块级/串级对应——Office 预览管线（`preview-admission` 变更 + 新守卫串、macOS 默认 DOCX 编辑器探测 `declaresDocxEditor` `0 → 4`、`preview.largeTextTailWindow` 末尾 `20 MiB` 预览窗口、新增 `workbench-export-bytes`/`workbench-flush-editors-ack` 通道及唯一依赖变更 `@doc-k/embed-sdk` `0.6.1 → 0.12.0`，但 SheetJS `0.20.3` `500,063` B 本体未变）与 OAuth 回传取消重构（`oauth cancel all reason=` `1 → 2`、`Marketplace OAuth interaction` `0 → 4`、`Desktop could not deliver the marketplace OAuth result: ` `0 → 2`，另 `configureWebAuthn failed` `1 → 2`）。DOCX/XLSX 渲染兼容性修复行与 OAuth 任务级取消行为受渲染层混淆限制未锁定。
+- **IPC、归档、模块与签名核验边界**：IPC 通道 `472 → 476`（`+4 / −0`，`180` 处次数漂移）；Electron `43.7.7` / Chromium `150.0.7871.250` 不变；`app.asar` 原始计数双端一致（`920` 删 / `924` 增 / `37` 相同修改路径；归一化 `814`/`815` 模块仅差 preload 哈希、`5` 个 scoped-CSS 哈希与 `3` 个拆分分块）；`gateway.asar` 双端同增 `+120,344` / `+120,352` B；`runtime/npm.asar` 逐字节未变；主进程新增 `network-probe-result`、`notebook-active-protocol`、`pptx-diff-core`、`scientific-report-references`、`zip-central-directory` 与 `zip-size-guard`。签名边界：macOS 主二进制 Team ID `2J9472RW75`，CodeDirectory SHA-256 页哈希重算 `3/3` 吻合（未做 Apple 根信任与公证核验）；Windows 双包指向同一 Sectigo EV 链（北京月之暗面科技有限公司）并带 RFC3161 会签 OID（`1.3.6.1.4.1.311.3.3.1`），未重算 Authenticode PE 摘要。
+
+---
+
+## 前序桌面端深度解析版本：3.2.30（2026-11-30，`mac`、`win`）
 
 详细改动见 [kimi/2026-11-30_3.2.30.md](kimi/2026-11-30_3.2.30.md)。基于官方带版本直链的 macOS `arm64`（`com.moonshot.kimichat`，`3.2.29.35 → 3.2.30.36`）与 Windows `x64`（PE `FileVersion` `3.2.29.38 → 3.2.30.39`）双包进行的相邻版本 **`3.2.29`（2026-11-26）→ `3.2.30`（2026-11-30）** 静态差分（跨端 Sentry 构建指纹 `3.2.29+9f88ce6cda → 3.2.30+d24e90d2ad`；macOS Intel 未取样；官方无 Linux 包，记为「无」；iOS/Android 不在范围；未运行目标二进制）：
 
@@ -14,7 +24,7 @@
 
 ---
 
-## 前序桌面端深度解析版本：3.2.29（2026-11-26，`mac`、`win`）
+## 更早深度解析桌面版本：3.2.29（2026-11-26，`mac`、`win`）
 
 详细改动见 [kimi/2026-11-26_3.2.29.md](kimi/2026-11-26_3.2.29.md)。基于官方带版本直链的 macOS `arm64`（`com.moonshot.kimichat`，`3.2.28.27 → 3.2.29.35`）与 Windows `x64`（PE `FileVersion` `3.2.28.33 → 3.2.29.38`）双包进行的 **`3.2.28`（2026-11-18）→ `3.2.29`（2026-11-26）** 静态差分（跨端 Sentry 构建指纹 `3.2.28+e69611da7c → 3.2.29+9f88ce6cda`；`3.2.25` 之后的中间桌面版本尚未全部入仓——仓内无 `3.2.28` 条目，`3.2.26`/`3.2.27` 仍为 `win` 端 `TODO` 占位——因此 `3.2.25` **并非**本对对比基线；macOS Intel 未取样；官方无 Linux 包，记为「无」；iOS/Android 不在范围；未运行目标二进制）：
 

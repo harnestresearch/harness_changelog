@@ -2,22 +2,23 @@
 
 English | [简体中文](../../zh-CN/full/grok-bot/README.md) · [Highlight](../../grok-bot/README.md) | **Full Detail**
 
-Complete multi-platform version history covering **116** unified releases of Grok Bot (`co.anysphere.sand` / Android `ai.x.grok.bot`) across `mac`, `win`, `ubuntu`, `ios`, and `android` (**92** Desktop releases + **24** Mobile releases: **23** iOS + **1** Android; earlier Android releases such as `1.27.0` were not previously cataloged in this repository—Android `1.28.0` covers strictly `1.27.0 → 1.28.0`).
+Complete multi-platform version history covering **118** unified releases of Grok Bot (`co.anysphere.sand` / Android `ai.x.grok.bot`) across `mac`, `win`, `ubuntu`, `ios`, and `android` (**93** Desktop releases + **25** Mobile releases: **23** iOS + **2** Android; intermediate Desktop builds `1.3.0`–`1.6.0` and earlier Android releases such as `1.27.0` were not previously cataloged in this repository—Desktop `1.7.0` covers strictly `1.6.0 → 1.7.0`, Android `1.28.0` covers strictly `1.27.0 → 1.28.0`, and Android `1.29.0` covers `1.28.0 → 1.29.0`).
 
 ## Five-Platform Coverage Overview
 
 | Platform | Distribution / Package | Tracked Releases | Version Range | Latest Version |
 |---|---|---|---|---|
-| `mac` | macOS (`Grok Bot.app` CDN & Cask) | 92 | `0.16.0` → `1.2.0` | [1.2.0](2026-11-17_1.2.0.md) |
-| `win` | Windows (`xAI.GrokBot` Setup & Winget) | 82 | `0.21.0` → `1.2.0` | [1.2.0](2026-11-17_1.2.0.md) (`1.2.0` metadata only) |
-| `ubuntu` | Ubuntu / Debian (`.deb` via APT / Update API) | 38 | `0.30.0` → `1.2.0` | [1.2.0](2026-11-17_1.2.0.md) |
+| `mac` | macOS (`Grok Bot.app` CDN & Cask) | 93 | `0.16.0` → `1.7.0` | [1.7.0](2026-12-03_1.7.0.md) |
+| `win` | Windows (`xAI.GrokBot` Setup & Winget) | 83 | `0.21.0` → `1.7.0` | [1.7.0](2026-12-03_1.7.0.md) (`1.7.0` metadata only) |
+| `ubuntu` | Ubuntu / Debian (`.deb` via APT / Update API) | 39 | `0.30.0` → `1.7.0` | [1.7.0](2026-12-03_1.7.0.md) |
 | `ios` | iOS App Store (`co.anysphere.sand`) | 23 | `1.0` → `1.25.0` | [1.25.0](2026-11-12_1.25.0.md) |
-| `android` | Android (`ai.x.grok.bot` Google Play & APKPure) | 1 | `1.28.0` | [1.28.0](2026-12-01_1.28.0.md) |
+| `android` | Android (`ai.x.grok.bot` Google Play & APKPure) | 2 | `1.28.0` → `1.29.0` | [1.29.0](2026-12-01_1.29.0.md) |
 
 ## Desktop Version Index (`mac` / `win` / `ubuntu`, Newest → Oldest)
 
 | Version | Platforms | Release Date | Key Changes |
 |---|---|---|---|
+| [1.7.0](2026-12-03_1.7.0.md) | `mac`, `ubuntu`, `win` (`win` metadata only) | 2026-12-03 (Last-Modified) | Static `1.6.0 → 1.7.0` `.dmg`/`.deb` diff: `GrokBotService` `566 → 585` (`+19 / −0` `Unary`), proto tables `3,155 → 3,199` (`+46 / −2`, fields `+65 / −4`), `package.json` `+3` deps (`@novnc/novnc@1.6.0`, `@anysphere/canvas-components`, `@sand/electron-preload`); new `box-screen-viewer` (noVNC + `EnsureSandBox` screen sockets) & `kit-locales` (`38` locales × `99` keys); wired team network/tailnet blocking (deleting `DiscoverTeamTailnetSuffix` & manual Tailscale login), publishing terms/org visibility/`openCloudAgentLivePreview`, iMessage/RCS phone link & `"Grok Build account"` billing copy, flight cancel/card-hold (`+16` Lingui keys; `221 → 225` static tools), Page per-call auth, additive fields on `EnsureSandBox` & `MintSandVoiceCallSecret`, plus proto-only reply/outbound-call/vault-team/SCIM/Cell/message-edit surfaces |
 | [1.2.0](2026-11-17_1.2.0.md) | `mac`, `ubuntu`, `win` (`win` metadata only) | 2026-11-17 (Last-Modified) | Static `.deb`/`.dmg` diff: `GrokBotService` `515 → 529` (`+14 / −0` `Unary`), messages `3,087 → 3,127` (`+43 / −3`, `4` field removals); `main-app → main-core` network/proxy stack migration (`+433` KB) with default-off `sand_system_proxy_auto`; Slack workspace install RPCs, third-party connections, Skill revisions/publishing, `ListPublicGrokBotChangelog`, MCP allowlist/connectors-only/Microsoft 365 admin consent/`mcp.squarespace.com`, 5 `CloudAgentAppSecret*` preload methods, `AndroidControlDevice` (`201 → 198` static tools, `−CreateTask`/`ReadTask`/`UpdateTask`/`DeleteTrackedTasks`), and contracted client Factory UI/gate/telemetry surfaces |
 | [1.1.0](2026-11-14_1.1.0.md) | `mac`, `win`, `ubuntu` | 2026-11-14 | Expanded `GrokBotService` `493 → 515` (`+22 / −0`), services `7 → 11`, and messages `2,829 → 3,087` (`+258 / −0`); added YAML Factories, `AppPublishService` & `AppSecrets`, Page publish/review/sharing, Cursor ↔ xAI unification, Local Pitman & `local-meeting-recorder.cjs`, Spotlight element-pick overlay, STT diarization, purchase spend limits, team network blocklists & Tailscale exit nodes, `SandboxingMode.ENFORCED`, and Electron `43.8.9` |
 | [1.0.3](2026-11-13_1.0.3.md) | `mac`, `win`, `ubuntu` | 2026-11-13 | Cross-platform rebuild of 1.0.2 (zero code/wire-schema diffs vs. 1.0.2; Sentry UUID & chunk hash rotation only), rolling out cumulative 0.79.4 → 1.0.3 desktop changes to Ubuntu/Debian `aptrepo` `.deb` |
@@ -115,6 +116,7 @@ Complete multi-platform version history covering **116** unified releases of Gro
 
 | Version | Platforms | Release Date | Key Changes |
 |---|---|---|---|
+| [1.29.0](2026-12-01_1.29.0.md) | `android` | 2026-12-01 (Play) | APKPure CDN static XAPK diff (`3371 → 3473`, base APK `+2.29` MB, `6 → 6` DEX `+2.5` KB net, Hermes `+1.93` MB / `+4,658` funcs, `50` permissions & `70` components unchanged, `36/40` `.so` unchanged, Expo `runtimeVersion` OTA break): `+4 / −0` `GrokBotService` RPCs (`CheckGrokBotTryOnPhotos`, `ReportGrokBotPageOpened`, `RunGrokBotAgentAutomationFromPage`, `SetGrokBotPurchaseAutoApprove`), `app.config` `expo-location` arrival/departure copy + `./plugins/with-openiap-purchase-cancellation`, travel/flight/package watch + `PlaceDetailPage`, programmable Pages (`definePage({ tools, routines })` + `cursor-canvas-page-call`), shared Bot email, `/v1/invite-teammates`, multi-account/team + Edge Intune SSO, `portfolio` cards, thread filters, `babygrok-geometry.json` (`turkey`), `28` re-encoded weather icons, `38` ICU packs rebuilt (`+236` keys/pack) |
 | [1.28.0](2026-12-01_1.28.0.md) | `android` | 2026-12-01 (Play) | APKPure CDN static XAPK diff (`3283 → 3371`, base APK `+4.54` MB, `6 → 6` DEX `+2.99` MB, Hermes `+1.84` MB / `+3,786` funcs, `14/17` `.so` unchanged): Health Connect native module `healthconnectaccess` + `HealthConnectPrivacyPolicyActivity` + `4` `READ_*` permissions (`46 → 50`) + `android_read_health` in `MobileLocalToolRegistry`; serialized single-helper Shop checkout with cart isolation & checkout-lock prompts; meeting text-chat (`chat_only`) & silence-first protocol; Project worker `tracked tasks`; Android IAP bridge rewrite + compile-time Onside fallback scaffold; `AuthService.*Wipe` / `DeviceKeyLedger` / `play-services-home*.properties`; `76` ICU bundles rebuilt |
 | [1.25.0](2026-11-12_1.25.0.md) | `ios` | 2026-11-12 | Routine bug fixes and improvements |
 | [1.24.1](2026-11-06_1.24.1.md) | `ios` | 2026-11-06 | Routine bug fixes and improvements |

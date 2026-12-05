@@ -2,9 +2,19 @@
 
 [English](../claude.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/claude.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 541 个历史版本索引（桌面端 247 个 + 移动端 294 个）见 [claude/README.md](claude/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 543 个历史版本索引（桌面端 248 个 + 移动端 295 个）见 [claude/README.md](claude/README.md)。
 
-## 最新桌面版本：18.19841.1（macOS / Windows，2026-12-02）
+## 最新桌面版本：18.35363.0（macOS / Windows，2026-12-03）
+
+核心亮点见 [claude/2026-12-03_18.35363.0.md](claude/2026-12-03_18.35363.0.md)，完整技术细节见 [full/claude/2026-12-03_18.35363.0.md](full/claude/2026-12-03_18.35363.0.md)。_（macOS `RELEASES.json` `pub_date` 北京时间 `2026-12-03 15:23:00` / `2026-12-03T07:23:00.135Z`；Windows `RELEASES` 源北京时间 `2026-12-04 01:51:02`；共享构建产物 ID `a0139420853e30026650186c4e4b89bcad9e6f90`；官方未发布更新说明。基于官方 macOS `darwin-universal` `.zip` 与 Windows `win32-x64` `.msix` 对 `18.19841.1 → 18.35363.0` 的静态对比。不含 Linux：`2026-12-04` 实拉官方 APT 索引［共 `74` 个包］最高仍为 `18.19841.1`，`18.35363.0` `.deb` 尚未发布。未执行 macOS `codesign` 信任链或 Windows Authenticode/BlockMap 全量验签，未运行任何包体，静态在场不代表已全量放量。）_
+
+- **接入 Google Maps / Places 地图栈与 Web 前端大改**：接入 Google Maps/Places 栈（`maps.claudeusercontent.com`/`maps.googleapis.com`/`places.googleapis.com`/`react-google-maps`）与新地图卡片视图/Shortlist 深链，整组移除 `claude_ai_hub_web_delivery` 第三方门控导入（`200+` preload 文件），并交付大规模本地化更新（`en-US` `+2,464 / −1,665` 键至 `49,811`），覆盖 Compliance API、EDR 集成、Artifact 文件操作审批、Claude Slides 推荐、动态客户端注册及 SSO/邮箱登录。
+- **Remote Control、模拟器管理、语音通话痕迹与技能增强**：新增桌面端 Remote Control 跨设备授权（手机/`claude.ai` 发起会话与最长 24 小时屏幕接管）、Android 模拟器添加与 Google SDK 许可/`adb` 来源校验、macOS iOS 模拟器移除（`claude-ios-sim` `+571 KB`）、改版实验性 Code Mode 与 Drafts 草稿流；推进内置 Agent SDK（`0.3.334 → 0.3.335`）、CLI 清单（`2.1.334 → 2.1.335`）与 `model-catalog`（`6592 → 6730`）并新增 `voice_call_talk`/`set_hook_idle` 子类型；内置 Office 技能新增 Symbol/Wingdings 字形还原脚本，PDF 表单填写脚本重写（`+7.9 KB`）。
+- **原生与虚拟机层大改及 macOS 字节码缓存瘦身**：`claude-native-binding.node`（Win `+3.38 MB` / macOS `+5.17 MB`）新增带背书的 `Tree*` 内容寻址文件树、`CopyStore` 工作树拷贝、`ClaudePhantomCursor` 与窗口类枚举；`cowork-svc.exe`（`−1.24 MB`）与 `smol-bin` 虚拟机镜像（`coworkd`）新增 Upwind Security 包签名信任根、吊销/不信任根清单、X.509 名称约束校验与 Hyper-V `HVSock`（并移除 802.11 解析）；macOS 通过精简 `.jsc` 预热缓存（`1,144 → 10`）使 `app.asar` 缩减 `12.3 MB`，Electron 维持 `45.4.1`，权限与 IPC 通道零扩张。
+
+---
+
+## 上一桌面版本：18.19841.1（macOS / Windows，2026-12-02）
 
 核心亮点见 [claude/2026-12-02_18.19841.1.md](claude/2026-12-02_18.19841.1.md)，完整技术细节见 [full/claude/2026-12-02_18.19841.1.md](full/claude/2026-12-02_18.19841.1.md)。_（macOS `RELEASES.json` `pub_date` 北京时间 `2026-12-02 04:48:35` / `2026-12-01T20:48:35.035Z`；Windows `RELEASES` 源北京时间 `2026-12-02 05:38:05`；共享构建产物 ID `8de9990d09702d40816f7eba4cbf8cdb52d52f5b`；距 `18.19841.0` 约 13.5 小时；官方未发布更新说明。基于官方 macOS `darwin-universal` `.zip` 与 Windows `win32-x64` `.msix` 对 `18.19841.0 → 18.19841.1` 的静态对比。不含 Linux：`2026-12-02` 实拉官方 APT 索引最高仍为 `6.28899.6`。未执行 macOS `codesign` 信任链或 Windows Authenticode/BlockMap 全量验签，未运行任何包体，静态在场不代表已全量放量。）_
 
@@ -14,33 +24,23 @@
 
 ---
 
-## 上一桌面版本：18.19841.0（macOS / Windows，2026-12-01）
+## 最新 Android 版本：1.261202.19（Android，2026-12-03 Play / 2026-12-04 Uptodown）
 
-核心亮点见 [claude/2026-12-01_18.19841.0.md](claude/2026-12-01_18.19841.0.md)，完整技术细节见 [full/claude/2026-12-01_18.19841.0.md](full/claude/2026-12-01_18.19841.0.md)。_（macOS `RELEASES.json` `pub_date` 北京时间 `2026-12-01 15:16:23` / `2026-12-01T07:16:23.913Z`；Windows `RELEASES` 源北京时间 `2026-12-02 02:51:44`；共享构建产物 ID `fa9c8f30f870383dab97f3904d5d5af1ef6a790b`；官方未发布更新说明。基于官方 macOS `darwin-universal` `.zip` 与 Windows `win32-x64` `.msix` 对 `7.37095.0`［2026-11-24］→ `18.19841.0`［2026-12-01］的静态对比，标志着第五次纪元切换［`7.x → 18.x`］；中间 `6.x`/`7.x` 桌面版未收录于本仓库，`5.11492.5` 并非对比基线。不含 Linux：`2026-12-02` 实拉官方 APT 索引最高仍为 `6.28899.6`。未执行 Authenticode/`codesign` 证书链校验，未运行任何包体，静态在场不代表已全量放量。）_
+核心亮点见 [claude/2026-12-03_1.261202.19.md](claude/2026-12-03_1.261202.19.md)，完整技术细节见 [full/claude/2026-12-03_1.261202.19.md](full/claude/2026-12-03_1.261202.19.md)。_（Google Play 美区 `"Updated on"` 刷新为 `"Dec 2, 2026"`，内嵌 `AF_initDataCallback` 时间戳 `[1796275967, …]`［美西 `2026-12-02 21:32:47` / UTC `2026-12-03 05:32:47` / 北京时间 `2026-12-03 13:32:47`］，未发布版本专属官方说明。基于已归档**第三方镜像**包体严格对比 `1.261201.19` Aptoide 纯 base APK［`b4502c89…`，`minSdk 32`、`7` 个 DEX］→ `1.261202.19` Uptodown Android 12L Play 原签分包 XAPK［`b89cde5c…`，与 `/android/download/1247716284-x` 逐字节一致；base `cd104b7c…`，`minSdk 32`、`7` 个 DEX］；两版均由官方指纹 `305a1e8a…818b64a0` 签名并与 `claude.ai/.well-known/assetlinks.json` 匹配，同期该文件新列第二枚未使用指纹 `ED:0B:07:…:20:CB`。因基线无 split 不做分包集合增删结论，原生 `.so` 连续性相对 `1.261130.19` 跨版本核对。未做 `apksigner` 全量校验，不涵盖 iOS 与桌面端，未运行 APK，静态在场不代表已放量。）_
 
-- **Projects 对话化重构与 iOS/Android 模拟器编排**：将项目重塑为与 Claude 的对话形态（*"A project is now a conversation with Claude"*，新增项目文件夹/云项目上限、暂停项目、项目与 Library 存储管理、项目↔任务共享记忆及 `code.claude.com/docs/en/claude-projects`），并上线 iOS 模拟器与 Android 模拟器编排流（Xcode 走 Mac App Store 安装流、启动/附着/重启、Android 模拟器创建/删除/擦除/空闲关停，以及日志与屏幕元素读取授权；Windows 端对应远程 Mac 桥接语义）。
-- **Artifact 应用化权限面、消息撤回、后台 Subagent 与工作区集成**：新增将 Artifact 安装为应用的权限面（通知、快捷键、菜单栏托盘、浮窗与跨机联动免再询问授权）、受控 `unsend` 消息撤回、后台 subagent 状态计数（`failed`/`completed`/`stopped`）与安全警告归属、PR 合并队列退出诊断、提醒与定时任务关停诊断、Windows WSL 能力补全（`wslLocalFiles`/`wslMcp`/`wslPreview`/`wslRoutines`/`wslTerminal`/`wslForkSession`）、Google Drive 文件/文件夹双入口、Office 审批提示、*"Add a folder Claude can use without asking"* 及企业版 Sonnet 4.5 弃用提示文案（服务端时点，仅静态文案）。
-- **Electron 45.4.1、多语言 Artifact 预览壳与大规模翻译交付**：连续六版锁定后首次将 Electron 由 `45.3.3` 升级至 `45.4.1`；Artifact `frame-shell` 首次随包提供覆盖 `11` 语种的本地化目录；完成大规模翻译交付（`en-US` `+2,168 / −886` 键至 `49,012`）；新增前端 Artifact 引擎、预览拒绝变换与 Monaco Web Workers，并升级原生图像编解码、macOS 无障碍与 Cowork 虚拟机组件。
+- **全新 "Dainty Nebula" gRPC 产品面与语音发送音频封存 + 原生栈重建**：新增客户端 gRPC 产品面（`DaintyNebulaService`：`Aim`/`DraftPath`/`RevisePath`/`AnswerCheckIn`/`Coach`/`SuggestTopics`；`DaintyNebulaPlanService`：`GetPlan`/`SavePlan`/`PublishPlan`/`DeletePlan`/`TurnOffCheckIns`；打卡深链、推送路由、`dainty` DEX 命中 `0 → 24`）；`VoiceClient` 新增 `takeSentAudio`/`sealSentAudio`（8,192 帧、32 字节摘要），并伴随 4 个语音栈 `.so` 原生库在双 ABI 同步重建（`libvoiceclient`/`libanthropic_apm`/`libanthropic_opus`/`libvoice_io`，相对 `1.261130.19`，终结连续六版零重建）。
+- **Claude Code 托管记忆、记忆应用控制、`ULTRACODE` 追踪与离线 Artifact 副本**：新增 `GET v1/code/hosted-memory/status?control=v1` 与 `GET v1/code/sessions/{id}`，会话编辑维度扩展 `ULTRACODE` 并新增 `ultracode_unavailable`，引入 `MemoryAppsControl` 与 `/customize/memory/apps`，新增 `ArtifactInvitationsSignInOffer` 邀请登录门与 `claudeai_artifact_kept_copy` 离线兜底副本，细化云会话归档与 30 天文件保留警告。
+- **手机验证号码提示、Passkey 保存登录重写、ANR 观测与资源清理**：补充 Google Identity 号码提示（`IGetPhoneNumberHintIntentCallback`、3 条遥测、6 组多语言短信验证码正则）与 `ReportHiddenUntilPhoneVerified`，将约 60 条 `strings.xml` 重写为 passkey 锁定保存登录模型（180 天过期、短信验证码前置），Manifest 新增 `AppOnlyCheckedShare` 别名（`6 → 7`），`dd-sdk-android` 切至内嵌移植版并新增 16 项 `anr_*` 字段，新增 `SseKeepaliveWorker`、`android_tcp_no_delay`、Google Play UPI 支付文案、`/android-widget-builder` 技能路由、PDF 软件渲染回退并移除 26 个 `claude_spark_*` 动画 drawable（base `+769.6` KB、7 DEX `+1,011,464` B、`strings.xml` 去重值 `+141 / −86`、`65` 项 `<uses-permission>` 不变）。
 
 ---
 
-## 最新 Android 版本：1.261201.19（Android，2026-12-02 Play — 待补二进制差分）
+## 上一 Android 版本：1.261201.19（Android，2026-12-02 Play — 待补二进制差分）
 
 状态摘要见 [claude/2026-12-02_1.261201.19.md](claude/2026-12-02_1.261201.19.md)，完整核验与渠道取证见 [full/claude/2026-12-02_1.261201.19.md](full/claude/2026-12-02_1.261201.19.md)。_（Google Play 美区/日区 `"Updated on"` 已刷新为 `"Dec 1, 2026"`，页面 `AF_initDataCallback` 载荷确证 `1.261201.19`、`targetSdk 37`、通用文案 `"Squashed some bugs and improved the overall experience. Yours, Claude"` 与 unix `1796186561`［美西 `2026-12-01 20:42:41` / UTC `2026-12-02 04:42:41` / 北京时间 `2026-12-02 12:42:41`］；`claude.ai/.well-known/assetlinks.json` 官方签名指纹 `30:5A:1E:8A…8B:64:A0` 未变。**截至 `2026-12-03` 因暂缺官方原签 APK/XAPK 而阻塞**：未执行二进制/DEX/资源差分，不伪造任何代码差异；不涵盖 iOS、Desktop 与 Web。）_
 
 - **Google Play 上架已独立证真（北京时间 `2026-12-02 12:42:41`）**：实查 Google Play 页面元数据确认 `1.261201.19` 已发布（`targetSdk 37`，仅显示通用 bug 修复文案，无版本专属官方更新说明）。
 - **全部可核验原签渠道尚未同步**：Uptodown 仍停在 `1.261130.19`（其 12 月 3 日刷新的 Android 12L XAPK `1247254338`［`41.28 MB`］经拉取并离线逐字节核验，内嵌 base `com.anthropic.claude.apk` 与 `1.261130.19` 逐字节完全相同，仅补齐 8 个语言分包）；Malavida（`1.261130.19`）、Soft112（`1.261127.19`）、APKCombo（`1.261124.19`）均滞后，Aptoide/APKMirror/APKPure 及其他次级镜像均未收录，非官方篡改 MOD 站已明确拒绝采用。
 - **解阻条件**：待 Uptodown（优先 Android 12L 分包变体）或其他可核验公开渠道收录与 `assetlinks.json` 指纹一致的 `1.261201.19` 官方原签安装包后，再相对 `1.261130.19` 补全静态差分。
-
----
-
-## 上一 Android 版本（最新已完成差分）：1.261130.19（Android，2026-12-01 Play / 2026-12-02 Uptodown）
-
-核心亮点见 [claude/2026-12-01_1.261130.19.md](claude/2026-12-01_1.261130.19.md)，完整技术细节见 [full/claude/2026-12-01_1.261130.19.md](full/claude/2026-12-01_1.261130.19.md)。_（Google Play 美区 `"Updated on"` 已刷新为 `"Nov 30, 2026"`，源码附 unix `1796102538`［美西 `2026-11-30 21:22:18` / UTC `2026-12-01 05:22:18` / 北京时间 `2026-12-01 13:22:18`］；Uptodown 标注 `"Dec 2, 2026"` + `"Matches the published version"`。基于已归档 **Uptodown 第三方镜像** Android 12L Play 原签分包 XAPK `1.261127.19 → 1.261130.19`［样本 `bd63f5fc…`，与变体页 `/android/download/1246824846-x` 逐字节一致］静态对比；Uptodown 主下载页 `/android/download/1246784640` 展示另一 API 10 变体且未分析。未做 `apksigner` 全量校验，不涵盖 iOS，未运行 APK，静态在场不代表已放量。）_
-
-- **短信两步验证（2FA / MFA）、在线态 gRPC 服务与 `BlockDraft` `2 → 5` 变体**：新增完整客户端短信两步验证注册/校验链路（`auth/mfa`、`auth/mfa/sms/enroll/{send,verify}`、`TwoStepVerificationSetUpScreen` 及 6 位验证码/SSO/企业限制提示）；新增 `AppPresenceService/ReportAppPresence` gRPC 在线态上报服务；将 `BlockDraft` 扩至 5 种互斥变体（`doc`、`sheet`、`quiz`、`translation`、`link_preview` + 三枚 `*_while_written` 旗标），并新增 `sidebar_changes`（`ADD_TO_SECTION`/`MOVE`/`PIN`/`UNPIN`）与 `setting_change`（偏好浏览器）工具展示载荷（仅静态在场）。
-- **Claude Code / Remote Control / Clawd、语音文字输入、会话已读状态与 Artifact PDF 导出**：新增 `v1/code/environment-repositories`、`v1/code/sessions/{sessionId}/voice-call-opening`、批量化 `thread_outputs`、Remote Control 桌面防休眠/CLI 引导文案（`Prefer CLI?`）与 `claudeai_code_{connect,pull}_clawd` 旗标；语音通话新增通话中文字框遥测、蓝牙/静音检测与单次通话切模型提示；接入 `"Mark as read"` / `"Mark as unread"` 会话已读状态、Artifact `"Remove from list"`（`frame/viewed/{id}`）/重命名/`"Report in browser"` 及 PDF 导出进度/取消/损坏提示。
-- **年龄信号、支付核验、多窗口加固、Pegasus 语法包与原生库稳定**：深化 Google Play Age Signals 授权/状态读取并新增 `biology`/`cybersecurity`/`general safeguards` 分类文案，新增 `VerifyPurchaseNotice` + `Organization.merchant_of_record`，重构个人财务 Plaid 多银行向导，加固 `NewWindowActivity` 多窗口任务隔离，并新增 3 份 LPeg/Pegasus 语法包（`dax`、`stata`、`vb`，`38 → 41`，`aboutlibraries.json` 新增 `LPeg`/`R8`）。base APK 净增 `+676.2` KB（DEX `+673,296` B；`strings.xml` 去重值 `+116 / −44`），`arm64-v8a`/`armeabi-v7a` 共 `20` 个 `.so` 连续第六轮零重建（`1.261123.19`–`1.261130.19`），`config.x86_64.apk` 连续三轮缺席，语言分包 `20 → 17`（`+bn/gu/ml`、`−fi/hi/ko/nb/sv/sw`），`minSdk`/`targetSdk` `32`/`37`、`66` 项 `<uses-permission>` 与 `83` 个组件名称不变。
 
 ---
 

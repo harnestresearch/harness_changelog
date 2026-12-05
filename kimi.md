@@ -2,9 +2,21 @@
 
 English | [简体中文](zh-CN/kimi.md) · **Highlight** | [Full Detail](full/kimi.md)
 
-> See [kimi/README.md](kimi/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 187 releases (up to `3.2.30` Desktop across `mac` and `win`, and `3.1.8` on iOS; standalone Linux unreleased; intermediate desktop versions between `3.2.25` and `3.2.29` are not all cataloged or analyzed in this repository).
+> See [kimi/README.md](kimi/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 188 releases (up to `3.2.31` Desktop across `mac` and `win`, and `3.1.8` on iOS; standalone Linux unreleased; intermediate desktop versions between `3.2.25` and `3.2.29` are not all cataloged or analyzed in this repository).
 
-## Latest Analyzed Desktop Release: 3.2.30 (2026-11-30, `mac`, `win`)
+## Latest Analyzed Desktop Release: 3.2.31 (2026-12-04, `mac`, `win`)
+
+See [kimi/2026-12-04_3.2.31.md](kimi/2026-12-04_3.2.31.md) for highlights, or [full/kimi/2026-12-04_3.2.31.md](full/kimi/2026-12-04_3.2.31.md) for full technical details. _(Official release-notes heading date `2026-12-04`; adjacent **`3.2.30 → 3.2.31`** static dual-package diff across official macOS `arm64` and Windows `x64` installers. macOS Intel was not sampled; Linux is officially not provided; iOS/Android out of scope; not executed at runtime.)_
+
+### Highlights
+
+- **Plugin Session-Reload Removal & Manual Title Sync (Confirmed Statically)**: Removes legacy full-session reload paths on plugin authorization/resource changes (`kimiPlugin.reloadActiveSessions` `3 → 0`, `session reload …` `4 → 0`, mirrored on macOS and Windows) and adds explicit conversation title broadcast events (`onConversationTitlesChanged` `0 → 5`, `onApprovedConversationTitle` `0 → 3/4`) to sync manual renames across windows.
+- **Office Preview Pipeline & OAuth Callback Refactor (Module/String Corroborated)**: Keeps embedded SheetJS `0.20.3` unchanged while updating `preview-admission`, adding macOS default DOCX editor probing (`declaresDocxEditor` `0 → 4`), a `20 MiB` large-file tail preview window (`preview.largeTextTailWindow`), workbench flush/export IPC channels, and `@doc-k/embed-sdk` `0.6.1 → 0.12.0`; refactors OAuth callback delivery and reason-tagged cancellation (`oauth cancel all reason=` `1 → 2`, Marketplace OAuth delivery strings `0 → 4` / `0 → 2`) alongside stricter WebAuthn checks. Exact DOCX/XLSX rendering fix lines and OAuth task-scope behavior remain unlocated under obfuscation.
+- **Unannounced `daimon` `1.0.17 → 1.0.19` Upgrade, Quota Booster & `−7.6` MB WASM Deduplication**: Expands `kernel-bundle.mjs` by `+984` KB with rising `sensitive`/`permission mode` counts; adds quota booster (`subscriptionOpenBooster` `0 → 8`, `kimi-agent:enable-booster`), dynamic step limits (`kimi-agent:step-limit-changed`), BYOK disconnect banner, and background-task/Hook-block copy while retiring `TurnUsageCard`; strips a duplicate `7.60` MB `occt-import-js.wasm` copy from `app.asar` (`kimi_3.2.31.dmg` `−2.59` MB) and rebuilds `restic` `0.19.1` on both platforms (IPC `472 → 476`, `+4 / −0`; Electron `43.7.7` unchanged).
+
+---
+
+## Previous Analyzed Desktop Release: 3.2.30 (2026-11-30, `mac`, `win`)
 
 See [kimi/2026-11-30_3.2.30.md](kimi/2026-11-30_3.2.30.md) for highlights, or [full/kimi/2026-11-30_3.2.30.md](full/kimi/2026-11-30_3.2.30.md) for full technical details. _(Official release-notes heading date `2026-11-30`; adjacent **`3.2.29 → 3.2.30`** static dual-package diff across official macOS `arm64` and Windows `x64` installers. macOS Intel was not sampled; Linux is officially not provided; iOS/Android out of scope; not executed at runtime.)_
 
@@ -16,7 +28,7 @@ See [kimi/2026-11-30_3.2.30.md](kimi/2026-11-30_3.2.30.md) for highlights, or [f
 
 ---
 
-## Previous Analyzed Desktop Release: 3.2.29 (2026-11-26, `mac`, `win`)
+## Earlier Analyzed Desktop Release: 3.2.29 (2026-11-26, `mac`, `win`)
 
 See [kimi/2026-11-26_3.2.29.md](kimi/2026-11-26_3.2.29.md) for highlights, or [full/kimi/2026-11-26_3.2.29.md](full/kimi/2026-11-26_3.2.29.md) for full technical details. _(Official release-notes heading date `2026-11-26`; baseline `3.2.28` date `2026-11-18`. Intermediate desktop versions after `3.2.25` are not all cataloged in this repository—`3.2.28` has no entry yet and `3.2.26`/`3.2.27` remain Windows-only `TODO` placeholders—so `3.2.25` is **not** the baseline; this entry covers strictly the **`3.2.28 → 3.2.29`** static dual-package diff across official macOS `arm64` and Windows `x64` installers. macOS Intel was not sampled; Linux is officially not provided; iOS/Android out of scope; not executed at runtime.)_
 

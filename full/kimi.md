@@ -2,9 +2,19 @@
 
 English | [简体中文](../zh-CN/full/kimi.md) · [Highlight](../kimi.md) | **Full Detail**
 
-> See [kimi/README.md](kimi/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 187 releases (up to `3.2.30` Desktop across `mac` and `win`, and `3.1.8` on iOS; standalone Linux unreleased; intermediate desktop versions between `3.2.25` and `3.2.29` are not all cataloged or analyzed in this repository).
+> See [kimi/README.md](kimi/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 188 releases (up to `3.2.31` Desktop across `mac` and `win`, and `3.1.8` on iOS; standalone Linux unreleased; intermediate desktop versions between `3.2.25` and `3.2.29` are not all cataloged or analyzed in this repository).
 
-## Latest Analyzed Desktop Release: 3.2.30 (2026-11-30, `mac`, `win`)
+## Latest Analyzed Desktop Release: 3.2.31 (2026-12-04, `mac`, `win`)
+
+See [kimi/2026-12-04_3.2.31.md](kimi/2026-12-04_3.2.31.md) for full details. Adjacent dual-package static diff of **`3.2.30` (2026-11-30) → `3.2.31` (2026-12-04)** across official versioned macOS `arm64` (`com.moonshot.kimichat`, `3.2.30.36 → 3.2.31.39`) and Windows `x64` (PE `FileVersion` `3.2.30.39 → 3.2.31.42`) installers (shared Sentry build ID `3.2.30+d24e90d2ad → 3.2.31+9670f8df8d`; macOS Intel not sampled; Linux officially not provided; iOS/Android out of scope; not executed):
+
+- **Unannounced `daimon` `1.0.17 → 1.0.19` Upgrade, Quota Booster & `−7.6` MB WASM Deduplication**: Embedded `daimon` advances `1.0.17 → 1.0.19` (`kernelCommit` `8faa0e168 → b48cd2aed`, `kernel-bundle.mjs` `+984,433` B, `sensitive` `74 → 77`, `permission mode` `15 → 18`; Windows `daimon-core.tar.gz` `+1.69` MB & `daimon-python.tar.gz` `+12` KB while `git`/`uv` unchanged). Adds quota booster (`subscriptionOpenBooster` `0 → 8`, IPC `kimi-agent:enable-booster`, `quota.enableBooster*`), dynamic step limits (`kimi-agent:step-limit-changed`, `stepLimitAbEligible`), BYOK disconnect banner, and `zh-CN` main-chunk `+12 / −2 / ~2` + secondary `~3` keys while retiring `TurnUsageCard` / `use-work-turn-usage`. Removes redundant `out/renderer/occt/occt-import-js.wasm` (`−7,604,031` B) inside `app.asar` on both platforms (canonical unpacked WASM unchanged; `kimi_3.2.31.dmg` `−2,585,324` B, `kimi_3.2.31.exe` `+402,208` B) and rebuilds `restic` `0.19.1` on both platforms.
+- **Official `3.2.31` Release Notes Stratification**: Confirmed at string level (full-text `0 ↔ N` decoded counts mirrored on mac/win)—plugin session-reload removal (`kimiPlugin.reloadActiveSessions` `3 → 0`, `session reload …` `4 → 0`, `plugin-local-loader` updated) and manual rename title sync (`onConversationTitlesChanged` `0 → 5`, `onApprovedConversationTitle` `0 → 3/4`). Module/string corroborated—Office preview pipeline (`preview-admission` modified + new guard string, macOS default DOCX editor probe `declaresDocxEditor` `0 → 4`, `preview.largeTextTailWindow` `20 MiB` tail window, new `workbench-export-bytes` / `workbench-flush-editors-ack` IPCs, and sole dependency bump `@doc-k/embed-sdk` `0.6.1 → 0.12.0`, while SheetJS `0.20.3` `500,063` B is unchanged) and OAuth callback refactor (`oauth cancel all reason=` `1 → 2`, `Marketplace OAuth interaction` `0 → 4`, `Desktop could not deliver the marketplace OAuth result: ` `0 → 2`, plus `configureWebAuthn failed` `1 → 2`). Line-level DOCX/XLSX compatibility fixes and OAuth task-scope behavior remain unlocated statically under renderer obfuscation.
+- **IPC, Archives, Modules & Signature Scope**: IPC channels expand `472 → 476` (`+4 / −0`, `180` count shifts); Electron `43.7.7` / Chromium `150.0.7871.250` unchanged; `app.asar` raw diff counts match (`920` removed / `924` added / `37` identical changed paths; normalized `814`/`815` modules differing only in preload hashes, `5` scoped-CSS hashes, and `3` split chunks); `gateway.asar` `+120,344` / `+120,352` B; `runtime/npm.asar` byte-identical; main adds `network-probe-result`, `notebook-active-protocol`, `pptx-diff-core`, `scientific-report-references`, `zip-central-directory`, and `zip-size-guard`. Signatures: macOS main binary Team ID `2J9472RW75` with `3/3` CodeDirectory SHA-256 page hashes matching (no Apple root/notarization validation); Windows installers share the same Sectigo EV chain (`北京月之暗面科技有限公司`) + RFC3161 OID (`1.3.6.1.4.1.311.3.3.1`), Authenticode PE digest not recomputed.
+
+---
+
+## Previous Analyzed Desktop Release: 3.2.30 (2026-11-30, `mac`, `win`)
 
 See [kimi/2026-11-30_3.2.30.md](kimi/2026-11-30_3.2.30.md) for full details. Adjacent dual-package static diff of **`3.2.29` (2026-11-26) → `3.2.30` (2026-11-30)** across official versioned macOS `arm64` (`com.moonshot.kimichat`, `3.2.29.35 → 3.2.30.36`) and Windows `x64` (PE `FileVersion` `3.2.29.38 → 3.2.30.39`) installers (shared Sentry build ID `3.2.29+9f88ce6cda → 3.2.30+d24e90d2ad`; macOS Intel not sampled; Linux officially not provided; iOS/Android out of scope; not executed):
 
@@ -14,7 +24,7 @@ See [kimi/2026-11-30_3.2.30.md](kimi/2026-11-30_3.2.30.md) for full details. Adj
 
 ---
 
-## Previous Analyzed Desktop Release: 3.2.29 (2026-11-26, `mac`, `win`)
+## Earlier Analyzed Desktop Release: 3.2.29 (2026-11-26, `mac`, `win`)
 
 See [kimi/2026-11-26_3.2.29.md](kimi/2026-11-26_3.2.29.md) for full details. Static dual-package diff of **`3.2.28` (2026-11-18) → `3.2.29` (2026-11-26)** across official versioned macOS `arm64` (`com.moonshot.kimichat`, `3.2.28.27 → 3.2.29.35`) and Windows `x64` (`PE FileVersion` `3.2.28.33 → 3.2.29.38`) installers (shared Sentry build ID `3.2.28+e69611da7c → 3.2.29+9f88ce6cda`; intermediate desktop versions after `3.2.25` are not all cataloged—`3.2.28` has no entry yet and `3.2.26`/`3.2.27` remain Windows-only `TODO` placeholders—so `3.2.25` is **not** the baseline; macOS Intel not sampled; Linux officially not provided; iOS/Android out of scope; not executed):
 

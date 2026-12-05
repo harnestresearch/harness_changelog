@@ -2,9 +2,20 @@
 
 [English](../antigravity.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/antigravity.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（覆盖 **Antigravity Desktop / Hub `2.37.0`** 与 **Antigravity IDE `2.9.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（覆盖 **Antigravity Desktop / Hub `2.38.0`** 与 **Antigravity IDE `2.9.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
 
-## Antigravity Desktop（Hub）2.37.0（2026-11-30）
+## Antigravity Desktop（Hub）2.38.0（2026-12-03）
+
+核心亮点见 [antigravity/2026-12-03_2.38.0.md](antigravity/2026-12-03_2.38.0.md)，完整技术细节见 [full/antigravity/2026-12-03_2.38.0.md](full/antigravity/2026-12-03_2.38.0.md)。_（Electron 壳层迎来大功能版［`+23` 新文件 / `41` 修改］+ 后端 Go `language_server` rebase 大扩容［`+4.24` MB，构建 `2.38.0-4725664708952064`］；`darwin-arm` 主分析 + 六端同构建点测 + Windows 内层 PE 签名普查［`2/9` → `9/9`］；六端 GCS 入桶 `2026-12-04 07:17 UTC+8` 晚于下载页标注 `2026-12-03 14:09 UTC+8` 约 17 小时；签名仅离线解析。）_
+
+### 核心亮点
+
+- **官方未单列的本地 Chrome Cookie 导入栈、内置浏览器控制与桌面控制大版本（壳层 `+23` 新文件）**：`app.asar`（`1,169` → `1,192` 文件，六端逐字节一致）新增未公告的**本地 Chrome Cookie 导入栈**（`10` 文件，由 `enable-browser-chrome-cookie-import` 门控：fail-closed 个人/未登录 Chrome Stable profile 门控、活 CDP + SQLite 解密两级提取且 Windows `v20` 需活 CDP、`187` 个 `google.*` ccTLD 排除、保留 CHIPS 分区导入）、**内置浏览器按站 Cookie 管理与三层标签静音**（官方 #4、#5，严格限定 `persist:hub-browser-*`），以及**桌面控制（Computer Use）大版本**（`13` 新文件：官方未单列的 **Windows CUA 驱动脚手架**［`windowsComputerDriver.js` + C++ `agy-desktop-helper.exe`，`confinement = 0`，`enable-agy-hub-cua-windows`］、菜单栏托盘、三档应用准入与 HMAC 持久策略库、双授权 `parkedOps`、AX 快照差分及 macOS `agy-desktop-helper`［`+85%`］`AppLock`/`AgentCursor`）。
+- **官方 `v2.38.0` 说明（`12` 项改进 + `22` 项修复）与后端 rebase 扩容（`+4.24` MB，RPC `371` → `379`）**：定量实锤 **Windows 安装后文件补齐签名修复**（`x64`/`arm64` 内层 PE 签名 `2/9` → `9/9` 全签），并实证 **WSL 企业代理安装修复**（`AGY_WSL_ENV_EXPORTS` + `resolveProxy`）与 **Edit/View 菜单误中修复**（`resolvePageCommandTarget`）。后端 Go `language_server` rebase 至基线 `1034952883`（六端核实 `cl/1035709027`），Connect-RPC 增至 `379`（`+12 / −5`：补齐 `AgentRemoteSession` 附件/参与者、新增 `RemoteUserCredential` 族含自带 `SetGeminiApiKey`、`GetChatskiNotificationCount`、`PreviewAgentRemoteTopicRoute`、`StreamModelResponse`，撤除 `CascadeMemory` 族等 `5` 个），包内实证定时自动化续跑、`GetOrganizationName`（`×3`）、`MDMPermissionPresetCeiling` 及 `enable-settings-search`/`enable-holiday-frost` 门控，CUA 枚举新增 `AX_KEY`/`CLICK_REF`（`19 → 21`），模型目录、`*ToolConfig`（`65`）、Electron `44.9.1` 与 `chrome-devtools-mcp` `1.12.0` 保持不变。
+
+---
+
+## 前序 Hub 版本：2.37.0（2026-11-30）
 
 核心亮点见 [antigravity/2026-11-30_2.37.0.md](antigravity/2026-11-30_2.37.0.md)，完整技术细节见 [full/antigravity/2026-11-30_2.37.0.md](full/antigravity/2026-11-30_2.37.0.md)。_（Electron 壳层结束连续三版纯版本号递增，落地 MCP App 桌面视图栈与 Mendel 门控窗控；后端 Go `language_server` 为 rebase 中增量功能版，构建 `2.37.0-6712985268387840`；`darwin-arm` 主分析 + 六端同构建点测，闭合此前 Windows `x64`/`arm64` LS PE CL 缺口；签名仅离线解析 CMS 链。）_
 

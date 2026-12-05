@@ -2,9 +2,21 @@
 
 [English](../kimi.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/kimi.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 187 个历史版本索引（桌面端 `mac`/`win` 最新 `3.2.30`、iOS 最新 `3.1.8`，独立 Linux 端暂未发布；`3.2.25` 至 `3.2.29` 之间的中间桌面版本尚未全部入录或完成解析）见 [kimi/README.md](kimi/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 188 个历史版本索引（桌面端 `mac`/`win` 最新 `3.2.31`、iOS 最新 `3.1.8`，独立 Linux 端暂未发布；`3.2.25` 至 `3.2.29` 之间的中间桌面版本尚未全部入录或完成解析）见 [kimi/README.md](kimi/README.md)。
 
-## 最新桌面端深度解析版本：3.2.30（2026-11-30，`mac`、`win`）
+## 最新桌面端深度解析版本：3.2.31（2026-12-04，`mac`、`win`）
+
+核心亮点见 [kimi/2026-12-04_3.2.31.md](kimi/2026-12-04_3.2.31.md)，完整技术细节见 [full/kimi/2026-12-04_3.2.31.md](full/kimi/2026-12-04_3.2.31.md)。_（官方发布日志标题日期 `2026-12-04`；覆盖官方 macOS `arm64` + Windows `x64` 双包的相邻版本 **`3.2.30 → 3.2.31`** 静态差分。macOS Intel 未取样；官方无 Linux 包，记为「无」；iOS/Android 不在范围；未运行目标二进制。）_
+
+### 核心亮点
+
+- **插件授权变化不再重载会话与手动改名标题同步（串级坐实）**：双端移除旧「状态变化 → 重载会话」路径（`kimiPlugin.reloadActiveSessions` `3 → 0`、`session reload …` `4 → 0`），并新增主进程标题变更广播事件（`onConversationTitlesChanged` `0 → 5`、`onApprovedConversationTitle` `0 → 3/4`）以同步多窗口与会话列表标题。
+- **Office 预览管线升级与 OAuth 回传取消重构（模块级/串级对应）**：内嵌 SheetJS `0.20.3` 本体未变，变化落在 `preview-admission` 重构、新增 macOS 默认 DOCX 编辑器探测（`declaresDocxEditor` `0 → 4`）、大文件末尾 `20 MiB` 预览窗口（`preview.largeTextTailWindow`）、工作台刷盘/导出字节通道与 `@doc-k/embed-sdk` `0.6.1 → 0.12.0`；OAuth 回传重构按原因取消编排（`oauth cancel all reason=` `1 → 2`、市场 OAuth 交付串 `0 → 4`/`0 → 2`）并强化 WebAuthn 权限检查。DOCX/XLSX 渲染兼容性修复行与 OAuth 取消范围行为受混淆限制未静态锁定。
+- **官方未提及的 `daimon` `1.0.17 → 1.0.19` 实质升级、配额加油包与 `−7.6` MB WASM 去重**：`kernel-bundle.mjs` 增长 `+984` KB 且 `sensitive`/`permission mode` 计数上移；新增配额加油包（`subscriptionOpenBooster` `0 → 8`、`kimi-agent:enable-booster`）、动态步数上限（`kimi-agent:step-limit-changed`）、BYOK 断连横幅及后台任务/Hook 拦截文案并下线 `TurnUsageCard`；双端移除 `app.asar` 内 `7.60` MB `occt-import-js.wasm` 冗余副本（`kimi_3.2.31.dmg` `−2.59` MB）并同版本重建 `restic` `0.19.1`（IPC `472 → 476`，`+4 / −0`；Electron `43.7.7` 不变）。
+
+---
+
+## 前序桌面端深度解析版本：3.2.30（2026-11-30，`mac`、`win`）
 
 核心亮点见 [kimi/2026-11-30_3.2.30.md](kimi/2026-11-30_3.2.30.md)，完整技术细节见 [full/kimi/2026-11-30_3.2.30.md](full/kimi/2026-11-30_3.2.30.md)。_（官方发布日志标题日期 `2026-11-30`；覆盖官方 macOS `arm64` + Windows `x64` 双包的相邻版本 **`3.2.29 → 3.2.30`** 静态差分。macOS Intel 未取样；官方无 Linux 包，记为「无」；iOS/Android 不在范围；未运行目标二进制。）_
 
@@ -16,7 +28,7 @@
 
 ---
 
-## 前序桌面端深度解析版本：3.2.29（2026-11-26，`mac`、`win`）
+## 更早深度解析桌面版本：3.2.29（2026-11-26，`mac`、`win`）
 
 核心亮点见 [kimi/2026-11-26_3.2.29.md](kimi/2026-11-26_3.2.29.md)，完整技术细节见 [full/kimi/2026-11-26_3.2.29.md](full/kimi/2026-11-26_3.2.29.md)。_（官方发布日志标题日期 `2026-11-26`，基线 `3.2.28` 日期 `2026-11-18`。`3.2.25` 之后的中间桌面版本尚未全部入录——仓内无 `3.2.28` 条目，`3.2.26`/`3.2.27` 仍为 `win` 端 `TODO` 占位——因此 `3.2.25` **并非**本对基线，本文仅覆盖官方 macOS `arm64` + Windows `x64` 双包的 **`3.2.28 → 3.2.29`** 静态差分。macOS Intel 未取样；官方无 Linux 包，记为「无」；iOS/Android 不在范围；未运行目标二进制。）_
 

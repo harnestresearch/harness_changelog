@@ -2,22 +2,23 @@
 
 English | [简体中文](../zh-CN/grok-bot/README.md) · **Highlight** | [Full Detail](../full/grok-bot/README.md)
 
-Complete multi-platform version history covering **116** unified releases of Grok Bot (`co.anysphere.sand` / Android `ai.x.grok.bot`) across `mac`, `win`, `ubuntu`, `ios`, and `android` (**92** Desktop releases + **24** Mobile releases: **23** iOS + **1** Android; earlier Android releases such as `1.27.0` were not previously cataloged in this repository—Android `1.28.0` covers strictly `1.27.0 → 1.28.0`).
+Complete multi-platform version history covering **118** unified releases of Grok Bot (`co.anysphere.sand` / Android `ai.x.grok.bot`) across `mac`, `win`, `ubuntu`, `ios`, and `android` (**93** Desktop releases + **25** Mobile releases: **23** iOS + **2** Android; intermediate Desktop builds `1.3.0`–`1.6.0` and earlier Android releases such as `1.27.0` were not previously cataloged in this repository—Desktop `1.7.0` covers strictly `1.6.0 → 1.7.0`, Android `1.28.0` covers strictly `1.27.0 → 1.28.0`, and Android `1.29.0` covers `1.28.0 → 1.29.0`).
 
 ## Five-Platform Coverage Overview
 
 | Platform | Distribution / Package | Tracked Releases | Version Range | Latest Version |
 |---|---|---|---|---|
-| `mac` | macOS (`Grok Bot.app` CDN & Cask) | 92 | `0.16.0` → `1.2.0` | [1.2.0](2026-11-17_1.2.0.md) |
-| `win` | Windows (`xAI.GrokBot` Setup & Winget) | 82 | `0.21.0` → `1.2.0` | [1.2.0](2026-11-17_1.2.0.md) (`1.2.0` metadata only) |
-| `ubuntu` | Ubuntu / Debian (`.deb` via APT / Update API) | 38 | `0.30.0` → `1.2.0` | [1.2.0](2026-11-17_1.2.0.md) |
+| `mac` | macOS (`Grok Bot.app` CDN & Cask) | 93 | `0.16.0` → `1.7.0` | [1.7.0](2026-12-03_1.7.0.md) |
+| `win` | Windows (`xAI.GrokBot` Setup & Winget) | 83 | `0.21.0` → `1.7.0` | [1.7.0](2026-12-03_1.7.0.md) (`1.7.0` metadata only) |
+| `ubuntu` | Ubuntu / Debian (`.deb` via APT / Update API) | 39 | `0.30.0` → `1.7.0` | [1.7.0](2026-12-03_1.7.0.md) |
 | `ios` | iOS App Store (`co.anysphere.sand`) | 23 | `1.0` → `1.25.0` | [1.25.0](2026-11-12_1.25.0.md) |
-| `android` | Android (`ai.x.grok.bot` Google Play & APKPure) | 1 | `1.28.0` | [1.28.0](2026-12-01_1.28.0.md) |
+| `android` | Android (`ai.x.grok.bot` Google Play & APKPure) | 2 | `1.28.0` → `1.29.0` | [1.29.0](2026-12-01_1.29.0.md) |
 
 ## Desktop Version Index (`mac` / `win` / `ubuntu`, Newest → Oldest)
 
 | Version | Platforms | Release Date | Highlights |
 |---|---|---|---|
+| [1.7.0](2026-12-03_1.7.0.md) | `mac`, `ubuntu`, `win` (`win` metadata only) | 2026-12-03 (Last-Modified) | Static `1.6.0 → 1.7.0` `.dmg`/`.deb` diff: team network/tailnet blocking notices & telemetry (retiring manual Tailscale sign-in copy), embedded noVNC `box-screen-viewer` wired to `EnsureSandBox` screen sockets, publishing-terms approval & organization app visibility + Cloud Agent Live preview, iMessage/RCS phone linking & `"Grok Build account"` billing copy, flight cancellation/card-hold cards (`FlightCancel`/`FlightBookings`), per-call Page connector consent, redesigned task status labels, 38-locale `kit-locales` UI kit, plus SCIM/Okta copy and proto-only reply/outbound-call/edit/vault-team schemas |
 | [1.2.0](2026-11-17_1.2.0.md) | `mac`, `ubuntu`, `win` (`win` metadata only) | 2026-11-17 (Last-Modified) | Static `.deb`/`.dmg` diff: Slack workspace install/uninstall state machine, per-Bot third-party connections, Skill revisions/rollback & team publish prompts, public changelog RPC, MCP allowlist/connectors-only/Microsoft 365 admin consent/Squarespace, 5 `CloudAgentAppSecret*` preload methods, `AndroidControlDevice` tool slot (`−4` static task CRUD tools), default-off `sand_system_proxy_auto` gate, and contracted client Factory UI/gate surfaces |
 | [1.1.0](2026-11-14_1.1.0.md) | `mac`, `win`, `ubuntu` | 2026-11-14 | YAML Factories pipelines, Cloud Agent Apps & Page publishing with App Secrets, Spotlight element picker & local meeting recorder, STT speaker diarization, purchase auto-approval & spend limits, account phone/QR pairing, GitHub connect, Cursor ↔ xAI team unification, and team network blocklists & Tailscale exit nodes |
 | [1.0.3](2026-11-13_1.0.3.md) | `mac`, `win`, `ubuntu` | 2026-11-13 | Cross-platform rebuild of 1.0.2 rolling out the personal X account read-access toggle and cumulative 1.0.x desktop features to Ubuntu/Debian APT |
@@ -115,6 +116,7 @@ Complete multi-platform version history covering **116** unified releases of Gro
 
 | Version | Platforms | Release Date | Highlights |
 |---|---|---|---|
+| [1.29.0](2026-12-01_1.29.0.md) | `android` | 2026-12-01 (Play) | Static XAPK diff (`1.28.0` (`3371`) → `1.29.0` (`3473`), client wiring only): major JS-layer release (`+1.93` MB / `+4,658` funcs, zero manifest/native-module churn, Expo `runtimeVersion` OTA cutoff) adding travel/flight/package watch suggestions, arrival/departure location trigger copy, `PlaceDetailPage` cards, programmable Pages (`definePage({ tools, routines })`, routine lifecycle, `RunGrokBotAgentAutomationFromPage`, `ReportGrokBotPageOpened`), purchase auto-approve UI (`SetGrokBotPurchaseAutoApprove` + OpenIAP cancellation plugin), try-on photo checks (`CheckGrokBotTryOnPhotos`), shared Bot email, team invites, multi-account/team switcher + Microsoft Edge Intune SSO, portfolio cards, thread filters/starring, QR renderer, refreshed `28` weather icons, and `babygrok-geometry.json` `turkey` shape |
 | [1.28.0](2026-12-01_1.28.0.md) | `android` | 2026-12-01 (Play) | Static XAPK diff (`1.27.0` (`3283`) → `1.28.0` (`3371`), client wiring only): Health Connect native wiring (`+4` read permissions `46 → 50`, `healthconnectaccess` Expo module + `HealthConnectPrivacyPolicyActivity`, `android_read_health` in `MobileLocalToolRegistry`), serialized single-helper Shop checkout with cross-store cart isolation and checkout-lock prompts, meeting text-chat transcript reading (`chat_only`) & silence-first call protocol, Project worker `tracked tasks` monitoring, Android IAP bridge product-type rewrite + inactive Onside scaffold, and session-wipe / vault / photo / home-control paths |
 | [1.25.0](2026-11-12_1.25.0.md) | `ios` | 2026-11-12 | Routine bug fixes and improvements, as published in the App Store release notes |
 | [1.24.1](2026-11-06_1.24.1.md) | `ios` | 2026-11-06 | General bug fixes and stability improvements |
