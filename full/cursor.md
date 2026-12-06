@@ -2,9 +2,22 @@
 
 English | [简体中文](../zh-CN/full/cursor.md) · [Highlight](../cursor.md) | **Full Detail**
 
-> See [cursor/README.md](cursor/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 449 releases (429 Desktop releases up to `3.32.25` + 20 iOS releases up to `ios-1.17.0`; intermediate desktop releases between `3.30.14` and `3.32.10`—including `3.32.4`—are not yet cataloged in this repository; standalone Android unreleased).
+> See [cursor/README.md](cursor/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 450 releases (430 Desktop releases up to `3.33.23` + 20 iOS releases up to `ios-1.17.0`; intermediate desktop releases between `3.30.14` and `3.32.10`—including `3.32.4`—are not yet cataloged in this repository; standalone Android unreleased).
 
-## 3.32.25 (2026-12-02)
+## 3.33.23 (2026-12-04)
+
+See [cursor/2026-12-04_3.33.23.md](cursor/2026-12-04_3.33.23.md) for full details. _(Official CDN `Last-Modified`: Win user `2026-12-04 07:15:06` GMT / `15:15:06` UTC+8, Win system & macOS `07:15:04` GMT / `15:15:04` UTC+8, Linux `07:19:16` GMT / `15:19:16` UTC+8; unified commit `2e11a4762cfadb754c867325465bb36973a214ed`; no official release notes published. Compares **`3.32.25 → 3.33.23`**. Full code-level static diff on Linux `x86_64` AppImage; Win/Mac package identity only; iOS out of scope.)_
+
+- **Protocol Expansion (`+62` Unary RPCs; `+171 / −1` Messages) & Daemon Cloud-Session Bridge (`daemon.cjs` `+602,938` B)**
+  - Services stay at `82`, unary RPCs grow `2,811 → 2,873` (`DashboardService +34`, `AuthService +7`, `BackgroundComposerService +7`, `GrokBotService +7/−2`, `GkwService +3`, `AutomationsService +2`, `AiService`/`GrokBotThirdPartyService`/`OriginCiSecretsService`/`XaiUnificationPartnerService +1` each), `desktop` messages grow `8,758 → 8,928` (sole removal: `CloudAgentVoiceCall.Hold`), and `aiserver.v1` enums grow `766 → 788` (`+24/−2`). `daemon.cjs` (modules `146 → 170`) adds `src/cloud-sessions/*` (`10` modules), `src/host/cloud-session-{attach,send,title}`, `src/cloud-repositories/*` (github/origin), and `https://api.origin.cursor.com`, launching/attaching/queueing cloud `bc-` sessions (`cloudLaunchOf`, `SendAgentHostActionRequest` `delivery=QUEUE`, `attachSession`/`getSessionBlobs`).
+- **Pending Sign-In Overhaul, Message Reactions, Enterprise Governance & MCP Hardening**
+  - `AuthService` adds pending sign-in lifecycle RPCs (`Describe`/`Confirm`/`CompletePendingSignInLink`, challenge status/resend, `ScorePendingSignIn` with Castle anti-abuse `castle_request_token`), `switch_proof` account choice, `attest_on_request`/`app_attest_required`, `Session` active metadata, and reworked `ViewerContext` (`acting_team_id/kind`). Wires end-to-end `SetMessageReaction` + `agent_message_reactions` (`workbench.anysphere-ui.js` `+796.8 KB` emoji dataset), `ServiceAccountBudget`, xAI Profile/Connected Apps, GrokBot attribute wall & spend/ROI, Tailnet shared devices, mixed-host SCM repos, `AgentHostApprovalReasonKind`, MCP URL elicitation (`cursor-mcp` `+4.5 KB`), `mcp_oauth_desktop_cimd`, and `plugin-mcp-host.cjs` (`+15.3 KB`) resource URL validation (`disallowed_scheme`/`embedded_credentials`).
+- **Linux Binary Rename (`grokbuild`), `molten` Modularization & Frozen Tool/Remote/Security Surfaces**
+  - Renames Linux main binary `usr/share/cursor/cursor → grokbuild` (`linuxExecutableName: "grokbuild"`, desktop entries/`bin`/`AppRun` synced; Electron `43.8.9` / Chromium `150.0.7871.250` `224,775,416` B byte-identical), splits `molten/engine.cjs` (`−268.7 KB`, `10` modules) and `electron-main/host.cjs` (`−438.0 KB`, `browser-views.cjs`/`theme-yaml.cjs`/`10` locales incl. `pt-PT`/`sv`), removes `dune-devtools` and `@pierre/highlights`, and updates gates `1,126 → 1,139` (`+45` default-`false` / `−32` incl. previously default-`true` `mcp_input_schema_json` and `auth_desktop_dpop_login`), configs `298 → 305` (`+hybrid_tls_canary_probe_config`), NLS `14,660 → 14,680` (`+32/−12`), and native `file_service` (`spawn crepectl`) / `crepectl`; `ToolCall` (`77`), `ClientSideToolV2` (`55`), Remote Control, `77` HTTPS hosts, `x-cursor-*` (`29`), `x-cursor-checksum`, and window hardening are all unchanged.
+
+---
+
+## Earlier Cataloged Release: 3.32.25 (2026-12-02)
 
 See [cursor/2026-12-02_3.32.25.md](cursor/2026-12-02_3.32.25.md) for full details. _(Official CDN `Last-Modified`: Win user `2026-12-01 22:02:08` GMT / `2026-12-02 06:02:08` UTC+8, Win system & macOS `22:02:07` GMT / `06:02:07` UTC+8, Linux `22:06:25` GMT / `06:06:25` UTC+8; unified commit `d3b7354f6e7809088c6623719f50cfbdf33a048f`; no official release notes published. Compares **`3.32.24 → 3.32.25`**. Full code-level static diff on Linux `x86_64` AppImage; Win/Mac package identity only; iOS out of scope.)_
 

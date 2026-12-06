@@ -2,15 +2,15 @@
 
 [English](../../codex/README.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](../full/codex/README.md)
 
-覆盖 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **424** 个统一版本号（`26.x` 桌面端系列 **216** 个版本 + `1.x` 移动端及早期 macOS 系列 **208** 个版本，另含独立分析文档 [android-1.2026.300](2026-10-31_android-1.2026.300.md)）的完整索引。
+覆盖 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **426** 个统一版本号（`26.x` 桌面端系列 **218** 个版本 + `1.x` 移动端及早期 macOS 系列 **208** 个版本，另含独立分析文档 [android-1.2026.300](2026-10-31_android-1.2026.300.md)）的完整索引。
 
 ## 五端覆盖概览
 
 | 平台 | 分发渠道 / 包名 | 收录版本数 | 版本范围 | 最新版本 |
 |---|---|---|---|---|
-| `mac` | macOS（`ChatGPT.app` / `Codex.app` Sparkle & Cask） | 302 | `1.2024.136` → `26.1123.101703` | [26.1123.101703](2026-12-03_26.1123.101703.md) |
-| `win` | Windows（`OpenAI.ChatGPT` / `OpenAI.Codex` MSIX & Winget） | 16 | `26.1013.4894.0` → `26.1123.13983.0` | [26.1123.13983.0](2026-12-03_26.1123.13983.0.md) |
-| `ubuntu` | Ubuntu / Debian APT（`chatgpt` `.deb`） | 73 | `26.803.81509` → `26.1123.101703` | [26.1123.101703](2026-12-03_26.1123.101703.md) |
+| `mac` | macOS（`ChatGPT.app` / `Codex.app` Sparkle & Cask） | 303 | `1.2024.136` → `26.1201.41126` | [26.1201.41126](2026-12-05_26.1201.41126.md) |
+| `win` | Windows（`OpenAI.ChatGPT` / `OpenAI.Codex` MSIX & Winget） | 17 | `26.1013.4894.0` → `26.1201.5006.0` | [26.1201.5006.0](2026-12-05_26.1201.5006.0.md) |
+| `ubuntu` | Ubuntu / Debian APT（`chatgpt` `.deb`） | 74 | `26.803.81509` → `26.1201.41126` | [26.1201.41126](2026-12-05_26.1201.41126.md) |
 | `ios` | iOS App Store（`com.openai.chat`） | 136 | `1.2024.233` → `1.2026.307` | [1.2026.307](2026-11-09_1.2026.307.md) |
 | `android` | Android（`com.openai.chatgpt`） | 137 | `1.0.0016` → `1.2026.328` | [android-1.2026.328](2026-11-28_android-1.2026.328.md) |
 
@@ -18,6 +18,8 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心亮点 |
 |---|---|---|---|
+| [26.1201.5006.0](2026-12-05_26.1201.5006.0.md) | `win` | 2026-12-05 | 官方 Windows `x64` MSIX 静态差分（`26.1123.13983.0` → `26.1201.5006.0`，内部映射 `26.1123.101703` → `26.1201.41126` / 构建号 `33981`）：追平 `41126` 跨平台大版本（MSIX `−8.0` MB / 解包 `−25.6` MB），`5` 件 Codex PE 引擎跨整版升至 `0.174.0-alpha.17`（合计 `−26.6` MB），Chromium `158.0.8127.89 → .108` 壳重编（`14` PE + `53` `locales/*.pak`），MCP 工具面首次净增 `+set_thread_speed`（`codex-app-tools` 提供、证实非引擎内置）并新增 `desktop-review` 技能，新增 `runtime-probe-worker`/`windows-appshot-worker`，`computer-use-app-icons.node` 真重编，`webview.asar` 全量重建并闭合三端对照（Win↔macOS `14,496/14,497`、Win↔Linux `14,479/14,481` 同字节；macOS/Linux 维持 `26.1201.41126`） |
+| [26.1201.41126](2026-12-05_26.1201.41126.md) | `mac`、`ubuntu` | 2026-12-05 | 官方 macOS `arm64` 与 Linux `amd64` 静态差分（`26.1123.101703` → `26.1201.41126`，构建号 `33981`）：大版本升级（macOS 增量包 `169.6` MB、Linux `.deb` `−6.3` MB），Codex 引擎跨整版升至 `0.174.0-alpha.17`、Chromium 重编升至 `158.0.8127.108`，MCP 工具面多轮零增减后首次净增 `+set_thread_speed`（`codex-app-tools` + `CODEX_MCP_PARENT_BINDING_ID=app-tools-v1`）并新增 `desktop-review` Agent 技能，主进程新增 `runtime-probe-worker`/`windows-appshot-worker` 及 Linux 专属 `native/browser-use-peer-authorization.node`，`65` 语种新增企业受管登录与 SSH 失败重试文案，`webview.asar` 全量重建（主 chunk `−14.7%`、`581` 仿真 JSON 转 `.codex-gzip`、退场 `gpt-6-instant`） |
 | [26.1123.101703](2026-12-03_26.1123.101703.md) | `mac`、`ubuntu` | 2026-12-03 | 官方 macOS `arm64` 与 Linux `amd64` 静态差分（`26.1123.92249` → `26.1123.101703`，构建号 `33106`）：渲染端小补丁（macOS 增量包 `2.88` MB、Linux `.deb` `−7.5` KB，双端零增删），落地与 Windows `13983.0` 完全一致的四项任务/活动面板调整（按日期分组非折叠标题、排程任务 `automation_id` 不再被 `hide_scheduled` 过滤、活动 pill `isActiveSidebar`、personal-dot 准备步重构）；完成三端 `webview.asar` 逐文件对照（Win `13983.0` 与 macOS `101703` `14,517/14,517` 逐字节相同，精确定位 macOS/Linux 主 chunk 恒差 `4` B 为 `,U:o`），主进程、`65` 语种、MCP 工具面、Codex 引擎（`0.173.0-alpha.4.1`）与 Chromium（`158.0.8127.89`）均无功能变化 |
 | [26.1123.13983.0](2026-12-03_26.1123.13983.0.md) | `win` | 2026-12-03 | 官方 Windows `x64` MSIX 静态差分（`26.1123.12889.0` → `26.1123.13983.0`，内部映射 `26.1123.92249` → `26.1123.101703` / 构建号 `33106`）：渲染端小补丁（MSIX `−9.2` KB，`122` 变更 / `0` 增删），活动面板分区头改为按日期分组的非折叠标题、排程任务（`automation_id`）不再被 `hide_scheduled` 过滤隐藏、活动 pill 新增 `isActiveSidebar` 侧栏态、personal-dot 准备步结构重构；主进程、`65` 语种、MCP 工具面、Codex 引擎（`0.173.0-alpha.4.1`）与 Chromium（`158.0.8127.89`）均无功能变化 |
 | [26.1123.12889.0](2026-12-03_26.1123.12889.0.md) | `win` | 2026-12-03 | 官方 Windows `x64` MSIX 静态差分（`26.1120.6357.0` → `26.1123.12889.0`，内部映射 `26.1120.50957` → `26.1123.92249` / 构建号 `32874`）：渲染端拆入 `webview.asar`（`app.asar` `−93.7%`、`ChatGPT.exe` `.rsrc` 双条目完整性校验）、PE 引擎族跨版升至 `0.173.0-alpha.4.1` 并裁除依赖（`−39.5` MB）叠加 `cua_node` 去重（`−57.4` MB，解包净减 `99.6` MB）、一步并入 `50957 → 91003 → 92249` 两段语义（`dot_cua_confirmation_policy`、`/dots` `message_id`、`gpt-instant-fallback`，MCP 零增减）、`windows-account.node` 新增 `observeWallpaperChanges`（`wallpaper tint preview`），`chrome.dll` 含 ANGLE 补丁重编（`158.0.8127.89`） |

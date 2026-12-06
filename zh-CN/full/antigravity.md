@@ -2,7 +2,21 @@
 
 [English](../../full/antigravity.md) | 简体中文 · [精简版 (Highlight)](../antigravity.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（覆盖 **Antigravity Desktop / Hub `2.38.0`** 与 **Antigravity IDE `2.9.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（覆盖 **Antigravity Desktop / Hub `2.38.0`** 与 **Antigravity IDE `2.10.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
+
+## Antigravity IDE 2.10.0（2026-12-04）
+
+详细改动见 [antigravity/2026-12-04_ide-2.10.0.md](antigravity/2026-12-04_ide-2.10.0.md)。
+
+- **`extensions/agy` `1.13.0` → `1.14.0`（`5` 文件，`+798,711` B）与五连版冻结基座（`2.10.0-5643617398816768`，edgedl `Last-Modified` `2026-12-05 10:09 UTC+8`）**
+  - 跨 `darwin-arm`（主分析）、`linux-x64` 与 `windows-x64`（Code OSS `1.107.0` / `commit: e7125479` / `languageServerCL: 1036620296` / Electron `39.2.3`），全部业务代码改动仍集中于 `extensions/agy`：`vscode/extension.js`（`+771,538` B，创 IDE 线单文件最大增量，标识符型字面量 `+128 / −6`，整库引入 JSZip + zlib/pako）、`bridge.js`（`+22,965` B）、`ThirdPartyNotices.txt`（`+3,460` B，首次实质改动新增 JSZip/zlib/pako 许可）、`package.json`（`+308` B）与 `loading_bridge.js`（`+440` B，纯压缩器变量改名）；`dist/extension.js` 回归纯 sourcemap 差异，`out/`（`27` 文件）、`out/jetskiAgent/main.js`（`11,837,046` B，剥注释 `b674d91f…`，连续五版）、`3` 个内联 LS `FileDescriptorProto` blob（`351` 方法，连续四版）、`agy/package.json.patch` 与 `node_modules` JS 面继续冻结（macOS `15` 件原生差异为 `__LINKEDIT` 重链接/重签且 `__TEXT` 未变，Windows `19` 原生件 + `5` MSBuild 工程件 + `microsoft-authentication` 为执行 ID `5643617398816768` 重编译［`23` 文件命中］，Linux `node_modules` 零差异）。
+- **Download Logs 全链、未公告 `serverArgs` 加固、诊断遥测与 `+13` 消息 / `+9` 枚举**
+  - 新增 `antigravity.downloadLogs`（命令 `42 → 43`，Help 子菜单 `2_help@1`）配 JSZip 归档（`extension.log` + `ANTIGRAVITY_CLI_LOG_DIR` CLI 磁盘日志 + `GetConsoleLogs` iframe RPC webview 控制台日志、`40+` 处脱敏引用、`download_logs` 遥测）；为 `antigravity.serverArgs` 新增 `"scope": "machine"`（仅 User / Remote machine 生效、忽略 Workspace/Folder）；新增 `feedback.provide`（同版本 24h 去重）与 `view_request`/`stalledView` 卡顿遥测。
+  - `31` 个内嵌 per-file iframe `FileDescriptorProto` blob 中 `13` 个字节变化（`8` 个类型集变化，文件集保持 `31` 个不变：`1,909 → 1,922` 消息［`+13`］、`369 → 378` 枚举［`+9`］）：新增 `GetConsoleLogsRequest/Response`、PolicyGuardian 敏感度/技能扫描/覆盖执法枚举、`CustomizationScope` / `ResolvedCustomSkill` / `ResolvedCustomSubagent`、`CliSettings` / `CliAgentMode`、`RunCommandToolConfig.{EnvEntry,SandboxProxy.Rpc}`、`CitationConfig`、`PluginThemeWallpaper(s)`、`X20DirectorySnapshot`、`ElicitationResultStep.Outcome`（退役 `SystemInputStep.ClearAt` 与 `ChatExperimentStatus`）、`AudioTiming`、`VideoOptions.AdaptiveFrameSamplingOptions` 及 `jetbox_state_pb.DictationLanguagesConfig`。
+- **官方 `v2.10.0` 说明（`6` 项改进 + `24` 项修复）核对**
+  - 仅头条 **Download Logs for Support** 获全链包内实证；**Subagent Launch Grouping**、**Provide Feedback Reliability** 与 **Voice Dictation Endings** 具静态线索，**Editor Comment Delivery** 具弱旁证，其余 `4` 项改进与 `21` 项 webview 滚动/渲染修复位于远程加载的 webview/运行时侧，不在静态安装包面内。
+
+---
 
 ## Antigravity Desktop（Hub）2.38.0（2026-12-03）
 
@@ -42,7 +56,7 @@
 
 ---
 
-## Antigravity IDE 2.9.0（2026-11-25）
+## 前序 IDE 版本：Antigravity IDE 2.9.0（2026-11-25）
 
 详细改动见 [antigravity/2026-11-25_ide-2.9.0.md](antigravity/2026-11-25_ide-2.9.0.md)。
 

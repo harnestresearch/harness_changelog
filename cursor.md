@@ -2,9 +2,21 @@
 
 English | [简体中文](zh-CN/cursor.md) · **Highlight** | [Full Detail](full/cursor.md)
 
-> See [cursor/README.md](cursor/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 449 releases (429 Desktop releases up to `3.32.25` + 20 iOS releases up to `ios-1.17.0`; intermediate desktop releases between `3.30.14` and `3.32.10`—including `3.32.4`—are not yet cataloged in this repository; standalone Android unreleased).
+> See [cursor/README.md](cursor/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 450 releases (430 Desktop releases up to `3.33.23` + 20 iOS releases up to `ios-1.17.0`; intermediate desktop releases between `3.30.14` and `3.32.10`—including `3.32.4`—are not yet cataloged in this repository; standalone Android unreleased).
 
-## 3.32.25 (2026-12-02)
+## 3.33.23 (2026-12-04)
+
+See [cursor/2026-12-04_3.33.23.md](cursor/2026-12-04_3.33.23.md) for highlights, or [full/cursor/2026-12-04_3.33.23.md](full/cursor/2026-12-04_3.33.23.md) for full technical details. _(Official CDN release times: Windows `x64` User Setup `2026-12-04 15:15:06` UTC+8 / `07:15:06` GMT, Windows `x64` System Setup & macOS `15:15:04` UTC+8 / `07:15:04` GMT, Ubuntu/Linux `15:19:16` UTC+8 / `07:19:16` GMT; no official release notes published for `3.33.23`. Compares **`3.32.25 → 3.33.23`**. Code-level static diff covers Linux `x86_64` AppImage; Windows/macOS verified for package identity and shared build commit only; iOS out of scope.)_
+
+### Highlights
+
+- **Local Daemon Cloud-Session Bridge & Redesigned Sign-In Flow**: Gives `agent-host-daemon` its first cloud-sessions bridge (`launch`/`attach`/`send` for cloud `bc-` sessions with GitHub/Origin repo providers), and overhauls authentication with a pending sign-in link confirmation lifecycle, `switch_proof` multi-account switching, Castle anti-abuse scoring, app-attestation hooks, and active-session metadata (`last_active_at`/`last_ip`/`last_location`/`client_type`).
+- **Linux Binary Renamed to `grokbuild`, Auto-Update Recovery & New UI Surfaces**: Renames the Linux Electron executable `cursor → grokbuild` (byte-identical Electron `43.8.9`, desktop entries/`bin`/`AppRun` synced), adds auto-update failure dialogs and Linux AppImage writable-folder guidance, wires gated message emoji reactions + emoji picker dataset, adds conversation content search copy, `cursor-light-warm` theme, `pt-PT`/`sv` locales, gated onboarding surveys/Connect cards, and three-tier VSIX block messages.
+- **Enterprise Governance, MCP URL Hardening & Frozen Tools/Remote Control**: Expands admin controls (service-account budgets, xAI Profile/Connected Apps, GrokBot attribute wall & spend/ROI, Tailnet shared devices, mixed-host Bitbucket/Azure DevOps repos), adds MCP resource URL validation, URL elicitation, default-off OAuth CIMD, and structured approval-reason labels (`AgentHostApprovalReasonKind`), and modularizes `molten` (`~700 KB` net shrink, removing `dune-devtools` and `@pierre/highlights`) while keeping built-in agent tools and Remote Control frozen.
+
+---
+
+## Earlier Cataloged Release: 3.32.25 (2026-12-02)
 
 See [cursor/2026-12-02_3.32.25.md](cursor/2026-12-02_3.32.25.md) for highlights, or [full/cursor/2026-12-02_3.32.25.md](full/cursor/2026-12-02_3.32.25.md) for full technical details. _(Official CDN release times: Windows `x64` User Setup `2026-12-02 06:02:08` UTC+8 / `2026-12-01 22:02:08` GMT, Windows `x64` System Setup & macOS `06:02:07` UTC+8 / `22:02:07` GMT, Ubuntu/Linux `06:06:25` UTC+8 / `22:06:25` GMT; no official release notes published for `3.32.25`. Compares **`3.32.24 → 3.32.25`**. Code-level static diff covers Linux `x86_64` AppImage; Windows/macOS verified for package identity and shared build commit only; iOS out of scope.)_
 

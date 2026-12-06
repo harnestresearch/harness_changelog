@@ -2,7 +2,19 @@
 
 English | [简体中文](zh-CN/antigravity.md) · **Highlight** | [Full Detail](full/antigravity.md)
 
-> See [antigravity/README.md](antigravity/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.38.0`)** and **Antigravity IDE (`2.9.0`)**.
+> See [antigravity/README.md](antigravity/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.38.0`)** and **Antigravity IDE (`2.10.0`)**.
+
+## Antigravity IDE 2.10.0 (2026-12-04)
+
+See [antigravity/2026-12-04_ide-2.10.0.md](antigravity/2026-12-04_ide-2.10.0.md) for highlights, or [full/antigravity/2026-12-04_ide-2.10.0.md](full/antigravity/2026-12-04_ide-2.10.0.md) for full technical details. _(All code changes remain in `extensions/agy` `1.13.0 → 1.14.0` [`5` files, `+798.7` KB, led by `vscode/extension.js` `+771.5` KB bundling JSZip + zlib/pako]; Code OSS `1.107.0` base frozen for a 5th consecutive release, build `2.10.0-5643617398816768`, edgedl `Last-Modified` `2026-12-05 10:09 UTC+8`; `darwin-arm` primary diff + `linux-x64`/`windows-x64` cross-checks.)_
+
+### Highlights
+
+- **Download Logs for Support (`Antigravity: Download Logs for Support`)**: Bundles JSZip + zlib/pako inside `extensions/agy` (corroborated by the first substantive edit to `ThirdPartyNotices.txt`) to collect `extension.log`, on-disk CLI logs (`ANTIGRAVITY_CLI_LOG_DIR`), and chat webview console logs (`GetConsoleLogs` iframe RPC) into a local redacted zip archive with missing-source accounting, remote Explorer **"Download..."** retrieval prompts, and `download_logs` outcome telemetry.
+- **Unannounced `antigravity.serverArgs` Hardening & Feedback / Webview Stall Diagnostics**: Restricts `antigravity.serverArgs` to `"scope": "machine"` (User / Remote machine settings only, ignoring Workspace/Folder settings to block untrusted workspace injection); adds `feedback.provide` telemetry with 24-hour per-version diagnostics-report deduplication and a new `view_request` / `stalledView` webview diagnostics family.
+- **Unannounced Proto Additions (`+13` Messages / `+9` Enums) & Official `v2.10.0` Split (`6` Improvements + `24` Fixes)**: Expands `13/31` iframe proto blobs (`8` type-set changes: `1,909 → 1,922` messages, `369 → 378` enums) with PolicyGuardian sensitivity/skill-scan/coverage enums, `CustomizationScope` / `ResolvedCustomSkill` / `ResolvedCustomSubagent`, `CliSettings` / `CliAgentMode`, `DictationLanguagesConfig`, `RunCommandToolConfig` sandbox-proxy RPC, and `AudioTiming`; **Download Logs** is corroborated end-to-end, `Subagent Grouping` / `Provide Feedback` / `Voice Endings` / `Editor Comments` have static cues or weak circumstantial diagnostics, and the remaining `4` improvements + `21` webview scrolling/rendering fixes lie outside the static IDE package.
+
+---
 
 ## Antigravity Desktop (Hub) 2.38.0 (2026-12-03)
 
@@ -37,7 +49,7 @@ See [antigravity/2026-11-27_2.36.0.md](antigravity/2026-11-27_2.36.0.md) for hig
 
 ---
 
-## Antigravity IDE 2.9.0 (2026-11-25)
+## Prior IDE Release: Antigravity IDE 2.9.0 (2026-11-25)
 
 See [antigravity/2026-11-25_ide-2.9.0.md](antigravity/2026-11-25_ide-2.9.0.md) for highlights, or [full/antigravity/2026-11-25_ide-2.9.0.md](full/antigravity/2026-11-25_ide-2.9.0.md) for full technical details. _(All `5` files in `extensions/agy` `1.12.0 → 1.13.0` [`+146.5` KB] carry substantive edits; Code OSS `1.107.0` base frozen for a 4th consecutive release, build `2.9.0-4671306730438656`, edgedl `Last-Modified` `2026-11-29`; `darwin-arm` primary diff + `linux-x64`/`windows-x64` cross-checks.)_
 

@@ -2,9 +2,22 @@
 
 [English](../../full/cursor.md) | 简体中文 · [精简版 (Highlight)](../cursor.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 449 个历史版本索引（含 429 个桌面版本至 `3.32.25` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 450 个历史版本索引（含 430 个桌面版本至 `3.33.23` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
 
-## 3.32.25（2026-12-02）
+## 3.33.23（2026-12-04）
+
+详细改动见 [cursor/2026-12-04_3.33.23.md](cursor/2026-12-04_3.33.23.md)。_（官方 CDN `Last-Modified`：Win User `2026-12-04 07:15:06` GMT / 北京时间 `15:15:06`，Win System 与 macOS `07:15:04` GMT / `15:15:04`，Linux `07:19:16` GMT / `15:19:16`；三端统一构建 `2e11a4762cfadb754c867325465bb36973a214ed`；官方尚未发布更新说明。本篇对比 **`3.32.25 → 3.33.23`**；Linux `x86_64` AppImage 为全维度代码级静态 diff 载体，Win/Mac 仅作包身份核验，iOS 不在覆盖范围。）_
+
+- **协议大扩容（Unary RPC `+62`；消息 `+171 / −1`）与守护进程云端会话桥接（`daemon.cjs` `+602,938` B）**
+  - 服务数维持 `82`，Unary RPC 增至 `2,811 → 2,873`（`DashboardService +34`、`AuthService +7`、`BackgroundComposerService +7`、`GrokBotService +7/−2`、`GkwService +3`、`AutomationsService +2`、`AiService`/`GrokBotThirdPartyService`/`OriginCiSecretsService`/`XaiUnificationPartnerService` 各 `+1`），`desktop` 消息 `8,758 → 8,928`（唯一删除：`CloudAgentVoiceCall.Hold`），`aiserver.v1` 枚举 `766 → 788`（`+24/−2`）。`daemon.cjs`（源模块 `146 → 170`）新增 `src/cloud-sessions/*`（`10` 模块）、`src/host/cloud-session-{attach,send,title}`、`src/cloud-repositories/*`（github/origin）与 `https://api.origin.cursor.com`，在本地守护进程侧实现云端 `bc-` 会话的 `launch`/`attach`/`send`（`cloudLaunchOf`、`SendAgentHostActionRequest` `delivery=QUEUE`、`attachSession`/`getSessionBlobs`）。
+- **登录流重做、消息表情反应、企业面板扩容与 MCP 安全加固**
+  - `AuthService` 新增 pending sign-in 生命周期 RPC（`Describe`/`Confirm`/`CompletePendingSignInLink`、挑战状态/重发及接入 Castle 反滥用 `castle_request_token` 的 `ScorePendingSignIn`）、带 `switch_proof` 的多账号切换、`attest_on_request`/`app_attest_required`、`Session` 活跃元数据及 `ViewerContext` 字段重构（`acting_team_id/kind`）。全链路接入 `SetMessageReaction` + `agent_message_reactions`（`workbench.anysphere-ui.js` `+796.8 KB` 表情数据集）、`ServiceAccountBudget`、xAI Profile/Connected Apps、GrokBot 属性墙与消费/ROI、Tailnet 共享设备、混合托管 SCM 仓库、`AgentHostApprovalReasonKind`、MCP URL elicitation（`cursor-mcp` `+4.5 KB`）、`mcp_oauth_desktop_cimd` 以及 `plugin-mcp-host.cjs`（`+15.3 KB`）资源 URL 安全校验（`disallowed_scheme`/`embedded_credentials`）。
+- **Linux 主二进制更名（`grokbuild`）、`molten` 模块化拆分与冻结的工具/远控/安全基线**
+  - Linux 主二进制更名为 `usr/share/cursor/grokbuild`（`linuxExecutableName: "grokbuild"`，桌面入口/`bin`/`AppRun` 全同步；Electron `43.8.9` / Chromium `150.0.7871.250` `224,775,416` B 逐字节未变）；`molten/engine.cjs`（`−268.7 KB`，拆出 `10` 模块）与 `electron-main/host.cjs`（`−438.0 KB`，拆出 `browser-views.cjs`/`theme-yaml.cjs`/`10` 语言包含 `pt-PT`/`sv`）模块化拆分，移除 `dune-devtools` 与 `@pierre/highlights`；特性开关 `1,126 → 1,139`（`+45` 默认 `false` / `−32`，含原默认 `true` 的 `mcp_input_schema_json` 与 `auth_desktop_dpop_login`）、动态配置 `298 → 305`（`+hybrid_tls_canary_probe_config`）、NLS `14,660 → 14,680`（`+32/−12`）、原生 `file_service`（`spawn crepectl`）/`crepectl` 更新；`ToolCall`（`77`）、`ClientSideToolV2`（`55`）、远控协议、`77` 个 HTTPS 主机、`x-cursor-*`（`29`）、`x-cursor-checksum` 与窗口加固计数全部冻结。
+
+---
+
+## 较早收录版本：3.32.25（2026-12-02）
 
 详细改动见 [cursor/2026-12-02_3.32.25.md](cursor/2026-12-02_3.32.25.md)。_（官方 CDN `Last-Modified`：Win User `2026-12-01 22:02:08` GMT / 北京时间 `2026-12-02 06:02:08`，Win System 与 macOS `22:02:07` GMT / `06:02:07`，Linux `22:06:25` GMT / `06:06:25`；三端统一构建 `d3b7354f6e7809088c6623719f50cfbdf33a048f`；官方尚未发布更新说明。本篇对比 **`3.32.24 → 3.32.25`**；Linux `x86_64` AppImage 为全维度代码级静态 diff 载体，Win/Mac 仅作包身份核验，iOS 不在覆盖范围。）_
 

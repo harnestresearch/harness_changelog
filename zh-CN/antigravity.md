@@ -2,7 +2,19 @@
 
 [English](../antigravity.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/antigravity.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（覆盖 **Antigravity Desktop / Hub `2.38.0`** 与 **Antigravity IDE `2.9.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（覆盖 **Antigravity Desktop / Hub `2.38.0`** 与 **Antigravity IDE `2.10.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
+
+## Antigravity IDE 2.10.0（2026-12-04）
+
+核心亮点见 [antigravity/2026-12-04_ide-2.10.0.md](antigravity/2026-12-04_ide-2.10.0.md)，完整技术细节见 [full/antigravity/2026-12-04_ide-2.10.0.md](full/antigravity/2026-12-04_ide-2.10.0.md)。_（全部代码改动仍集中于 `extensions/agy` `1.13.0 → 1.14.0`［`5` 文件 `+798.7` KB，`vscode/extension.js` `+771.5` KB 整库引入 JSZip + zlib/pako］；Code OSS `1.107.0` 基座连续五版冻结，构建号 `2.10.0-5643617398816768`，edgedl `Last-Modified` `2026-12-05 10:09 UTC+8`；`darwin-arm` 主分析 + `linux-x64`/`windows-x64` 核对。）_
+
+### 核心亮点
+
+- **导出支持诊断日志（`Antigravity: Download Logs for Support`）**：`extensions/agy` 整库引入 JSZip + zlib/pako（获 `ThirdPartyNotices.txt` 首次实质变更许可段互证），汇总 `extension.log`、CLI 磁盘日志（`ANTIGRAVITY_CLI_LOG_DIR`）与聊天 webview 控制台日志（新 `GetConsoleLogs` iframe RPC）生成本地脱敏 zip 归档，支持缺失源记账、远端 Explorer **“Download...”** 取回提示及 `download_logs` 结果遥测。
+- **未公告的 `antigravity.serverArgs` 安全加固与反馈/卡顿诊断**：为 `antigravity.serverArgs` 新增 `"scope": "machine"`（仅 User / Remote machine 设置生效，忽略工作区/文件夹设置，防恶意工作区注入服务端参数）；新增 `feedback.provide` 遥测与同版本 24 小时诊断上报去重，以及 `view_request` / `stalledView` webview 卡顿诊断族。
+- **未公告 Proto 扩展（`+13` 消息 / `+9` 枚举）与官方 `v2.10.0` 说明对照（`6` 项改进 + `24` 项修复）**：`31` 个 iframe proto blob 中 `13` 个字节变化（`8` 个类型集变化：`1,909 → 1,922` 消息、`369 → 378` 枚举），合入 PolicyGuardian 敏感度/技能扫描/覆盖执法枚举、`CustomizationScope` / `ResolvedCustomSkill` / `ResolvedCustomSubagent`、`CliSettings` / `CliAgentMode`、`DictationLanguagesConfig`、`RunCommandToolConfig` 沙箱代理 RPC 与 `AudioTiming`；**Download Logs** 获全链包内实证，子代理折叠/反馈可靠性/语音听写/编辑器评论具静态线索或弱旁证，其余 `4` 项改进与 `21` 项 webview 滚动/渲染修复不在静态包面内。
+
+---
 
 ## Antigravity Desktop（Hub）2.38.0（2026-12-03）
 
@@ -37,7 +49,7 @@
 
 ---
 
-## Antigravity IDE 2.9.0（2026-11-25）
+## 前序 IDE 版本：Antigravity IDE 2.9.0（2026-11-25）
 
 核心亮点见 [antigravity/2026-11-25_ide-2.9.0.md](antigravity/2026-11-25_ide-2.9.0.md)，完整技术细节见 [full/antigravity/2026-11-25_ide-2.9.0.md](full/antigravity/2026-11-25_ide-2.9.0.md)。_（`extensions/agy` `1.12.0 → 1.13.0` 全部 `5` 个文件均有实质增量［`+146.5` KB］；Code OSS `1.107.0` 基座连续四版冻结，构建号 `2.9.0-4671306730438656`，edgedl `Last-Modified` `2026-11-29`；`darwin-arm` 主分析 + `linux-x64`/`windows-x64` 核对。）_
 

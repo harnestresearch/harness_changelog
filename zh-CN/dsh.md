@@ -2,9 +2,22 @@
 
 [English](../dsh.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/dsh.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（当前收录预发布版 `0.2.3-alpha.3`）见 [dsh/README.md](dsh/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（当前收录预发布版 `0.2.3-alpha.4`）见 [dsh/README.md](dsh/README.md)。
 
-## 0.2.3-alpha.3 — 预发布版 Prerelease（2026-11-28）
+## 0.2.3-alpha.4 — 预发布版 Prerelease（2026-12-05）
+
+承接 `dsh-v0.2.3-alpha.3`（`2026-11-28`）的 `0.2.3` 第四个 Alpha 预发布版本（`dsh-v0.2.3-alpha.4`，官方 GitHub Release `published_at`：`2026-12-05 22:16:33 UTC+8` / `2026-12-05T14:16:33Z` UTC；早先 git 合并提交 `da0d9842537` 于 `2026-12-05 20:54:56 UTC+8`）。亮点、实验门控/平台边界与迁移要点见 [dsh/2026-12-05_0.2.3-alpha.4.md](dsh/2026-12-05_0.2.3-alpha.4.md)，完整技术细节见 [full/dsh/2026-12-05_0.2.3-alpha.4.md](full/dsh/2026-12-05_0.2.3-alpha.4.md)。_（仅基于只读 git 标签 diff 与官方 Release 元数据核验，未做运行时或构建/测试验证。）_
+
+### 核心亮点
+
+- **实验性 SSH 远端 Environment 与会话续跑插件**：新增 `@deepseek-ai/dsh-client-ui-environment`（**默认关闭**且列入 `HIDDEN_BUNDLES`，插件页无入口卡片，须在 `dsh.profile.bundles` 中开启），支持基于 `~/.ssh/config` 主机与远端目录在沙箱策略下执行文件/搜索/Shell/PTC 工具（缺 Linux `bwrap` 等远端沙箱运行器时拒绝执行远端 `bash`；文件树、终端与改动对比仍留本机）；在 **插件 → 更多 → 实验性插件** 新增默认关闭的 `@deepseek-ai/dsh-session-auto-resume`，正常重启后自动续跑被中断普通会话，快速异常退出则弹出 Web 恢复卡片等待确认。
+- **IM 运行时机器人管理、QQ 合并转发解析与独立 Telegram 适配器**：命令行安装的 `@deepseek-ai/dsh-im-bundle`（仍未预装）新增侧栏 **机器人** 页面，支持扫码或凭据接入 **飞书 / Lark** 与 **QQ** 机器人；QQ 适配器新增合并转发与附件解析、优化纯媒体发送与被动窗口拒发说明；新增基于 MTProto 的 **Telegram** 适配器（`@deepseek-ai/cordis-plugin-im-adapter-telegram` + `@deepseek-ai/dsh-im-telegram-store`），支持机器人与用户账号及流式回复，但**未挂载于 `im-bundle` 或 `im-connector`**，需手动配置补丁组合启用。
+- **Computer Use 随包分发与安全默认、桌面三渠道及远程配置缓存**：Windows `x64` 桌面版与 npm 发行产物打包瘦身后的 `.NET Framework`（`net48`）Windows CUA 辅助程序，新增 Windows 后台键鼠、macOS 与 Windows 默认阻止显式 `useSystemInput`（须手动放行）、macOS 用户操作仲裁（`USER_ACTIVE`）与多桌面/遮挡窗口处理，并在对话历史展示可读操作与可展开截图；桌面通用设置直接提供 **正式版** 与 **开发版**（**每日构建版** 仍需连点 5 次解锁），隐藏桌面宿主包默认启用 `@deepseek-ai/dsh-remote-config` 缓存拉取（`harness.deepseek.com/api/v0/config`），`dsh_session_log` 默认限发 `deepseek.com`（可经 `DSH_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS` 放行），OTel 默认按批上报。
+- **核心会话拆分、`pi-ai` 1.8.0 与底层生态迁移（新增 `24` 条、更新 `1` 条升级指南）**：将 `@deepseek-ai/dsh-session` 拆分为接口库（`dsh-session`）、插件存储（`dsh-session-store`）与数据层（`dsh-session-data`/`-persisted`），移除 `Session.create` 等旧接口；`pi-ai` 升级至 `1.8.0`（Gemini `xhigh`、目录 `-310`/`+362` ID、新请求默认值）；新增可替换 `dsh-client-ui-react`、可切换 TS 6/7/`tsrs` 构建、内置插件升级修复技能、`conversation.chat.user-actions` 槽位、`ToolDefinition.environment`、工作区「归档所有会话」、启动/界面提速、自有 Markdown 公式语法、活会话消息反馈、常驻目录工厂及 Cordis `ctx.emit()` `AggregateError` 错误隔离。
+
+---
+
+## 前序预发布版：0.2.3-alpha.3（2026-11-28）
 
 承接 `dsh-v0.2.3-alpha.2`（`2026-11-22`）的 `0.2.3` 第三个 Alpha 预发布版本（`dsh-v0.2.3-alpha.3`，官方 GitHub Release `published_at`：`2026-11-28 20:36:49 UTC+8` / `2026-11-28T12:36:49Z` UTC；早先 git 合并提交 `841f76d3c51` 于 `2026-11-28 19:40:37 UTC+8`）。亮点、实验门控/平台边界与迁移要点见 [dsh/2026-11-28_0.2.3-alpha.3.md](dsh/2026-11-28_0.2.3-alpha.3.md)，完整技术细节见 [full/dsh/2026-11-28_0.2.3-alpha.3.md](full/dsh/2026-11-28_0.2.3-alpha.3.md)。_（仅基于只读 git 标签 diff 与官方 Release 元数据核验，未做运行时或构建/测试验证。）_
 

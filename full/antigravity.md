@@ -2,7 +2,21 @@
 
 English | [简体中文](../zh-CN/full/antigravity.md) · [Highlight](../antigravity.md) | **Full Detail**
 
-> See [antigravity/README.md](antigravity/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.38.0`)** and **Antigravity IDE (`2.9.0`)**.
+> See [antigravity/README.md](antigravity/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.38.0`)** and **Antigravity IDE (`2.10.0`)**.
+
+## Antigravity IDE 2.10.0 (2026-12-04)
+
+See [antigravity/2026-12-04_ide-2.10.0.md](antigravity/2026-12-04_ide-2.10.0.md) for full details.
+
+- **`extensions/agy` `1.13.0` → `1.14.0` (`5` Files, `+798,711` B) & Five-Release Frozen Base (`2.10.0-5643617398816768`, Edgedl `Last-Modified` `2026-12-05 10:09 UTC+8`)**
+  - Across `darwin-arm` (primary diff), `linux-x64`, and `windows-x64` (Code OSS `1.107.0` / `commit: e7125479` / `languageServerCL: 1036620296` / Electron `39.2.3`), 100% of code changes stay in `extensions/agy`: `vscode/extension.js` (`+771,538` B — largest single-file jump on the IDE track, `+128 / −6` identifier literals, bundling JSZip + zlib/pako), `bridge.js` (`+22,965` B), `ThirdPartyNotices.txt` (`+3,460` B, first substantive edit adding JSZip/zlib/pako licenses), `package.json` (`+308` B), and `loading_bridge.js` (`+440` B, pure minifier variable renaming); `dist/extension.js` returns to sourcemap-only, while `out/` (`27` files), `out/jetskiAgent/main.js` (`11,837,046` B, stripped `b674d91f…`, 5th consecutive release), `3` inline LS `FileDescriptorProto` blobs (`351` methods, 4th consecutive release), `agy/package.json.patch`, and `node_modules` JS remain frozen (macOS `15` native diffs = `__LINKEDIT` relink/resign with `__TEXT` unchanged; Windows `19` native binaries + `5` MSBuild files + `microsoft-authentication` = exec-ID `5643617398816768` rebuild across `23` matched files; Linux `node_modules` zero diff).
+- **Download Logs Pipeline, Unannounced `serverArgs` Hardening, Diagnostics & `+13` Messages / `+9` Enums**
+  - Registers `antigravity.downloadLogs` (`42 → 43` commands, Help submenu `2_help@1`) backed by JSZip archiving (`extension.log` + `ANTIGRAVITY_CLI_LOG_DIR` on-disk CLI logs + `GetConsoleLogs` iframe RPC webview console logs, `40+` redaction refs, `download_logs` telemetry), hardens `antigravity.serverArgs` with `"scope": "machine"` (User / Remote machine settings only, ignoring Workspace/Folder), and adds `feedback.provide` (24h per-version deduplication) plus `view_request`/`stalledView` webview telemetry.
+  - Updates `13` of `31` embedded per-file iframe `FileDescriptorProto` blobs (`8` with type-set changes, same `31`-file set: `1,909 → 1,922` messages [`+13`], `369 → 378` enums [`+9`]): `GetConsoleLogsRequest/Response`, PolicyGuardian sensitivity/skill-scan/coverage enums, `CustomizationScope` / `ResolvedCustomSkill` / `ResolvedCustomSubagent`, `CliSettings` / `CliAgentMode`, `RunCommandToolConfig.{EnvEntry,SandboxProxy.Rpc}`, `CitationConfig`, `PluginThemeWallpaper(s)`, `X20DirectorySnapshot`, `ElicitationResultStep.Outcome` (retiring `SystemInputStep.ClearAt` & `ChatExperimentStatus`), `AudioTiming`, `VideoOptions.AdaptiveFrameSamplingOptions`, plus `jetbox_state_pb.DictationLanguagesConfig`.
+- **Official `v2.10.0` Notes (`6` Improvements + `24` Fixes) Reconciliation**
+  - Only **Download Logs for Support** is corroborated end-to-end in the package; **Subagent Launch Grouping**, **Provide Feedback Reliability**, and **Voice Dictation Endings** have static cues, **Editor Comment Delivery** has weak circumstantial telemetry evidence, and the remaining `4` improvements + `21` webview scrolling/rendering fixes reside in the remotely loaded webview/runtime outside the static IDE package.
+
+---
 
 ## Antigravity Desktop (Hub) 2.38.0 (2026-12-03)
 
@@ -42,7 +56,7 @@ See [antigravity/2026-11-27_2.36.0.md](antigravity/2026-11-27_2.36.0.md) for ful
 
 ---
 
-## Antigravity IDE 2.9.0 (2026-11-25)
+## Prior IDE Release: Antigravity IDE 2.9.0 (2026-11-25)
 
 See [antigravity/2026-11-25_ide-2.9.0.md](antigravity/2026-11-25_ide-2.9.0.md) for full details.
 

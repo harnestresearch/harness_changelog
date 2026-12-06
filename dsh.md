@@ -2,9 +2,22 @@
 
 English | [简体中文](zh-CN/dsh.md) · **Highlight** | [Full Detail](full/dsh.md)
 
-> See [dsh/README.md](dsh/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering DeepSeek Harness (`@deepseek-ai/dsh` CLI/Web & `@deepseek-ai/dsh-desktop`, currently tracking prerelease `0.2.3-alpha.3`).
+> See [dsh/README.md](dsh/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering DeepSeek Harness (`@deepseek-ai/dsh` CLI/Web & `@deepseek-ai/dsh-desktop`, currently tracking prerelease `0.2.3-alpha.4`).
 
-## 0.2.3-alpha.3 — Prerelease (2026-11-28)
+## 0.2.3-alpha.4 — Prerelease (2026-12-05)
+
+Prerelease (`dsh-v0.2.3-alpha.4`, official GitHub Release `published_at`: `2026-12-05 22:16:33 UTC+8` / `2026-12-05T14:16:33Z` UTC; git merge commit `da0d9842537` at `2026-12-05 20:54:56 UTC+8`) succeeding `dsh-v0.2.3-alpha.3` (`2026-11-28`). See [dsh/2026-12-05_0.2.3-alpha.4.md](dsh/2026-12-05_0.2.3-alpha.4.md) for highlights, gating/platform boundaries, and breaking-change summaries, or [full/dsh/2026-12-05_0.2.3-alpha.4.md](full/dsh/2026-12-05_0.2.3-alpha.4.md) for full technical details. _(Read-only git tag diff and official Release metadata only; no runtime execution or build/test verification.)_
+
+### Highlights
+
+- **Experimental SSH Environment & Session Auto-Resume Plugins**: Adds `@deepseek-ai/dsh-client-ui-environment` (**OFF by default** and in `HIDDEN_BUNDLES`, so it has no Plugins UI card and must be added to `dsh.profile.bundles`), letting Sessions pick `~/.ssh/config` hosts and directories to run file/search/shell/PTC tools remotely under sandbox rules (remote `bash` fails closed without a remote sandbox runner such as Linux `bwrap`; file tree/terminals/diffs remain local); adds `@deepseek-ai/dsh-session-auto-resume` under **Plugins → More → Experimental plugins** (**OFF by default**) to automatically continue interrupted ordinary Sessions after settled restarts or prompt via a Web recovery card after quick crashes.
+- **IM Runtime Bot Management, QQ Merged-Forward Decoding & Standalone Telegram Adapter**: CLI-installed `@deepseek-ai/dsh-im-bundle` (still not preinstalled) adds a sidebar **Bots** page for QR-code/credential onboarding of **Feishu / Lark** and **QQ** bots; QQ adds merged-forward/attachment decoding, cleaner media sends, and clearer passive-window refusal notices; a new MTProto **Telegram** adapter (`@deepseek-ai/cordis-plugin-im-adapter-telegram` + `@deepseek-ai/dsh-im-telegram-store`) supports bot/user accounts and streaming replies but is **not mounted in `im-bundle` or `im-connector`**, requiring manual profile-patch composition.
+- **Packaged Computer Use, Safer Input Defaults, Desktop Channels & Remote Config**: Bundles the shrunken `.NET Framework` (`net48`) Windows CUA helper into Windows `x64` Desktop and npm builds, adds Windows background input, blocks explicit `useSystemInput` by default unless opted in (`blockSystemInput`), adds macOS user-input arbitration (`USER_ACTIVE`) and multi-Space/obscured window handling, and shows readable CUA actions and expandable screenshots in chat; Desktop General Settings expose **Stable** and **Development** directly (`Nightly` behind 5 clicks), hidden Desktop Host enables `@deepseek-ai/dsh-remote-config` persistent polling (`harness.deepseek.com/api/v0/config`), and `dsh_session_log` restricts uploads to `deepseek.com` (+ explicit `DSH_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS`) while OTel defaults to `per-batch`.
+- **Core Session Split, `pi-ai` 1.8.0 & Ecosystem Migrations (`24` New + `1` Updated Upgrade Guides)**: Splits `@deepseek-ai/dsh-session` into interfaces (`dsh-session`), store plugin (`dsh-session-store`), and data layer (`dsh-session-data`/`-persisted`), removing `Session.create` and legacy overloads; upgrades `pi-ai` to `1.8.0` (Gemini `xhigh`, `-310` / `+362` catalog IDs, new request defaults); adds replaceable `dsh-client-ui-react`, selectable TypeScript 6/7/`tsrs` builds, built-in plugin-upgrade repair skill, `conversation.chat.user-actions` slot, `ToolDefinition.environment`, Workspace **Archive all sessions**, startup/UI perf gains, self-owned Markdown math, live-session message feedback, always-registered directory Factories, and Cordis `ctx.emit()` `AggregateError` isolation.
+
+---
+
+## Prior Prerelease: 0.2.3-alpha.3 (2026-11-28)
 
 Prerelease (`dsh-v0.2.3-alpha.3`, official GitHub Release `published_at`: `2026-11-28 20:36:49 UTC+8` / `2026-11-28T12:36:49Z` UTC; git merge commit `841f76d3c51` at `2026-11-28 19:40:37 UTC+8`) succeeding `dsh-v0.2.3-alpha.2` (`2026-11-22`). See [dsh/2026-11-28_0.2.3-alpha.3.md](dsh/2026-11-28_0.2.3-alpha.3.md) for highlights, gating/platform boundaries, and breaking-change summaries, or [full/dsh/2026-11-28_0.2.3-alpha.3.md](full/dsh/2026-11-28_0.2.3-alpha.3.md) for full technical details. _(Read-only git tag diff and official Release metadata only; no runtime execution or build/test verification.)_
 

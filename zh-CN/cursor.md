@@ -2,9 +2,21 @@
 
 [English](../cursor.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/cursor.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 449 个历史版本索引（含 429 个桌面版本至 `3.32.25` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 450 个历史版本索引（含 430 个桌面版本至 `3.33.23` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
 
-## 3.32.25（2026-12-02）
+## 3.33.23（2026-12-04）
+
+核心亮点见 [cursor/2026-12-04_3.33.23.md](cursor/2026-12-04_3.33.23.md)，完整技术细节见 [full/cursor/2026-12-04_3.33.23.md](full/cursor/2026-12-04_3.33.23.md)。_（官方 CDN 发布时间：Windows `x64` User Setup 北京时间 `2026-12-04 15:15:06` / `07:15:06` GMT，Windows `x64` System Setup 与 macOS `15:15:04` / `07:15:04` GMT，Ubuntu/Linux `15:19:16` / `07:19:16` GMT；官方尚未发布 `3.33.23` 更新说明。本篇对比 **`3.32.25 → 3.33.23`**；代码级静态 diff 覆盖 Linux `x86_64` AppImage，Windows/macOS 仅作包身份与同一构建核对，iOS 不在覆盖范围。）_
+
+### 核心亮点
+
+- **本地守护进程云端会话桥接与登录流重做**：`agent-host-daemon` 首次内置云端 `bc-` 会话桥接能力（`launch`/`attach`/`send` + GitHub/Origin 仓库提供方）；登录链路重做待定链接确认生命周期、多账号切换 `switch_proof`、Castle 反滥用评分、应用证明扩展点与活跃会话管理元数据（`last_active_at`/`last_ip`/`last_location`/`client_type`）。
+- **Linux 主二进制更名 `grokbuild`、自动更新恢复提示与新界面能力**：Linux 主可执行文件由 `cursor` 更名为 `grokbuild`（底层 Electron `43.8.9` 逐字节未变，桌面入口/`bin`/`AppRun` 全同步），新增自动更新失败手动下载与 AppImage 可写目录提示；全链路接入默认关闭的消息表情反应与表情数据集，补齐会话内容搜索文案、`cursor-light-warm` 主题、`pt-PT`/`sv` 语言包、受开关门控的归因问卷/Connect 卡片及三层 VSIX 拦截提示。
+- **企业管理面板扩容、MCP URL 安全校验与冻结的工具/远控基线**：企业后台大幅扩充服务账号预算、xAI Profile/已连接应用、GrokBot 属性墙与消费/ROI 报表、Tailnet 共享设备及混合托管 Bitbucket/Azure DevOps 仓库；新增 MCP 资源 URL 协议/凭据校验、URL elicitation、默认关闭 OAuth CIMD 与结构化审批原因（`AgentHostApprovalReasonKind`），并拆分 `molten` 模块（净缩约 `700 KB`，移除 `dune-devtools` 与 `@pierre/highlights`），内置智能体工具与远程控制保持冻结。
+
+---
+
+## 较早收录版本：3.32.25（2026-12-02）
 
 核心亮点见 [cursor/2026-12-02_3.32.25.md](cursor/2026-12-02_3.32.25.md)，完整技术细节见 [full/cursor/2026-12-02_3.32.25.md](full/cursor/2026-12-02_3.32.25.md)。_（官方 CDN 发布时间：Windows `x64` User Setup 北京时间 `2026-12-02 06:02:08` / `2026-12-01 22:02:08` GMT，Windows `x64` System Setup 与 macOS `06:02:07` / `22:02:07` GMT，Ubuntu/Linux `06:06:25` / `22:06:25` GMT；官方尚未发布 `3.32.25` 更新说明。本篇对比 **`3.32.24 → 3.32.25`**；代码级静态 diff 覆盖 Linux `x86_64` AppImage，Windows/macOS 仅作包身份与同一构建核对，iOS 不在覆盖范围。）_
 

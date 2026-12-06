@@ -2,9 +2,25 @@
 
 English | [简体中文](../zh-CN/full/dsh.md) · [Highlight](../dsh.md) | **Full Detail**
 
-> See [dsh/README.md](dsh/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering DeepSeek Harness (`@deepseek-ai/dsh` CLI/Web & `@deepseek-ai/dsh-desktop`, currently tracking prerelease `0.2.3-alpha.3`).
+> See [dsh/README.md](dsh/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering DeepSeek Harness (`@deepseek-ai/dsh` CLI/Web & `@deepseek-ai/dsh-desktop`, currently tracking prerelease `0.2.3-alpha.4`).
 
-## 0.2.3-alpha.3 — Prerelease (2026-11-28)
+## 0.2.3-alpha.4 — Prerelease (2026-12-05)
+
+See [dsh/2026-12-05_0.2.3-alpha.4.md](dsh/2026-12-05_0.2.3-alpha.4.md) for full details.
+
+### Overview
+
+`dsh-v0.2.3-alpha.4` (official GitHub Release `published_at` `2026-12-05 22:16:33 UTC+8` / `2026-12-05T14:16:33Z` UTC; git merge commit `da0d9842537` at `2026-12-05 20:54:56 +0800`) is the fourth `0.2.3` **alpha prerelease** succeeding ancestor tag `dsh-v0.2.3-alpha.3` (`841f76d3c51`, published `2026-11-28 20:36:49 UTC+8`) across `737` commits (`147` first-parent commits/merges) and `4,005` changed files (`+141,102 / -30,538` lines; `16` new production/experimental DSH packages + `1` vendor package + `2` private helper/fixture manifests, `0` removed packages, `24` added + `1` updated `docs/upgrade-guide` entries; verified strictly from read-only git tag objects and official Release metadata without runtime execution).
+
+### Remote SSH Environments, Session Auto-Resume, IM Bot Management/Telegram, CUA Packaging, Session Split & `pi-ai` 1.8.0
+
+- **Hidden Remote SSH Environment Bundle & Session Auto-Resume**: Adds `@deepseek-ai/dsh-client-ui-environment` (`OPTIONAL_BUNDLES`, `EXPERIMENTAL_BUNDLES`, `HIDDEN_BUNDLES`—**OFF by default** and hidden from the Plugins page, enabled via `dsh.profile.bundles`), mounting `environment`, `environment-ssh-config`, `tool-environment` (`allowHostSwitch: false`), and `client-ui-environment` alongside extracted `dsh-fs-env`/`dsh-util-bwrap`/`dsh-util-file-operations`, `ToolDefinition.environment`, `ToolCallParent`, and wire protocol `1.0` (`daemon-1.js`, refusing protocol 3 with `ENVIRONMENT_DAEMON_UPGRADE_REQUIRED`); adds optional experimental `@deepseek-ai/dsh-session-auto-resume` (`MORE_BUNDLES`, **OFF by default**, `policy: 'resume'` / `unsettledPolicy: 'ask'` / `settleMs: 60000` / owner-only `shell.overlay` recovery card).
+- **IM Runtime Bot Management, Standalone Telegram MTProto & Computer Use Safety/Packaging**: CLI-installed `@deepseek-ai/dsh-im-bundle` (still outside `OPTIONAL_BUNDLES`) adds `@deepseek-ai/dsh-im-connector{,-lark,-qq}` + `@deepseek-ai/dsh-client-ui-im-connector` for runtime QR/credential Feishu/Lark & QQ bot management, and QQ decodes merged-forward dumps into Satori `<forward>` elements; adds standalone `@deepseek-ai/cordis-plugin-im-adapter-telegram` (`4.0.1-alpha.3`) + `@deepseek-ai/dsh-im-telegram-store` (mounted by neither `im-bundle` nor `im-connector`); Windows `x64` Desktop & npm builds bundle the `.NET Framework` (`net48`) CUA helper, explicit `useSystemInput` is now blocked by default (`cua-system-input-default`), macOS adds foreground input-gap arbitration (`USER_ACTIVE`), other-Space (`WINDOW_ON_OTHER_SPACE`), and `WINDOW_OBSCURED` handling, `getApp` omits `authorization.persistable`, and chat history renders CUA action cards with expandable screenshots.
+- **Desktop Remote Config/3 Channels, Session-Log Allowlist, `dsh-session` Split, `pi-ai` 1.8.0 & Cordis `4.2.0-alpha.3` (`24` New + `1` Updated Upgrade Guides)**: Hidden `@deepseek-ai/dsh-desktop-host` enables `@deepseek-ai/dsh-remote-config` (`harness.deepseek.com/api/v0/config` with `X-Harness-Anonymous-User-Id`/`X-Harness-User-Hash` + persistent snapshot cache; CLI omits it), and Desktop exposes `stable` + `develop` directly (`nightly` behind 5 clicks, website installers require `stable`); `dsh_session_log` restricts uploads to `deepseek.com` (+ `DSH_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS`) and adds host `environment` facts, while `dsh-base` defaults OTel to `recordFormat: per-batch`; splits `@deepseek-ai/dsh-session` into interfaces (`dsh-session`), `@deepseek-ai/dsh-session-store`, and `@deepseek-ai/dsh-session-data`/`-persisted` (removing `Session.create` and legacy overloads); upgrades `pi-ai` `1.3.0 → 1.8.0` (Gemini `xhigh`, `-310`/`+362` IDs, new request defaults) and extends retryable `INVALID_TOOL_ARGUMENTS` to DeepSeek Messages; adds replaceable `dsh-client-ui-react`, TS 6/7/`tsrs` compiler selection, plugin-upgrade repair skill (PR #9580), `conversation.chat.user-actions`, `ctx.sessionActivities`, live-session message feedback, always-registered directory Factories, `models/*`/`desktopFiles/*` Remotes, self-owned Markdown math, startup/UI perf fixes, and Cordis `4.2.0-alpha.3` `ctx.emit()` `AggregateError` isolation + deferred access-error stacks + HMR evaluated-module checks.
+
+---
+
+## Prior Prerelease: 0.2.3-alpha.3 (2026-11-28)
 
 See [dsh/2026-11-28_0.2.3-alpha.3.md](dsh/2026-11-28_0.2.3-alpha.3.md) for full details.
 

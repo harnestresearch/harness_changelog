@@ -2,17 +2,17 @@
 
 [English](../../antigravity/README.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](../full/antigravity/README.md)
 
-覆盖 Google **Antigravity**（`https://antigravity.google`）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端的版本演进索引，当前共收录 **12** 个版本条目，分属两条独立桌面产品线：
+覆盖 Google **Antigravity**（`https://antigravity.google`）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端的版本演进索引，当前共收录 **13** 个版本条目，分属两条独立桌面产品线：
 - **Antigravity Desktop（`antigravity-hub`）**：独立 Electron 桌面智能体客户端（`2.31.2` → `2.38.0`，覆盖 `mac`、`win`、`ubuntu`，最新 2026-12-03）。
-- **Antigravity IDE（`Antigravity IDE`）**：基于 Code OSS `1.107.0` 的 AI IDE（`2.7.0` → `2.9.0`，覆盖 `mac`、`win`、`ubuntu`，最新 2026-11-25）。
+- **Antigravity IDE（`Antigravity IDE`）**：基于 Code OSS `1.107.0` 的 AI IDE（`2.7.0` → `2.10.0`，覆盖 `mac`、`win`、`ubuntu`，最新 2026-12-04）。
 
 ## 五端覆盖概览
 
 | 平台 | 分发渠道 / 包名 | 收录版本数 | 版本范围 | 最新版本 |
 |---|---|---|---|---|
-| `mac` | macOS（`Antigravity.dmg` Hub 官方 GCS 源与 `Antigravity IDE.app` `darwin-arm` 官方 edgedl 源） | 11 | `2.32.0` → `2.38.0`（Hub）/ `ide-2.7.0` → `ide-2.9.0`（IDE） | [2.38.0](2026-12-03_2.38.0.md) / [IDE 2.9.0](2026-11-25_ide-2.9.0.md) |
-| `win` | Windows（`Antigravity` Hub 安装包与 `Antigravity IDE.exe` `windows-x64` Inno Setup） | 11 | `2.32.0` → `2.38.0`（Hub）/ `ide-2.7.0` → `ide-2.9.0`（IDE） | [2.38.0](2026-12-03_2.38.0.md) / [IDE 2.9.0](2026-11-25_ide-2.9.0.md) |
-| `ubuntu` | Ubuntu / Linux（`Antigravity.tar.gz` Hub 与 `Antigravity IDE.tar.gz` `linux-x64`） | 12 | `2.31.2` → `2.38.0`（Hub）/ `ide-2.7.0` → `ide-2.9.0`（IDE） | [2.38.0](2026-12-03_2.38.0.md) / [IDE 2.9.0](2026-11-25_ide-2.9.0.md) |
+| `mac` | macOS（`Antigravity.dmg` Hub 官方 GCS 源与 `Antigravity IDE.app` `darwin-arm` 官方 edgedl 源） | 12 | `2.32.0` → `2.38.0`（Hub）/ `ide-2.7.0` → `ide-2.10.0`（IDE） | [2.38.0](2026-12-03_2.38.0.md) / [IDE 2.10.0](2026-12-04_ide-2.10.0.md) |
+| `win` | Windows（`Antigravity` Hub 安装包与 `Antigravity IDE.exe` `windows-x64` Inno Setup） | 12 | `2.32.0` → `2.38.0`（Hub）/ `ide-2.7.0` → `ide-2.10.0`（IDE） | [2.38.0](2026-12-03_2.38.0.md) / [IDE 2.10.0](2026-12-04_ide-2.10.0.md) |
+| `ubuntu` | Ubuntu / Linux（`Antigravity.tar.gz` Hub 与 `Antigravity IDE.tar.gz` `linux-x64`） | 13 | `2.31.2` → `2.38.0`（Hub）/ `ide-2.7.0` → `ide-2.10.0`（IDE） | [2.38.0](2026-12-03_2.38.0.md) / [IDE 2.10.0](2026-12-04_ide-2.10.0.md) |
 | `ios` | 独立 Antigravity iOS 客户端 | 0 | _暂无独立移动端版本_ | — |
 | `android` | 独立 Antigravity Android 客户端 | 0 | _暂无独立移动端版本_ | — |
 
@@ -20,6 +20,7 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心亮点 |
 |---|---|---|---|
+| [IDE 2.10.0](2026-12-04_ide-2.10.0.md) | `mac`、`win`、`ubuntu` | 2026-12-04 | `extensions/agy` `1.13.0 → 1.14.0`（`5` 文件 `+798.7` KB，`vscode/extension.js` `+771.5` KB 整库引入 JSZip + zlib/pako 且 `ThirdPartyNotices.txt` 首次实质变更；edgedl `Last-Modified` `2026-12-05 10:09 UTC+8`，`darwin-arm` 主分析 + `linux-x64`/`windows-x64` 核对），Code OSS 基座（`out/`、`jetskiAgent`）连续五版冻结（`dist/extension.js` 回归纯 sourcemap 差异）：落地官方头条 **Download Logs for Support**（`antigravity.downloadLogs`，JSZip 归档汇总 `extension.log`、`ANTIGRAVITY_CLI_LOG_DIR` CLI 磁盘日志与 `GetConsoleLogs` webview 控制台日志，含本地脱敏与遥测）、官方未单列的 **`antigravity.serverArgs` `scope: "machine"` 加固**（仅 User/Remote 设置生效、防工作区注入）、`feedback.provide` 24h 去重与 `view_request`/`stalledView` webview 卡顿诊断，以及 iframe proto `+13` 消息 / `+9` 枚举扩展（PolicyGuardian 敏感度/技能扫描/覆盖执法、`CustomizationScope` / `ResolvedCustomSkill` / `ResolvedCustomSubagent`、`CliSettings` / `CliAgentMode`、`DictationLanguagesConfig`、`RunCommandToolConfig` 沙箱代理 RPC）；官方条目中仅 Download Logs 获全链包内实证，其余 `4` 项改进与 `21` 项 webview 滚动/渲染修复不在静态包面内 |
 | [2.38.0 (Hub)](2026-12-03_2.38.0.md) | `mac`、`win`、`ubuntu` | 2026-12-03 | 壳层迎来大功能版（`+23` 新文件 / `41` 修改，六端 `app.asar` 逐字节一致；构建 `4725664708952064`，六端均核实 `cl/1035709027`；六端 GCS 入桶 `2026-12-04 07:17 UTC+8` 晚于下载页标注 `12-03 14:09` 约 17 小时）：落地官方未单列的**本地 Chrome Cookie 导入栈**（`10` 文件、`enable-browser-chrome-cookie-import`，个人 profile 门控 + CDP/SQLite 两级提取 + `187` 个 `google.*` ccTLD 排除）、官方**内置浏览器按站 Cookie 管理与三层标签静音**，以及未公告的**桌面控制大版本**（`13` 文件：Windows CUA 脚手架［`agy-desktop-helper.exe`、`confinement = 0`、`enable-agy-hub-cua-windows`］、托盘、三档应用准入与 HMAC 策略库、双授权 `parkedOps`、AX 差分、macOS helper `+85%` `AppLock`/`AgentCursor`）；定量实锤 **Windows 内层 PE 签名（`2/9` → `9/9`）**、WSL 代理修复与 Edit/View 菜单修复；Go `language_server` rebase（`+4.24` MB，RPC `371 → 379`，`+12/−5`）新增 `AgentRemoteSession` 附件/参与者、`RemoteUserCredential` 与自带 `SetGeminiApiKey`、`GetChatskiNotificationCount`、`StreamModelResponse`、CUA `AX_KEY`/`CLICK_REF`、自动化同会话续跑、`GetOrganizationName` 与 `MDMPermissionPresetCeiling`，撤除 `CascadeMemory` 族等 `5` 个 RPC |
 | [2.37.0 (Hub)](2026-11-30_2.37.0.md) | `mac`、`win`、`ubuntu` | 2026-11-30 | 结束壳层连续三版纯版本号递增（`1,167 → 1,169` 文件，六端逐字节一致；构建 `6712985268387840`，**六端 LS 均核实 `cl/1033035865`**，闭合此前 Win LS PE CL 缺口）：落地官方未单列的 **MCP App 桌面视图栈**（`agy-mcp-app://` scheme + `<webview>` guest 替代 `SafeContentFrame` iframe 以支持 `figma.com` 等合作方 `frame-ancestors` 放行、每 server 独立持久 partition、bridge 直连 JSON-RPC 中继、`16` MB / `60` 秒 TTL 钳位、SSH 排除）并将自定义窗控转由 Mendel 开关 `enable-custom-window-controls` 控制；Go `language_server` rebase（`372 = 372` RPC 零增删）新增 `AgentRemoteSession` 附件/参与者原型、远程会话 `PermissionPreset` 天花板执法、transcript 尾部缓存（`cli-enable-transcript-mode`）及 `enable-model-selector-upgrade-prompts`；官方升级提示与 Marketplace 管理执法包内实证，View Usage、拖拽链接/会话及全部 7 项修复属 Hub webapp/运行时 |
 | [2.36.0 (Hub)](2026-11-27_2.36.0.md) | `mac`、`win`、`ubuntu` | 2026-11-27 | 壳层连续第三个纯版本号版本 + 后端 Go `language_server` rebase 功能更新（构建 `5596661662220288`；`darwin-arm` 主分析 + 六端同构建点测，首次覆盖 `windows-arm64`，Win `x64`/`arm64` LS PE 未覆盖）：新增 `+34` Connect-RPC（`338 → 372`，含新服务 `JetskiRemoteAgentProxyService` 支撑远程智能体管理与云端自动化授权）、RemoteControl Mesh 传输（macOS `agy-desktop-rtc` `+22.6` KB）、`policyguardian/sensitivity`、Proctor J1/C8 规则、Sentry SDK 及 `~/.agents/skills` 技能发现；官方标题级 UI/Auto mode/语音上下文条目与 26 项修复多属 Hub webapp/服务端，包内不可证 |
