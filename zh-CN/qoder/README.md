@@ -2,7 +2,7 @@
 
 [English](../../qoder/README.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](../full/qoder/README.md)
 
-覆盖 Qoder 自 `1.24.1`（2026-07-16）至 `0.6.2` 桌面端（2026-12-02）/ `2.0.1` Android（2026-12-01）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **64** 个版本条目的完整演进索引（含 **33** 个桌面/跨端版本与 **31** 个移动端独立版本；中间桌面版本 `0.5.14`、`0.5.16`–`0.5.19` 与无官方 changelog 条目的 `0.6.0` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）。
+覆盖 Qoder 自 `1.24.1`（2026-07-16）至 `0.6.2` 桌面端（2026-12-02）/ `2.1.0` Android（2026-12-06）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **65** 个版本条目的完整演进索引（含 **33** 个桌面/跨端版本与 **32** 个移动端独立版本；中间桌面版本 `0.5.14`、`0.5.16`–`0.5.19` 与无官方 changelog 条目的 `0.6.0` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）。
 
 ## 五端覆盖概览
 
@@ -12,7 +12,7 @@
 | `win` | Windows（`Alibaba.Qoder` 官方安装包 & Winget） | 31 | `0.1.0` → `0.6.2` | [0.6.2](2026-12-02_0.6.2.md) |
 | `ubuntu` | Ubuntu / Linux（`Qoder-linux-amd64.deb` 与 `.rpm` 官方源） | 31 | `0.1.0` → `0.6.2` | [0.6.2](2026-12-02_0.6.2.md) |
 | `ios` | iOS App Store（`com.qoder.mobile` 国际版与 `com.qoder.app.cn` 国内版） | 27 | `1.24.1` → `1.46.0` | [1.46.0](2026-11-12_1.46.0.md) |
-| `android` | Android（`com.qoder.mobile` 官方 APK CDN 与 Play） | 4 | `0.9.0` → `2.0.1` | [2.0.1](2026-12-01_2.0.1.md) |
+| `android` | Android（`com.qoder.mobile` 官方 APK CDN 与 Play） | 5 | `0.9.0` → `2.1.0` | [2.1.0](2026-12-06_2.1.0.md) |
 
 ## 桌面端版本索引（`mac` / `win` / `ubuntu`，最新 → 最早）
 
@@ -56,6 +56,7 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心亮点 |
 |---|---|---|---|
+| [2.1.0](2026-12-06_2.1.0.md) | `android` | 2026-12-06 | 官方滚动 CDN 相邻双包静态差分（`2.0.1`（`76`）→ `2.1.0`（`78`），跳过 `77`；官方移动端日志仍停在 `0.11.0`，Play 仅显示 `"Updated on Dec 5, 2026"` 且无版本号）：打磨/埋点版（文案束与接口全零变化）；唯一实质清单变化新增 `com.google.android.gms.permission.AD_ID`（`27 → 28`）；新增 QBot 工作区绑定遥测（`workspace_binding`）、SSE 代际清扫与云端拉取（`sse_connection_sweep`/`cloud_pull`/`session_snapshot`）、云环境/设备目录与积分活动按龄复用及 `CloudCreditsSubmitTracker`、凭据世代设备绑定闩（`BindLatch`）、语音与首页输入条/弹窗埋点、跟进通知前台抑制（`followup_skipped`）、`audit_org_source`/`userinfo_fallback`、`DateTaskListPinnedState(automation=)`、`hand2`/`shield-alert-line` 两字形及 `gloaming` 主题色标识 |
 | [2.0.1](2026-12-01_2.0.1.md) | `android` | 2026-12-01 | 官方滚动 CDN 相邻双包静态差分（`2.0.0`（`75`）→ `2.0.1`（`76`）；官方移动端日志与 Play 仍停留在 `0.11.0`）：QBot 付费确认与初始化计费闸门（`/api/v1/qbot/paid-confirmation`、`QbotPaidConfirmation`/`QbotInitializationBillingResponse`、`qbot_billing_battery.svg`）、Bot 数量上限（`bot_limit`）、一次性消息通知提示与 `messageI18n`/`lastMessagePreviewI18n`、两处文案语义反转（非最后一个 QBot 删除不影响委派任务/其他 QBot/云电脑并拆分最后一个警示+「仍要删除」；授权范围改写为「默认的云端环境」）及首页返回引导/加载动效/`allowCloudArtifactExemption`/`LOCALE_CHANGED` |
 | [2.0.0](2026-11-27_2.0.0.md) | `android` | 2026-11-27 | 官方滚动 CDN 双包静态差分（`0.11.0`（`73`）→ `2.0.0`（`75`）；`0.11.0` 从未入仓；官方移动端日志停在 `0.11.0`、Play 仍为 `0.11.0`）：全新 QBot 助手（`features/qbot`、`31` 条 `/api/v1/qbot*` 路径、`335` 条 `qbot.*` 文案、抽屉双模式、`artifact_file_icons.ttf`、Figma 连接器 SVG）、新增 `USE_BIOMETRIC` 与 `device_management.remote_control.*` 远程控制授权/防休眠文案，以及 QBot 定时任务与自动化运行接口 |
 | [0.10.0](2026-11-15_0.10.0.md) | `android` | 2026-11-15 | 跨渠道静态对比（`0.9.0`（`67`）→ `0.10.0`（`70`））：扩充既有 `features/credits` 权益中心模型并引入 `qoder_web_fetch.js` 桥、新增 `ModelManagementValue` 与思考强度/上下文文案（含预览/模拟提示）、精简首页引导与导航抽屉，并扩充 `OtlpTelemetryClient` 技术批处理遥测 API |

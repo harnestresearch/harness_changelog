@@ -2,7 +2,7 @@
 
 English | [简体中文](../zh-CN/qoder/README.md) · **Highlight** | [Full Detail](../full/qoder/README.md)
 
-Complete multi-platform version history covering all **64** unified releases of Qoder from `1.24.1` (2026-07-16) to `0.6.2` Desktop (2026-12-02) / `2.0.1` Android (2026-12-01) across `mac`, `win`, `ubuntu`, `ios`, and `android` (**33** Desktop/Unified releases + **31** Mobile-only releases; intermediate desktop versions `0.5.14`, `0.5.16`–`0.5.19`, and `0.6.0` [no official changelog entry] as well as intermediate Android `0.11.0` were never cataloged in this repository—Android `2.0.0` covers strictly `0.11.0 → 2.0.0`).
+Complete multi-platform version history covering all **65** unified releases of Qoder from `1.24.1` (2026-07-16) to `0.6.2` Desktop (2026-12-02) / `2.1.0` Android (2026-12-06) across `mac`, `win`, `ubuntu`, `ios`, and `android` (**33** Desktop/Unified releases + **32** Mobile-only releases; intermediate desktop versions `0.5.14`, `0.5.16`–`0.5.19`, and `0.6.0` [no official changelog entry] as well as intermediate Android `0.11.0` were never cataloged in this repository—Android `2.0.0` covers strictly `0.11.0 → 2.0.0`).
 
 ## Five-Platform Coverage Overview
 
@@ -12,7 +12,7 @@ Complete multi-platform version history covering all **64** unified releases of 
 | `win` | Windows (`Alibaba.Qoder` Setup CDN & Winget) | 31 | `0.1.0` → `0.6.2` | [0.6.2](2026-12-02_0.6.2.md) |
 | `ubuntu` | Ubuntu / Linux (`Qoder-linux-amd64.deb` & `.rpm` CDN) | 31 | `0.1.0` → `0.6.2` | [0.6.2](2026-12-02_0.6.2.md) |
 | `ios` | iOS App Store (`com.qoder.mobile` & `com.qoder.app.cn`) | 27 | `1.24.1` → `1.46.0` | [1.46.0](2026-11-12_1.46.0.md) |
-| `android` | Android (`com.qoder.mobile` Official APK CDN & Play) | 4 | `0.9.0` → `2.0.1` | [2.0.1](2026-12-01_2.0.1.md) |
+| `android` | Android (`com.qoder.mobile` Official APK CDN & Play) | 5 | `0.9.0` → `2.1.0` | [2.1.0](2026-12-06_2.1.0.md) |
 
 ## Desktop Version Index (`mac` / `win` / `ubuntu`, Newest → Oldest)
 
@@ -56,6 +56,7 @@ Complete multi-platform version history covering all **64** unified releases of 
 
 | Version | Platforms | Release Date | Highlights |
 |---|---|---|---|
+| [2.1.0](2026-12-06_2.1.0.md) | `android` | 2026-12-06 | Official rolling-CDN adjacent static diff (`2.0.1` (`76`) → `2.1.0` (`78`), skipping `77`; official mobile changelog still stops at `0.11.0`, Play displays `"Updated on Dec 5, 2026"` with no version number): polish/instrumentation build with zero UI copy or API changes; sole manifest change adds `com.google.android.gms.permission.AD_ID` (`27 → 28`); adds QBot workspace binding telemetry (`workspace_binding`), generation-gated SSE sweep & cloud-pull recovery (`sse_connection_sweep`/`cloud_pull`/`session_snapshot`), age-based catalog/device/credit-campaign caching & `CloudCreditsSubmitTracker`, credential-epoch device-bind latch (`BindLatch`), voice & Home composer/popup telemetry, foreground QBot follow-up suppression (`followup_skipped`), `audit_org_source`/`userinfo_fallback`, `DateTaskListPinnedState(automation=)`, `hand2`/`shield-alert-line` icon glyphs, and `gloaming` theme tokens |
 | [2.0.1](2026-12-01_2.0.1.md) | `android` | 2026-12-01 | Official rolling-CDN adjacent static diff (`2.0.0` (`75`) → `2.0.1` (`76`); no official `2.0.1` mobile changelog or Play listing yet): QBot paid confirmation & initialization billing gate (`/api/v1/qbot/paid-confirmation`, `QbotPaidConfirmation`/`QbotInitializationBillingResponse`, `qbot_billing_battery.svg`), bot creation limit (`bot_limit`), one-time notification opt-in prompt & `messageI18n`/`lastMessagePreviewI18n`, non-destructive deletion copy (splitting last-bot cloud-computer release warning + `"Delete anyway"`), access-scope copy shifted to `"default cloud environment"`, and home-return hint / loading indicator / `allowCloudArtifactExemption` / `LOCALE_CHANGED` |
 | [2.0.0](2026-11-27_2.0.0.md) | `android` | 2026-11-27 | Official rolling-CDN static diff (`0.11.0` (`73`) → `2.0.0` (`75`); intermediate `0.11.0` never cataloged; no official `2.0.0` mobile changelog or Play listing yet): QBot assistant (`features/qbot`, `31` `/api/v1/qbot*` paths, `335` `qbot.*` keys, dual-mode drawer, `artifact_file_icons.ttf`, Figma connector SVGs), `android.permission.USE_BIOMETRIC` & `device_management.remote_control.*` authorization/keep-awake copy, and QBot schedule/automation-run endpoints |
 | [0.10.0](2026-11-15_0.10.0.md) | `android` | 2026-11-15 | Cross-channel static diff (`0.9.0` (`67`) → `0.10.0` (`70`)): expanded `features/credits` Benefits Center models & `qoder_web_fetch.js` bridge, `ModelManagementValue` & thinking-effort/context UI copy (with preview/simulation strings), streamlined homepage/drawer copy, and `OtlpTelemetryClient` technical batch API |

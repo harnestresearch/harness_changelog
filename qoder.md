@@ -2,7 +2,19 @@
 
 English | [简体中文](zh-CN/qoder.md) · **Highlight** | [Full Detail](full/qoder.md)
 
-> See [qoder/README.md](qoder/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 64 releases (up to `0.6.2` Desktop across `mac`/`win`/`ubuntu`, `1.46.0` iOS, and `2.0.1` Android; intermediate desktop versions between `0.5.13` and `0.5.20`, unannounced CDN `0.6.0`, and intermediate Android `0.11.0` were never cataloged in this repository—Android `2.0.0` covers strictly `0.11.0 → 2.0.0`).
+> See [qoder/README.md](qoder/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 65 releases (up to `0.6.2` Desktop across `mac`/`win`/`ubuntu`, `1.46.0` iOS, and `2.1.0` Android; intermediate desktop versions between `0.5.13` and `0.5.20`, unannounced CDN `0.6.0`, and intermediate Android `0.11.0` were never cataloged in this repository—Android `2.0.0` covers strictly `0.11.0 → 2.0.0`).
+
+## Latest Android Release: 2.1.0 (Android, 2026-12-06)
+
+See [qoder/2026-12-06_2.1.0.md](qoder/2026-12-06_2.1.0.md) for highlights, or [full/qoder/2026-12-06_2.1.0.md](full/qoder/2026-12-06_2.1.0.md) for full technical details. _(Date from official CDN rolling `qoder.apk` HTTP `Last-Modified`: `2026-12-06 06:24:38` UTC / `2026-12-06 14:24:38` UTC+8. Official mobile changelog still stops at `0.11.0` [`2026-11-25`] with no `2.0.x` or `2.1.0` entries, and Google Play displays `"Updated on Dec 5, 2026"` without a version number—predating the `2026-12-06` `2.1.0` build. Adjacent two-APK static diff `2.0.1` [`versionCode` `76`] → `2.1.0` [`versionCode` `78`], `+13,673` B, skipping `77`, same release signing key, zero feature regressions; Desktop and iOS uncovered, not executed at runtime.)_
+
+### Highlights
+
+- **Polish & Instrumentation Release (Zero Copy or API Changes) + `AD_ID` Permission**: Archive delta is `1,255 → 1,255` (`+0` / `−0` / `11` modified) with byte-identical `assets/dynamic-content/*.json` packs, zero UI copy changes in `resources.arsc`, and unchanged DEX `/api/` paths (`104`) and `features/qbot` DTOs (`134`). Sole substantive manifest change adds **`com.google.android.gms.permission.AD_ID`** (`<uses-permission>` `27 → 28`, zero component changes).
+- **SSE Sweep, Directory/Credits Caching & QBot Workspace/Foreground Polish**: Adds generation-gated SSE sweep and cloud-pull telemetry (`sseConnectionSweepGate`, `sse_connection_sweep`, `reconnect_full`, `session_snapshot`, `cloudRouting`, `cloud_pull`/`cloud_retry`/`cloud_status`), generational/age-based reuse and coalescing for cloud environment catalogs, remote/legacy device directories, and credit campaign lists (`cloud_environment_catalog`, `remote_device_directory_reused`, `CreditCampaign list_coalesced`/`list_reused`, `CloudCreditsSubmitTracker`), credential-epoch device-binding dedupe (`BindLatch`, `device_bind_skipped reason=generation_latch`), QBot workspace binding telemetry (`workspace_binding`), and foreground suppression for QBot follow-up notifications (`followup_skipped reason=covered_by_foreground`).
+- **Voice/Home Telemetry, Pinned-State Refactor & Icon/Theme Additions**: Adds voice-dictation (`completedVoice`/`insertedVoice`/`onLoadMoreVoice`/`voicePage`) and Home composer/popup telemetry (`home_composer_surface`, `home_popup`), swaps `organizationMode` for `audit_org_source` plus `userinfo_fallback`, changes `DateTaskListPinnedState` from `cloudOverview` to `automation`, adds `hand2` and `shield-alert-line` glyphs to `qoder_icon_font.ttf`, and adds code-level `gloaming` theme color tokens.
+
+---
 
 ## Latest Desktop Release: 0.6.2 (macOS / Windows / Linux, 2026-12-02)
 
@@ -28,7 +40,7 @@ See [qoder/2026-12-01_0.6.1.md](qoder/2026-12-01_0.6.1.md) for highlights, or [f
 
 ---
 
-## Latest Android Release: 2.0.1 (Android, 2026-12-01)
+## Previous Android Release: 2.0.1 (Android, 2026-12-01)
 
 See [qoder/2026-12-01_2.0.1.md](qoder/2026-12-01_2.0.1.md) for highlights, or [full/qoder/2026-12-01_2.0.1.md](full/qoder/2026-12-01_2.0.1.md) for full technical details. _(Date from official CDN rolling `qoder.apk` HTTP `Last-Modified`: `2026-11-30 18:21:23` UTC / `2026-12-01 02:21:23` UTC+8. Official mobile changelog still stops at `0.11.0` [`2026-11-25`] and Google Play still serves `0.11.0`—no official `2.0.1` notes or Play listing exist. Strictly adjacent two-APK static diff `2.0.0` [`versionCode` `75`] → `2.0.1` [`versionCode` `76`], `+40,209` B, same release signing key, zero feature regressions; Desktop and iOS uncovered, not executed at runtime.)_
 

@@ -2,7 +2,17 @@
 
 English | [简体中文](../zh-CN/full/qoder.md) · [Highlight](../qoder.md) | **Full Detail**
 
-> See [qoder/README.md](qoder/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 64 releases (up to `0.6.2` Desktop across `mac`/`win`/`ubuntu`, `1.46.0` iOS, and `2.0.1` Android; intermediate desktop versions between `0.5.13` and `0.5.20`, unannounced CDN `0.6.0`, and intermediate Android `0.11.0` were never cataloged in this repository—Android `2.0.0` covers strictly `0.11.0 → 2.0.0`).
+> See [qoder/README.md](qoder/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 65 releases (up to `0.6.2` Desktop across `mac`/`win`/`ubuntu`, `1.46.0` iOS, and `2.1.0` Android; intermediate desktop versions between `0.5.13` and `0.5.20`, unannounced CDN `0.6.0`, and intermediate Android `0.11.0` were never cataloged in this repository—Android `2.0.0` covers strictly `0.11.0 → 2.0.0`).
+
+## Latest Android Release: 2.1.0 (Android, 2026-12-06)
+
+See [qoder/2026-12-06_2.1.0.md](qoder/2026-12-06_2.1.0.md) for full details. Adjacent two-APK static diff of official rolling-CDN universal APKs **`2.0.1` (`versionCode` `76`, `41,778,714` B) → `2.1.0` (`versionCode` `78`, `41,792,387` B, `+13,673` B; skips `77`)** (`Last-Modified`: `2026-12-06 06:24:38` UTC / `2026-12-06 14:24:38` UTC+8; identical self-signed `CN=Qoder cli` release certificate `a54169ccdb9b3898d7395746b2a9963900a7d1c5ab403eaf9eddbac103fe6066`; `gitCommit=3e721b3f… → cb91eb22f3bde5ffe8f7be512b9358def496273e`, R8 `8.11.18` `pg-map-id` `63cf389 → 567e00c`; official mobile changelog still stops at `0.11.0` and Google Play displays `"Updated on Dec 5, 2026"` with no version string; Desktop/iOS uncovered, APKs not executed):
+
+- **Zero-Copy-Churn Polish Build & `AD_ID` Manifest Permission**: Archive entries stay `1,255 → 1,255` (`+0` / `−0` / `11` modified / `1,244` byte-identical; `classes.dex` `+10,196` B, `classes2.dex` `+13,268` B, `AndroidManifest.xml` `+168` B, `qoder_icon_font.ttf` `−584` B, `resources.arsc` `+0` B with `17,468 === 17,468` string pool entries changing only numeric ID `60556734 → 60777599`, and all four `assets/dynamic-content/*.json` packs byte-identical). Sole substantive manifest change adds **`com.google.android.gms.permission.AD_ID`** (`<uses-permission>` `27 → 28`, zero component changes). Existing `/api/` paths (`104 === 104`) and `features/qbot` DTO classes (`134 === 134`) are unchanged.
+- **QBot Workspace Binding, SSE Sweep & Directory/Credits Caching**: Two-DEX deduplicated union grows `19,320 → 19,342` classes (`+29 / −7`, net `+22`) and `85,748 → 85,824` strings (`+234 / −158`, net `+76`, zero regressions), adding `workspace_binding event={attached,detached,registered,unregistered} scope={active,home,qbot}` (`LO0/` `108 → 109` via `+LO0/f1;`, `QbotPage` constructor `Lj9/Lb; → Lj9/Mb;`), generation-gated SSE sweep and cloud-pull telemetry (`sseConnectionSweepGate`, `sse_connection_sweep mode={} generation={}`, `reconnect_full`, `session_snapshot`, `live_session`, `initial_converged`, `cloudRouting`, `cloud_pull`/`cloud_retry`/`cloud_status`, `dispatch_ms=`, `stampedAtMs=`, `coalesced=true`), generational/age-based catalog & directory caching (`cloud_environment_catalog`, `remote_device_directory_reused age_ms=`, `legacy_devices_refresh coalesced=true`, `CloudSnapshot(owner=`), credit-campaign caching & submit tracking (`CreditCampaign list_coalesced`/`list_reused age_ms=`, `CloudCreditsSubmitTracker(sawCloudNotice=`), and credential-epoch device-bind dedupe (`BindLatch(credentialEpoch=`, `device_bind_skipped reason=generation_latch`).
+- **Voice/Home Telemetry, Foreground Suppression, Pinned-State Refactor & Icon/Theme Tokens**: Adds voice telemetry (`completedVoice=`/`insertedVoice=`/`onLoadMoreVoice=`/`voicePage=`), Home composer/popup telemetry (`home_composer_surface`, `home_popup`), foreground follow-up suppression (`followup_skipped reason=covered_by_foreground arrival_ms=`), `audit_org_source source=` (replacing `organizationMode`) + `userinfo_fallback`, `DateTaskListPinnedState(cloudOverview= → automation=)`, two new `qoder_icon_font.ttf` glyphs (`158 → 160`: `shield-alert-line` at `U+E699` / `ShieldAlertLine` and `hand2` at `U+E69B` / `Hand2Line`), and code-level `gloaming{,Bg,BgHover,Hover}` theme tokens (`streamable_http` remains absent).
+
+---
 
 ## Latest Desktop Release: 0.6.2 (macOS / Windows / Linux, 2026-12-02)
 
@@ -24,7 +34,7 @@ See [qoder/2026-12-01_0.6.1.md](qoder/2026-12-01_0.6.1.md) for full details. Sta
 
 ---
 
-## Latest Android Release: 2.0.1 (Android, 2026-12-01)
+## Previous Android Release: 2.0.1 (Android, 2026-12-01)
 
 See [qoder/2026-12-01_2.0.1.md](qoder/2026-12-01_2.0.1.md) for full details. Adjacent two-APK static diff of official rolling-CDN universal APKs **`2.0.0` (`versionCode` `75`, `41,738,505` B) → `2.0.1` (`versionCode` `76`, `41,778,714` B, `+40,209` B)** (`Last-Modified`: `2026-11-30 18:21:23` UTC / `2026-12-01 02:21:23` UTC+8; identical self-signed `CN=Qoder cli` release certificate `a54169ccdb9b3898d7395746b2a9963900a7d1c5ab403eaf9eddbac103fe6066`; `gitCommit=f42c8de8… → 3e721b3fda3ca6b03361de59efead6df3c61089c`, R8 `8.11.18` `pg-map-id` `fd07aaa → 63cf389`; official mobile changelog and Google Play still remain at `0.11.0`; Desktop/iOS uncovered, APKs not executed):
 

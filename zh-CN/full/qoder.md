@@ -2,7 +2,17 @@
 
 [English](../../full/qoder.md) | 简体中文 · [精简版 (Highlight)](../qoder.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 64 个历史版本索引（桌面端 `mac`/`win`/`ubuntu` 最新 `0.6.2`、iOS 最新 `1.46.0`、Android 最新 `2.0.1`；`0.5.13` 至 `0.5.20` 之间的中间桌面版本、无官方 changelog 条目的 `0.6.0` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）见 [qoder/README.md](qoder/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 65 个历史版本索引（桌面端 `mac`/`win`/`ubuntu` 最新 `0.6.2`、iOS 最新 `1.46.0`、Android 最新 `2.1.0`；`0.5.13` 至 `0.5.20` 之间的中间桌面版本、无官方 changelog 条目的 `0.6.0` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）见 [qoder/README.md](qoder/README.md)。
+
+## 最新 Android 版本：2.1.0（Android，2026-12-06）
+
+详细改动见 [qoder/2026-12-06_2.1.0.md](qoder/2026-12-06_2.1.0.md)。基于官方滚动 CDN 单体 APK 相邻对 **`2.0.1`（`versionCode` `76`，`41,778,714` B）→ `2.1.0`（`versionCode` `78`，`41,792,387` B，`+13,673` B；跳过 `77`）** 的纯静态差分（`Last-Modified`：`2026-12-06 06:24:38` UTC / 北京 `2026-12-06 14:24:38`；同自签 `CN=Qoder cli` 发布证书 `a54169ccdb9b3898d7395746b2a9963900a7d1c5ab403eaf9eddbac103fe6066`；`gitCommit=3e721b3f… → cb91eb22f3bde5ffe8f7be512b9358def496273e`，R8 `8.11.18` `pg-map-id` `63cf389 → 567e00c`；官方移动端 changelog 仍停留在 `0.11.0`，Google Play 仅显示 `"Updated on Dec 5, 2026"` 且不再展示版本号；不涵盖桌面端与 iOS，未安装运行）：
+
+- **文案与接口零变动打磨版 + 新增 `AD_ID` 权限**：归档条目维持 `1,255 → 1,255`（`+0` / `−0` / 修改 `11` / `1,244` 字节级不变；`classes.dex` `+10,196` B、`classes2.dex` `+13,268` B、`AndroidManifest.xml` `+168` B、`qoder_icon_font.ttf` `−584` B、`resources.arsc` `+0` B 且 `17,468 === 17,468` 值池仅数字标识 `60556734 → 60777599` 原位替换、4 份 `assets/dynamic-content/*.json` 逐字节一致）。唯一实质清单变化为新增 **`com.google.android.gms.permission.AD_ID`**（`<uses-permission>` `27 → 28`，组件零变化）。既有 `/api/` 路径（`104 === 104`）与 `features/qbot` DTO 类（`134 === 134`）均零变化。
+- **QBot 工作区绑定、SSE 清扫与目录/积分缓存**：双 DEX 去重并集类数 `19,320 → 19,342`（`+29 / −7`，净 `+22`）、字符串 `85,748 → 85,824`（`+234 / −158`，净 `+76`，无功能回退），新增 `workspace_binding event={attached,detached,registered,unregistered} scope={active,home,qbot}`（`LO0/` `108 → 109` 新增 `LO0/f1;`，`QbotPage` 构造 `Lj9/Lb; → Lj9/Mb;`）、SSE 代际清扫与云端拉取遥测（`sseConnectionSweepGate`、`sse_connection_sweep mode={} generation={}`、`reconnect_full`、`session_snapshot`、`live_session`、`initial_converged`、`cloudRouting`、`cloud_pull`/`cloud_retry`/`cloud_status`、`dispatch_ms=`、`stampedAtMs=`、`coalesced=true`）、云环境目录与远程/旧版设备目录按龄复用（`cloud_environment_catalog`、`remote_device_directory_reused age_ms=`、`legacy_devices_refresh coalesced=true`、`CloudSnapshot(owner=`）、积分活动缓存与提交跟踪（`CreditCampaign list_coalesced`/`list_reused age_ms=`、`CloudCreditsSubmitTracker(sawCloudNotice=`）以及设备绑定代际闩（`BindLatch(credentialEpoch=`、`device_bind_skipped reason=generation_latch`）。
+- **语音/首页埋点、前台抑制、置顶重构与图标/配色**：新增语音埋点（`completedVoice=`/`insertedVoice=`/`onLoadMoreVoice=`/`voicePage=`）、首页输入条/弹窗埋点（`home_composer_surface`、`home_popup`）、QBot 跟进通知前台抑制（`followup_skipped reason=covered_by_foreground arrival_ms=`）、`audit_org_source source=`（替换 `organizationMode`）与 `userinfo_fallback`、`DateTaskListPinnedState(cloudOverview= → automation=)`、`qoder_icon_font.ttf` 新增两字形（`158 → 160`：`shield-alert-line`［`U+E699` / `ShieldAlertLine`］与 `hand2`［`U+E69B` / `Hand2Line`］）及代码级暮色四档 `gloaming{,Bg,BgHover,Hover}`（`streamable_http` 仍未检出）。
+
+---
 
 ## 最新桌面版本：0.6.2（macOS / Windows / Linux，2026-12-02）
 
@@ -24,7 +34,7 @@
 
 ---
 
-## 最新 Android 版本：2.0.1（Android，2026-12-01）
+## 前序 Android 版本：2.0.1（Android，2026-12-01）
 
 详细改动见 [qoder/2026-12-01_2.0.1.md](qoder/2026-12-01_2.0.1.md)。基于官方滚动 CDN 单体 APK 相邻对 **`2.0.0`（`versionCode` `75`，`41,738,505` B）→ `2.0.1`（`versionCode` `76`，`41,778,714` B，`+40,209` B）** 的纯静态差分（`Last-Modified`：`2026-11-30 18:21:23` UTC / 北京 `2026-12-01 02:21:23`；同自签 `CN=Qoder cli` 发布证书 `a54169ccdb9b3898d7395746b2a9963900a7d1c5ab403eaf9eddbac103fe6066`；`gitCommit=f42c8de8… → 3e721b3fda3ca6b03361de59efead6df3c61089c`，R8 `8.11.18` `pg-map-id` `fd07aaa → 63cf389`；官方移动端 changelog 与 Google Play 仍停留在 `0.11.0`；不涵盖桌面端与 iOS，未安装运行）：
 

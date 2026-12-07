@@ -2,7 +2,7 @@
 
 [English](../../../full/qoder/README.md) | 简体中文 · [精简版 (Highlight)](../../qoder/README.md) | **完整详情 (Full Detail)**
 
-覆盖 Qoder 自 `1.24.1`（2026-07-16）至 `0.6.2` 桌面端（2026-12-02）/ `2.0.1` Android（2026-12-01）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **64** 个版本条目的完整演进索引（含 **33** 个桌面/跨端版本与 **31** 个移动端独立版本；中间桌面版本 `0.5.14`、`0.5.16`–`0.5.19` 与无官方 changelog 条目的 `0.6.0` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）。
+覆盖 Qoder 自 `1.24.1`（2026-07-16）至 `0.6.2` 桌面端（2026-12-02）/ `2.1.0` Android（2026-12-06）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **65** 个版本条目的完整演进索引（含 **33** 个桌面/跨端版本与 **32** 个移动端独立版本；中间桌面版本 `0.5.14`、`0.5.16`–`0.5.19` 与无官方 changelog 条目的 `0.6.0` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）。
 
 ## 五端覆盖概览
 
@@ -12,7 +12,7 @@
 | `win` | Windows（`Alibaba.Qoder` 官方安装包 & Winget） | 31 | `0.1.0` → `0.6.2` | [0.6.2](2026-12-02_0.6.2.md) |
 | `ubuntu` | Ubuntu / Linux（`Qoder-linux-amd64.deb` 与 `.rpm` 官方源） | 31 | `0.1.0` → `0.6.2` | [0.6.2](2026-12-02_0.6.2.md) |
 | `ios` | iOS App Store（`com.qoder.mobile` 国际版与 `com.qoder.app.cn` 国内版） | 27 | `1.24.1` → `1.46.0` | [1.46.0](2026-11-12_1.46.0.md) |
-| `android` | Android（`com.qoder.mobile` 官方 APK CDN 与 Play） | 4 | `0.9.0` → `2.0.1` | [2.0.1](2026-12-01_2.0.1.md) |
+| `android` | Android（`com.qoder.mobile` 官方 APK CDN 与 Play） | 5 | `0.9.0` → `2.1.0` | [2.1.0](2026-12-06_2.1.0.md) |
 
 ## 桌面端版本索引（`mac` / `win` / `ubuntu`，最新 → 最早）
 
@@ -56,6 +56,7 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心变更摘要 |
 |---|---|---|---|
+| [2.1.0](2026-12-06_2.1.0.md) | `android` | 2026-12-06 | 官方滚动 CDN 相邻双包静态差分（`2.0.1`（`versionCode` `76`）→ `2.1.0`（`versionCode` `78`，`+13,673` B，跳过 `77`，`gitCommit=cb91eb22f3bde5ffe8f7be512b9358def496273e`，R8 `pg-map-id` `63cf389 → 567e00c`）；官方移动端日志停在 `0.11.0`，Play 仅显示 `"Updated on Dec 5, 2026"` 无版本号）：归档 `1,255 → 1,255`（修改 `11`，动态文案与 `resources.arsc` 文案零变化，`/api/` `104 === 104`，`features/qbot` `134 === 134`），唯一实质清单变化为新增 `com.google.android.gms.permission.AD_ID`（`<uses-permission>` `27 → 28`），双 DEX 并集类 `19,320 → 19,342` / 串 `+234 / −158`（无功能回退）：`workspace_binding`（`LO0/` `108 → 109`）、`sseConnectionSweepGate`/`sse_connection_sweep`/`cloud_pull`/`session_snapshot`、`cloud_environment_catalog`/`remote_device_directory_reused`/`CreditCampaign list_{coalesced,reused}`/`CloudCreditsSubmitTracker`、`BindLatch`、语音与首页 UI 埋点、`followup_skipped reason=covered_by_foreground`、`audit_org_source`/`userinfo_fallback`、`DateTaskListPinnedState(automation=)`、`qoder_icon_font.ttf` `+2` 字形（`hand2` `U+E69B`、`shield-alert-line` `U+E699`）及 `gloaming*` 暮色标识 |
 | [2.0.1](2026-12-01_2.0.1.md) | `android` | 2026-12-01 | 官方滚动 CDN 相邻双包静态差分（`2.0.0`（`versionCode` `75`）→ `2.0.1`（`versionCode` `76`，`+40,209` B，`gitCommit=3e721b3fda3ca6b03361de59efead6df3c61089c`，R8 `pg-map-id` `fd07aaa → 63cf389`）；官方移动端日志与 Play 仍为 `0.11.0`）：新增 `/api/v1/qbot/paid-confirmation`（`31 → 32`）与 +4 个 `features/qbot` DTO/适配器类（`130 → 134`）、初始化计费闸门与 `qbot_billing_battery.svg`、`QbotBotCount`（`max_bots`/`bot_limit`）、`qbot_notification_hint` 与 `messageI18n`/`lastMessagePreviewI18n`、改写 `qbot.settings_delete_message`（拆出 `settings_delete_last_bot_message` 与「仍要删除」）与 `qbot.settings_allowed`（默认云端环境）、`ic_qbot_activity_loading.xml`、`allowCloudArtifactExemption`、`<command-name>` 正则与 `LOCALE_CHANGED`（清单仅变 2 字节、双 DEX 并集 `+358 / −186`、无功能回退） |
 | [2.0.0](2026-11-27_2.0.0.md) | `android` | 2026-11-27 | 官方滚动 CDN 双包静态差分（`0.11.0`（`versionCode` `73`）→ `2.0.0`（`versionCode` `75`，`+11,590,803` B，`gitCommit=f42c8de801f896f74d4ba3db746ce59427f70bdb`）；`0.11.0` 从未入仓；官方移动端 changelog 停在 `0.11.0`、Google Play 仍为 `0.11.0`）：DEX 新增 `31` 条 `/api/v1/qbot*` 路径（`0 → 31`）、动态文案新增 `335` 条 `qbot.*`（`2,220 → 2,572`）、`features/qbot` 与 `QBOT_*` 事件码、`/signed-artifact-download`、清单新增 `USE_BIOMETRIC` 与 `device_management.remote_control.*`、Figma 连接器 SVG、`artifact_file_icons.ttf`、抽屉双模式与全套 `qbot_*` 资源（`2.0.0` DEX 未检出 `streamable_http`） |
 | [0.10.0](2026-11-15_0.10.0.md) | `android` | 2026-11-15 | 跨渠道静态差分（`0.9.0`（`versionCode` `67` APKPure Play XAPK）→ `0.10.0`（`versionCode` `70` 官方单 APK））：扩充 +11 组 `features/credits` 活动/奖励模型与 `assets/qoder_web_fetch.js`、`ModelManagementValue` + 23 条 `composer.model_management.*` 词条（含预览/模拟文案）、首页/抽屉/远程控制词条（`+79 / -3`）及 `OtlpTelemetryClient.exportTechnicalBatch` / `TechnicalSnapshot` / `recordScrollWindow` |
