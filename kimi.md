@@ -2,7 +2,7 @@
 
 English | [简体中文](zh-CN/kimi.md) · **Highlight** | [Full Detail](full/kimi.md)
 
-> See [kimi/README.md](kimi/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 188 releases (up to `3.2.31` Desktop across `mac` and `win`, and `3.1.8` on iOS; standalone Linux unreleased; intermediate desktop versions between `3.2.25` and `3.2.29` are not all cataloged or analyzed in this repository).
+> See [kimi/README.md](kimi/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 189 releases (up to `3.2.31` Desktop across `mac` and `win`, `3.2.1` on Android, and `3.1.8` on iOS; standalone Linux unreleased; intermediate desktop versions between `3.2.25` and `3.2.29` and Android `3.1.9`/`3.2.0` are not yet all cataloged in this repository—Android `3.2.1` compares strictly `3.2.0 → 3.2.1`).
 
 ## Latest Analyzed Desktop Release: 3.2.31 (2026-12-04, `mac`, `win`)
 
@@ -13,6 +13,18 @@ See [kimi/2026-12-04_3.2.31.md](kimi/2026-12-04_3.2.31.md) for highlights, or [f
 - **Plugin Session-Reload Removal & Manual Title Sync (Confirmed Statically)**: Removes legacy full-session reload paths on plugin authorization/resource changes (`kimiPlugin.reloadActiveSessions` `3 → 0`, `session reload …` `4 → 0`, mirrored on macOS and Windows) and adds explicit conversation title broadcast events (`onConversationTitlesChanged` `0 → 5`, `onApprovedConversationTitle` `0 → 3/4`) to sync manual renames across windows.
 - **Office Preview Pipeline & OAuth Callback Refactor (Module/String Corroborated)**: Keeps embedded SheetJS `0.20.3` unchanged while updating `preview-admission`, adding macOS default DOCX editor probing (`declaresDocxEditor` `0 → 4`), a `20 MiB` large-file tail preview window (`preview.largeTextTailWindow`), workbench flush/export IPC channels, and `@doc-k/embed-sdk` `0.6.1 → 0.12.0`; refactors OAuth callback delivery and reason-tagged cancellation (`oauth cancel all reason=` `1 → 2`, Marketplace OAuth delivery strings `0 → 4` / `0 → 2`) alongside stricter WebAuthn checks. Exact DOCX/XLSX rendering fix lines and OAuth task-scope behavior remain unlocated under obfuscation.
 - **Unannounced `daimon` `1.0.17 → 1.0.19` Upgrade, Quota Booster & `−7.6` MB WASM Deduplication**: Expands `kernel-bundle.mjs` by `+984` KB with rising `sensitive`/`permission mode` counts; adds quota booster (`subscriptionOpenBooster` `0 → 8`, `kimi-agent:enable-booster`), dynamic step limits (`kimi-agent:step-limit-changed`), BYOK disconnect banner, and background-task/Hook-block copy while retiring `TurnUsageCard`; strips a duplicate `7.60` MB `occt-import-js.wasm` copy from `app.asar` (`kimi_3.2.31.dmg` `−2.59` MB) and rebuilds `restic` `0.19.1` on both platforms (IPC `472 → 476`, `+4 / −0`; Electron `43.7.7` unchanged).
+
+---
+
+## Latest Analyzed Android Release: 3.2.1 (2026-12-04, `android`)
+
+See [kimi/2026-12-04_android-3.2.1.md](kimi/2026-12-04_android-3.2.1.md) for highlights, or [full/kimi/2026-12-04_android-3.2.1.md](full/kimi/2026-12-04_android-3.2.1.md) for full technical details. _(Google Play release timestamp `2026-12-04 15:36:09` UTC+8; US storefront displays `"Updated on: Dec 3, 2026"` with no version number or official release notes; in-APK build `2026-12-04_15:07:23`. Adjacent **`3.2.0` (`versionCode` `390`) → `3.2.1` (`versionCode` `393`)** static diff of archived APKPure Play-split XAPKs with identical v2 Play + v3 Moonshot signing certificates across all 6 splits; full `apksigner`/Play digest checks not performed, `x86_64` absent, Desktop/iOS out of scope, not executed at runtime.)_
+
+### Highlights
+
+- **End-to-End Task Recommendation Loop & Expanded Scheduled Tasks**: Adds three trigger-gateway RPCs (`GetTaskRecommendation`, `ListTaskRecommendations`, `MarkTaskRecommendationsRead`), `12` task recommendation categories, lifecycle/source enums, in-chat `AcceptedRecommendationBlock` / `AutomationExecutionBlock` cards, and `PageRecommendationSettings`; expands scheduled tasks with `EXECUTION_MODE_{STRAIGHT,SUBAGENT}`, `SESSION_MODE_{KEEP_SESSION,NEW_SESSION}`, `notifyOnCompletion`, every-*N*-minutes/hours/three-days frequencies, and `{{plugin:N}}` template regex handling.
+- **Widget Upgrade & Minor-Mode Rest Reminder**: Adds the sole new manifest component (`DesktopWidgetEntry` alias, `85 → 86`), connects widgets to `PluginService` templates and `/academy/widget-setup-android?embed=1` with `8` starter suggestion prompts and refreshed icons/previews, and adds minor-mode continuous-usage rest reminders (`youthmode.UsageSnapshot`, `MinorModeUsageInputRecord`, *"Time for a Break"* / *"休息一下吧"*).
+- **Office Taskbar Experiment, Project Memory & Zero Native Rebuilds**: Adds an `"Office"` (`办公`) taskbar experiment (`TaskbarEntryOptimizationConfig`, `TASKBAR_TYPE_{OFFICE,RECORDING}`), `FileMemoryService/DeleteMemoryFile`, internal agent staging endpoints (`dm6753`/`dm6066`), `BindThirdAccount`, WeChat login flow, account-migration error codes, `PAYMENT_CHANNEL_ANTOM`, `FolioCommentEvent`, `13` `REASON_FORGE_*` error codes, `PUSH_PROVIDER_MTPUSH`, and Google Play Licensing check strings while removing `VaultService/ResetDreamVault`. Permissions stay at `35`, Compose `.cvr` adds `+20 / −0` keys, `classes4.dex` grows `+477.5` KB, and all `24` `arm64-v8a` `.so` libraries remain byte-identical.
 
 ---
 
@@ -54,7 +66,7 @@ See [kimi/2026-11-05_3.2.25.md](kimi/2026-11-05_3.2.25.md) for highlights, or [f
 
 ---
 
-## Recent Analyzed Android Release: 3.1.5 (2026-10-23)
+## Earlier Analyzed Android Release: 3.1.5 (2026-10-23)
 
 See [kimi/2026-10-23_android-3.1.5.md](kimi/2026-10-23_android-3.1.5.md) for highlights, or [full/kimi/2026-10-23_android-3.1.5.md](full/kimi/2026-10-23_android-3.1.5.md) for full technical details.
 

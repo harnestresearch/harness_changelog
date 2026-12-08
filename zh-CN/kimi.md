@@ -2,7 +2,7 @@
 
 [English](../kimi.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/kimi.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 188 个历史版本索引（桌面端 `mac`/`win` 最新 `3.2.31`、iOS 最新 `3.1.8`，独立 Linux 端暂未发布；`3.2.25` 至 `3.2.29` 之间的中间桌面版本尚未全部入录或完成解析）见 [kimi/README.md](kimi/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 189 个历史版本索引（桌面端 `mac`/`win` 最新 `3.2.31`、Android 最新 `3.2.1`、iOS 最新 `3.1.8`，独立 Linux 端暂未发布；`3.2.25` 至 `3.2.29` 之间的中间桌面版本及 Android `3.1.9`/`3.2.0` 尚未全部入录——Android `3.2.1` 严格对比 `3.2.0 → 3.2.1`）见 [kimi/README.md](kimi/README.md)。
 
 ## 最新桌面端深度解析版本：3.2.31（2026-12-04，`mac`、`win`）
 
@@ -13,6 +13,18 @@
 - **插件授权变化不再重载会话与手动改名标题同步（串级坐实）**：双端移除旧「状态变化 → 重载会话」路径（`kimiPlugin.reloadActiveSessions` `3 → 0`、`session reload …` `4 → 0`），并新增主进程标题变更广播事件（`onConversationTitlesChanged` `0 → 5`、`onApprovedConversationTitle` `0 → 3/4`）以同步多窗口与会话列表标题。
 - **Office 预览管线升级与 OAuth 回传取消重构（模块级/串级对应）**：内嵌 SheetJS `0.20.3` 本体未变，变化落在 `preview-admission` 重构、新增 macOS 默认 DOCX 编辑器探测（`declaresDocxEditor` `0 → 4`）、大文件末尾 `20 MiB` 预览窗口（`preview.largeTextTailWindow`）、工作台刷盘/导出字节通道与 `@doc-k/embed-sdk` `0.6.1 → 0.12.0`；OAuth 回传重构按原因取消编排（`oauth cancel all reason=` `1 → 2`、市场 OAuth 交付串 `0 → 4`/`0 → 2`）并强化 WebAuthn 权限检查。DOCX/XLSX 渲染兼容性修复行与 OAuth 取消范围行为受混淆限制未静态锁定。
 - **官方未提及的 `daimon` `1.0.17 → 1.0.19` 实质升级、配额加油包与 `−7.6` MB WASM 去重**：`kernel-bundle.mjs` 增长 `+984` KB 且 `sensitive`/`permission mode` 计数上移；新增配额加油包（`subscriptionOpenBooster` `0 → 8`、`kimi-agent:enable-booster`）、动态步数上限（`kimi-agent:step-limit-changed`）、BYOK 断连横幅及后台任务/Hook 拦截文案并下线 `TurnUsageCard`；双端移除 `app.asar` 内 `7.60` MB `occt-import-js.wasm` 冗余副本（`kimi_3.2.31.dmg` `−2.59` MB）并同版本重建 `restic` `0.19.1`（IPC `472 → 476`，`+4 / −0`；Electron `43.7.7` 不变）。
+
+---
+
+## 最新 Android 端深度解析版本：3.2.1（2026-12-04，`android`）
+
+核心亮点见 [kimi/2026-12-04_android-3.2.1.md](kimi/2026-12-04_android-3.2.1.md)，完整技术细节见 [full/kimi/2026-12-04_android-3.2.1.md](full/kimi/2026-12-04_android-3.2.1.md)。_（Google Play 发布时间北京时间 `2026-12-04 15:36:09`，美区页显 `"Updated on: Dec 3, 2026"`，无版本号与官方更新说明；包内构建 `2026-12-04_15:07:23`。覆盖已归档 APKPure 第三方镜像 Play 分包 XAPK 的相邻版本 **`3.2.0`（`versionCode` `390`）→ `3.2.1`（`versionCode` `393`）** 静态差分，两版 6 个分包 v2 Play + v3 Moonshot 签名证书全同；未做 `apksigner`/Play 摘要全检，`x86_64` 缺席，不含桌面/iOS，未运行 APK。）_
+
+### 核心亮点
+
+- **任务推荐闭环落地与定时任务执行模型扩展**：新增 `TriggerService` 3 个 RPC（`GetTaskRecommendation`、`ListTaskRecommendations`、`MarkTaskRecommendationsRead`）、`12` 类推荐枚举、生命周期/来源枚举、会话内 `AcceptedRecommendationBlock` / `AutomationExecutionBlock` 卡片及 `PageRecommendationSettings`；定时任务扩出 `EXECUTION_MODE_{STRAIGHT,SUBAGENT}`、`SESSION_MODE_{KEEP_SESSION,NEW_SESSION}`、`notifyOnCompletion`、每 *N* 分钟/小时/每三天频率与 `{{plugin:N}}` 模板正则处理。
+- **桌面小组件增强与未成年人休息提醒**：新增唯一清单组件 `DesktopWidgetEntry`（`85 → 86`），小组件接入 `PluginService` 内容源与 `/academy/widget-setup-android?embed=1` 教程并新增 `8` 条推荐建议语和翻新图标/预览图；未成年人模式新增连续使用休息提醒（`youthmode.UsageSnapshot`、`MinorModeUsageInputRecord`、“休息一下吧”中英文提示）。
+- **“办公”任务栏实验、项目记忆与零原生库改动**：新增“办公”任务栏实验（`TaskbarEntryOptimizationConfig`、`TASKBAR_TYPE_{OFFICE,RECORDING}`）、`FileMemoryService/DeleteMemoryFile`、内部代理测试端点（`dm6753`/`dm6066`）、`BindThirdAccount`、微信登录流、账号迁移错误码、`PAYMENT_CHANNEL_ANTOM`、`FolioCommentEvent`、`13` 条 `REASON_FORGE_*` 错误码、`PUSH_PROVIDER_MTPUSH` 与 Google Play Licensing 校验串族，同时移除 `VaultService/ResetDreamVault`。35 项权限不变、Compose `.cvr` `+20 / −0` 键、`classes4.dex` `+477.5` KB、`arm64-v8a` 全部 `24` 条 `.so` 逐字节一致。
 
 ---
 
@@ -54,7 +66,7 @@
 
 ---
 
-## 近期 Android 端深度解析版本：3.1.5（2026-10-23）
+## 更早 Android 端深度解析版本：3.1.5（2026-10-23）
 
 核心亮点见 [kimi/2026-10-23_android-3.1.5.md](kimi/2026-10-23_android-3.1.5.md)，完整技术细节见 [full/kimi/2026-10-23_android-3.1.5.md](full/kimi/2026-10-23_android-3.1.5.md)。
 

@@ -2,7 +2,7 @@
 
 English | [简体中文](../zh-CN/kimi/README.md) · **Highlight** | [Full Detail](../full/kimi/README.md)
 
-Complete multi-platform version history covering all **188** unified releases of Kimi from `1.10.1` (2024-09-01) to `3.2.31` (2026-12-04) across `mac`, `win`, `ubuntu`, `ios`, and `android` (**91** Desktop/Unified releases + **97** Mobile-only releases; intermediate desktop versions between `3.2.25` and `3.2.29` are not all cataloged or analyzed—`3.2.28` has no standalone entry yet and `3.2.26`/`3.2.27` remain Windows-only `TODO` placeholders).
+Complete multi-platform version history covering all **189** unified releases of Kimi from `1.10.1` (2024-09-01) to `3.2.31` Desktop / `android-3.2.1` Android (2026-12-04) across `mac`, `win`, `ubuntu`, `ios`, and `android` (**91** Desktop/Unified releases + **98** Mobile-only releases; intermediate desktop versions between `3.2.25` and `3.2.29` and Android `3.1.9`/`3.2.0` are not yet all cataloged or analyzed—`3.2.28` and Android `3.2.0` have no standalone entries yet, and `3.2.26`/`3.2.27` remain Windows-only `TODO` placeholders).
 
 ## Five-Platform Coverage Overview
 
@@ -12,7 +12,7 @@ Complete multi-platform version history covering all **188** unified releases of
 | `win` | Windows (`MoonshotAI.Kimi` Setup CDN & Winget) | 85 | `2.0.2` → `3.2.31` | [3.2.31](2026-12-04_3.2.31.md) |
 | `ubuntu` | Standalone Kimi Linux Client | 0 | _No standalone release yet_ | — |
 | `ios` | iOS App Store (`com.moonshot.kimichat`) | 122 | `1.10.1` → `3.1.8` | [3.1.8](2026-08-11_3.1.8.md) |
-| `android` | Android (`com.moonshot.kimichat` Moonshot APK CDN & Stores) | 35 | `2.3.1` → `android-3.1.5` | [android-3.1.5](2026-10-23_android-3.1.5.md) |
+| `android` | Android (`com.moonshot.kimichat` Moonshot APK CDN & Stores) | 36 | `2.3.1` → `android-3.2.1` | [android-3.2.1](2026-12-04_android-3.2.1.md) |
 
 ## Desktop & Unified Version Index (`mac` / `win` / `ubuntu`, Newest → Oldest)
 
@@ -114,6 +114,7 @@ Complete multi-platform version history covering all **188** unified releases of
 
 | Version | Platforms | Release Date | Highlights |
 |---|---|---|---|
+| [android-3.2.1](2026-12-04_android-3.2.1.md) | `android` | 2026-12-04 | Adjacent `3.2.0` (`390`) → `3.2.1` (`393`) APKPure Play-split XAPK static diff (Google Play `2026-12-04 15:36:09` UTC+8, no official release notes; `3.2.0` not yet separately cataloged): end-to-end task recommendation loop (`3` `TriggerService` RPCs, `12` categories, in-chat recommendation/automation cards, `PageRecommendationSettings`), expanded scheduled tasks (`EXECUTION_MODE_{STRAIGHT,SUBAGENT}`, `SESSION_MODE_{KEEP_SESSION,NEW_SESSION}`, `notifyOnCompletion`, every-*N*-minutes/hours/three-days, `{{plugin:N}}` regex fix), `DesktopWidgetEntry` alias (`85 → 86`) with `PluginService` widget templates & `8` starter prompts, minor-mode continuous-usage rest reminder (`youthmode.UsageSnapshot` / *"Time for a Break"*), `"Office"` taskbar experiment, `FileMemoryService/DeleteMemoryFile`, `BindThirdAccount`/WeChat login/migration/Antom/Folio/Forge/MiPush/Play Licensing additions, `ResetDreamVault` removal, and `0` native `.so` changes (`24/24` `arm64-v8a` identical) |
 | [android-3.1.5](2026-10-23_android-3.1.5.md) | `android` | 2026-10-23 | Android Remote Control for desktop workspaces with live file/image preview, real-time voice/video media streaming, Kimi Claw cross-app authorization, and multi-channel sign-in |
 | [2.7.7](2026-06-28_2.7.7.md) | `ios` | 2026-06-28 | `TODO` (`ios`) — _highlights pending_ |
 | [2.7.6](2026-06-24_2.7.6.md) | `ios` | 2026-06-24 | `TODO` (`ios`) — _highlights pending_ |

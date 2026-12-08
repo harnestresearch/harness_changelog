@@ -2,7 +2,7 @@
 
 [English](../../../full/kimi/README.md) | 简体中文 · [精简版 (Highlight)](../../kimi/README.md) | **完整详情 (Full Detail)**
 
-覆盖 Kimi 自 `1.10.1`（2024-09-01）至 `3.2.31`（2026-12-04）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **188** 个版本条目的完整演进索引（含 **91** 个桌面/跨端版本与 **97** 个移动端独立版本；`3.2.25` 至 `3.2.29` 之间的中间桌面版本尚未全部入录——`3.2.28` 尚未入仓，`3.2.26`/`3.2.27` 仍为 `win` 端 `TODO` 占位）。
+覆盖 Kimi 自 `1.10.1`（2024-09-01）至 `3.2.31` 桌面端 / `android-3.2.1` Android（2026-12-04）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **189** 个版本条目的完整演进索引（含 **91** 个桌面/跨端版本与 **98** 个移动端独立版本；`3.2.25` 至 `3.2.29` 之间的中间桌面版本及 Android `3.1.9`/`3.2.0` 尚未全部入录——`3.2.28` 与 Android `3.2.0` 尚未独立建档，`3.2.26`/`3.2.27` 仍为 `win` 端 `TODO` 占位）。
 
 ## 五端覆盖概览
 
@@ -12,7 +12,7 @@
 | `win` | Windows（`MoonshotAI.Kimi` 官方安装包 & Winget） | 85 | `2.0.2` → `3.2.31` | [3.2.31](2026-12-04_3.2.31.md) |
 | `ubuntu` | 独立 Kimi Linux 桌面客户端 | 0 | _暂无独立发布版本_ | — |
 | `ios` | iOS App Store（`com.moonshot.kimichat`） | 122 | `1.10.1` → `3.1.8` | [3.1.8](2026-08-11_3.1.8.md) |
-| `android` | Android（`com.moonshot.kimichat` 官方 APK CDN 与应用市场） | 35 | `2.3.1` → `android-3.1.5` | [android-3.1.5](2026-10-23_android-3.1.5.md) |
+| `android` | Android（`com.moonshot.kimichat` 官方 APK CDN 与应用市场） | 36 | `2.3.1` → `android-3.2.1` | [android-3.2.1](2026-12-04_android-3.2.1.md) |
 
 ## 桌面与跨端版本索引（`mac` / `win` / `ubuntu`，最新 → 最早）
 
@@ -114,6 +114,7 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心变更摘要 |
 |---|---|---|---|
+| [android-3.2.1](2026-12-04_android-3.2.1.md) | `android` | 2026-12-04 | 相邻版本 `3.2.0`（`390`）→ `3.2.1`（`393`）APKPure Play 分包 XAPK 静态差分（XAPK `82,009,530` B、base `+804,318` B、`classes4.dex` `+477,528` B、DEX 去重串 `118,407 → 119,134`、Compose `.cvr` `+20/−0`、`35` 项权限不变、组件 `85 → 86`［`+DesktopWidgetEntry`］、`arm64-v8a` `24/24` `.so` 逐字节一致、6 个内层分包 v2 Play + v3 Moonshot 证书全同）：`TriggerService` 3 个任务推荐 RPC + `12` 类枚举 + `AcceptedRecommendationBlock`/`AutomationExecutionBlock` + `PageRecommendationSettings`，`EXECUTION_MODE_{STRAIGHT,SUBAGENT}` + `SESSION_MODE_*` + `{{plugin:([0-9]+)}}` 正则修复，`PluginService` 小组件模板 + `8` 条建议语，`youthmode.UsageSnapshot`/`MinorModeUsageInputRecord` 休息提醒，`TaskbarEntryOptimizationConfig`/`TASKBAR_TYPE_{OFFICE,RECORDING}`，`FileMemoryService/DeleteMemoryFile` + `dm6753`/`dm6066` 测试端点，`BindThirdAccount`/微信/迁移/`PAYMENT_CHANNEL_ANTOM`/Play Licensing/`FolioCommentEvent`/`13` 条 `REASON_FORGE_*`/`PUSH_PROVIDER_MTPUSH`，并移除 `ResetDreamVault` |
 | [android-3.1.5](2026-10-23_android-3.1.5.md) | `android` | 2026-10-23 | Android `3.1.5`（`versionCode 382`）：`i00.*` 远程控制协议（`pick/read/upload/preview/release/status`）+ `RcReadOnlyImageActivity` + TRTC 音视频、ConnectRPC `/apiv2/kimi.gateway.*` 登录矩阵 + `AuthActivity3` Kimi Claw 跨端授权，以及 MMKV + `X-Msh-Shield-Data` 令牌刷新机制 |
 | [2.7.7](2026-06-28_2.7.7.md) | `ios` | 2026-06-28 | `TODO`（`ios`）— _详细技术差分待补充_ |
 | [2.7.6](2026-06-24_2.7.6.md) | `ios` | 2026-06-24 | `TODO`（`ios`）— _详细技术差分待补充_ |

@@ -2,7 +2,7 @@
 
 [English](../../kimi/README.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](../full/kimi/README.md)
 
-覆盖 Kimi 自 `1.10.1`（2024-09-01）至 `3.2.31`（2026-12-04）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **188** 个版本条目的完整演进索引（含 **91** 个桌面/跨端版本与 **97** 个移动端独立版本；`3.2.25` 至 `3.2.29` 之间的中间桌面版本尚未全部入录——`3.2.28` 尚未入仓，`3.2.26`/`3.2.27` 仍为 `win` 端 `TODO` 占位）。
+覆盖 Kimi 自 `1.10.1`（2024-09-01）至 `3.2.31` 桌面端 / `android-3.2.1` Android（2026-12-04）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **189** 个版本条目的完整演进索引（含 **91** 个桌面/跨端版本与 **98** 个移动端独立版本；`3.2.25` 至 `3.2.29` 之间的中间桌面版本及 Android `3.1.9`/`3.2.0` 尚未全部入录——`3.2.28` 与 Android `3.2.0` 尚未独立建档，`3.2.26`/`3.2.27` 仍为 `win` 端 `TODO` 占位）。
 
 ## 五端覆盖概览
 
@@ -12,7 +12,7 @@
 | `win` | Windows（`MoonshotAI.Kimi` 官方安装包 & Winget） | 85 | `2.0.2` → `3.2.31` | [3.2.31](2026-12-04_3.2.31.md) |
 | `ubuntu` | 独立 Kimi Linux 桌面客户端 | 0 | _暂无独立发布版本_ | — |
 | `ios` | iOS App Store（`com.moonshot.kimichat`） | 122 | `1.10.1` → `3.1.8` | [3.1.8](2026-08-11_3.1.8.md) |
-| `android` | Android（`com.moonshot.kimichat` 官方 APK CDN 与应用市场） | 35 | `2.3.1` → `android-3.1.5` | [android-3.1.5](2026-10-23_android-3.1.5.md) |
+| `android` | Android（`com.moonshot.kimichat` 官方 APK CDN 与应用市场） | 36 | `2.3.1` → `android-3.2.1` | [android-3.2.1](2026-12-04_android-3.2.1.md) |
 
 ## 桌面与跨端版本索引（`mac` / `win` / `ubuntu`，最新 → 最早）
 
@@ -114,6 +114,7 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心亮点 |
 |---|---|---|---|
+| [android-3.2.1](2026-12-04_android-3.2.1.md) | `android` | 2026-12-04 | 相邻版本 `3.2.0`（`390`）→ `3.2.1`（`393`）APKPure Play 分包 XAPK 静态差分（Google Play 北京时间 `2026-12-04 15:36:09`，无官方更新说明；`3.2.0` 尚未独立建档）：任务推荐闭环全套落地（`TriggerService` 3 个新 RPC、`12` 类推荐、会话内推荐/自动化卡片、`PageRecommendationSettings`）、定时任务执行模型扩展（`EXECUTION_MODE_{STRAIGHT,SUBAGENT}`、`SESSION_MODE_{KEEP_SESSION,NEW_SESSION}`、`notifyOnCompletion`、每 *N* 分钟/小时/每三天、`{{plugin:N}}` 正则修复）、唯一新增组件 `DesktopWidgetEntry`（`85 → 86`）与 `PluginService` 小组件内容源/`8` 条建议语、未成年人连续使用休息提醒（`youthmode.UsageSnapshot`/“休息一下吧”）、“办公”任务栏实验、`FileMemoryService/DeleteMemoryFile`、`BindThirdAccount`/微信登录/迁移/Antom/Folio/Forge/MiPush/Play Licensing 新增、`ResetDreamVault` 移除，及零原生改动（`arm64-v8a` `24/24` `.so` 逐字节一致） |
 | [android-3.1.5](2026-10-23_android-3.1.5.md) | `android` | 2026-10-23 | Android 远程控制桌面工作区（支持远程选文件、只读图片预览与实时音视频流）、Kimi Claw 跨应用授权以及手机号/运营商一键登录/微信/邮箱多方式登录 |
 | [2.7.7](2026-06-28_2.7.7.md) | `ios` | 2026-06-28 | `TODO`（`ios`）— _核心亮点待补充_ |
 | [2.7.6](2026-06-24_2.7.6.md) | `ios` | 2026-06-24 | `TODO`（`ios`）— _核心亮点待补充_ |

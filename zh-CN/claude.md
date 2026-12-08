@@ -2,7 +2,7 @@
 
 [English](../claude.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/claude.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 546 个历史版本索引（桌面端 249 个 + 移动端 297 个）见 [claude/README.md](claude/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 547 个历史版本索引（桌面端 249 个 + 移动端 298 个）见 [claude/README.md](claude/README.md)。
 
 ## 最新桌面版本：18.35363.2（macOS / Windows，2026-12-04）
 
@@ -24,23 +24,23 @@
 
 ---
 
-## 最新 Android 版本：1.261204.19（Android，2026-12-05 Play / Uptodown）
+## 最新 Android 版本：1.261205.13（Android，2026-12-06 Play / 2026-12-07 Uptodown）
+
+核心亮点见 [claude/2026-12-06_1.261205.13.md](claude/2026-12-06_1.261205.13.md)，完整技术细节见 [full/claude/2026-12-06_1.261205.13.md](full/claude/2026-12-06_1.261205.13.md)。_（Google Play 美区 `"Updated on"` 显示 `"Dec 5, 2026"`，内嵌 `AF_initDataCallback` 时间戳 `[1796509942, 402000000]`［美西 `2026-12-05 14:32:22` / UTC `2026-12-05T22:32:22Z` / 北京时间 `2026-12-06 06:32:22`］，仅展示通用修复文案。基于两份已归档 **Uptodown 第三方镜像**跨 Play 变体 XAPK 的只读静态对比：`1.261204.19` `"Android + 10"`［`e4a3a846…`，`12` 成员、`minSdk 29`］→ `1.261205.13` Android 12L［`c912b505…`，与 `/android/download/1248875490-x` 逐字节一致；`27` 成员，base `a1dacc19…`，`minSdk 32`、`targetSdk 37`、`7` 个 DEX］；两版均由官方指纹 `305a1e8a…818b64a0` 签名并与 `2026-12-07` 实时 `claude.ai/.well-known/assetlinks.json` 匹配，后者延续列有未使用指纹 `ED:0B:07:…:20:CB` 及 `com.anthropic.claude.debug`、`com.anthropic.aibo`。暂缺 `minSdk 29` 变体样本；`minSdk 29 → 32`、分包扩张与 `resources.arsc` 缩小 `182.4` KB 属跨变体分包效应而非产品删减。`config.arm64_v8a` 与 `config.armeabi_v7a` 双 ABI 相邻直接比对［各 `10/10` `.so` 逐字节一致；`config.x86_64` 无基线未比对］。未做 `apksigner` 全量校验，不涵盖 iOS 与桌面端，未运行 APK，静态在场不代表已放量。）_
+
+- **Corbel 协议面大扩展与 Made Widgets 仪表盘重构**：将 Corbel 扩展为完整的代理操作—信号—回执协议族（`bard` 新增 `32` 类型：`CorbelAct`［`ApplySetup`/`AskSession`/`ChangeThread`/`ChooseDecision`/`ConnectorsSignedIn`］、`CorbelDeleteMessage`、`CorbelSignal`、`CorbelViewed`/`Viewing`/`RowsRead`、`CorbelComposed`、`CorbelCardDraftEdit`、`CorbelDeviceSignature`；客户端→服务端 `oneof` `52 → 54`）；新增 `make_dashboard_widget` 工具并将仪表盘卡片重构为 `DashboardKind`、`DashboardBlock.WeekBars.series`、`DashboardMeterRow` 与 `DashboardSecondBar.past_zero`（取代 `figures_await_bank`/`DashboardInOutBars`）。
+- **FCM 通知远程清除、远程浏览器无障碍树投影 v1 与 Code CLI/VSCode 会话面**：新增 FCM 远程撤除通知机制（`notif_clear` + `notif_clear_targets` + `ITEM_ID`，`claudeai.push.notification_clear.received`）；远程浏览器接管新增 `remote-browser-takeover-accessibility-nodes-v1`（替代 `tab-stop-v1`），引入完整 ARIA 角色/状态投影（`PageNodes`、`accessibility_nodes_level`）与屏幕阅读器引导；`VoiceCallSurface` 与会话类型新增 `CODE_CLI`/`CODE_VSCODE`（`RECOMMENDED_APP_ID_CLAUDE_CODE_VSCODE`）、`SdkWakeEnvelope`、频道库检索与 `claudeai_code_warm_start_without_repo`。
+- **语音 Call-Object 路径转正、崩溃报告 CA 拒绝列表与例行维护**：退役两枚语音迁移旗标（`android_voice_media_on_call_object`、`android_voice_media_leg_close_off_caller`），定值化 8 秒 DTLS-in-STUN 丢包判据并新增 `SpeechCheckpoint`，同时 `arm64-v8a`/`armeabi-v7a` 共 `20` 个 `.so` 全部逐字节一致（零原生重建）；新增崩溃报告服务器证书链 refused-CA 检查（`crash_reports_refused`）、Asana 创建任务连接器描述、提醒协议、Artifact 文本检索、多成员发言者/分组枚举、Passkey 文案参数化、`assets/word/` 预览脚本重建与 Play Age Signals `0.0.4 → 0.0.6`（base `+132.0` KB、`7` 个 DEX 净增 `+317,940` B、`resources.arsc` 去重值 `+20 / −5`、旗标 `+9 / −2`、遥测 `+2 / −0`、`cai_*` `+1 / −1`、`1,320` 条目、`67` 项权限及全部清单组件不变）。
+
+---
+
+## 上一 Android 版本：1.261204.19（Android，2026-12-05 Play / Uptodown）
 
 核心亮点见 [claude/2026-12-05_1.261204.19.md](claude/2026-12-05_1.261204.19.md)，完整技术细节见 [full/claude/2026-12-05_1.261204.19.md](full/claude/2026-12-05_1.261204.19.md)。_（Google Play 美区 `"Updated on"` 刷新为 `"Dec 4, 2026"`，内嵌 `AF_initDataCallback` 时间戳 `[1796445743, 850000000]`［美西 `2026-12-04 20:42:23` / UTC `2026-12-05T04:42:23Z` / 北京时间 `2026-12-05 12:42:23`］，未提供版本专属官方更新说明。基于两份已归档 **Uptodown 第三方镜像**同属 `"Android + 10"` 变体族 XAPK［`minSdk 29`、`targetSdk 37`、`7` 个 DEX］的只读静态对比：`1.261203.19`［`a814b65f…`，`7` 成员］→ `1.261204.19`［`e4a3a846…`，与 `/android/download/1248476139-x` 逐字节一致；`12` 成员，base `74664fa7…`］；两版均由官方指纹 `305a1e8a…818b64a0` 签名并与 `2026-12-06` 实时 `claude.ai/.well-known/assetlinks.json` 匹配，后者延续列有未使用指纹 `ED:0B:07:…:20:CB` 及 `com.anthropic.claude.debug`、`com.anthropic.aibo`。`7 → 12` 成员变化属镜像侧组装；`config.arm64_v8a` 相邻直接比对［`3/10` 个 `.so` 重建］，`armeabi-v7a` 改与 `1.261202.19` 跨两版参考佐证。未做 `apksigner` 全量校验，不涵盖 iOS、桌面端及独立手表端 APK，未运行 APK，静态在场不代表已放量。）_
 
 - **Wear OS 手机伴侣与语音通话实时翻译（Tandem）+ 语音栈原生重建**：首次引入 `play-services-wearable` 依赖，新增 `WatchSignInService`（`<service>` `24 → 25`，8 秒手表登录握手）与 `11` 类型 `wear.protocol`/`WatchSessions` 序列化协议族（手机端 `WatchServer`）；上线 Tandem 实时翻译链路（`LiveTranslationOpenV0Input`、`tandem.screen`、`claudeai.tandem.*`、面对面模式“Put the phone between you, then start.”），并伴随 `3` 个语音栈原生库重建（`arm64-v8a`：`libvoiceclient.so`、`libvoice_io.so`、`libanthropic_apm.so`，为 `1.261202.19` 后首次原生重建）与后量子语音旗标（`claudeai_voice_media_post_quantum`、`android_voice_socket_post_quantum`）。
 - **Claude Code Sessions 桌面小组件、Passkey 产品化（Placid Anvil）与 Corbel 提案**：新增 `CodeSessionsWidgetReceiver`（`<receiver>` `26 → 27`）、`14` 个小组件与状态图标资源（日/夜 WebP 预览、`code_sessions_appwidget_info.xml`、`claude_code_logotype`、`6` 个状态图标）、`claudeai_code_sessions_widget_enabled` 与 `LaunchOption`/`OfferedRuntime` 运行位置选择；新增 `SettingsAppScreen.PasskeysScreen`（`claudeai.placid_anvil.entry_passkey.step`），补齐创建/删除/重置保存登录流程并收窄至 Google 或 1Password；落地 `CorbelProjectSetupProposal`、`CorbelDecisionCard` 与 `CorbelStarterPrompts` proto。
 - **后台代理消息化、组织管控、提醒、通知音效与多窗口增强**：新增 `MessageBackgroundTask` / `claudeai_chat_background_agents`（整体撤下约 15 条旧 Cowork 任务列表文案），将云浏览器断开语义改为明确登出，新增组织管理个人环境提示、SQL/`.xlsm` MIME 支持、跟进提醒、组织邀请忽略、通知渠道音效选择（`keep`/`claude`/`phone`）、`NEW_WINDOW_OPENS_ON` 多窗口状态传递及新版启动画面（`splash_cover`/`splash_stacked`；base `+785.3` KB、`7` 个 DEX 净增 `+728,756` B、类数 `+1,528`、`strings.xml` 去重值 `+118 / −49`、旗标 `+39 / −20`、`cai_*` `+2 / −5`、`<uses-permission>` `67` 项不变）。
-
----
-
-## 上一 Android 版本：1.261203.19（Android，2026-12-04 Play / 2026-12-05 Uptodown）
-
-核心亮点见 [claude/2026-12-04_1.261203.19.md](claude/2026-12-04_1.261203.19.md)，完整技术细节见 [full/claude/2026-12-04_1.261203.19.md](full/claude/2026-12-04_1.261203.19.md)。_（Google Play 美区 `"Updated on"` 刷新为 `"Dec 3, 2026"`，内嵌 `AF_initDataCallback` 时间戳 `[1796357855, 393000000]`［美西 `2026-12-03 20:17:35` / UTC `2026-12-04T04:17:35Z` / 北京时间 `2026-12-04 12:17:35`］，仅展示通用 bug 修复文案。基于两份已归档 **Uptodown 第三方镜像**不同 Play 变体 XAPK 的只读静态对比：`1.261202.19` Android 12L data-only XAPK［`b89cde5c…`，`30` 成员、`minSdk 32`、`7` 个 DEX］→ `1.261203.19` `"Android + 10"` `arm64-v8a` XAPK［`a814b65f…`，与 `/android/download/1248168719-x` 逐字节一致；`7` 成员，base `83904058…`，`minSdk 29`、`targetSdk 37`、`7` 个 DEX］；两版均由官方指纹 `305a1e8a…818b64a0` 签名并与 `2026-12-05` 实时 `claude.ai/.well-known/assetlinks.json` 匹配，后者仍列有未使用指纹 `ED:0B:07:…:20:CB` 并新见 `com.anthropic.aibo`。`minSdk 32 → 29` 属变体形状差异而非产品回退；不做 split 集合增删结论，`config.arm64_v8a` 相邻直接比对［`10/10` 个 `.so` 逐字节一致］，`armeabi-v7a` 因目标变体缺失未观察。未做 `apksigner` 全量校验，不涵盖 iOS 与桌面端，未运行 APK，静态在场不代表已放量。）_
-
-- **Android 桌面小组件产品化（Bradawl）与悬浮视频窗口**：随包内置 `7` 组模板（`assets/made-widget-templates/{calendar,clocks,shopping,surf,trip,unread_mail,water}.{json,txt}`），预览由矢量 XML 换为日/夜 WebP 位图，移除 4 条尺寸标签的 `"(Ant only)"` 后缀（`Widget, large/small/tall/wide`），安装/修复文案改为安装模型并接入 `android_widgets`/`claudeai_bradawl_templates`；新增 `FloatingVideoActivity`（`SurfaceView` + `PixelCopy` + PiP 回退）、权限 `USE_PINNED_WINDOWING_LAYER`（`<uses-permission>` `66 → 67`）、`window_on_top` 设置项与 `claudeai_video_floats`/`claudeai_keep_window_on_top`。
-- **会话内搜索、Google Play 年龄验证登录门控与隐私同意框架**：gRPC `ConversationService` 新增 `SearchConversation`（`"Find in chat/session"`、`claudeai.chat.message_search.opened`）；新增 `LoginScreens.PlayAgeVerification` 登录阻断页及 5 条 Google Play 年龄验证引导文案；新增 `POST /v1/privacy-consents:batch` 与 `/v1/privacy-consents/checkup/settings-page-opened`（`android_app_consent_prompt`/`claudeai_marketing_consent_prompt`）、连接器工作流/Chrome 授权弹窗，并精修约 20 条 passkey/保存登录跨设备文案。
-- **大屏双栏布局、快捷键、打印、Claude Code 与安全加固**：新增双栏与折叠屏旗标族（`claudeai_two_pane_page_cues`、`claudeai_message_box_across_panes`、`claudeai_links_open_beside`、`EventBesideClaude`）、键盘/鼠标快捷键、页内查找（`claudeai_find_on_page`）、字号缩放（`claudeai_text_zoom`）、打印（`claudeai_print_everywhere`）、电子表格页签/冻结列预览更新（`assets/word/tabs.js`）、侧栏置顶与项目排序（`RecentsService/MoveSidebarPin`、`SetCodeProjectOrder`）、Claude Code `directory_listing` 与 `setup-proposals/.../items:apply`、GitHub 子文件夹浏览、`DaintyNebulaPlanService/ReadPlanForChat`、自研 `WaitingFileProvider` 以及 StrongBox-to-TEE 设备绑定自检（`anthropic.device_binding_test.v1`；base `+122.0` KB、`7` 个 DEX 净 `−237,582` B、`strings.xml` 去重值 `+172 / −55`、旗标 `+66 / −13`、`arm64-v8a` `10/10` `.so` 零重建）。
 
 ---
 

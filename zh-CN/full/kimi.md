@@ -2,7 +2,7 @@
 
 [English](../../full/kimi.md) | 简体中文 · [精简版 (Highlight)](../kimi.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 188 个历史版本索引（桌面端 `mac`/`win` 最新 `3.2.31`、iOS 最新 `3.1.8`，独立 Linux 端暂未发布；`3.2.25` 至 `3.2.29` 之间的中间桌面版本尚未全部入录或完成解析）见 [kimi/README.md](kimi/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 189 个历史版本索引（桌面端 `mac`/`win` 最新 `3.2.31`、Android 最新 `3.2.1`、iOS 最新 `3.1.8`，独立 Linux 端暂未发布；`3.2.25` 至 `3.2.29` 之间的中间桌面版本及 Android `3.1.9`/`3.2.0` 尚未全部入录——Android `3.2.1` 严格对比 `3.2.0 → 3.2.1`）见 [kimi/README.md](kimi/README.md)。
 
 ## 最新桌面端深度解析版本：3.2.31（2026-12-04，`mac`、`win`）
 
@@ -11,6 +11,16 @@
 - **官方未提及的 `daimon` `1.0.17 → 1.0.19` 实质升级、配额加油包与 `−7.6` MB WASM 去重**：内嵌 `daimon` 升至 `1.0.19`（`kernelCommit` `8faa0e168 → b48cd2aed`，`kernel-bundle.mjs` `+984,433` B，`sensitive` `74 → 77`、`permission mode` `15 → 18`；Windows `daimon-core.tar.gz` `+1.69` MB、`daimon-python.tar.gz` `+12` KB，`git`/`uv` 未变）。新增配额加油包（`subscriptionOpenBooster` `0 → 8`、通道 `kimi-agent:enable-booster`、`quota.enableBooster*`）、动态步数上限（`kimi-agent:step-limit-changed`、`stepLimitAbEligible`）、BYOK 断连横幅及全量解码 `zh-CN`（主分块 `+12 / −2 / ~2` + 副分块 `~3`），并下线 `TurnUsageCard` / `use-work-turn-usage`。双端移除 `app.asar` 内冗余 `out/renderer/occt/occt-import-js.wasm`（`−7,604,031` B，未打包正本不变；`kimi_3.2.31.dmg` `−2,585,324` B、`kimi_3.2.31.exe` `+402,208` B）并同版本重建 `restic` `0.19.1`。
 - **官方 `3.2.31` 条目分层对照**：串级坐实（双端解码全文 `0 ↔ N` 镜像计数）——插件状态变化重载会话旧机制移除（`kimiPlugin.reloadActiveSessions` `3 → 0`、`session reload …` `4 → 0`、`plugin-local-loader` 更新）与手动改名标题同步（`onConversationTitlesChanged` `0 → 5`、`onApprovedConversationTitle` `0 → 3/4`）。模块级/串级对应——Office 预览管线（`preview-admission` 变更 + 新守卫串、macOS 默认 DOCX 编辑器探测 `declaresDocxEditor` `0 → 4`、`preview.largeTextTailWindow` 末尾 `20 MiB` 预览窗口、新增 `workbench-export-bytes`/`workbench-flush-editors-ack` 通道及唯一依赖变更 `@doc-k/embed-sdk` `0.6.1 → 0.12.0`，但 SheetJS `0.20.3` `500,063` B 本体未变）与 OAuth 回传取消重构（`oauth cancel all reason=` `1 → 2`、`Marketplace OAuth interaction` `0 → 4`、`Desktop could not deliver the marketplace OAuth result: ` `0 → 2`，另 `configureWebAuthn failed` `1 → 2`）。DOCX/XLSX 渲染兼容性修复行与 OAuth 任务级取消行为受渲染层混淆限制未锁定。
 - **IPC、归档、模块与签名核验边界**：IPC 通道 `472 → 476`（`+4 / −0`，`180` 处次数漂移）；Electron `43.7.7` / Chromium `150.0.7871.250` 不变；`app.asar` 原始计数双端一致（`920` 删 / `924` 增 / `37` 相同修改路径；归一化 `814`/`815` 模块仅差 preload 哈希、`5` 个 scoped-CSS 哈希与 `3` 个拆分分块）；`gateway.asar` 双端同增 `+120,344` / `+120,352` B；`runtime/npm.asar` 逐字节未变；主进程新增 `network-probe-result`、`notebook-active-protocol`、`pptx-diff-core`、`scientific-report-references`、`zip-central-directory` 与 `zip-size-guard`。签名边界：macOS 主二进制 Team ID `2J9472RW75`，CodeDirectory SHA-256 页哈希重算 `3/3` 吻合（未做 Apple 根信任与公证核验）；Windows 双包指向同一 Sectigo EV 链（北京月之暗面科技有限公司）并带 RFC3161 会签 OID（`1.3.6.1.4.1.311.3.3.1`），未重算 Authenticode PE 摘要。
+
+---
+
+## 最新 Android 端深度解析版本：3.2.1（2026-12-04，`android`）
+
+详细改动见 [kimi/2026-12-04_android-3.2.1.md](kimi/2026-12-04_android-3.2.1.md)。基于已归档 **APKPure 第三方镜像** Play 分包 XAPK 进行的相邻版本 **`3.2.0`（`versionCode` `390`，`2026-11-26_23:47:14`，VCS `42884114…`）→ `3.2.1`（`versionCode` `393`，`2026-12-04_15:07:23`，VCS `027b7412421b04b908064afbddea940f97f0be91`，Google Play 发布时间北京时间 `2026-12-04 15:36:09`，美区页显 `"Updated on: Dec 3, 2026"`，无官方更新说明；XAPK `82,009,530` B，SHA-256 `20bf6dd1…`，base `44,261,255` B［`+804,318` B］，`minSdk 26` / `targetSdk 36`；两版全部 6 个内层 APK 携带一致的 v2 Play `12d315df…` + v3 Moonshot `ffe237c0…` 证书；未做 `apksigner`/Play 摘要全检，`x86_64` 缺席，不含桌面/iOS，未运行 APK）** 静态差分：
+
+- **任务推荐闭环与定时任务执行模型**：新增 `TriggerService` 3 个 RPC（`GetTaskRecommendation`、`ListTaskRecommendations`、`MarkTaskRecommendationsRead`）、`12` 类 `TASK_RECOMMENDATION_TYPE_*` 枚举、生命周期/来源枚举、会话内 `AcceptedRecommendationBlock` / `AutomationExecutionBlock` proto 与 `PageRecommendationSettings` 路由；定时任务扩出 `EXECUTION_MODE_{STRAIGHT,SUBAGENT}`、`SESSION_MODE_{KEEP_SESSION,NEW_SESSION}`、`notifyOnCompletion`、`EVERY_THREE_DAYS` 及每分钟/每小时复数文案，以及 `{{plugin:([0-9]+)}}` 模板正则（与 DEX 提交串 `d67e4aec10 fix(widget)` 互证）。
+- **小组件增强、未成年人休息提醒与“办公”任务栏实验**：新增唯一清单增量 `com.moonshot.kimichat.widget.DesktopWidgetEntry`（`activity-alias`，`85 → 86`）、`loadWidgetPlugin(…PluginService…)`、`/academy/widget-setup-android?embed=1`、`8` 条推荐建议语（`widget_recommend_1..8`）与翻新布局/图标/预览图；新增 `youthmode.UsageSnapshot` + `MinorModeUsageInputRecord`（`TOUCH`/`MOUSE_BUTTON`/`MOUSE_WHEEL`/`KEYBOARD`/`IME`）及“休息一下吧”中英文提示；新增 `TaskbarEntryOptimizationConfig` / `TASKBAR_TYPE_{OFFICE,RECORDING}`（“办公”入口）与 `FileMemoryService/DeleteMemoryFile`，同步新增内部测试代理端点 `dm6753-kimiapi.agent.kimi.team` 与 `dm6066-kimiapi.agent.kimi.team`。
+- **账号/授权/Folio/Forge 增量与零原生改动**：新增 `SecurityService/BindThirdAccount`、`SharedLoginLandingFlow$startWechatLogin`、`"oneclick"` 登录弹窗布局、`6` 条账号迁移错误码、`PAYMENT_CHANNEL_ANTOM`、`LimitDecision`、Google Play Licensing 校验串（`startLicenseActivity`、`ITGSA`）、`FolioCommentEvent`、`13` 条 `REASON_FORGE_*` 错误码、`PUSH_PROVIDER_MTPUSH`、`AndroidVideoPostProcess` 与 `ReasoningEffortChange`，并移除 `VaultService/ResetDreamVault`（`memory.autoDream` / `ToggleDream`）。`4` 个 DEX 全部重编译（未压缩净增 `+406,304` B，`classes4.dex` `+477,528` B；DEX 去重串 `118,407 → 119,134`，`+1,538 / −811`），Compose `.cvr` `+20 / −0` 键（`2,745 → 2,765`），`35` 项权限不变，`arm64-v8a` 全部 `24` 条 `.so` 原生库逐字节一致。
 
 ---
 
@@ -78,7 +88,7 @@ Kimi Desktop `3.2.25` 在 Electron `43.7.7` 宿主内整合了五大核心技术
 
 ---
 
-## 近期 Android 端深度解析版本：3.1.5（2026-10-23）
+## 更早 Android 端深度解析版本：3.1.5（2026-10-23）
 
 详细改动见 [kimi/2026-10-23_android-3.1.5.md](kimi/2026-10-23_android-3.1.5.md)。
 
