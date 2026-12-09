@@ -2,7 +2,18 @@
 
 [English](../antigravity.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/antigravity.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（覆盖 **Antigravity Desktop / Hub `2.38.0`** 与 **Antigravity IDE `2.10.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（覆盖 **Antigravity Desktop / Hub `2.39.0`** 与 **Antigravity IDE `2.10.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
+
+## Antigravity Desktop（Hub）2.39.0（2026-12-08）
+
+核心亮点见 [antigravity/2026-12-08_2.39.0.md](antigravity/2026-12-08_2.39.0.md)，完整技术细节见 [full/antigravity/2026-12-08_2.39.0.md](full/antigravity/2026-12-08_2.39.0.md)。_（桌面控制壳层连续第四轮扩容［`+2` 新文件 / `33` 修改，macOS helper `+53.2%`］+ 后端 Go `language_server` rebase［`+2.89` MB，构建 `2.39.0-6460267027103744`，六端均核实 `cl/1038497264`］；六端 GCS 入桶 `2026-12-08 09:47:49–09:48:15 UTC+8` 与下载页发布时刻逐秒吻合；Windows 内层 PE 维持 `9/9` 全签；签名仅离线解析。）_
+
+### 核心亮点
+
+- **官方 `v2.39.0` 四大头条（`23` 项改进 + `21` 项修复）—— 会话分叉、个人 Gemini API Key、侧栏重设计、权限预设合并、`Save Image` 与 Windows 图标/托盘修复**：四大官方头条全部获 `language_server` 落点（`5` 个 fork 开关 + 快照/Git worktree/`jj`/子代理 fork 安全提示全链、`gemini_api_key_*` 遥测 + `commit_message` 路由、`enable-sidebar-redesign` 与 `consolidate-permission-presets`），同步实证 **OpenTelemetry 导出**（`OTEL_*` + `ANTIGRAVITY_OTEL_*`）、**Agent Plugins 1.1.0**（`hooks.json` 校验族 + 新增 `SetDefaultRemotePlugin` RPC）、**企业 MCP Store 允许清单**、**企业新装默认 `Auto` 注册流**与**远程会话桌面工具**（`4` 开关 + Swarm 数据面 `+170`）；壳层直接实证右键 **`Save Image`**（`webview:download-image` + `11` 种 MIME 补扩展名）与 **Windows 多 DPI `icon.ico` + 托盘销毁重建**（`destroyTray`/`syncTray` 修复关闭 *Run in background* 后托盘残留）。
+- **官方未单列的桌面控制第四轮扩容（`fgStage.js`、`bg-passthrough`、`ax_type`、Insiders kill-switch）与后端变更（RPC `379 → 380`、`gemini-4-hydrogen-sonar` 撤除）**：`app.asar`（`1,192 → 1,194` 文件，六端逐字节一致）新增前台 Side-by-Side Stage 模式（`fgStage.js` `38/62` 平铺 + transient bounds 保护）、前台屏指示器、默认开启的 **`bg-passthrough`**（后台锁窗放行用户输入）、`bg-permissive`、`tray`/`bg-input`/`ax-diff` 转 Insiders 默认开 + Mendel kill-switch、`ax_type` + 混合定位 + `drag` 路点（`ComputerPoint` proto、LS `COMPUTER_ACTION_TYPE_AX_TYPE`）、Safari/Orion Web App 硬拒、`app:relaunch` 及未公告的 Unified Google Login `flexible-api` scope；`language_server` RPC 净 `+1`（`SetDefaultRemotePlugin`，零撤除）、真开关键 `+19 / −0`（首次收编 `5` 个壳层 CUA/窗控开关）、新增 `RemoteControlCache`（`remotecontrol` `+485`）与 `AGY_LLM_GATEWAY_EXTRA_MODELS`，未公告撤除 **`gemini-4-hydrogen-sonar`** 且 `policyguardian`（`−101`）/`monitor`（`−86`）首现收缩，`*ToolConfig`（`65`）、Electron `44.9.1` 与 `chrome-devtools-mcp` `1.12.0` 不变。
+
+---
 
 ## Antigravity IDE 2.10.0（2026-12-04）
 
@@ -16,7 +27,7 @@
 
 ---
 
-## Antigravity Desktop（Hub）2.38.0（2026-12-03）
+## 前序 Hub 版本：2.38.0（2026-12-03）
 
 核心亮点见 [antigravity/2026-12-03_2.38.0.md](antigravity/2026-12-03_2.38.0.md)，完整技术细节见 [full/antigravity/2026-12-03_2.38.0.md](full/antigravity/2026-12-03_2.38.0.md)。_（Electron 壳层迎来大功能版［`+23` 新文件 / `41` 修改］+ 后端 Go `language_server` rebase 大扩容［`+4.24` MB，构建 `2.38.0-4725664708952064`］；`darwin-arm` 主分析 + 六端同构建点测 + Windows 内层 PE 签名普查［`2/9` → `9/9`］；六端 GCS 入桶 `2026-12-04 07:17 UTC+8` 晚于下载页标注 `2026-12-03 14:09 UTC+8` 约 17 小时；签名仅离线解析。）_
 

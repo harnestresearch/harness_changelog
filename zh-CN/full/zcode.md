@@ -2,7 +2,22 @@
 
 [English](../../full/zcode.md) | 简体中文 · [精简版 (Highlight)](../zcode.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 124 个历史版本索引（`0.1.7` → `4.1.2`，覆盖桌面三端 `mac` / `win` / `ubuntu`；`3.18.2` 至 `4.1.2` 之间的中间版本含基线 `4.0.0` 及 CDN 未公开公告的 `4.1.0` 暂未单独收录；独立 `ios` / `android` 端暂未发布）见 [zcode/README.md](zcode/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 125 个历史版本索引（`0.1.7` → `4.2.0`，覆盖桌面三端 `mac` / `win` / `ubuntu`；`3.18.2` 至 `4.1.2` 之间的中间版本含基线 `4.0.0` 及 CDN 未公开公告的 `4.1.0` 暂未单独收录；独立 `ios` / `android` 端暂未发布）见 [zcode/README.md](zcode/README.md)。
+
+## 4.2.0（2026-12-08）
+
+官方正式版（发布于 `2026-12-08`，静态逆向严格对比 **`4.1.2 → 4.2.0`** 覆盖 Windows `x64` `.exe`［含安装/卸载器 NSIS 头部］、macOS `arm64` `.dmg`/`.zip` 与 Linux `x64` `.AppImage`/`.deb`；构建号 `4.1.2.11125 → 4.2.0.11320`，上游提交 `1452eca4 → f472766a`，Electron `44.7.0` / Chromium `152.0.7977.130` 不变；更新通道 `channel=1/2/3` 全部返回 `4.2.0`，同期 GitHub Releases 仍停在 `v4.0.0`）。详细改动见 [zcode/2026-12-08_4.2.0.md](zcode/2026-12-08_4.2.0.md)。
+
+- **三端一致应用增量（`app.asar` `+152.0` KB、`zcode.cjs` `+193,797` B）**
+  - 三端 `app.asar` JS/资源增删改集合完全一致（`real_add=39 / real_rem=39 / pure_rename=1 / JS modified=24`），`zcode.cjs` 三端及 `.deb`/`.AppImage`、`.zip`/`.dmg` 容器间逐字节相同，三端安装树均为 `added=0 / removed=0`。
+- **Google 双协议 SDK、Gemini 4、MiniMax M4 与 TokenHub（`zcode-builtin.json` rev `47 → 53`，`+37,688` B）**
+  - 新增 `google`（`google-interactions` + `withGoogleInteractionsStatelessOptions` `store: false`）、`opencode-{go,zen}-google`（`google-generative-ai`）、4 款 `gemini-4-{carbon,neon,hydrogen,argon}`（`1M` 上下文与全模态）、`withProtocolReplayOptions` / `normalizeGoogleReplayHistory`、`MiniMax-M4` 及腾讯 TokenHub 扩容（中国站 `15` / 国际站 `14` 款）；未公告策略收紧将 `GLM-5.3`/`GLM-5.4` 上下文 `1M → 500K`、闲时套餐移除 `GLM-5.4`、默认禁用 `MiniMax-M3` 并移除 `hy4-preview`。
+- **智能体重复守卫、记忆确认、工作流白名单与认证（`zcode.cjs`）**
+  - 新增 `createRepetitionLoopDetector`（`zlib.deflateSync` 4,000 字符尾窗 `< 0.08` + 单步 `>= 5` 次同参工具调用，自动重发 ≤2 次）、`detectRepeatedToolResultWarnings`、`x-zcode-anomaly-guard` 头、移除 `applyMemoryFilePermission` / `memory.file.markdown`、`UndeclaredWorldRun` + `malformedChildMessage`、即时 `exchangeZaiBusinessToken` + `project_token_http_401` 与 `truncateDescription`（超 1,024 字符截断告警）。
+- **事务化迁移、Windows NSIS 清单校验、失败闭环脱敏与三端差异**
+  - 新增 `migrateDesktopDataBaseDir`（`host/chunk-CT5CTCKE` `+23.1` KB、`main/chunk-DAQLLLC5` `+17.6` KB、`tasksStorageWorker.js` `+456` B，含回执核验、`PRAGMA integrity_check` / `REINDEX`、拒符号链接与 Windows 安装目录）并修正 `getProjectMemoriesRoot`；Windows 内嵌 `Uninstall ZCode.exe` NSIS 头部扩容 `+16,592` B 加入严格 UTF-8（`65001/8`）与重解析点（`0x400`）`.zcode-install-manifest` 校验；跨进程统一脱敏并使 `sanitizeDiagnosticLog` `catch` 返回 `[REDACTED]`（剔除 CLI `model-io`）；内置远端门控 `codingPlanBoosterPack.*`（`getCodingPlanCredits`）；29 种打开扩展名已注册于 macOS `Info.plist`（`+3,285` B）与 Windows NSIS（Linux `zcode.desktop` 未声明文档 MIME）；修复 Linux 静止圆角（`attachLinuxWindowTransformState`）、Windows 125% 输入框、Git 分支对比/冲突/多选展开与 SFTP `sftp-channel-closed`，另检出未公告的 `BotStorageCorruptionError` 备份恢复、`canonicalizeCuaHelperArch` 及 `interrupt_source`/`app_login_result` 遥测。
+
+---
 
 ## 4.1.2（2026-12-01）
 

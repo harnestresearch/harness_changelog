@@ -2,7 +2,22 @@
 
 English | [简体中文](../zh-CN/full/zcode.md) · [Highlight](../zcode.md) | **Full Detail**
 
-> See [zcode/README.md](zcode/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 124 historical releases (`0.1.7` → `4.1.2` across `mac` / `win` / `ubuntu`; intermediate releases between `3.18.2` and `4.1.2`—including baseline `4.0.0` and unannounced CDN `4.1.0`—are not yet cataloged separately; standalone `ios` / `android` unreleased).
+> See [zcode/README.md](zcode/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 125 historical releases (`0.1.7` → `4.2.0` across `mac` / `win` / `ubuntu`; intermediate releases between `3.18.2` and `4.1.2`—including baseline `4.0.0` and unannounced CDN `4.1.0`—are not yet cataloged separately; standalone `ios` / `android` unreleased).
+
+## 4.2.0 (2026-12-08)
+
+Official public release (`Released Dec 8, 2026`; static diff strictly compares **`4.1.2 → 4.2.0`** across Windows `x64` `.exe` [incl. installer/uninstaller NSIS headers], macOS `arm64` `.dmg`/`.zip`, and Linux `x64` `.AppImage`/`.deb`; build `4.1.2.11125 → 4.2.0.11320`, upstream commit `1452eca4 → f472766a`, Electron `44.7.0` / Chromium `152.0.7977.130` unchanged; update channels `1`/`2`/`3` all serve `4.2.0` while GitHub Releases remained at `v4.0.0`). See [zcode/2026-12-08_4.2.0.md](zcode/2026-12-08_4.2.0.md) for full details.
+
+- **Identical Cross-Platform App Delta (`app.asar` `+152.0` KB, `zcode.cjs` `+193,797` B)**
+  - `app.asar` JS/asset deltas match identically across Windows/macOS/Linux (`real_add=39 / real_rem=39 / pure_rename=1 / JS modified=24`), with byte-identical `zcode.cjs` across all three platforms and across `.deb`/`.AppImage` and `.zip`/`.dmg` containers (`added=0 / removed=0` across all install trees).
+- **Google Dual-Protocol SDK, Gemini 4, MiniMax M4 & TokenHub (`zcode-builtin.json` rev `47 → 53`, `+37,688` B)**
+  - Adds `google` (`google-interactions` with stateless `withGoogleInteractionsStatelessOptions` `store: false`), `opencode-{go,zen}-google` (`google-generative-ai`), four `gemini-4-{carbon,neon,hydrogen,argon}` models (`1M` context, full multimodal), `withProtocolReplayOptions` / `normalizeGoogleReplayHistory`, `MiniMax-M4`, and Tencent TokenHub expansion (`15` CN / `14` Intl); unannounced catalog tightening cuts `GLM-5.3`/`GLM-5.4` context `1M → 500K`, removes `GLM-5.4` from Offpeak Idle Plans, and disables `MiniMax-M3` / removes `hy4-preview`.
+- **Agent Loop Guards, Memory Confirmation, Workflow Allowlist & Auth (`zcode.cjs`)**
+  - Adds `createRepetitionLoopDetector` (`zlib.deflateSync` 4,000-char tail `< 0.08` + `>= 5` duplicate tool calls, max 2 auto-resends), `detectRepeatedToolResultWarnings`, `x-zcode-anomaly-guard` header, removal of `applyMemoryFilePermission` / `memory.file.markdown`, `UndeclaredWorldRun` + `malformedChildMessage`, eager `exchangeZaiBusinessToken` + `project_token_http_401`, and `truncateDescription` (`> 1,024` chars) warning load.
+- **Transactional Migration, Windows NSIS Manifest Guard, Fail-Closed Redaction & Native Parity**
+  - Adds `migrateDesktopDataBaseDir` (`host/chunk-CT5CTCKE` `+23.1` KB, `main/chunk-DAQLLLC5` `+17.6` KB, `tasksStorageWorker.js` `+456` B with receipt verification, `PRAGMA integrity_check` / `REINDEX`, symlink & Windows install-dir blocking) and fixes `getProjectMemoriesRoot` to `~/.zcode/cli/memories/projects`; expands embedded Windows `Uninstall ZCode.exe` NSIS header `+16,592` B with strict UTF-8 (`65001/8`) and reparse-point (`0x400`) `.zcode-install-manifest` validation; unifies fail-closed `[REDACTED]` feedback sanitization (`contentPolicy: "model-io"`); wires remote-gated `codingPlanBoosterPack.*` (`getCodingPlanCredits`); registers 29 open-with extensions in macOS `Info.plist` (`+3,285` B) & Windows NSIS (Linux `zcode.desktop` omits document MIME types); adds Linux `attachLinuxWindowTransformState`, Windows `min-h-9` key input, Git branch/conflict/multi-expand fixes, SFTP `sftp-channel-closed`, plus unannounced `BotStorageCorruptionError` recovery, `canonicalizeCuaHelperArch`, and `interrupt_source`/`app_login_result` telemetry.
+
+---
 
 ## 4.1.2 (2026-12-01)
 

@@ -2,7 +2,18 @@
 
 [English](../zcode.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/zcode.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 124 个历史版本索引（`0.1.7` → `4.1.2`，覆盖桌面三端 `mac` / `win` / `ubuntu`；`3.18.2` 至 `4.1.2` 之间的中间版本含基线 `4.0.0` 及 CDN 未公开公告的 `4.1.0` 暂未单独收录；独立 `ios` / `android` 端暂未发布）见 [zcode/README.md](zcode/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 125 个历史版本索引（`0.1.7` → `4.2.0`，覆盖桌面三端 `mac` / `win` / `ubuntu`；`3.18.2` 至 `4.1.2` 之间的中间版本含基线 `4.0.0` 及 CDN 未公开公告的 `4.1.0` 暂未单独收录；独立 `ios` / `android` 端暂未发布）见 [zcode/README.md](zcode/README.md)。
+
+## 4.2.0（2026-12-08）
+
+官方正式版（发布于 `2026-12-08`，静态逆向严格对比 **`4.1.2 → 4.2.0`** 覆盖 Windows `x64`、macOS `arm64` 与 Linux `x64`；三端更新通道 `channel=1/2/3` 已全量返回 `4.2.0`，核实时 GitHub Releases 仍停在 `v4.0.0`）。核心亮点见 [zcode/2026-12-08_4.2.0.md](zcode/2026-12-08_4.2.0.md)，完整技术细节见 [full/zcode/2026-12-08_4.2.0.md](full/zcode/2026-12-08_4.2.0.md)。
+
+- **Google 官方接口、Gemini 4、MiniMax M4 与 TokenHub 扩容**：完整接入 Google 双协议（`google-interactions` 无状态 `store: false` 与 `google-generative-ai`）及 4 款 Gemini 4 模型（`1M` 上下文、全模态），前置加入 `MiniMax-M4`，并将腾讯 TokenHub 聚合入口扩充至**中国站 15 款 / 国际站 14 款**模型。
+- **加油包全链、用本应用打开文件与附件/子代理改进**：内置个人编程套餐加油包余量查询与内嵌购买链路（前端显隐受各区远端开关门控）；支持用本应用打开 29 种文件自动加入当前会话并即时预览图片（macOS `Info.plist` 与 Windows NSIS 已完整注册，Linux `.desktop` 未声明文档 MIME）；会话附件上限升至 **10 个**，子代理名称支持实时校验与大小写无关保留名拦截。
+- **智能体重复循环守卫、记忆文件确认与工作流/认证加固**：新增流式输出/思考尾部压缩比与单步重复工具调用循环守卫（自动重发最多 2 次）及重复工具结果提醒；默认模式修改记忆文件重新请求确认；工作流 `world.run` 强制执行已声明命令白名单；Z.AI 登录后立即保存业务令牌并完善 401 重登提示；超 1,024 字符的技能描述改为截断告警加载。
+- **事务化数据迁移、Windows 卸载清单强校验、失败闭环脱敏与未公告改动**：新增带回执、`PRAGMA integrity_check`/`REINDEX` 及防符号链接/Windows 安装目录的数据目录迁移机制并修复迁移后项目记忆路径；Windows NSIS 卸载器加入严格 UTF-8 与重解析点 `.zcode-install-manifest` 校验；反馈日志跨进程统一脱敏并剔除 CLI 模型 I/O（解析异常返回 `[REDACTED]`）；修复 Git 分支对比截断/子目录/冲突差异/多选展开、SFTP 断连挂起、Linux 静止圆角裁剪及 Windows 125% 缩放输入框；官方未公告改动含 Bot 损坏数据备份恢复及 `GLM-5.3`/`GLM-5.4` 上下文 `1M → 500K`（闲时套餐同步移除 `GLM-5.4`）。
+
+---
 
 ## 4.1.2（2026-12-01）
 

@@ -2,14 +2,14 @@
 
 English | [简体中文](../zh-CN/claude/README.md) · **Highlight** | [Full Detail](../full/claude/README.md)
 
-Complete multi-platform version history covering **547** unified releases across `mac`, `win`, `ubuntu`, `ios`, and `android` (**249** Desktop releases + **298** Mobile releases).
+Complete multi-platform version history covering **548** unified releases across `mac`, `win`, `ubuntu`, `ios`, and `android` (**250** Desktop releases + **298** Mobile releases).
 
 ## Five-Platform Coverage Overview
 
 | Platform | Distribution / Package | Tracked Releases | Version Range | Latest Version |
 |---|---|---|---|---|
-| `mac` | macOS (`Claude.app` / Cask & CDN) | 232 | `0.4.8` → `18.35363.2` | [18.35363.2](2026-12-04_18.35363.2.md) |
-| `win` | Windows (`Anthropic.Claude` Winget, Squirrel & MSIX) | 210 | `0.4.9` → `18.35363.2` | [18.35363.2](2026-12-04_18.35363.2.md) |
+| `mac` | macOS (`Claude.app` / Cask & CDN) | 233 | `0.4.8` → `18.57950.0` | [18.57950.0](2026-12-08_18.57950.0.md) |
+| `win` | Windows (`Anthropic.Claude` Winget, Squirrel & MSIX) | 211 | `0.4.9` → `18.57950.0` | [18.57950.0](2026-12-08_18.57950.0.md) |
 | `ubuntu` | Ubuntu / Debian APT (`claude-desktop`) | 70 | `1.17180.0` → `5.11492.5` | [5.11492.5](2026-11-14_5.11492.5.md) |
 | `ios` | iOS App Store (`com.anthropic.claude`) | 171 | `1.240826.1` → `1.261109.19` | [1.261109.19](2026-11-11_1.261109.19.md) |
 | `android` | Android (`com.anthropic.claude`) | 164 | `1.240805.17` → `1.261205.13` | [1.261205.13](2026-12-06_1.261205.13.md) |
@@ -36,6 +36,7 @@ Complete multi-platform version history covering **547** unified releases across
 
 | Version | Platforms | Release Date | Highlights |
 |---|---|---|---|
+| [18.57950.0](2026-12-08_18.57950.0.md) | `mac`, `win` | 2026-12-08 | Major startup, architecture & feature release: built-in browser 1Password Agentic Autofill protections, Chrome Web Store CRX extension pipeline & download isolation; macOS `webcredentials:claude.ai` native Passkey bridge (`softHarbor`) & streaming diff explanations (`diffOverview`); `+7.14 MB` Frame runtime expansion (offline KaTeX `0.16.47`, Design `video.js`, `happy-dom` `lock-worker`, C2PA `0.90.0`, contracts `0.2.99 → 0.2.105`); static `Claude Duet` (`/duet`), EAP Artifacts folders (`cai_ancient_locket`) & `en-US` `+3,233/−1,561` web / `+514/−105` desktop updates; macOS zero-copy `libScriptText.dylib` (`69.39 MB`) + restored `1,356` launch `.jsc` caches, Windows `node-pty` `1.2.0-beta.18` (`OpenConsole.exe`/`conpty.dll`), Agent SDK `0.3.337` (`+file_suggestions`), CLI manifest `2.1.337`, expanded iOS Simulator & Cowork VM images, plus cross-platform `ion-dist.asar` / `bundled-skills` CI divergence |
 | [18.35363.2](2026-12-04_18.35363.2.md) | `mac`, `win` | 2026-12-04 | Pure platform maintenance update upgrading Electron `45.4.1 → 45.6.1` (Chromium `156.0.8078.100 → 156.0.8078.129`) with rebuilt runtime binaries and refreshed V8 caches, plus non-English wording polish (`26` desktop & `10` web locales, *"surface → platform"* terminology unification; `en-US` unchanged); zero application, Agent SDK (`0.3.335`), CLI manifest (`2.1.335`), bundled-skill, or native code changes |
 | [18.35363.0](2026-12-03_18.35363.0.md) | `mac`, `win` | 2026-12-03 | Major feature & native release: Google Maps/Places web stack (`en-US` `+2,464/−1,665`) and `claude_ai_hub_web_delivery` removal; Remote Control (24h screen takeover), Android Emulator (`adb` origin check & Google SDK licenses), macOS iOS Simulator removal, revised Code Mode & Drafts; Agent SDK `0.3.334 → 0.3.335` (`voice_call_talk`/`set_hook_idle`), CLI manifest `2.1.334 → 2.1.335`; Office symbol-font restoration & rewritten PDF form filling; native `Tree*`/`CopyStore`/`ClaudePhantomCursor`, Cowork VM Upwind Security trust roots + Hyper-V `HVSock`, and macOS `.jsc` pruning (`−12.3 MB`) |
 | [18.19841.1](2026-12-02_18.19841.1.md) | `mac`, `win` | 2026-12-02 | Incremental embedded Agent SDK (`0.3.332 → 0.3.334`) & CLI manifest (`2.1.332 → 2.1.334`) patch with security/plist/tempdir/worktree hardening, SSE fallback, leaner file-index worker (`−95 KB`), and 3 Windows fixes in `docx`/`pptx`/`xlsx` skills; zero Desktop UI/runtime changes |

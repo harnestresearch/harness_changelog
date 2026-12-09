@@ -2,7 +2,20 @@
 
 [English](../../full/antigravity.md) | 简体中文 · [精简版 (Highlight)](../antigravity.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（覆盖 **Antigravity Desktop / Hub `2.38.0`** 与 **Antigravity IDE `2.10.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（覆盖 **Antigravity Desktop / Hub `2.39.0`** 与 **Antigravity IDE `2.10.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
+
+## Antigravity Desktop（Hub）2.39.0（2026-12-08）
+
+详细改动见 [antigravity/2026-12-08_2.39.0.md](antigravity/2026-12-08_2.39.0.md)。
+
+- **桌面控制壳层连续第四轮扩容（`1,192 → 1,194` 文件；`+2` 新文件 / `33` 修改）+ `Save Image`、Windows `icon.ico` 与 Unified Login scope**
+  - `app.asar`（`7,337,891` B［`+99,992` B］，SHA-256 `2c503f76… → 5648860b…`，六端逐字节一致，提取 `21,476,244` B［`+283,759` B］；`chrome-devtools-mcp` `1.12.0` 不变）新增 `dist/computer/fgStage.js`（`264` 行：前台 Side-by-Side Stage `38/62` 平铺 + `windowState.js` transient bounds 保护）、`fg-screen-indicator`、默认开 `bg-passthrough`（kill-switch 放行后台锁窗用户输入）、`bg-permissive`、`gate.js` + `mendelFlagSync.js` `parseMendelKillSwitchFlag` 将 `enable-agy-hub-cua-{tray,bg-input,ax-diff}` 升至 Insiders 默认开、`ax_type`（`MAX_AX_TYPE_RUNES = 1500`）+ 混合定位（`ref` XOR `app`）+ `drag` 路点（`32`，唯一新 proto `ComputerPoint`）+ 免截图 `pureRefDrag`、Safari/Orion Web App 硬拒（`appTiers.js`）及 macOS `agy-desktop-helper` `+53.2%`（`2,399,664 → 3,676,544` B）。
+  - 实证官方 **`Save Image`**（`webviewBrowser.js` URL 白名单/`strict-origin` Referer/`data:image/` `≤20` MB/`30` 秒归因 + `webviewDownloadRouting.js` `11` 种 MIME 补扩展名 + `webview:download-image` IPC）与 **Windows 多 DPI 图标与托盘修复**（新增 `icon.ico`［`app.asar` + unpacked］、`tray.js`/`ideInstall/wizard.js` 改走 `getAppIconPath()`、`destroyTray`/`syncTray`/`lastAgentCount`）；另增 `app:relaunch`（`restartServerForWindow`）与未公告 Unified Google Login scope `https://www.googleapis.com/auth/flexible-api`（`scopeSets.some(...)`）。
+- **Go `language_server` rebase（`2.39.0-6460267027103744`，`cl/1038497264`，基线 `1037708544`，`+2.89` MB）与六端同构建核验（Win 内层 `9/9` 全签维持）**
+  - `language_server`（`darwin-arm` `204,400,912` B `+2,890,496` B、`darwin-x64` `213,268,128` B、`linux-x64` `245,199,848` B、`linux-arm` `230,577,128` B、`windows-x64` `223,221,400` B、`windows-arm64` `211,249,304` B；`strings` `+24,600 / −14,465`）连续三版全六端核实 `cl/1038497264`：Connect-RPC 净 `+1`（`379 → 380`：`SetDefaultRemotePlugin`，基名归一化排除 `11` 对粘连重排后零撤除），真开关键 `+19 / −0`（`134 → 153`：`5` 个 fork 开关、`enable-sidebar-redesign`、`consolidate-permission-presets`、`4` 个远程工具开关、`3` 个未公告开关及首次收编的 `5` 个壳层 CUA/窗控开关；`allow-experimental-monitors` 撤 `: true`），落地 fork 全链（worktree/`jj`/子代理安全提示）、`gemini_api_key_*` 遥测 + `commit_message` 路由、`OTEL_*`/`ANTIGRAVITY_OTEL_*` 导出、`hooks.json` 校验、`mcp_allowlist`、`RemoteControlCache`（`remotecontrol` `+485`）、Swarm 数据面（`+170`）、`AGY_LLM_GATEWAY_EXTRA_MODELS` 与 CUA `COMPUTER_ACTION_TYPE_AX_TYPE`（`21 → 22`）。
+  - **未公告撤除、签名与发布时间**：撤除 `gemini-4-hydrogen-sonar`（`1 → 0`），`policyguardian`（`−101`）与 `monitor`（`−86`）首现收缩，`*ToolConfig`（`65`，七连冻结）与其余模型目录冻结；Windows 内层 PE 离线 Authenticode 普查维持 `x64`/`arm64` 双端 `9/9` 全签（仅离线解析、不验链）；六端 GCS 入桶（`2026-12-08 09:47:49–09:48:15 UTC+8`）与下载页发布时刻逐秒吻合。
+
+---
 
 ## Antigravity IDE 2.10.0（2026-12-04）
 
@@ -18,7 +31,7 @@
 
 ---
 
-## Antigravity Desktop（Hub）2.38.0（2026-12-03）
+## 前序 Hub 版本：2.38.0（2026-12-03）
 
 详细改动见 [antigravity/2026-12-03_2.38.0.md](antigravity/2026-12-03_2.38.0.md)。
 

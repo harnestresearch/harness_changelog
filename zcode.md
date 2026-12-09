@@ -2,7 +2,18 @@
 
 English | [简体中文](zh-CN/zcode.md) · **Highlight** | [Full Detail](full/zcode.md)
 
-> See [zcode/README.md](zcode/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 124 historical releases (`0.1.7` → `4.1.2` across `mac` / `win` / `ubuntu`; intermediate releases between `3.18.2` and `4.1.2`—including the `4.0.0` baseline and unannounced CDN `4.1.0`—are not yet cataloged separately; standalone `ios` / `android` unreleased).
+> See [zcode/README.md](zcode/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 125 historical releases (`0.1.7` → `4.2.0` across `mac` / `win` / `ubuntu`; intermediate releases between `3.18.2` and `4.1.2`—including the `4.0.0` baseline and unannounced CDN `4.1.0`—are not yet cataloged separately; standalone `ios` / `android` unreleased).
+
+## 4.2.0 (2026-12-08)
+
+Official public release (`Released Dec 8, 2026`; static diff strictly compares **`4.1.2 → 4.2.0`** across Windows `x64`, macOS `arm64`, and Linux `x64`, promoted across update channels `1`/`2`/`3` while GitHub Releases remained at `v4.0.0`). See [zcode/2026-12-08_4.2.0.md](zcode/2026-12-08_4.2.0.md) for highlights, or [full/zcode/2026-12-08_4.2.0.md](full/zcode/2026-12-08_4.2.0.md) for full technical details.
+
+- **Official Google API, Gemini 4, MiniMax M4 & Expanded TokenHub**: Adds official Google dual-protocol support (`google-interactions` with stateless `store: false` and `google-generative-ai`) plus 4 Gemini 4 models (`1M` context, full multimodal), prepends `MiniMax-M4` across built-in providers, and expands Tencent TokenHub to **15 (China)** / **14 (International)** aggregated models.
+- **Booster Packs, Open With ZCode & Attachment/Sub-Agent Upgrades**: Ships end-to-end Booster Pack quota & embedded purchase flows (gated per region by remote rollout flags), attaches files opened with ZCode across 29 extensions with local image preview (registered in macOS `Info.plist` & Windows NSIS; Linux `.desktop` lacks document MIME types), raises session attachment limits `8 → 10`, and adds inline sub-agent name & case-insensitive reserved-name validation.
+- **Agent Repetition Guards, Memory Confirmation & Workflow/Auth Hardening**: Adds streaming output/thinking compression-ratio & duplicate tool-call loop detection (auto-resending up to 2 times) plus repeated tool-result reminders, restores default-mode confirmation before editing memory files, enforces workflow `world.run` declared-command allowlists, persists Z.AI business tokens immediately on login with 401 re-login prompts, and truncates oversized skill descriptions (`> 1,024` chars) with warnings.
+- **Transactional Data Migration, Verified Windows Uninstall, Fail-Closed Logs & Unannounced Changes**: Adds receipt-verified data-directory migration (`PRAGMA integrity_check`, `REINDEX`, symlink & Windows install-dir blocking) and fixes project memory lookup after relocating data, adds strict UTF-8 & reparse-point `.zcode-install-manifest` checks in the Windows NSIS uninstaller, unifies fail-closed `[REDACTED]` feedback log sanitization (removing CLI model I/O payloads), fixes Git branch diffs/conflicts/multi-file expand, SFTP disconnect hangs, Linux stationary rounded-corner clipping, and Windows 125% DPI key input underlines; unannounced changes include Bot storage corruption backup/recovery and lowering `GLM-5.3`/`GLM-5.4` context windows `1M → 500K` (and removing `GLM-5.4` from Offpeak Idle Plans).
+
+---
 
 ## 4.1.2 (2026-12-01)
 

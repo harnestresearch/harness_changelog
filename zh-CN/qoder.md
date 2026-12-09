@@ -2,7 +2,19 @@
 
 [English](../qoder.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/qoder.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 65 个历史版本索引（桌面端 `mac`/`win`/`ubuntu` 最新 `0.6.2`、iOS 最新 `1.46.0`、Android 最新 `2.1.0`；`0.5.13` 至 `0.5.20` 之间的中间桌面版本、无官方 changelog 条目的 `0.6.0` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）见 [qoder/README.md](qoder/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 66 个历史版本索引（桌面端 `mac`/`win`/`ubuntu` 最新 `0.6.6`、iOS 最新 `1.46.0`、Android 最新 `2.1.0`；`0.5.13` 至 `0.5.20` 之间的中间桌面版本、无官方 changelog 条目的 `0.6.0` 与 `0.6.3`–`0.6.5` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）见 [qoder/README.md](qoder/README.md)。
+
+## 最新桌面版本：0.6.6（macOS / Windows / Linux，2026-12-08）
+
+核心亮点见 [qoder/2026-12-08_0.6.6.md](qoder/2026-12-08_0.6.6.md)，完整技术细节见 [full/qoder/2026-12-08_0.6.6.md](full/qoder/2026-12-08_0.6.6.md)。_（官方 changelog `2026-12-08` *"Cross-Device Collaboration and an Updated Built-in Browser"*；三端更新清单 `releaseDate` 为 macOS `2026-12-08T03:26:49.416Z` / Windows `03:03:35.555Z` / Linux `03:00:01.466Z`，三端共享构建提交 `79a444a9a8035eb3165002efbec363cc96ae56e7`。覆盖 `releases/0.6.6/` 的 `0.6.2 → 0.6.6` 三端双包静态差分，跨过无官方 changelog 条目的 `0.6.3`–`0.6.5`；`.rpm` 仅记清单 SHA-256，macOS `x64`、Windows `arm64` 与 Linux `arm64` 未分析，NSIS 未反汇编，不涵盖 Android/iOS，未运行验证。）_
+
+### 核心亮点
+
+- **内置浏览器平台化、macOS 8 浏览器登录态导入与云任务预览**：跨 `0.6.3`–`0.6.5` 的功能大版本（包体增 `+1.55`～`+4.23` MB，`electronMain.js` `+1.03` MB，SQLite `163 → 174`，preload IPC `+50`，错误码 `+160/−24`）。新增清理缓存、90 天搜索历史与下载管理（`17` 条 browser 通道、约 `60` 条 `BROWSER_*` 码、`5` 张迁移），macOS 独占 `browser_cookie_source.node` 支持 **8 款浏览器**登录态导入（Chrome/Edge/Brave/Arc/Comet/Vivaldi/Helium 经 Keychain PBKDF 解密 + Safari `binarycookies`），并新增云任务只读预览（`cloud-session:artifact-chunk-read` + 三端内置 `5.30` MB PDFium WASM 引擎替代外部 `poppler`）。
+- **跨设备协作、远程设备设置、Side Dock/扩展/Skill 控制与修复边界**：强静态证据覆盖手机修改远程控制/保持唤醒（`DEVICE_SETTINGS_*` ×18、`allow_mobile_remote_control`、`REMOTE_CONTROL_POLICY_*`）、跨设备续聊与未 `@` 回复（`agent-input-publication-cancellation`）、扩展管理迁至侧栏（`PLUGIN_ICON_*` ×13）、Skill 三档控制（`INSTALLED_SKILL_INVOCATION_*` ×6）、macOS Side Dock 毛玻璃重做（`QoderDockFrostedHostView`）、知识中心滚动记忆/`gitWorker.mjs`/**RepoWiki-Flash**，以及 Word 刷新防丢修改（`docx-refresh`/回退 UI）与远端 Sites 诊断（`remoteManagement*`）。QBot 审批卡为文案重写；置顶同步与 SSH 重连仅弱线索；文件夹关联冲突与账单链接无新增字符串证据。
+- **未公告双新模型（`MiniMax-M4` 与 `MiMo-V2.6-Pro`）、IM/企微入口、窗口控制与运行时升级**：`qoder-text` rev `8 → 12` 声明 **`MiniMax-M4`**（`mmodel_latest`）与 **`MiMo-V2.6-Pro`**（`xmodel`）并新增 `即将下线`（`retiring`）标签（服务端灰度）；内置疑似灰度 IM 频道/企业微信入口（`wecom.svg`）、Qoduck 7 部件重绘 SVG、窗口置顶与跨屏移动（`window:*` ×4）、Issue/Team 停止回执协议，并删除 `24` 条旧 Application SDK 错误码。Electron 维持 `43.8.4`；Agent SDK `1.0.62-alpha.19 → alpha.26`（`get_skills_dialog`、MCP 资源订阅）、`qodercli` `1.1.96-hotfix.11 → 1.1.102-hotfix.6`（worker 解码串 `+989/−813`）、`@ali/qoder-collab-cli` `0.1.17` GA、`@ali/qoder-text-sdk` `0.10.0` 与 `@arms/rum-electron` `0.1.1-beta.2`。
+
+---
 
 ## 最新 Android 版本：2.1.0（Android，2026-12-06）
 
@@ -16,7 +28,7 @@
 
 ---
 
-## 最新桌面版本：0.6.2（macOS / Windows / Linux，2026-12-02）
+## 前序桌面版本：0.6.2（macOS / Windows / Linux，2026-12-02）
 
 核心亮点见 [qoder/2026-12-02_0.6.2.md](qoder/2026-12-02_0.6.2.md)，完整技术细节见 [full/qoder/2026-12-02_0.6.2.md](full/qoder/2026-12-02_0.6.2.md)。_（官方 changelog `2026-12-02` *"Everyday Polish"*；三端更新清单 `releaseDate` 为 macOS `2026-12-02T18:57:17.339Z` / Windows `18:45:33.171Z` / Linux `18:39:03.130Z`，三端共享构建提交 `8f86161f553848381244565b31db4ea6983fa8ca`。覆盖 `releases/0.6.2/` 的严格相邻 `0.6.1 → 0.6.2` 三端双包静态差分；`.rpm` 仅记清单 SHA-256，macOS `x64`、Windows `arm64` 与 Linux `arm64`/麒麟 ARM64 未分析，NSIS 未反汇编，不涵盖 Android/iOS，未运行验证。）_
 

@@ -2,7 +2,18 @@
 
 English | [简体中文](zh-CN/antigravity.md) · **Highlight** | [Full Detail](full/antigravity.md)
 
-> See [antigravity/README.md](antigravity/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.38.0`)** and **Antigravity IDE (`2.10.0`)**.
+> See [antigravity/README.md](antigravity/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.39.0`)** and **Antigravity IDE (`2.10.0`)**.
+
+## Antigravity Desktop (Hub) 2.39.0 (2026-12-08)
+
+See [antigravity/2026-12-08_2.39.0.md](antigravity/2026-12-08_2.39.0.md) for highlights, or [full/antigravity/2026-12-08_2.39.0.md](full/antigravity/2026-12-08_2.39.0.md) for full technical details. _(Fourth consecutive Computer Use shell expansion [`+2` new files / `33` modified, macOS helper `+53.2%`] + rebased Go `language_server` [`+2.89` MB, build `2.39.0-6460267027103744`, `cl/1038497264` verified across all six targets]; GCS `Last-Modified` `2026-12-08 09:47:49–09:48:15 UTC+8` matches download-page release times to the second; Windows inner PE `9/9` signing maintained; offline signature parse only.)_
+
+### Highlights
+
+- **Official `v2.39.0` Headlines (`23` Improvements, `21` Fixes) — Conversation Forking, Personal Gemini API Keys, Redesigned Sidebar, Consolidated Permissions, `Save Image` & Windows Icon/Tray Fix**: All four official headlines land in `language_server` (`5` fork flags + full snapshot/Git worktree/`jj`/subagent-fork backend, `gemini_api_key_*` telemetry + `commit_message` routing, `enable-sidebar-redesign`, and `consolidate-permission-presets`), alongside full **OpenTelemetry export** (`OTEL_*` + `ANTIGRAVITY_OTEL_*`), **Agent Plugins 1.1.0** (`hooks.json` loader/validator + new `SetDefaultRemotePlugin` RPC), **enterprise MCP Store allowlists**, **enterprise fresh-install `Auto` enrollment**, and **remote conversation desktop tools** (`4` flags + `+170` Swarm data plane); shell changes directly corroborate right-click **`Save Image`** (`webview:download-image` + `11` MIME extensions) and **Windows multi-DPI `icon.ico` + tray teardown** (`destroyTray`/`syncTray` when *Run in background* is off).
+- **Unannounced Computer Use 4th Expansion (`fgStage.js`, `bg-passthrough`, `ax_type`, Insiders Kill-Switch) & Backend Diff (`RPC 379 → 380`, `gemini-4-hydrogen-sonar` Removed)**: `app.asar` (`1,192 → 1,194` files, byte-identical across all six targets) adds Foreground Side-by-Side Stage mode (`fgStage.js`, `38/62` split + transient bounds protection), foreground screen indicator, default-on **`bg-passthrough`** (allowing user input through background-locked windows), `bg-permissive`, promotion of `tray`/`bg-input`/`ax-diff` to Insiders default-on with Mendel kill-switch parsing, `ax_type` + hybrid targeting + `drag` waypoints (`ComputerPoint` proto, LS `COMPUTER_ACTION_TYPE_AX_TYPE`), Safari/Orion Dock Web App hard-deny, `app:relaunch`, and unannounced Unified Google Login `flexible-api` scope; `language_server` adds `+1` net RPC (`SetDefaultRemotePlugin`, zero removals), `+19 / −0` true flag keys (absorbing `5` shell CUA/window-control flags), `RemoteControlCache` (`remotecontrol` `+485`), and `AGY_LLM_GATEWAY_EXTRA_MODELS`, while unannounced removals drop **`gemini-4-hydrogen-sonar`** and contract `policyguardian` (`−101`) / `monitor` (`−86`) with `*ToolConfig` (`65`), Electron `44.9.1`, and `chrome-devtools-mcp` `1.12.0` unchanged.
+
+---
 
 ## Antigravity IDE 2.10.0 (2026-12-04)
 
@@ -16,7 +27,7 @@ See [antigravity/2026-12-04_ide-2.10.0.md](antigravity/2026-12-04_ide-2.10.0.md)
 
 ---
 
-## Antigravity Desktop (Hub) 2.38.0 (2026-12-03)
+## Prior Hub Release: 2.38.0 (2026-12-03)
 
 See [antigravity/2026-12-03_2.38.0.md](antigravity/2026-12-03_2.38.0.md) for highlights, or [full/antigravity/2026-12-03_2.38.0.md](full/antigravity/2026-12-03_2.38.0.md) for full technical details. _(Major Electron shell drop [`+23` new files / `41` modified] + rebased Go `language_server` [`+4.24` MB, build `2.38.0-4725664708952064`]; `darwin-arm` primary diff + six-target same-build spot-checks + Windows inner PE signing audit [`2/9` → `9/9`]; GCS `Last-Modified` `2026-12-04 07:17 UTC+8` trails listed `2026-12-03 14:09 UTC+8` download time by ~17h; offline signature parse only.)_
 

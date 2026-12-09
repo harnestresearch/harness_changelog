@@ -2,7 +2,20 @@
 
 English | [简体中文](../zh-CN/full/antigravity.md) · [Highlight](../antigravity.md) | **Full Detail**
 
-> See [antigravity/README.md](antigravity/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.38.0`)** and **Antigravity IDE (`2.10.0`)**.
+> See [antigravity/README.md](antigravity/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.39.0`)** and **Antigravity IDE (`2.10.0`)**.
+
+## Antigravity Desktop (Hub) 2.39.0 (2026-12-08)
+
+See [antigravity/2026-12-08_2.39.0.md](antigravity/2026-12-08_2.39.0.md) for full details.
+
+- **Fourth Consecutive Computer Use Shell Expansion (`1,192 → 1,194` Files; `+2` New / `33` Modified) + `Save Image`, Windows `icon.ico` & Unified Login Scope**
+  - `app.asar` (`7,337,891` B [`+99,992` B], SHA-256 `2c503f76… → 5648860b…`, byte-identical across all six targets, extracted `21,476,244` B [`+283,759` B]; `chrome-devtools-mcp` `1.12.0` unchanged) adds `dist/computer/fgStage.js` (`264` lines: Foreground Side-by-Side Stage mode `38/62` split + `windowState.js` transient bounds protection), `fg-screen-indicator`, default-on `bg-passthrough` (kill-switch letting user input pass through background-locked windows), `bg-permissive`, promotion of `enable-agy-hub-cua-{tray,bg-input,ax-diff}` to Insiders default-on via `gate.js` + `mendelFlagSync.js` `parseMendelKillSwitchFlag`, `ax_type` (`MAX_AX_TYPE_RUNES = 1500`) + hybrid targeting (`ref` XOR `app`) + `drag` waypoints (`32`, new `ComputerPoint` proto) + screenshot-free `pureRefDrag`, Safari/Orion Web App hard-deny (`appTiers.js`), and macOS `agy-desktop-helper` `+53.2%` (`2,399,664 → 3,676,544` B).
+  - Corroborates official **`Save Image`** (`webviewBrowser.js` URL allowlist/`strict-origin` Referer/`data:image/` `≤20` MB/`30` s attribution + `webviewDownloadRouting.js` `11` MIME extensions + `webview:download-image` IPC) and **Windows multi-DPI icon & tray fix** (new `icon.ico` in `app.asar` + unpacked, `getAppIconPath()` in `tray.js` & `ideInstall/wizard.js`, `destroyTray`/`syncTray`/`lastAgentCount`); also adds `app:relaunch` (`restartServerForWindow`) and unannounced Unified Google Login scope `https://www.googleapis.com/auth/flexible-api` (`scopeSets.some(...)`).
+- **Rebased Go `language_server` (`2.39.0-6460267027103744`, `cl/1038497264`, Baseline `1037708544`, `+2.89` MB) & Six-Target Parity (`9/9` Win PE Signing)**
+  - Rebased `language_server` (`darwin-arm` `204,400,912` B `+2,890,496` B, `darwin-x64` `213,268,128` B, `linux-x64` `245,199,848` B, `linux-arm` `230,577,128` B, `windows-x64` `223,221,400` B, `windows-arm64` `211,249,304` B; `strings` `+24,600 / −14,465`) verified at `cl/1038497264` across all six targets for a 3rd consecutive release: adds `+1` net Connect-RPC (`379 → 380`: `SetDefaultRemotePlugin`, zero removals after base-name normalization of `11` adjacency pairs), `+19 / −0` true flag keys (`134 → 153`: `5` fork flags, `enable-sidebar-redesign`, `consolidate-permission-presets`, `4` remote desktop-tool flags, `3` unannounced flags, plus `5` shell CUA/window-control flags absorbed into LS registry; `allow-experimental-monitors` flips `: true` off), full fork implementation (worktree/`jj`/subagent safety), `gemini_api_key_*` telemetry + `commit_message` routing, `OTEL_*`/`ANTIGRAVITY_OTEL_*` export, `hooks.json` validation, `mcp_allowlist`, `RemoteControlCache` (`remotecontrol` `+485`), Swarm data plane (`+170`), `AGY_LLM_GATEWAY_EXTRA_MODELS`, and CUA `COMPUTER_ACTION_TYPE_AX_TYPE` (`21 → 22`).
+  - **Unannounced removals, signing & timing**: removes `gemini-4-hydrogen-sonar` (`1 → 0`) and records first contractions in `policyguardian` (`−101`) and `monitor` (`−86`), while `*ToolConfig` (`65`, 7th release) and remaining models stay frozen; Windows inner PE Authenticode audit maintains `9/9` signed PEs on `x64`/`arm64` (offline parse only); six-target GCS `Last-Modified` (`2026-12-08 09:47:49–09:48:15 UTC+8`) matches download-page release times to the second.
+
+---
 
 ## Antigravity IDE 2.10.0 (2026-12-04)
 
@@ -18,7 +31,7 @@ See [antigravity/2026-12-04_ide-2.10.0.md](antigravity/2026-12-04_ide-2.10.0.md)
 
 ---
 
-## Antigravity Desktop (Hub) 2.38.0 (2026-12-03)
+## Prior Hub Release: 2.38.0 (2026-12-03)
 
 See [antigravity/2026-12-03_2.38.0.md](antigravity/2026-12-03_2.38.0.md) for full details.
 

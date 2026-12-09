@@ -2,15 +2,15 @@
 
 English | [简体中文](../../zh-CN/full/zcode/README.md) · [Highlight](../../zcode/README.md) | **Full Detail**
 
-Complete multi-platform version history covering all **124** unified releases of ZCode from `0.1.7` (2025-11-27) to `4.1.2` (2026-12-01) across `mac`, `win`, `ubuntu`, `ios`, and `android` (intermediate desktop releases between `3.18.2` and `4.1.2`—including baseline `4.0.0` and unannounced CDN `4.1.0`—are not yet cataloged separately).
+Complete multi-platform version history covering all **125** unified releases of ZCode from `0.1.7` (2025-11-27) to `4.2.0` (2026-12-08) across `mac`, `win`, `ubuntu`, `ios`, and `android` (intermediate desktop releases between `3.18.2` and `4.1.2`—including baseline `4.0.0` and unannounced CDN `4.1.0`—are not yet cataloged separately).
 
 ## Five-Platform Coverage Overview
 
 | Platform | Distribution / Package | Tracked Releases | Version Range | Latest Version |
 |---|---|---|---|---|
-| `mac` | macOS (`z-code` / `ZCode.app` CDN & Homebrew Cask) | 75 | `0.1.7` → `4.1.2` | [4.1.2](2026-12-01_4.1.2.md) |
-| `win` | Windows (`ZhipuAI.ZCode` Winget & CDN) | 122 | `0.1.7` → `4.1.2` | [4.1.2](2026-12-01_4.1.2.md) |
-| `ubuntu` | Ubuntu / Linux (`ZCode` `.deb` & AppImage CDN / AUR) | 55 | `2.13.0` → `4.1.2` | [4.1.2](2026-12-01_4.1.2.md) |
+| `mac` | macOS (`z-code` / `ZCode.app` CDN & Homebrew Cask) | 76 | `0.1.7` → `4.2.0` | [4.2.0](2026-12-08_4.2.0.md) |
+| `win` | Windows (`ZhipuAI.ZCode` Winget & CDN) | 123 | `0.1.7` → `4.2.0` | [4.2.0](2026-12-08_4.2.0.md) |
+| `ubuntu` | Ubuntu / Linux (`ZCode` `.deb` & AppImage CDN / AUR) | 56 | `2.13.0` → `4.2.0` | [4.2.0](2026-12-08_4.2.0.md) |
 | `ios` | Standalone ZCode iOS Client | 0 | _No standalone iOS release yet_ | — |
 | `android` | Standalone ZCode Android Client | 0 | _No standalone Android release yet_ | — |
 
@@ -18,6 +18,7 @@ Complete multi-platform version history covering all **124** unified releases of
 
 | Version | Platforms | Release Date | Key Changes |
 |---|---|---|---|
+| [4.2.0](2026-12-08_4.2.0.md) | `mac`, `win`, `ubuntu` | 2026-12-08 | Official `4.1.2 → 4.2.0` 3-platform static diff (`4.1.2.11125 → 4.2.0.11320`, commit `1452eca4 → f472766a`, Electron `44.7.0` unchanged; `app.asar` `+152.0` KB, `zcode.cjs` `+193,797` B byte-identical across platforms): `zcode-builtin.json` rev `47 → 53` (`google-interactions` `store: false` + `google-generative-ai` + 4 Gemini 4 models, `MiniMax-M4`, TokenHub `15`/`14` models), `createRepetitionLoopDetector` (`deflateSync` `< 0.08` + `>= 5` duplicate calls) & `detectRepeatedToolResultWarnings`, removal of `applyMemoryFilePermission`, `UndeclaredWorldRun`, `exchangeZaiBusinessToken`, `truncateDescription`, `migrateDesktopDataBaseDir` (`chunk-CT5CTCKE` `+23.1` KB, `PRAGMA integrity_check`/`REINDEX`, `getProjectMemoriesRoot` fix), Windows `Uninstall ZCode.exe` NSIS header `+16,592` B (`65001/8` UTF-8 & `0x400` reparse-point checks), fail-closed `[REDACTED]` feedback logs (`model-io`), `codingPlanBoosterPack.*` (`getCodingPlanCredits`), 29 open-with extensions in macOS `Info.plist` & Windows NSIS (Linux `.desktop` omitted), Linux `attachLinuxWindowTransformState`, Git branch/conflict/multi-expand & SFTP `sftp-channel-closed`, plus unannounced `BotStorageCorruptionError` recovery, `GLM-5.3`/`GLM-5.4` `1M → 500K` context & Offpeak `GLM-5.4` removal, `x-zcode-anomaly-guard`, `canonicalizeCuaHelperArch`, and `interrupt_source`/`app_login_result` telemetry |
 | [4.1.2](2026-12-01_4.1.2.md) | `mac`, `win`, `ubuntu` | 2026-12-01 | Official `4.0.0 → 4.1.2` 3-platform static diff (`4.0.0.10870 → 4.1.2.11125`, commit `3bc8a247 → 1452eca4`, Electron `44.7.0` unchanged; `app.asar` `+3.62` MB incl. `+3.42` MB `IntlProvider` for 5 new locales, `zcode.cjs` `+64,461` B byte-identical across platforms): `resources/chrome-extension/` (v0.1.3, `ChromeExtensionBridgeServer` CDP 1.3) & `browser-use-plugin` `0.5.3`, `createManagedWorktreeRouter` + Settings → Worktrees (`+50` keys, `unborn-head`), `zcode-builtin.json` rev `47` (`GLM-5.4` `1M`/PDF) + `resolveSubagentDefaultFlashSelection` (`GLM-5.3-Flash`), `parked` sub-agents, `>10`-page PDF pagination, `WorkspaceFileChangeSummary`, `toWellFormedModelRequest`, Windows-exclusive `zcode-update-signature.exe` (`WINTRUST`/`CRYPT32`/`KERNEL32`), `shouldDisableGitFilters`, `zcode-html://` HMAC & `BrowserPreviewSourceUrl`, plus unannounced `uniqCommandIsDangerous`, `0027_session_owner_project_path` + `verifyDeletionOwner`, `chokidar` hotfix, and `v4/telemetry/turn-failure` |
 | [3.18.2](2026-11-13_3.18.2.md) | `mac`, `win`, `ubuntu` | 2026-11-13 | Official release succeeding `3.17.2` (binary diff vs preview `3.18.1`): `credential-key-share` IPC for migrated data directories, main-process-wired Linux `0600` private-file key fallback (`enablePrivateFileKeyFallback`), decoupled Start Plan material + `zai_cn` → `bigmodel` mapping, and Windows updater fix |
 | [3.18.1](2026-11-11_3.18.1.md) | `mac`, `win`, `ubuntu` | 2026-11-11 | macOS `tccutil` microphone permission reset IPC & multi-phase guide popover, macOS font smoothing toggle, bounded CLI V8 heap diagnostic snapshots, and fixes for China web login, browser picker view jumps, and leftover updater processes |

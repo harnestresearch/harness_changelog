@@ -2,7 +2,19 @@
 
 English | [简体中文](zh-CN/qoder.md) · **Highlight** | [Full Detail](full/qoder.md)
 
-> See [qoder/README.md](qoder/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 65 releases (up to `0.6.2` Desktop across `mac`/`win`/`ubuntu`, `1.46.0` iOS, and `2.1.0` Android; intermediate desktop versions between `0.5.13` and `0.5.20`, unannounced CDN `0.6.0`, and intermediate Android `0.11.0` were never cataloged in this repository—Android `2.0.0` covers strictly `0.11.0 → 2.0.0`).
+> See [qoder/README.md](qoder/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 66 releases (up to `0.6.6` Desktop across `mac`/`win`/`ubuntu`, `1.46.0` iOS, and `2.1.0` Android; intermediate desktop versions between `0.5.13` and `0.5.20`, unannounced CDN `0.6.0` and `0.6.3`–`0.6.5`, and intermediate Android `0.11.0` were never cataloged in this repository—Android `2.0.0` covers strictly `0.11.0 → 2.0.0`).
+
+## Latest Desktop Release: 0.6.6 (macOS / Windows / Linux, 2026-12-08)
+
+See [qoder/2026-12-08_0.6.6.md](qoder/2026-12-08_0.6.6.md) for highlights, or [full/qoder/2026-12-08_0.6.6.md](full/qoder/2026-12-08_0.6.6.md) for full technical details. _(Official changelog *"Cross-Device Collaboration and an Updated Built-in Browser"* on `2026-12-08`; updater manifest `releaseDate` `2026-12-08T03:26:49.416Z` macOS / `03:03:35.555Z` Windows / `03:00:01.466Z` Linux; shared build commit `79a444a9a8035eb3165002efbec363cc96ae56e7`. Covers `0.6.2 → 0.6.6` across versioned `releases/0.6.6/` macOS `arm64`, Windows `x64`, and Linux `amd64` `.deb`, skipping unannounced CDN `0.6.3`–`0.6.5` [no official changelog entries]; `.rpm` manifest SHA-256 only, macOS `x64`, Windows `arm64`, and Linux `arm64` not analyzed, NSIS not disassembled, Android/iOS uncovered, not executed at runtime.)_
+
+### Highlights
+
+- **Built-In Browser Platform Layer, macOS 8-Browser Session Import & Cloud Previews**: Major feature release (`+1.55`–`+4.23` MB package delta; `electronMain.js` `+1.03` MB, SQLite `163 → 174`, preload IPC `+50`, error codes `+160/−24`). Adds cache clearing, searchable 90-day history, download management (`17` browser IPC channels, `~60` `BROWSER_*` codes, `5` migrations), macOS-only `browser_cookie_source.node` importing signed-in sessions from **8 browsers** (Chrome, Edge, Brave, Arc, Comet, Vivaldi, Helium via Keychain PBKDF + Safari `binarycookies`), and cloud-task read-only previews (`cloud-session:artifact-chunk-read` + bundled cross-platform `5.30` MB PDFium WASM engine replacing external `poppler`).
+- **Cross-Device Collaboration, Remote Device Settings, Dock/Extensions/Skill Controls & Fix Boundaries**: Verifies mobile remote device settings (`DEVICE_SETTINGS_*` ×18, `allow_mobile_remote_control`, `REMOTE_CONTROL_POLICY_*`), cross-device Agent continuity & unaddressed replies (`agent-input-publication-cancellation`), Extensions sidebar migration (`PLUGIN_ICON_*` ×13), 3-state Skill controls (`INSTALLED_SKILL_INVOCATION_*` ×6), macOS Side Dock frosted glass (`QoderDockFrostedHostView`), Knowledge Center scroll memory / `gitWorker.mjs` / **RepoWiki-Flash**, plus Word refresh recovery (`docx-refresh`/fallback) and remote Sites diagnostics (`remoteManagement*`). QBot approval cards show reworked copy only; pinned-project sync and SSH reconnect have weak clues only; project folder-link conflict and billing link have no new string-level evidence.
+- **Unannounced Models (`MiniMax-M4` & `MiMo-V2.6-Pro`), IM/WeCom Entry, Window Controls & Runtime Upgrades**: `qoder-text` rev `8 → 12` declares **`MiniMax-M4`** (`mmodel_latest`) and **`MiMo-V2.6-Pro`** (`xmodel`) plus `Retiring` (`即将下线`) tags (server-gated); bundles suspected staged-rollout IM/WeCom entry (`wecom.svg`), modular 7-part Qoduck SVGs, window always-on-top & cross-display movement (`window:*` ×4), Issue/Team stop-receipt protocols, and removes `24` legacy Application SDK codes. Electron stays `43.8.4`; Agent SDK `1.0.62-alpha.19 → alpha.26` (`get_skills_dialog`, MCP resource subscriptions), `qodercli` `1.1.96-hotfix.11 → 1.1.102-hotfix.6` (`+989/−813` decoded worker strings), `@ali/qoder-collab-cli` `0.1.17` GA, `@ali/qoder-text-sdk` `0.10.0`, and `@arms/rum-electron` `0.1.1-beta.2`.
+
+---
 
 ## Latest Android Release: 2.1.0 (Android, 2026-12-06)
 
@@ -16,7 +28,7 @@ See [qoder/2026-12-06_2.1.0.md](qoder/2026-12-06_2.1.0.md) for highlights, or [f
 
 ---
 
-## Latest Desktop Release: 0.6.2 (macOS / Windows / Linux, 2026-12-02)
+## Previous Desktop Release: 0.6.2 (macOS / Windows / Linux, 2026-12-02)
 
 See [qoder/2026-12-02_0.6.2.md](qoder/2026-12-02_0.6.2.md) for highlights, or [full/qoder/2026-12-02_0.6.2.md](full/qoder/2026-12-02_0.6.2.md) for full technical details. _(Official changelog *"Everyday Polish"* on `2026-12-02`; updater manifest `releaseDate` `2026-12-02T18:57:17.339Z` macOS / `18:45:33.171Z` Windows / `18:39:03.130Z` Linux; shared build commit `8f86161f553848381244565b31db4ea6983fa8ca`. Strictly adjacent static diff `0.6.1 → 0.6.2` across versioned `releases/0.6.2/` macOS `arm64`, Windows `x64`, and Linux `amd64` `.deb`; `.rpm` manifest SHA-256 only, macOS `x64`, Windows `arm64`, and Linux `arm64`/Kylin ARM64 not analyzed, NSIS not disassembled, Android/iOS uncovered, not executed at runtime.)_
 

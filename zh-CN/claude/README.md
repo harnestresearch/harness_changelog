@@ -2,14 +2,14 @@
 
 [English](../../claude/README.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](../full/claude/README.md)
 
-覆盖 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **547** 个统一版本号（桌面端 **249** 个版本 + 移动端 **298** 个版本）的完整演进索引。
+覆盖 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **548** 个统一版本号（桌面端 **250** 个版本 + 移动端 **298** 个版本）的完整演进索引。
 
 ## 五端覆盖概览
 
 | 平台 | 分发渠道 / 包名 | 收录版本数 | 版本范围 | 最新版本 |
 |---|---|---|---|---|
-| `mac` | macOS（`Claude.app` / Cask & CDN） | 232 | `0.4.8` → `18.35363.2` | [18.35363.2](2026-12-04_18.35363.2.md) |
-| `win` | Windows（`Anthropic.Claude` Winget、Squirrel 与 MSIX） | 210 | `0.4.9` → `18.35363.2` | [18.35363.2](2026-12-04_18.35363.2.md) |
+| `mac` | macOS（`Claude.app` / Cask & CDN） | 233 | `0.4.8` → `18.57950.0` | [18.57950.0](2026-12-08_18.57950.0.md) |
+| `win` | Windows（`Anthropic.Claude` Winget、Squirrel 与 MSIX） | 211 | `0.4.9` → `18.57950.0` | [18.57950.0](2026-12-08_18.57950.0.md) |
 | `ubuntu` | Ubuntu / Debian APT（`claude-desktop`） | 70 | `1.17180.0` → `5.11492.5` | [5.11492.5](2026-11-14_5.11492.5.md) |
 | `ios` | iOS App Store（`com.anthropic.claude`） | 171 | `1.240826.1` → `1.261109.19` | [1.261109.19](2026-11-11_1.261109.19.md) |
 | `android` | Android（`com.anthropic.claude`） | 164 | `1.240805.17` → `1.261205.13` | [1.261205.13](2026-12-06_1.261205.13.md) |
@@ -36,6 +36,7 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心亮点 |
 |---|---|---|---|
+| [18.57950.0](2026-12-08_18.57950.0.md) | `mac`、`win` | 2026-12-08 | 大型架构、冷启动与功能推进版本：内置浏览器新增 1Password Agentic Autofill 防护、Chrome Web Store CRX 扩展管线与下载隔离；macOS 新增 `webcredentials:claude.ai` 原生 Passkey 桥（`softHarbor`）与代码 diff 解释通道（`diffOverview`）；`resources/frame/` 扩充 `+7.14 MB`（离线 KaTeX `0.16.47`、Design `video.js`、`happy-dom` `lock-worker`、C2PA `0.90.0`、contracts `0.2.99 → 0.2.105`）；前端静态出现 `Claude Duet`（`/duet`）、EAP Artifacts 文件夹（`cai_ancient_locket`）与 `en-US` Web `+3,233/−1,561` / 桌面 `+514/−105` 大更新；macOS 新增零拷贝 `libScriptText.dylib`（`69.39 MB`）并恢复 `1,356` 个启动 `.jsc` 缓存，Windows 升级 `node-pty` `1.2.0-beta.18`（`OpenConsole.exe`/`conpty.dll`），内置 Agent SDK `0.3.337`（`+file_suggestions`）与 CLI 清单 `2.1.337`，iOS 模拟器与 Cowork 虚拟机全面增强，并实证 `ion-dist.asar`/`bundled-skills` 双端 CI 分叉 |
 | [18.35363.2](2026-12-04_18.35363.2.md) | `mac`、`win` | 2026-12-04 | 纯平台底座安全维护更新：Electron `45.4.1 → 45.6.1`（Chromium `156.0.8078.100 → 156.0.8078.129`）重建运行时与刷新 V8 字节码缓存，叠加非英语译文润色（`26` 个桌面端与 `10` 个 Web 语种，“surface → platform”术语统一，`en-US` 未变）；应用代码、内置 Agent SDK（`0.3.335`）、CLI 清单（`2.1.335`）、内置技能与原生模块零改动 |
 | [18.35363.0](2026-12-03_18.35363.0.md) | `mac`、`win` | 2026-12-03 | 大型功能与原生层版本：前端接入 Google Maps/Places 地图栈（`en-US` `+2,464/−1,665`）并整组移除 `claude_ai_hub_web_delivery`；新增 Remote Control（24h 屏幕接管）、Android 模拟器（`adb` 来源校验与 Google SDK 许可）、macOS iOS 模拟器移除、改版 Code Mode 与 Drafts 草稿流；内置 Agent SDK `0.3.334 → 0.3.335`（`voice_call_talk`/`set_hook_idle`）与 CLI 清单 `2.1.334 → 2.1.335`；Office 符号字体字形还原与 PDF 表单填写重写；原生 `Tree*`/`CopyStore`/`ClaudePhantomCursor`、Cowork VM Upwind Security 信任根与 Hyper-V `HVSock`，以及 macOS `.jsc` 缓存瘦身（`−12.3 MB`） |
 | [18.19841.1](2026-12-02_18.19841.1.md) | `mac`、`win` | 2026-12-02 | 内置 Agent SDK（`0.3.332 → 0.3.334`）与 CLI 清单（`2.1.332 → 2.1.334`）增量补丁：安全/plist/临时目录/git worktree 加固、SSE 令牌回退、文件索引 Worker 减重（`−95 KB`）及 `docx`/`pptx`/`xlsx` 技能 3 处 Windows 兼容修复；Desktop 本体与前端零改动 |

@@ -2,7 +2,17 @@
 
 [English](../../full/qoder.md) | 简体中文 · [精简版 (Highlight)](../qoder.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 65 个历史版本索引（桌面端 `mac`/`win`/`ubuntu` 最新 `0.6.2`、iOS 最新 `1.46.0`、Android 最新 `2.1.0`；`0.5.13` 至 `0.5.20` 之间的中间桌面版本、无官方 changelog 条目的 `0.6.0` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）见 [qoder/README.md](qoder/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 66 个历史版本索引（桌面端 `mac`/`win`/`ubuntu` 最新 `0.6.6`、iOS 最新 `1.46.0`、Android 最新 `2.1.0`；`0.5.13` 至 `0.5.20` 之间的中间桌面版本、无官方 changelog 条目的 `0.6.0` 与 `0.6.3`–`0.6.5` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）见 [qoder/README.md](qoder/README.md)。
+
+## 最新桌面版本：0.6.6（macOS / Windows / Linux，2026-12-08）
+
+详细改动见 [qoder/2026-12-08_0.6.6.md](qoder/2026-12-08_0.6.6.md)。基于跨版本对 **`0.6.2 → 0.6.6`** 官方带版本路径 `releases/0.6.6/` 三端双包（macOS `arm64` / Windows `x64` / Linux `amd64` `.deb`）的静态对比（官方 changelog `2026-12-08` *"Cross-Device Collaboration and an Updated Built-in Browser"*；更新清单 `releaseDate` 为 macOS `2026-12-08T03:26:49.416Z` / Windows `03:03:35.555Z` / Linux `03:00:01.466Z`；三端共享提交 `79a444a9a8035eb3165002efbec363cc96ae56e7`，`buildNumber` macOS `99103897` / Windows `99103898`；跨过无官方 changelog 条目的 CDN 中间版本 `0.6.3`–`0.6.5`［仅记清单］；`.rpm` 仅记清单 SHA-256，macOS `x64`、Windows `arm64` 与 Linux `arm64` 未分析；NSIS 未反汇编；不涵盖 Android/iOS；未运行客户端）：
+
+- **主进程大幅扩容、内置浏览器平台层与三端 PDFium WASM 引擎**：三端 `app.asar` 增量高度一致（`+2,544,661` / `+2,544,676` / `+2,544,689` B），主载体 `electronMain.js` 暴涨 `+1,034,575` B（`14.13 → 15.16` MB，`0.4.7` 以来最大单版增幅），SQLite 迁移 `163 → 174`（`+11` `.sql` + `3` 标记串）、preload IPC `953 → 1,003`（`+50 / −0`，`exposeInMainWorld` 维持 `8 === 8`）、主进程错误码 `4,290 → 4,426`（`+160 / −24`）。新增 `17` 条 browser IPC + 约 `60` 条 `BROWSER_*` 错误码 + `5` 张迁移 + macOS 独占 `Resources/bin/browser_cookie_source.node`（`178,720` B，8 浏览器 Keychain PBKDF/SQLite backup + Safari `binarycookies`）；三端 `_worker/` 同步内置 **`pdfium.esm.wasm`（`5,298,237` B，`chromium/8046`）+ `pdf-process.mjs`（`782,936` B）** 替代外部 `poppler`/`pdftoppm`。原生更新含 macOS `cursor.node`（`+29,984` B，`QoderDockFrostedHostView`）、`hosted_presentation_host.node`（`+23,392` B，`QoderPIPAppearance`）、Windows `system_commit.node`（`+7,680` B）与三端 `peer-transport` 重建（`+186`～`+205` KB）。
+- **官方条目、内置扩展更新与静态证据边界**：强静态证据覆盖内置浏览器、远程设备设置（`DEVICE_SETTINGS_*` ×18、`X-Qoder-Device-Settings-{Identity,Versions}`、`allow_mobile_remote_control`、`REMOTE_CONTROL_POLICY_*`）、跨设备 Agent 续聊与未 `@` 回复（`agent-input-publication-cancellation`、`X-Collaboration-Source-Discussion`）、扩展管理侧栏迁移（`PLUGIN_ICON_*` ×13、图标元数据迁移）及 Skill 三档控制（`INSTALLED_SKILL_INVOCATION_*` ×6）。部分强证据覆盖云任务预览（`cloud-session:artifact-chunk-read` + PDFium）、macOS Side Dock（`QoderDockFrostedHostView`）、Word 刷新修复（`qoder.office` `docx-refresh`/回退）及远端 Sites 修复（`qoder.sites` `/sites/{id}/*` + `remoteManagement*`）。部分证据覆盖 QBot 审批卡（重写文案）与知识中心（`qoder.qmind` `data-scroll-memory`、`qoder.knowledge.wiki` `gitWorker.mjs` + **RepoWiki-Flash** 5 折菜单）；置顶同步与 SSH 重连仅弱线索；文件夹冲突与账单链接无新增文案。
+- **未公告双新模型、IM/企微、窗口控制、Application SDK 收缩与运行时**：`qoder-text` `modelPresentations` rev `8 → 12` 新增 **`MiniMax-M4`**（`mmodel_latest`）与 **`MiMo-V2.6-Pro`**（`xmodel`）+ `retiring` 标签 + `new`/`free` 中文化；新增 `wecom.svg` 与 IM 频道/群聊文案簇（疑灰度）、Qoduck 7 部件 SVG、`window:*` ×4（`always-on-top-set`/`move-to-adjacent-display`）、Issue/Team 停止回执码（约 `30` 条）与迁移，并删除 `24` 条旧 Application SDK/插件凭据错误码（同步移除 SDK `qoder.application-sdk.v1`）。Electron 维持 `43.8.4`；Agent SDK `1.0.62-alpha.19 → alpha.26`（`get_skills_dialog`、MCP 资源订阅）；`qodercli` `1.1.96-hotfix.11 → 1.1.102-hotfix.6`（worker commit `fac051cf → 5e630958`，`−207,394` B，解码串 `13,966 → 14,142`［`+989 / −813`］，密钥 `tFL3vSf1H1sf`，重写目标续跑/Credits 确认语）；`@ali/qoder-collab-cli` `0.1.17` GA（v2 执行 API）；`@ali/qoder-text-sdk` `0.10.0`；`@arms/rum-electron` `0.1.1-beta.2`；`4` 个内置插件换包（`forge-team` 三端零变化，`office-xlsx` Linux 未换）。
+
+---
 
 ## 最新 Android 版本：2.1.0（Android，2026-12-06）
 
@@ -14,7 +24,7 @@
 
 ---
 
-## 最新桌面版本：0.6.2（macOS / Windows / Linux，2026-12-02）
+## 前序桌面版本：0.6.2（macOS / Windows / Linux，2026-12-02）
 
 详细改动见 [qoder/2026-12-02_0.6.2.md](qoder/2026-12-02_0.6.2.md)。基于严格相邻对 **`0.6.1 → 0.6.2`** 官方带版本路径 `releases/0.6.2/` 三端双包（macOS `arm64` / Windows `x64` / Linux `amd64` `.deb`）的静态对比（官方 changelog `2026-12-02` *"Everyday Polish"*；更新清单 `releaseDate` 为 macOS `2026-12-02T18:57:17.339Z` / Windows `18:45:33.171Z` / Linux `18:39:03.130Z`；三端共享提交 `8f86161f553848381244565b31db4ea6983fa8ca`，`buildNumber` macOS `97042010` / Windows `97042012`；`.rpm` 仅记清单 SHA-256，macOS `x64`、Windows `arm64` 与 Linux `arm64`/麒麟 ARM64 未分析；NSIS 未反汇编；不涵盖 Android/iOS；未运行客户端）：
 

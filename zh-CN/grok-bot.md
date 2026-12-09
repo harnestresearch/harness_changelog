@@ -2,9 +2,35 @@
 
 [English](../grok-bot.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/grok-bot.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 118 个历史版本索引（桌面端 93 个 + 移动端 25 个：iOS 23 个 + Android 2 个；`1.3.0`–`1.6.0` 中间桌面版本及 `1.27.0` 等更早 Android 版本尚未单独入仓，桌面端 `1.7.0` 仅覆盖 `1.6.0 → 1.7.0`，Android `1.28.0` 仅覆盖 `1.27.0 → 1.28.0`，Android `1.29.0` 覆盖 `1.28.0 → 1.29.0`）见 [grok-bot/README.md](grok-bot/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 120 个历史版本索引（桌面端 94 个 + 移动端 26 个：iOS 23 个 + Android 3 个；`1.3.0`–`1.6.0` 中间桌面版本及 `1.27.0` 等更早 Android 版本尚未单独入仓，桌面端 `1.9.0` 严格覆盖 `1.7.0 → 1.9.0`，桌面端 `1.7.0` 仅覆盖 `1.6.0 → 1.7.0`，Android `1.28.0` 仅覆盖 `1.27.0 → 1.28.0`，Android `1.29.0` 覆盖 `1.28.0 → 1.29.0`，Android `1.30.0` 覆盖 `1.29.0 → 1.30.0`）见 [grok-bot/README.md](grok-bot/README.md)。
 
-## 最新桌面版本：1.7.0（2026-12-03，官方包 `Last-Modified` 北京时间）
+## 最新桌面版本：1.9.0（2026-12-06，官方包 `Last-Modified` 北京时间）
+
+核心亮点见 [grok-bot/2026-12-06_1.9.0.md](grok-bot/2026-12-06_1.9.0.md)，完整技术细节见 [full/grok-bot/2026-12-06_1.9.0.md](full/grok-bot/2026-12-06_1.9.0.md)。
+
+> **核验范围**：官方 update API 与 HTTP `HEAD` 元数据确认 `mac`、`ubuntu`、`win` 统一为 `1.9.0`（`commitSha: fd3906fbeb1f383346b9c167b2b22d40422251d0`，官方包 `Last-Modified` 北京时间 `2026-12-06 05:42:26–05:49:04` / UTC `2026-12-05 21:42:26–21:49:04`，无官方更新说明），但**逆向静态实证仅覆盖 macOS `arm64` `.dmg` 与 Linux `x64` `.deb` 双包**并严格对比 `1.7.0 → 1.9.0`（Windows `Setup.exe` 仅核对元数据未下载，Linux `AppImage` 仅核对 `HEAD`，`darwin-x64` 未解包，未运行被测程序，客户端静态接线不代表服务端已放量，约 10 个新增 RPC 为桌面零调用点的 proto-only 定义）。
+
+- **桌面本地 `stdio` MCP 宿主与代理 / 团队 MCP 目录**：在桌面主进程与本地守护进程打通本地 `stdio` MCP 全链路（`desktop_mcp_op`/`desktop_mcp_result`、`desktopMcpHost` 与 `grok_bot_mcp_desktop_stdio` 开关），同步新增电脑代理状态探测/重测、网络阻断复查与团队 MCP 目录查询（静态接线完整，放量待服务端）。
+- **个人 Tailnet 出口节点与受信任公司 CA 证书**：桌面端新增个人 Tailnet `"Exit node"` 选择与 `"Trusted CA certificates"` 管理，供 Grok Bot 电脑与连接器信任并在下次空闲时生效。
+- **统一计划与用量 / 自动充值通知**：新增跨产品统一套餐提示文案（整合 Grok Build、Grok 与 Grok Bot）、`"Usage resets"` 周期提示、套餐状态与自动充值停止原因诊断。
+- **购物订单、Passkey 购买审批、卡片失败细分与 Vault 待归属团队清理**：全链路接线资料库订单列表（`ListGrokBotLibraryOrders`）、取消结账与拥有者取消流程、自动批准重置与桌面 Passkey 审批提示、金库卡片失败原因细分（明确告知未扣款）及待归属团队凭据删除（`DeleteGrokBotVaultSecretNeedingATeam`），补充商品建议/礼品协议与 `OfferGift` 工具位，同时下线 `ResolveGrokBotFlightBookingLink`。
+- **Android 短信草稿、Teams Bot 安装、会议身份识别与 Spotlight 菜单栏提示**：延伸手机联动至 Android SMS 草稿（`AndroidReadMessages`/`AndroidSendMessage` 及离线/通知排障文案），补充 **Microsoft Teams** 安装引导与**会议账户**身份识别文案（会议账户 RPC 在桌面端暂为 proto-only），用 **Spotlight 菜单栏提示**（`sand_desktop_spotlight_mount`）替代旧版桌面挂载截屏遮罩，接线 `AddGrokBotAgentReferenceLink` 与 `openChangelog`，新增新版 UI/routine 开关并引入 `@anysphere/grok-bot-model`。
+
+---
+
+## 最新 Android 版本：1.30.0（Android，2026-12-05 Play）
+
+核心亮点见 [grok-bot/2026-12-05_1.30.0.md](grok-bot/2026-12-05_1.30.0.md)，完整技术细节见 [full/grok-bot/2026-12-05_1.30.0.md](full/grok-bot/2026-12-05_1.30.0.md)。_（Google Play 记录发布时刻为北京时间 `2026-12-05 08:46:43`，商店网页自取核对显示美西日期 `"Updated on December 4, 2026"` 与笼统模板 `"Bug fixes and improvements"`，页面不展示 `versionName` 与 `versionCode`。仅基于 APKPure CDN 第三方归档拆分 XAPK `1.29.0`［`versionCode 3473`，`arm64-v8a` split］→ `1.30.0`［`versionCode 3527`，`armeabi-v7a` split；基础 APK 架构无关］只读静态对比；原生 `.so` 仅做库名清单对比未跨架构比对哈希，签名核验为结构级未执行密码学验签，桌面端与 iOS 不在范围，未运行 APK，客户端静态接线不代表服务端已放量。）_
+
+- **原生侧落地 `ai.x.protection` 企业应用保护模块**：原生层首次引入 `ai.x.protection` 保护模块（`classes*.dex` 净增 `+518` KB、新增 `52` 个混淆类），新增 `HIDE_OVERLAY_WINDOWS` 与 `REQUEST_PASSWORD_COMPLEXITY` 权限（`50 → 52`）、`ProtectionActivity` 与 `ProtectionRestartJobService` 清单组件（`70 → 72`），并在 JS 侧打通 `AppProtection` / `RNAppProtectionPort` 桥接，与既有 Intune MAM 协同。
+- **金融 OAuth 回调深链、放开横屏方向与 OTA 断档**：在 `app.config` 与清单新增 `https://cursor.com/bot/finance/oauth/return` 承接金融/券商账号重连回跳，屏幕方向从 `"portrait"` 放开为 `"default"`（支持横屏与平板方向），新增启动页字标插件（`with-splash-wordmark`）与文档扫描原生桥（`NativeHelpers.scanDocument`），Expo `runtimeVersion` 变更致 OTA 断档，旧版须走原生更新。
+- **Google Play 自动充值、Vault 团队迁移与礼品包装**：对齐桌面端 `1.7.0`–`1.9.0` 计费与购物能力，新增 Google Play 自动充值页（`./auto-top-up.tsx` + `PlayAutoPay`）、Vault 凭证团队指派/复制/迁移三条 RPC（`Assign`/`Copy`/`MoveGrokBotVaultCredentialTeam`）及礼品包装路由（`./chat/[agentId]/gift-wrap/[entryId].tsx`）。
+- **事件源自动化触发器、服务端回复建议与外呼检查**：接线自动化建议采纳（`AcceptGrokBotAutomationSuggestion`）与整套事件源触发规范（`EVENT_SOURCE_*`），覆盖 **Gmail** 新邮件、**Microsoft Teams** 消息（含管理员审批提示）与 **GitHub** 事件触发，同步落地服务端回复建议（`SuggestGrokBotReplies`）与外呼通话检查（`CheckGrokBotOutboundCall`），并移除 `CreateGrokBotThreadFromMessage`。
+- **Bot 参考资料管理、Pages 限流/多语言、连接器数据中心与 Ezmode 重构**：新增 Bot 参考资料管理页（`./bot/[agentId]/references.tsx`、`RemoveGrokBotAgentReferenceItem`、`ResolveGrokBotAgentFileReads`）、跨账号可查看 Bot 解析（`ResolveViewableGrokBotAgent`）、Pages 按次限流/授权脚本与 38 语言 `PageKitLocales`、连接器数据中心与账号头像调整页，以及新版 Ezmode Bot 切换与拖拽交互。
+
+---
+
+## 上一已收录桌面版本：1.7.0（2026-12-03，官方包 `Last-Modified` 北京时间）
 
 核心亮点见 [grok-bot/2026-12-03_1.7.0.md](grok-bot/2026-12-03_1.7.0.md)，完整技术细节见 [full/grok-bot/2026-12-03_1.7.0.md](full/grok-bot/2026-12-03_1.7.0.md)。
 
@@ -15,31 +41,6 @@
 - **应用发布条款审批、组织可见性与 Cloud Agent Live Preview**：新增发布条款同意与团队管理员审批文案、组织级应用可见性控制，以及端到端 Cloud Agent **Live preview** 预览 webview（`openCloudAgentLivePreview` / `closeCloudAgentLivePreview`，关闭清理存储），同期下线旧版 auto-publish 开关。
 - **iMessage / RCS 手机联动、机票退改与 Page 按次审批**：新增 iMessage/RCS 手机短信联动文案并将短信计费阻断文案更名为 `"Grok Build account"` / `"Grok Build plan"`，新增机票取消/退款报价卡与拥有者卡担保授权提示（`FlightCancel` / `FlightBookings`），并落地 Page 运行 routine/工具按次授权（`"Is it ok for this Page to run a routine?"`）、SharePoint 团队连接提示与过期小组件遥测。
 - **任务状态改版、38 语言 Canvas 组件库与 Proto-Only 协议扩容**：翻新任务状态标签（`"Waiting for you"`、`"Asked the agent"`、`"Needs review"`、`"In queue"`、`"Coming up"`），更新多机连接与 dev server/管理员初始化脚本失败提示，新增 38 语言 UI 组件目录（`kit-locales` + `@anysphere/canvas-components`），并补充 SCIM/Okta Bot 创建文案以及回复建议、外呼检查、消息编辑、金库团队指派等 proto-only 协议定义。
-
----
-
-## 最新 Android 版本：1.29.0（Android，2026-12-01 Play）
-
-核心亮点见 [grok-bot/2026-12-01_1.29.0.md](grok-bot/2026-12-01_1.29.0.md)，完整技术细节见 [full/grok-bot/2026-12-01_1.29.0.md](full/grok-bot/2026-12-01_1.29.0.md)。_（Google Play 记录发布时刻为北京时间 `2026-12-01 08:40:25`，商店网页复核缓存仍显示 `"Updated on Nov 30, 2026"` 与笼统模板 `"Bug fixes and improvements"`。仅基于 APKPure CDN 第三方归档 `arm64-v8a` 拆分 XAPK `1.28.0`［`versionCode 3371`］→ `1.29.0`［`versionCode 3473`］只读静态对比；网页触发反自动化校验导致 APKPure 公示 SHA-256 未能核对，签名核验为结构级未跑 `apksigner`，iOS/桌面端不在范围，未运行 APK，客户端静态接线不代表服务端已放量。）_
-
-- **JS 层功能大版本与原生更新断档**：变更几乎集中在 JS 层（Hermes bundle `+1.93` MB / `+4,658` 函数），原生层近乎零变动（`classes*.dex` 净 `+2.5` KB，`50` 条权限、`70` 项清单组件与 `MobileLocalToolRegistry` 逐项不变），同时 Expo `runtimeVersion` 变更造成 OTA 断档，旧版须走原生更新。
-- **旅行监控、到达/离开触发文案与地点卡片**：新增航班与包裹追踪建议模板（`"Watch flight"`、`"Watch package"`、延误/送达提醒、`"when I should leave"`）、航班与票券视图、租车详情路由、酒店完整预订提示、演出票务与 `PlaceDetailPage` 地点卡片（`"Find parking nearby"`、`"Directions"`），并在 `expo-location` 中加入“到达/离开触发任务”定位授权文案（Android 后台定位仍关）。
-- **Pages 可执行化（`tools` / `routines`）与页内自动化**：移动端 Pages 支持 `definePage({ tools, routines })` 校验、routine 编辑/暂停/恢复/删除生命周期、页内连接器授权弹层与管理员关闭提示、页内触发自动化（`RunGrokBotAgentAutomationFromPage` / `ReportGrokBotPageOpened`）、页面质量反馈/摘要及挂靠具体 Bot 的技能库路由。
-- **购买自动批准、试穿体检与多账号 / Intune SSO**：落地免确认税费/运费直接购买的自动批准设置（`SetGrokBotPurchaseAutoApprove` + 新 OpenIAP 购买取消插件）、Shop 试穿档案照体检（`CheckGrokBotTryOnPhotos` 与人脸聚焦引导动画）、全账号 Bot 永久共享邮箱与 ETA/先审后发邮件草稿、深链邀请同事（`/settings/invite-teammates`）、多账号与单机多团队切换及 **Microsoft Intune 经 Microsoft Edge 单点登录**、股票/加密/期权持仓卡片、线程过滤/星标/搜索，同步重编码 `28` 张天气图标并新增 `"Wintry mix"`、内置 QR 码渲染，且 `babygrok-geometry.json` 自 `1.26.0` 以来首次落地 `turkey` 形状。
-
----
-
-## 上一已收录桌面版本：1.2.0（2026-11-17，官方包 `Last-Modified` 北京时间）
-
-核心亮点见 [grok-bot/2026-11-17_1.2.0.md](grok-bot/2026-11-17_1.2.0.md)，完整技术细节见 [full/grok-bot/2026-11-17_1.2.0.md](full/grok-bot/2026-11-17_1.2.0.md)。
-
-> **核验范围**：官方 update API 与 `HEAD` 元数据覆盖 `mac`、`ubuntu`、`win` 统一 `1.2.0`，但**逆向静态实证仅覆盖 Linux `x64` `.deb` 与 macOS `arm64` `.dmg` 双包**（Windows 安装包仅核对元数据未下载，`darwin-x64` 与 `AppImage` 未分析，且未运行被测程序——客户端协议、preload、开关与文案存在不代表后端已开放或线上可用）。
-
-- **Slack 工作区安装状态机与第三方连接管理**：新增团队级 Slack 工作区查询、安装与卸载状态机及 `"Connect Slack"` / `"Return to Slack"` 文案，并支持按 Bot 维度列出或断开已授权第三方应用（配 `grok_bot_connected_apps_settings` 开关）。
-- **技能版本回滚、公开 Changelog、订单状态、文件预览与航班文案**：新增 Skill 历史版本查询/回滚接口、变更对比视图与团队发布提示，上线面向客户端的公开只读 Changelog 接口、购物订单状态与消息联系人头像查询、区分 Bot 与用户存储的 Agent 文件读取解析与预览/资料库开关、5 条航班检索进度文案，并将状态兜底文案更新为 `"Grok's servers did not report a status"`。
-- **MCP 安全治理、Microsoft 365 管理员审批与 Squarespace 连接器**：为 MCP 服务补充 Grok SSO 登录标记与组织拦截原因文案，落地团队 MCP 白名单字段与“仅连接器”（`grokConnectorsOnly`）受限模式，内置连接器目录新增 Squarespace（`mcp.squarespace.com`），补充 Microsoft 365 五件套图标与租户管理员审批（admin consent）引导文案，同时移除桌面端 MCP 应用 iframe `unsafe-eval` 开关与 `allowEval`。
-- **Cloud Agent App Secrets 客户端接线、登出切号与安全管控**：将 `1.1.0` 协议层 **App Secrets** 子系统的 5 个方法首次接线至桌面端 preload，`logoutCursor` 支持登出后直切目标账号（`switchToAccountId`），新增可关闭的更新重启提示、团队“指定共享人”模式与企业席位授权状态、更严格的本地工具审批目标提示，以及默认关闭的沙箱系统代理自动跟随开关（`sand_system_proxy_auto`）。
-- **Android 设备控制工具位与客户端资产调整**：静态代理工具注册表与本地审批枚举新增 `AndroidControlDevice`，同时从该注册表移除 `CreateTask`、`ReadTask`、`UpdateTask`、`DeleteTrackedTasks` 四个任务 CRUD 工具项（`UpdateTrackedTaskTags` 与任务状态描述字段保留，非产品全部任务功能下线）；客户端移除 `grok_bot_factories` 开关、4 个 Factory preload 遥测方法及相关前端分块（底层 Factory RPC/Protobuf 保留）；移除独立 `telegram.png` / `whatsapp.png` 图标文件但保留包内平台字符串，属静态资源重组。
 
 ---
 
