@@ -2,19 +2,19 @@
 
 [English](../grok-bot.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/grok-bot.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 120 个历史版本索引（桌面端 94 个 + 移动端 26 个：iOS 23 个 + Android 3 个；`1.3.0`–`1.6.0` 中间桌面版本及 `1.27.0` 等更早 Android 版本尚未单独入仓，桌面端 `1.9.0` 严格覆盖 `1.7.0 → 1.9.0`，桌面端 `1.7.0` 仅覆盖 `1.6.0 → 1.7.0`，Android `1.28.0` 仅覆盖 `1.27.0 → 1.28.0`，Android `1.29.0` 覆盖 `1.28.0 → 1.29.0`，Android `1.30.0` 覆盖 `1.29.0 → 1.30.0`）见 [grok-bot/README.md](grok-bot/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 121 个历史版本索引（桌面端 95 个 + 移动端 26 个：iOS 23 个 + Android 3 个；`1.3.0`–`1.6.0` 中间桌面版本及 `1.27.0` 等更早 Android 版本尚未单独入仓，桌面端 `1.10.0` 严格覆盖 `1.9.0 → 1.10.0`，桌面端 `1.9.0` 严格覆盖 `1.7.0 → 1.9.0`，桌面端 `1.7.0` 仅覆盖 `1.6.0 → 1.7.0`，Android `1.28.0` 仅覆盖 `1.27.0 → 1.28.0`，Android `1.29.0` 覆盖 `1.28.0 → 1.29.0`，Android `1.30.0` 覆盖 `1.29.0 → 1.30.0`）见 [grok-bot/README.md](grok-bot/README.md)。
 
-## 最新桌面版本：1.9.0（2026-12-06，官方包 `Last-Modified` 北京时间）
+## 最新桌面版本：1.10.0（2026-12-09，官方包 `Last-Modified` 北京时间）
 
-核心亮点见 [grok-bot/2026-12-06_1.9.0.md](grok-bot/2026-12-06_1.9.0.md)，完整技术细节见 [full/grok-bot/2026-12-06_1.9.0.md](full/grok-bot/2026-12-06_1.9.0.md)。
+核心亮点见 [grok-bot/2026-12-09_1.10.0.md](grok-bot/2026-12-09_1.10.0.md)，完整技术细节见 [full/grok-bot/2026-12-09_1.10.0.md](full/grok-bot/2026-12-09_1.10.0.md)。
 
-> **核验范围**：官方 update API 与 HTTP `HEAD` 元数据确认 `mac`、`ubuntu`、`win` 统一为 `1.9.0`（`commitSha: fd3906fbeb1f383346b9c167b2b22d40422251d0`，官方包 `Last-Modified` 北京时间 `2026-12-06 05:42:26–05:49:04` / UTC `2026-12-05 21:42:26–21:49:04`，无官方更新说明），但**逆向静态实证仅覆盖 macOS `arm64` `.dmg` 与 Linux `x64` `.deb` 双包**并严格对比 `1.7.0 → 1.9.0`（Windows `Setup.exe` 仅核对元数据未下载，Linux `AppImage` 仅核对 `HEAD`，`darwin-x64` 未解包，未运行被测程序，客户端静态接线不代表服务端已放量，约 10 个新增 RPC 为桌面零调用点的 proto-only 定义）。
+> **核验范围**：官方 update API 与 HTTP `HEAD` 元数据确认 `mac`、`ubuntu`、`win` 统一为 `1.10.0`（`commitSha: 35a0afd23683a14e237975c9d255c531d79ef423`，官方包 `Last-Modified` 北京时间 `2026-12-09 00:11:15–00:18:43` / UTC `2026-12-08 16:11:15–16:18:43`，无官方更新说明），但**逆向静态实证仅覆盖 macOS `arm64` `.dmg` 与 Linux `x64` `.deb` 双包**并严格对比 `1.9.0 → 1.10.0`（Windows `Setup.exe` 与 Linux `AppImage` 仅核对 API + `HEAD` 元数据而未下载，`darwin-x64` 未解包，未运行被测程序，客户端静态接线不代表服务端已放量，新增 7 个 RPC 中有 5 个为桌面主进程零调用点的 proto-only 定义）。
 
-- **桌面本地 `stdio` MCP 宿主与代理 / 团队 MCP 目录**：在桌面主进程与本地守护进程打通本地 `stdio` MCP 全链路（`desktop_mcp_op`/`desktop_mcp_result`、`desktopMcpHost` 与 `grok_bot_mcp_desktop_stdio` 开关），同步新增电脑代理状态探测/重测、网络阻断复查与团队 MCP 目录查询（静态接线完整，放量待服务端）。
-- **个人 Tailnet 出口节点与受信任公司 CA 证书**：桌面端新增个人 Tailnet `"Exit node"` 选择与 `"Trusted CA certificates"` 管理，供 Grok Bot 电脑与连接器信任并在下次空闲时生效。
-- **统一计划与用量 / 自动充值通知**：新增跨产品统一套餐提示文案（整合 Grok Build、Grok 与 Grok Bot）、`"Usage resets"` 周期提示、套餐状态与自动充值停止原因诊断。
-- **购物订单、Passkey 购买审批、卡片失败细分与 Vault 待归属团队清理**：全链路接线资料库订单列表（`ListGrokBotLibraryOrders`）、取消结账与拥有者取消流程、自动批准重置与桌面 Passkey 审批提示、金库卡片失败原因细分（明确告知未扣款）及待归属团队凭据删除（`DeleteGrokBotVaultSecretNeedingATeam`），补充商品建议/礼品协议与 `OfferGift` 工具位，同时下线 `ResolveGrokBotFlightBookingLink`。
-- **Android 短信草稿、Teams Bot 安装、会议身份识别与 Spotlight 菜单栏提示**：延伸手机联动至 Android SMS 草稿（`AndroidReadMessages`/`AndroidSendMessage` 及离线/通知排障文案），补充 **Microsoft Teams** 安装引导与**会议账户**身份识别文案（会议账户 RPC 在桌面端暂为 proto-only），用 **Spotlight 菜单栏提示**（`sand_desktop_spotlight_mount`）替代旧版桌面挂载截屏遮罩，接线 `AddGrokBotAgentReferenceLink` 与 `openChangelog`，新增新版 UI/routine 开关并引入 `@anysphere/grok-bot-model`。
+- **跨设备设置同步（`SyncedSettings`）**：新增 `16` 张 Protobuf 表覆盖侧栏视图/分区/筛选、表情槽位与用量及偏好设置，经 `GetMe` 链路在桌面端消费并配有多语言状态文案（`"Synced across your devices."`、`"Not synced yet"`）。
+- **过往会议、本地 Pitman 停止控制与会议清理**：接线过往会议列表（`ListGrokBotAgentPastMeetings` 进入桌面渲染层 wire 授权列表，配套 `"Past meetings"` / `"Share past meetings"` 文案）与本地 Pitman 停止控制（`stopLocalPitmanMeeting` + `sand_pitman_past_ui`），并补充会议关联页结构与 proto-only `DeleteGrokBotMeeting`。
+- **通话转接、绑定 Agent 与桌面语音 Wire 重构**：为语音通话会话新增转接目标、绑定 Agent 与音色选择协议（`VoiceCallTransferTarget`、`VoiceCallBoundAgent`、`VoiceCallVoice`、`offer_transfer`），桌面 preload 同步新增 `wireCall`、`relayDesktopEdgeFailure` 与 `referenceWirePhotos`。
+- **Vault `.env` 密钥、凭据恢复替换与工具 / 开关扩展**：新增 `.env` 金库密钥（`GrokBotVaultEnvSecret` + `"Env vars"` 文案）及 `main-app` 真实调用的 `ReplaceGrokBotVaultSecretWithRecovery`，协调器工具表新增 `JoinSlackChannel`、`LookAtScreen` 与 `SendQuestion`，特性开关新增订单自动审批切换、Google Places 详情、签名商品照片、购物卖家页与 `sand_xvf_typeface`，并扩展客户自托管计算机、TrackedTask 外部工单及第三方 Bot 工具审批政策（桌面端 proto-only）。
+- **桌面通用 IPC Wire 通道（`cursor:`）与旧协议/开关收缩**：新增 `cursor:aiserver.v1.<Service>/<Method>` 渲染层至 RPC 通用 wire 通道（`98` 条授权映射覆盖 `GrokBotService`、`DashboardService`、`AppPublishService` 与 `AgentStoreService`），大部分移除的 preload 包装方法系迁移而非下线；真实下线 `5` 个 Cloud Agent App Secrets preload 方法、`getGrokBotAgentMcpServers`、`setGrokBotAgentSidebarHidden` 与 `listLibraryPages` / `resolveLibraryPages`，移除 `1.9.0` 刚引入的 `7` 个计费通知 gate（保留 `plan_standing` / `auto_top_up_stopped_reason` 字段），并整族下线旧版 Cursor 团队合并与 xAI 账户统一/关闭协议（`38` 张表与 `2` 个 ConnectRPC 服务）。
 
 ---
 
@@ -30,17 +30,17 @@
 
 ---
 
-## 上一已收录桌面版本：1.7.0（2026-12-03，官方包 `Last-Modified` 北京时间）
+## 上一已收录桌面版本：1.9.0（2026-12-06，官方包 `Last-Modified` 北京时间）
 
-核心亮点见 [grok-bot/2026-12-03_1.7.0.md](grok-bot/2026-12-03_1.7.0.md)，完整技术细节见 [full/grok-bot/2026-12-03_1.7.0.md](full/grok-bot/2026-12-03_1.7.0.md)。
+核心亮点见 [grok-bot/2026-12-06_1.9.0.md](grok-bot/2026-12-06_1.9.0.md)，完整技术细节见 [full/grok-bot/2026-12-06_1.9.0.md](full/grok-bot/2026-12-06_1.9.0.md)。
 
-> **核验范围**：官方 update API 与 HTTP `HEAD` 元数据确认 `mac`、`ubuntu`、`win` 统一为 `1.7.0`（`commitSha: 6a60430c0dc190e5160df6a7fc69e7d674205e1f`，官方包 `Last-Modified` 北京时间 `2026-12-03 12:15:18–12:28:01`，无官方更新说明），但**逆向静态实证仅覆盖 macOS `arm64` `.dmg` 与 Linux `x64` `.deb` 双包**并严格对比 `1.6.0 → 1.7.0`（Windows `Setup.exe` 仅核对元数据未下载，Linux `AppImage` 与 `darwin-x64` 未解包，未运行被测程序，客户端静态接线不代表服务端已放量，且多组新增协议为桌面零调用点的 proto-only 定义）。
+> **核验范围**：官方 update API 与 HTTP `HEAD` 元数据确认 `mac`、`ubuntu`、`win` 统一为 `1.9.0`（`commitSha: fd3906fbeb1f383346b9c167b2b22d40422251d0`，官方包 `Last-Modified` 北京时间 `2026-12-06 05:42:26–05:49:04` / UTC `2026-12-05 21:42:26–21:49:04`，无官方更新说明），但**逆向静态实证仅覆盖 macOS `arm64` `.dmg` 与 Linux `x64` `.deb` 双包**并严格对比 `1.7.0 → 1.9.0`（Windows `Setup.exe` 仅核对元数据未下载，Linux `AppImage` 仅核对 `HEAD`，`darwin-x64` 未解包，未运行被测程序，客户端静态接线不代表服务端已放量，约 10 个新增 RPC 为桌面零调用点的 proto-only 定义）。
 
-- **团队网络 / Tailnet 阻断体系（手动 Tailscale 登录退场）**：打通特性开关（`grok_bot_network_block_notice`）、preload 策略查询/上报（`getTeamNetworkAccess` / `reportNetworkBlock`）与多语言阻断诊断文案全链路，在企业网络屏蔽 Grok Bot 或远程电脑时给出自动重连与健康提示，同期移除旧版 `"Sign in to Tailscale"` 手动浏览器登录文案族与 `DiscoverTeamTailnetSuffix` 流程。
-- **应用内远程屏幕观看与接管（`box-screen-viewer` / noVNC）**：内置新 noVNC 客户端模块（引入 `@novnc/novnc`），在严格 CSP 自定义协议与独立 webview 分区下与 `EnsureSandBox` 新增屏幕套接字字段及同源 `wss` 主机校验全链路接线，支持应用内查看或接管远程屏幕（客户端接线完整，线上放量取决于服务端）。
-- **应用发布条款审批、组织可见性与 Cloud Agent Live Preview**：新增发布条款同意与团队管理员审批文案、组织级应用可见性控制，以及端到端 Cloud Agent **Live preview** 预览 webview（`openCloudAgentLivePreview` / `closeCloudAgentLivePreview`，关闭清理存储），同期下线旧版 auto-publish 开关。
-- **iMessage / RCS 手机联动、机票退改与 Page 按次审批**：新增 iMessage/RCS 手机短信联动文案并将短信计费阻断文案更名为 `"Grok Build account"` / `"Grok Build plan"`，新增机票取消/退款报价卡与拥有者卡担保授权提示（`FlightCancel` / `FlightBookings`），并落地 Page 运行 routine/工具按次授权（`"Is it ok for this Page to run a routine?"`）、SharePoint 团队连接提示与过期小组件遥测。
-- **任务状态改版、38 语言 Canvas 组件库与 Proto-Only 协议扩容**：翻新任务状态标签（`"Waiting for you"`、`"Asked the agent"`、`"Needs review"`、`"In queue"`、`"Coming up"`），更新多机连接与 dev server/管理员初始化脚本失败提示，新增 38 语言 UI 组件目录（`kit-locales` + `@anysphere/canvas-components`），并补充 SCIM/Okta Bot 创建文案以及回复建议、外呼检查、消息编辑、金库团队指派等 proto-only 协议定义。
+- **桌面本地 `stdio` MCP 宿主与代理 / 团队 MCP 目录**：在桌面主进程与本地守护进程打通本地 `stdio` MCP 全链路（`desktop_mcp_op`/`desktop_mcp_result`、`desktopMcpHost` 与 `grok_bot_mcp_desktop_stdio` 开关），同步新增电脑代理状态探测/重测、网络阻断复查与团队 MCP 目录查询（静态接线完整，放量待服务端）。
+- **个人 Tailnet 出口节点与受信任公司 CA 证书**：桌面端新增个人 Tailnet `"Exit node"` 选择与 `"Trusted CA certificates"` 管理，供 Grok Bot 电脑与连接器信任并在下次空闲时生效。
+- **统一计划与用量 / 自动充值通知**：新增跨产品统一套餐提示文案（整合 Grok Build、Grok 与 Grok Bot）、`"Usage resets"` 周期提示、套餐状态与自动充值停止原因诊断。
+- **购物订单、Passkey 购买审批、卡片失败细分与 Vault 待归属团队清理**：全链路接线资料库订单列表（`ListGrokBotLibraryOrders`）、取消结账与拥有者取消流程、自动批准重置与桌面 Passkey 审批提示、金库卡片失败原因细分（明确告知未扣款）及待归属团队凭据删除（`DeleteGrokBotVaultSecretNeedingATeam`），补充商品建议/礼品协议与 `OfferGift` 工具位，同时下线 `ResolveGrokBotFlightBookingLink`。
+- **Android 短信草稿、Teams Bot 安装、会议身份识别与 Spotlight 菜单栏提示**：延伸手机联动至 Android SMS 草稿（`AndroidReadMessages`/`AndroidSendMessage` 及离线/通知排障文案），补充 **Microsoft Teams** 安装引导与**会议账户**身份识别文案（会议账户 RPC 在桌面端暂为 proto-only），用 **Spotlight 菜单栏提示**（`sand_desktop_spotlight_mount`）替代旧版桌面挂载截屏遮罩，接线 `AddGrokBotAgentReferenceLink` 与 `openChangelog`，新增新版 UI/routine 开关并引入 `@anysphere/grok-bot-model`。
 
 ---
 

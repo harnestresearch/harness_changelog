@@ -2,15 +2,15 @@
 
 [English](../../cursor/README.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](../full/cursor/README.md)
 
-覆盖 Cursor 自 `0.7.2`（2023-08-11）至 `3.33.23`（2026-12-04）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **450** 个版本条目的完整演进索引（含 **430** 个桌面/跨端版本与 **20** 个移动端独立版本）。
+覆盖 Cursor 自 `0.7.2`（2023-08-11）至 `3.33.38`（2026-12-09）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **452** 个版本条目的完整演进索引（含 **432** 个桌面/跨端版本与 **20** 个移动端独立版本）。
 
 ## 五端覆盖概览
 
 | 平台 | 分发渠道 / 包名 | 收录版本数 | 版本范围 | 最新版本 |
 |---|---|---|---|---|
-| `mac` | macOS（`Cursor.app` 官方 CDN & Homebrew Cask） | 429 | `0.7.2` → `3.33.23` | [3.33.23](2026-12-04_3.33.23.md) |
-| `win` | Windows（`Anysphere.Cursor` 安装包 & Winget） | 276 | `1.1.3` → `3.33.23` | [3.33.23](2026-12-04_3.33.23.md) |
-| `ubuntu` | Ubuntu / Linux（`cursor` 官方 APT `.deb` 源与 AppImage） | 240 | `0.48.2` → `3.33.23` | [3.33.23](2026-12-04_3.33.23.md) |
+| `mac` | macOS（`Cursor.app` 官方 CDN & Homebrew Cask） | 431 | `0.7.2` → `3.33.38` | [3.33.38](2026-12-09_3.33.38.md) |
+| `win` | Windows（`Anysphere.Cursor` 安装包 & Winget） | 278 | `1.1.3` → `3.33.38` | [3.33.38](2026-12-09_3.33.38.md) |
+| `ubuntu` | Ubuntu / Linux（`cursor` 官方 APT `.deb` 源与 AppImage） | 242 | `0.48.2` → `3.33.38` | [3.33.38](2026-12-09_3.33.38.md) |
 | `ios` | iOS App Store（`co.anysphere.cursor`） | 20 | `ios-1.0.0` → `ios-1.17.0` | [ios-1.17.0](2026-11-07_ios-1.17.0.md) |
 | `android` | 独立 Cursor Android 客户端 | 0 | _暂无独立发布版本_ | — |
 
@@ -18,6 +18,8 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心亮点 |
 |---|---|---|---|
+| [3.33.38](2026-12-09_3.33.38.md) | `mac`、`win`、`ubuntu` | 2026-12-09 | 协议全冻结 + Smart Router 自动切换与守护进程生命周期基建版（`3.33.34 → 3.33.38`）：`molten` 引擎新增服务端错误驱动的模型自动切换状态机（含回切挂起语义与 `SmartRouterAutoSwitchBanner` 数据通道，UI 暂未消费）、Agents 窗口升级为变体驱动的一次性云端默认引导（`offered → spent` + 总闸开关）、Projects 引导扩展至本地 Git worktree（第二条试验时钟、worker 连接状态与云端智能体归档前的 worktree hold 保护）、`agent-host-daemon` 有界关闭（`200 ms` 清理上限、`SIGTERM → SIGKILL` Shell 回收阶梯、`stop-caller` 审计、Windows WMI 进程追踪）、内嵌 MCP SDK `windowsHide` 补丁消除 Windows 下 stdio 控制台弹窗、DPoP legacy 会话退役、五进程存储加固与 `ChatTimer` 远程导入超时；RPC（`2,874`）、四命名空间枚举、桌面 NLS（零增删改）、Electron `43.8.9`、工具、远控与全部 `40` 项原生二进制均冻结 |
+| [3.33.34](2026-12-08_3.33.34.md) | `mac`、`win`、`ubuntu` | 2026-12-08 | 自更新、出口代理与私有推理基建版（`3.33.23 → 3.33.34`）：重做 Linux AppImage 自更新链路（直连下载 + `gpg2`/`gpg`/`gpgv` 分离签名校验 + 属主检查）、新增默认关闭的 macOS universal → `arm64` 迁移（Rosetta 检测）、Windows 安装包完成 `GrokBuildUserSetup`/`GrokBuildSetup` 更名且 macOS 新增 `.pkg` 入口；新增无特性开关的 `CURSOR_PRIVATE_INFERENCE_*` 私有推理网关（`responses`/`chat_completions`/`messages`）、可热更 `agent-host-daemon` `client-proxy` 与 `250/1000/2500/5000 ms` 远端出口等待梯子、Projects credits 引导（`InAppAdService.getCampaignCreditEligibility` + `4` 条 NLS）、`molten` Windows ACL 防护、Computer Use 命名管道所有权协商、四进程 flush 重试、重构的一方扩展激活门控与翻倍扩容的 `browser-history-thread.cjs`；`3.31.15` 以来最小协议增量（`+1` RPC，枚举/工具/远控/原生二进制全冻） |
 | [3.33.23](2026-12-04_3.33.23.md) | `mac`、`win`、`ubuntu` | 2026-12-04 | 协议大扩容与主二进制更名版（`3.32.25 → 3.33.23`）：本地 `agent-host-daemon` 首次内置云端 `bc-` 会话桥接（`launch`/`attach`/`send` + GitHub/Origin 仓库提供方）、登录流重做 pending sign-in 确认链路与 `switch_proof` 切换证明及 Castle 反滥用评分、Linux 主二进制更名 `cursor → grokbuild`（底层 Electron `43.8.9` 逐字节未变）及自动更新失败/AppImage 可写目录引导、全链路消息表情反应（默认关闭）、会话内容搜索文案、`cursor-light-warm` 主题、三层 VSIX 拦截提示、企业服务账号预算/xAI/GrokBot/Tailnet/混合托管 SCM 扩容、MCP 资源 URL 校验与审批原因标注及 `molten` 模块化拆分；内置工具与远程控制冻结 |
 | [3.32.25](2026-12-02_3.32.25.md) | `mac`、`win`、`ubuntu` | 2026-12-02 | 安全加固与稳定性热修版（`3.32.24 → 3.32.25`）：重构 `molten` SSH askpass（防符号链接受控密钥文件 + nonce/HMAC-SHA256 + Windows 目录/命名管道单主体 ACL）与守护进程退出日志脱敏、本地 `agent-host-daemon` 新增异步系统根证书与 `HTTP_PROXY`/`HTTPS_PROXY`/`NO_PROXY` 环境代理、聊天导入器引入按 V8 堆缩放的内存预算与磁盘满/反复崩溃熔断、远端扩展宿主 5 分钟 3 次失联熔断（`+1` NLS）与跨进程扩展拦截分类、Cursor 托管 REST MCP 自动附加 Bearer 鉴权；运行时、RPC、开关、工具面与品牌基线冻结 |
 | [3.32.24](2026-12-01_3.32.24.md) | `mac`、`win`、`ubuntu` | 2026-12-01 | Grok Build 品牌迁移版（`3.32.10 → 3.32.24`）：桌面入口更名 `Grok Build`、双轨 `grok-build` CLI 与 bash/zsh 补全及悬空链接 Repair 修复提示、macOS 官方下载包更名 `GrokBuild-darwin-universal.dmg`、更新默认关闭的开箱引导弹窗（接入站内广告通道）、补齐 `+30` 条扩展签名拦截细粒度文案、6 条向后兼容协议字段与 `+4` 个默认关闭开关；运行时、工具面、MCP、远控与安全基线冻结 |

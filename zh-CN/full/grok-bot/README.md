@@ -2,15 +2,15 @@
 
 [English](../../../full/grok-bot/README.md) | 简体中文 · [精简版 (Highlight)](../../grok-bot/README.md) | **完整详情 (Full Detail)**
 
-覆盖 Grok Bot（`co.anysphere.sand` / Android `ai.x.grok.bot`）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **120** 个统一版本号（桌面端 **94** 个版本 + 移动端 **26** 个版本：iOS **23** 个 + Android **3** 个；`1.3.0`–`1.6.0` 中间桌面版本及 `1.27.0` 等更早 Android 版本尚未单独入仓，桌面端 `1.9.0` 严格覆盖 `1.7.0 → 1.9.0`，桌面端 `1.7.0` 仅覆盖 `1.6.0 → 1.7.0`，Android `1.28.0` 仅覆盖 `1.27.0 → 1.28.0`，Android `1.29.0` 覆盖 `1.28.0 → 1.29.0`，Android `1.30.0` 覆盖 `1.29.0 → 1.30.0`）的完整演进索引。
+覆盖 Grok Bot（`co.anysphere.sand` / Android `ai.x.grok.bot`）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **121** 个统一版本号（桌面端 **95** 个版本 + 移动端 **26** 个版本：iOS **23** 个 + Android **3** 个；`1.3.0`–`1.6.0` 中间桌面版本及 `1.27.0` 等更早 Android 版本尚未单独入仓，桌面端 `1.10.0` 严格覆盖 `1.9.0 → 1.10.0`，桌面端 `1.9.0` 严格覆盖 `1.7.0 → 1.9.0`，桌面端 `1.7.0` 仅覆盖 `1.6.0 → 1.7.0`，Android `1.28.0` 仅覆盖 `1.27.0 → 1.28.0`，Android `1.29.0` 覆盖 `1.28.0 → 1.29.0`，Android `1.30.0` 覆盖 `1.29.0 → 1.30.0`）的完整演进索引。
 
 ## 五端覆盖概览
 
 | 平台 | 分发渠道 / 包名 | 收录版本数 | 版本范围 | 最新版本 |
 |---|---|---|---|---|
-| `mac` | macOS（`Grok Bot.app` CDN & Cask） | 94 | `0.16.0` → `1.9.0` | [1.9.0](2026-12-06_1.9.0.md) |
-| `win` | Windows（`xAI.GrokBot` Setup & Winget） | 84 | `0.21.0` → `1.9.0` | [1.9.0](2026-12-06_1.9.0.md)（`1.9.0` 仅版本元数据） |
-| `ubuntu` | Ubuntu / Debian（APT / Update API `.deb`） | 40 | `0.30.0` → `1.9.0` | [1.9.0](2026-12-06_1.9.0.md) |
+| `mac` | macOS（`Grok Bot.app` CDN & Cask） | 95 | `0.16.0` → `1.10.0` | [1.10.0](2026-12-09_1.10.0.md) |
+| `win` | Windows（`xAI.GrokBot` Setup & Winget） | 85 | `0.21.0` → `1.10.0` | [1.10.0](2026-12-09_1.10.0.md)（`1.10.0` 仅版本元数据） |
+| `ubuntu` | Ubuntu / Debian（APT / Update API `.deb`） | 41 | `0.30.0` → `1.10.0` | [1.10.0](2026-12-09_1.10.0.md) |
 | `ios` | iOS App Store（`co.anysphere.sand`） | 23 | `1.0` → `1.25.0` | [1.25.0](2026-11-12_1.25.0.md) |
 | `android` | Android（`ai.x.grok.bot` Google Play 与 APKPure） | 3 | `1.28.0` → `1.30.0` | [1.30.0](2026-12-05_1.30.0.md) |
 
@@ -18,6 +18,7 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心变更摘要 |
 |---|---|---|---|
+| [1.10.0](2026-12-09_1.10.0.md) | `mac`、`ubuntu`、`win`（`win` 仅版本元数据） | 2026-12-09（包 Last-Modified） | `1.9.0 → 1.10.0` `.dmg`/`.deb` 静态差分：桌面 IPC 架构新增 `cursor:aiserver.v1.<Service>/<Method>` 通用 wire 通道（`0 → 98` 条授权映射：`GrokBotService` `74` + `DashboardService` `17` + `AppPublishService` `5` + `AgentStoreService` `2`；preload `762 → 741` 以迁移为主，真实下线 `9` 项含 `5` 个 `CloudAgentAppSecret*`、真实新增 `4` 个语音 wire/Pitman 方法）；`GrokBotService` `599 → 606`（`+7 / −0` `Unary`，`9` 项带 `idempotency: 1`）、服务 `12 → 10`（`−2` 个 xAI partner 服务）、Protobuf 表 `3,252 → 3,257`（`+43 / −38`，字段 `+51 / −0`，整族下线 Cursor 团队合并与 xAI 账户统一/关闭协议）、开关主数组 `217 → 221`（`+6 / −2`；移除 `1.9.0` 的 `7` 个计费通知 token，同口径 `448 → 446`）、静态工具 `231 → 234`（`+3`：`JoinSlackChannel`/`LookAtScreen`/`SendQuestion`）、`package.json` `128 → 128`；落地 `SyncedSettings`（`16` 表走 `GetMe`）、过往会议、通话转接/绑定 Agent、Vault `.env` 与 `ReplaceGrokBotVaultSecretWithRecovery`、`EnsureSandBoxResponse` `gateway_credential`（`aa59faa1 → 31edfa30`），另有 `5` 个 proto-only RPC（第三方 Bot 审批政策、`DeleteGrokBotMeeting` 等） |
 | [1.9.0](2026-12-06_1.9.0.md) | `mac`、`ubuntu`、`win`（`win` 仅版本元数据） | 2026-12-06（包 Last-Modified） | `1.7.0 → 1.9.0` `.dmg`/`.deb` 静态差分：`GrokBotService` `585 → 599`（`+15 / −1` `Unary`，下线 `ResolveGrokBotFlightBookingLink`）、Protobuf 表 `3,199 → 3,252`（`+58 / −5`，字段 `+72 / −3`）、开关主数组 `206 → 217`（`+16 / −5`）、静态工具 `225 → 231`（`+6`）、preload `740 → 762`（净 `+14 / −1` 接口）、`package.json` `+1`（`@anysphere/grok-bot-model`）；接线桌面本地 `stdio` MCP（`desktopMcpHost`、`desktop_mcp_op/result`、`grok_bot_mcp_desktop_stdio`）、个人 Tailnet 出口节点与公司 CA、统一计划与计费通知、`ListGrokBotLibraryOrders`、`AddGrokBotAgentReferenceLink`、`DeleteGrokBotVaultSecretNeedingATeam`、Android SMS 草稿、Spotlight 菜单栏提示（`sand_desktop_spotlight_mount`）及 `EnsureSandBoxRequest.5 team_bot_agent_id`（`c6f30f01 → aa59faa1`），另有约 10 个 proto-only RPC（会议账户、购物建议/查询等） |
 | [1.7.0](2026-12-03_1.7.0.md) | `mac`、`ubuntu`、`win`（`win` 仅版本元数据） | 2026-12-03（包 Last-Modified） | `1.6.0 → 1.7.0` `.dmg`/`.deb` 静态差分：`GrokBotService` `566 → 585`（`+19 / −0` `Unary`）、Protobuf 表 `3,155 → 3,199`（`+46 / −2`，字段 `+65 / −4`）、`package.json` `+3` 依赖（`@novnc/novnc@1.6.0`、`@anysphere/canvas-components`、`@sand/electron-preload`）；新增 `box-screen-viewer`（noVNC + `EnsureSandBox` screen sockets）与 `kit-locales`（`38` 语言 × `99` 键）；落地团队网络/tailnet 阻断（删 `DiscoverTeamTailnetSuffix` 与手动 Tailscale 登录）、发布条款/组织可见性/`openCloudAgentLivePreview`、iMessage/RCS 手机联动与 `"Grok Build account"` 计费文案、机票退改/卡担保（Lingui `+16` 键、静态工具 `221 → 225`）、Page 按次授权及 `EnsureSandBox`/`MintSandVoiceCallSecret` 可选加法扩展，另有回复建议/外呼检查/金库团队指派/SCIM/Cell/消息编辑等 proto-only 面 |
 | [1.2.0](2026-11-17_1.2.0.md) | `mac`、`ubuntu`、`win`（`win` 仅版本元数据） | 2026-11-17（包 Last-Modified） | `.deb`/`.dmg` 静态差分：`GrokBotService` `515 → 529`（`+14 / −0` `Unary`）、消息 `3,087 → 3,127`（`+43 / −3`，`4` 处字段删除）；主进程网络与代理栈迁入 `main-core.cjs`（`+433` KB）并新增默认关闭的 `sand_system_proxy_auto`；新增 Slack 工作区安装 RPC、第三方连接、Skill 版本回滚与发布、`ListPublicGrokBotChangelog`、MCP 白名单/仅连接器模式/Microsoft 365 管理员审批/`mcp.squarespace.com`、5 个 `CloudAgentAppSecret*` preload 方法、`AndroidControlDevice`（静态工具 `201 → 198`，`−CreateTask`/`ReadTask`/`UpdateTask`/`DeleteTrackedTasks`）及客户端 Factory UI/开关/遥测面收缩 |

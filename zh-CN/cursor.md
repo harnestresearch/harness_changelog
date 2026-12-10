@@ -2,9 +2,33 @@
 
 [English](../cursor.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/cursor.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 450 个历史版本索引（含 430 个桌面版本至 `3.33.23` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 452 个历史版本索引（含 432 个桌面版本至 `3.33.38` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
 
-## 3.33.23（2026-12-04）
+## 3.33.38（2026-12-09）
+
+核心亮点见 [cursor/2026-12-09_3.33.38.md](cursor/2026-12-09_3.33.38.md)，完整技术细节见 [full/cursor/2026-12-09_3.33.38.md](full/cursor/2026-12-09_3.33.38.md)。_（官方 CDN 发布时间：Windows `x64` User Setup 北京时间 `2026-12-09 09:14:27` / `01:14:27` GMT，Windows `x64` System Setup `09:14:25` / `01:14:25` GMT，macOS `09:14:24` / `01:14:24` GMT，Ubuntu/Linux `09:19:09` / `01:19:09` GMT；官方尚未发布 `3.33.38` 更新说明。本篇对比 **`3.33.34 → 3.33.38`**；代码级静态 diff 覆盖 Linux `x86_64` AppImage，Windows/macOS 仅作包身份与同一构建核对，iOS 不在覆盖范围。）_
+
+### 核心亮点
+
+- **Smart Router 自动切换基础设施（引擎侧）**：在 `molten` 引擎新增由服务端错误附加信息驱动的模型自动切换状态机（`autoSwitchToModel`/`autoSwitchOptimizeFor`），具备保留原模型的回切挂起语义与 `SmartRouterAutoSwitchBanner` 横幅数据通道（桌面端与 Agents 窗口 UI 尚未消费渲染）。
+- **Agents 窗口一次性云端默认 Offer 与 Worktree Projects 引导**：将 `default_web_users_cloud_in_glass` 升级为变体驱动的 `offered → spent` 一次性云端默认引导（配默认关闭总闸），面向曾在网页端用过云端智能体但未在桌面 Agents 窗口启动的账号；同时将 Projects 引导扩展至本地 Git worktree（第二条试验时钟、worker 连接状态与云端智能体归档前的 worktree hold 保护）。
+- **守护进程有界关闭、Windows WMI/MCP 弹窗修复与全冻结基线**：重构 `agent-host-daemon` 停止生命周期（`200 ms` 有界收尾、`SIGTERM → SIGKILL` Shell 回收阶梯、`stop-caller` 审计、Windows WMI 进程追踪），为内嵌 MCP SDK 补丁加入 `windowsHide` 避免 Windows 下 stdio 服务弹控制台窗口，补齐 DPoP legacy 会话退役、五进程存储加固与 `ChatTimer` 导入超时；RPC（`2,874`）、四命名空间枚举、桌面 NLS（零增删改）、Electron `43.8.9`、内置工具、远程控制与全部 `40` 项原生二进制均冻结。
+
+---
+
+## 较早收录版本：3.33.34（2026-12-08）
+
+核心亮点见 [cursor/2026-12-08_3.33.34.md](cursor/2026-12-08_3.33.34.md)，完整技术细节见 [full/cursor/2026-12-08_3.33.34.md](full/cursor/2026-12-08_3.33.34.md)。_（官方 CDN 发布时间：Windows `x64` User Setup 北京时间 `2026-12-08 07:31:25` / `2026-12-07 23:31:25` GMT，Windows `x64` System Setup `07:31:24` / `23:31:24` GMT，macOS `07:31:23` / `23:31:23` GMT，Ubuntu/Linux `07:36:04` / `23:36:04` GMT；官方未发布带版本号的 `3.33.34` 更新说明，`cursor.com/changelog` 新增无版本号的 `2026-12-07` 条目 "Multiplayer Agents Everywhere you Work"。本篇对比 **`3.33.23 → 3.33.34`**；代码级静态 diff 覆盖 Linux `x86_64` AppImage，Windows/macOS 仅作包身份与同一构建核对，iOS 不在覆盖范围。）_
+
+### 核心亮点
+
+- **Linux AppImage GPG 验签自更新、macOS `arm64` 迁移与安装包更名**：重做 Linux AppImage 自更新链路，引入直连下载、GPG 分离签名校验（`gpg2`/`gpg`/`gpgv`）与当前用户归属检查；新增默认关闭的 macOS universal → `arm64` 迁移（Rosetta 检测，`desktop_mac_migrate_universal_to_arm64`）；Windows 安装包完成 `GrokBuildUserSetup`/`GrokBuildSetup` 文件名迁移，macOS 更新 API 新增 `.pkg` 安装包入口。
+- **私有推理 BYO 后端与守护进程出口代理子系统**：新增无特性开关的 `CURSOR_PRIVATE_INFERENCE_*` 私有推理网关支持（`responses`/`chat_completions`/`messages` 三种 API 形态与 Agents 窗口持久化开关）；在 `agent-host-daemon` 中新增可热更的 `client-proxy` 出口代理子系统（`AgentHostClientProxySettings`）及 `250 / 1000 / 2500 / 5000 ms` 阶梯式远端出口决策机制。
+- **Projects Credits 引导、本地加固与近冻结基线**：新增唯一新 RPC `InAppAdService.getCampaignCreditEligibility` 与默认关闭的 Projects credits 并行云端智能体引导；补齐 `molten` Windows ACL 防护、Computer Use 命名管道所有权协商、四进程 flush 重试、重构的一方扩展激活门控与翻倍扩容的 BugBot/PR 评审线程模板（`browser-history-thread.cjs`）；Electron `43.8.9`、内置工具、远程控制、四命名空间枚举与全部原生二进制均冻结（实质差异仅 `61` 文件，AppImage 缩小 `30.5 MB` 纯属 squashfs 打包层）。
+
+---
+
+## 较早收录版本：3.33.23（2026-12-04）
 
 核心亮点见 [cursor/2026-12-04_3.33.23.md](cursor/2026-12-04_3.33.23.md)，完整技术细节见 [full/cursor/2026-12-04_3.33.23.md](full/cursor/2026-12-04_3.33.23.md)。_（官方 CDN 发布时间：Windows `x64` User Setup 北京时间 `2026-12-04 15:15:06` / `07:15:06` GMT，Windows `x64` System Setup 与 macOS `15:15:04` / `07:15:04` GMT，Ubuntu/Linux `15:19:16` / `07:19:16` GMT；官方尚未发布 `3.33.23` 更新说明。本篇对比 **`3.32.25 → 3.33.23`**；代码级静态 diff 覆盖 Linux `x86_64` AppImage，Windows/macOS 仅作包身份与同一构建核对，iOS 不在覆盖范围。）_
 

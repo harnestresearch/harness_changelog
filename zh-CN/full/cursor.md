@@ -2,9 +2,35 @@
 
 [English](../../full/cursor.md) | 简体中文 · [精简版 (Highlight)](../cursor.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 450 个历史版本索引（含 430 个桌面版本至 `3.33.23` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 452 个历史版本索引（含 432 个桌面版本至 `3.33.38` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
 
-## 3.33.23（2026-12-04）
+## 3.33.38（2026-12-09）
+
+详细改动见 [cursor/2026-12-09_3.33.38.md](cursor/2026-12-09_3.33.38.md)。_（官方 CDN `Last-Modified`：Win User `2026-12-09 01:14:27` GMT / 北京时间 `09:14:27`，Win System `01:14:25` GMT / `09:14:25`，macOS `01:14:24` GMT / `09:14:24`，Linux `01:19:09` GMT / `09:19:09`；三端统一构建 `a8bfc87b85413db79ee7568771c0de26b85f5150`，结束 `3.31+` 以来 `commit`/`realCommit` 双哈希模式；官方尚未发布更新说明。本篇对比 **`3.33.34 → 3.33.38`**；Linux `x86_64` AppImage 为全维度代码级静态 diff 载体，Win/Mac 仅作包身份核验，iOS 不在覆盖范围。）_
+
+- **Smart Router 自动切换（`molten/engine.cjs` `+23,105` B）、一次性云端默认 Offer 与 Worktree Projects 引导（`workbench.glass.main.js` `+25,649` B）**
+  - 在 `molten` 引擎新增由服务端错误 `details.additionalInfo`（`autoSwitchToModel`/`autoSwitchOptimizeFor`/`autoSwitchMessage`/`autoSwitchRefreshAvailableModels`）驱动的模型自动切换状态机，配套回切挂起语义（`heldAutoSwitchGiveBack`/`isGiveBackEligible`/`handoffHoldMs`）及 `SmartRouterAutoSwitchBanner` 数据通道（`GetUsageLimitStatusAndActiveGrantsResponse +no:7`、`MidConversationModelRecommendationContext +no:6`；desktop/glass UI 零 camelCase 消费点）。移除 `default_web_users_cloud_in_glass`，替换为 `glass_one_time_cloud_default`（`{variant:""}`）+ 默认 `false` 总闸 `glass_one_time_cloud_default_kill_switch`（`unset→offered→spent` 状态机 + `listBackgroundComposers` 网页端历史受众判定）。将 Projects 引导扩展至 Git worktree（`glass_worktree_projects_nudge`、`PROJECTS_NUDGE_WORKTREE_CLOCK`、`ProjectsNudgeExperimentClockSchema`、`worktreeManagerService.holdWorktreeForCloudAgent`/`releaseIfConfirmedArchived`、`no_worker`/`loading`/`connected`/`disconnected` 状态与内联英文文案）。
+- **守护进程有界生命周期（`daemon.cjs` `+19,583` B）、Windows WMI 进程追踪与 MCP SDK `windowsHide` 补丁**
+  - `daemon.cjs`（模块 `2,833 → 2,834`，`src/` `171 → 171`）新增 `settleWithin`（`BOUNDED_CLEANUP_LIMIT_MS = 200`）、`SIGTERM → SIGKILL` Shell 回收阶梯（`SHELL_KILL_REAP_MS`/`SHELL_KILL_REAP_POLL_MS`）、`src/identity/stop-caller.ts`、`agent/tools/core/discard-failed-worker-pool.js` 与 `constants/dist/windows-process-wmi.js`（`wmisearcher` + DMTF 时间戳解析，替代 PowerShell `CimInstance`），移除 `src/session/stale-shm.ts` 与 `context/dist/logger.js`。内嵌 `@modelcontextprotocol/sdk@1.25.1` 重打补丁在 `client/stdio.js` 补齐 `windowsHide: process.platform === 'win32'`（回溯上游 `1.32`）；`cursor-mcp` 披露清单新增 `ReportProcessMetricsV2`；daemon 新增 `MCP_ADMIN_TOOL_LIMIT_REFUSAL_REASONS`。
+- **协议零 RPC 冻结、鉴权/存储/导入加固、冻结原生层与 `3.33.34` 两项勘误**
+  - 服务数（`82`）、Unary RPC（`2,874 → 2,874`，零增减）、四命名空间枚举及桌面 NLS（`1,374` 组 / `14,046` 词条，零增删改）全冻结；消息 `+1/−0`（`SmartRouterAutoSwitchBanner` + `3` 字段扩展含 `StartBackgroundComposerFromSnapshotRequest.user_picked_model`），开关 `1,142 → 1,143`（`+1` 默认 `false`），配置 `307 → 308`（`+2/−1`）。新增 DPoP legacy 会话退役（`out/main.js` `+3,970` B，`cursorAuth/endedLegacySessions`/`sendLegacyRefreshUnlessEnded`）、五进程 `droppedWrites`/`persistedCallbacks` 加固（`sharedProcess`/`cliProcess`/`extensionHost`/`extensionHostWorker` 各 `+980` B）、`ChatTimer` 超时（`import-process.cjs` `+2,981` B）+ `remoteRunRetryDelaysMs`、代理查找遥测及 `40+` CLI 进程名白名单。同路径实质差异仅 `57` 文件；Electron `43.8.9`（`grokbuild`）、全部 `40` 项原生二进制、工具、远控、主机、`x-cursor-*` 与窗口加固全冻（AppImage `+49 KB` / 解包 `+167 KB`）。**`3.33.34` 勘误**：`WIN_CERTIFICATE` 逐表核实 Windows Authenticode 在 `3.33.23`/`3.33.34`/`3.33.38` 均为 `15,656` B 不变（并非 `169,512` B），且此前 `3.33.34` daemon 模块回归/移除记录系正则提取伪差。
+
+---
+
+## 较早收录版本：3.33.34（2026-12-08）
+
+详细改动见 [cursor/2026-12-08_3.33.34.md](cursor/2026-12-08_3.33.34.md)。_（官方 CDN `Last-Modified`：Win User `2026-12-07 23:31:25` GMT / 北京时间 `2026-12-08 07:31:25`，Win System `23:31:24` GMT / `07:31:24`，macOS `23:31:23` GMT / `07:31:23`，Linux `23:36:04` GMT / `07:36:04`；三端统一构建 `da7d658efea8dca5259143d66fbb2bbf4d289fc2`；官方未发布带版本号更新说明，`cursor.com/changelog` 新增无版本号的 `2026-12-07` 条目 "Multiplayer Agents Everywhere you Work"。本篇对比 **`3.33.23 → 3.33.34`**；Linux `x86_64` AppImage 为全维度代码级静态 diff 载体，Win/Mac 仅作包身份核验，iOS 不在覆盖范围。）_
+
+- **Linux AppImage GPG 自更新（`out/main.js` `+15,683` B）、macOS `arm64` 迁移与分发变更**
+  - 新增 `appImageDirectDownload.js`（`directDownload` + GPG 分离签名校验：`gpg2`/`gpg`/`gpgv` `GOODSIG`/`VALIDSIG`、`trustedPublicKey`、`sha256_sig`/`sig_key`、`SIGNATURE_*` 错误码）与当前用户 bundle 属主检查（`isRunningBundleOwnedByCurrentUser`）；将 `transport.hybrid_tls_canary_probe` 纳入主进程遥测白名单；新增默认关闭的 macOS `universal → arm64` 迁移（`cursor.update.universalToArm64Migration`、`isRunningUnderArm64Translation`、`desktop_mac_migrate_universal_to_arm64`）。Windows 安装包完成 `Cursor* → GrokBuild*` 更名_（`3.33.38` 复核勘误：Authenticode 证书表保持 `15,656` B 不变）_；下载 API 改为直接返回 HTTP `200` JSON，macOS 响应新增 `pkgUrl`（`GrokBuild-darwin-universal.pkg`）。
+- **守护进程出口代理（`daemon.cjs` `+24,760` B）、无开关私有推理（`engine.cjs` `+46,348` B）与 Projects Credits**
+  - `daemon.cjs` 新增可热更的 `src/net/client-proxy.ts` / `client-proxy-http.ts`、`glass` 独有 `AgentHostClientProxySettings`（挂入 `UpdateAgentHostDaemonAuthRequest +proxy_settings`）及 `[250, 1000, 2500, 5000]` ms 出口决策等待梯子（`agent_host.remote_egress_decision`，由默认 `false` 开关 `agent_host_egress_wait_5s` 控制上限）_（`3.33.38` 复核勘误：此前标记的 daemon 模块回归/移除系正则提取伪差）_。`molten/engine.cjs` 引入无特性开关的 `CURSOR_PRIVATE_INFERENCE_*` BYO 模型网关（`responses`/`chat_completions`/`messages`、`MOLTEN_GLASS_STORED_PRIVATE_INFERENCE_MODE` `forced`/`can-switch`/`none`，贯通工作台/extensionHost/agent-host/search-worker）。新增唯一新 RPC `InAppAdService.getCampaignCreditEligibility` + `projects_credits_composer_nudge_2026_12`（`enabled: false`）+ `4` 条 NLS（daemon 内 Slack/Teams 计数零变化，multiplayer 本体在服务端）。
+- **协议近冻结（Unary RPC `+1`）、本地组件加固与冻结的原生/工具/安全基线**
+  - 服务数维持 `82`，Unary `2,873 → 2,874`（`+1`），`desktop` 消息 `8,928 → 8,930`（`+2/−0`，`+GetSecuritybotResolutionStatsResponse.judged_count`），`glass` 消息 `9,216 → 9,219`（`+3/−0`），四命名空间枚举全冻结；开关 `1,139 → 1,142`（`+3` 默认 `false`），动态配置 `305 → 307`（`+customize_landing_view`、`+projects_credits_composer_nudge_2026_12`），NLS `14,680 → 14,684`（`+4`）。新增重写后的 `_anysphereActivationGates` hold/settle 状态机（`extensionHostProcess.js` `+1,774` B 含 `activationAwaitsRenderer` + `40+` 64-hex 常量）、四进程 flush 重试（`sharedProcessMain`/`cliProcessMain` 各 `+953` B）、`molten` Windows ACL PowerShell 防护与内置后量子密码迁移审计提示词、Computer Use 管道所有权协商（`+4,418` B）、导入器属主防护（`+3,996` B）、`McpApprovalStore` / `GetManagedSkills`（`cursor-mcp` `+1,291` B）及体积翻倍的 `browser-history-thread.cjs`（`11.7 → 28.3 KB`）。同路径实质差异仅 `61` 文件；Electron `43.8.9`、全部原生二进制（`file_service`/`crepectl`/`rg`/29 项 `.node`）、工具面、远控、`77` 主机、`x-cursor-*`（`29`）与窗口加固均冻结（AppImage 缩小 `30.5 MB` 纯属 squashfs 打包层，解包实增 `+236 KB`）。
+
+---
+
+## 较早收录版本：3.33.23（2026-12-04）
 
 详细改动见 [cursor/2026-12-04_3.33.23.md](cursor/2026-12-04_3.33.23.md)。_（官方 CDN `Last-Modified`：Win User `2026-12-04 07:15:06` GMT / 北京时间 `15:15:06`，Win System 与 macOS `07:15:04` GMT / `15:15:04`，Linux `07:19:16` GMT / `15:19:16`；三端统一构建 `2e11a4762cfadb754c867325465bb36973a214ed`；官方尚未发布更新说明。本篇对比 **`3.32.25 → 3.33.23`**；Linux `x86_64` AppImage 为全维度代码级静态 diff 载体，Win/Mac 仅作包身份核验，iOS 不在覆盖范围。）_
 

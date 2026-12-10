@@ -2,15 +2,15 @@
 
 [English](../../codex/README.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](../full/codex/README.md)
 
-覆盖 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **427** 个统一版本号（`26.x` 桌面端系列 **218** 个版本 + `1.x` 移动端及早期 macOS 系列 **209** 个版本，另含独立分析文档 [android-1.2026.300](2026-10-31_android-1.2026.300.md)）的完整索引。
+覆盖 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **428** 个统一版本号（`26.x` 桌面端系列 **219** 个版本 + `1.x` 移动端及早期 macOS 系列 **209** 个版本，另含独立分析文档 [android-1.2026.300](2026-10-31_android-1.2026.300.md)）的完整索引。
 
 ## 五端覆盖概览
 
 | 平台 | 分发渠道 / 包名 | 收录版本数 | 版本范围 | 最新版本 |
 |---|---|---|---|---|
-| `mac` | macOS（`ChatGPT.app` / `Codex.app` Sparkle & Cask） | 303 | `1.2024.136` → `26.1201.41126` | [26.1201.41126](2026-12-05_26.1201.41126.md) |
+| `mac` | macOS（`ChatGPT.app` / `Codex.app` Sparkle & Cask） | 304 | `1.2024.136` → `26.1204.51411` | [26.1204.51411](2026-12-09_26.1204.51411.md) |
 | `win` | Windows（`OpenAI.ChatGPT` / `OpenAI.Codex` MSIX & Winget） | 17 | `26.1013.4894.0` → `26.1201.5006.0` | [26.1201.5006.0](2026-12-05_26.1201.5006.0.md) |
-| `ubuntu` | Ubuntu / Debian APT（`chatgpt` `.deb`） | 74 | `26.803.81509` → `26.1201.41126` | [26.1201.41126](2026-12-05_26.1201.41126.md) |
+| `ubuntu` | Ubuntu / Debian APT（`chatgpt` `.deb`） | 75 | `26.803.81509` → `26.1204.51411` | [26.1204.51411](2026-12-09_26.1204.51411.md) |
 | `ios` | iOS App Store（`com.openai.chat`） | 136 | `1.2024.233` → `1.2026.307` | [1.2026.307](2026-11-09_1.2026.307.md) |
 | `android` | Android（`com.openai.chatgpt`） | 138 | `1.0.0016` → `1.2026.335` | [android-1.2026.335](2026-12-05_android-1.2026.335.md) |
 
@@ -18,6 +18,7 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心亮点 |
 |---|---|---|---|
+| [26.1204.51411](2026-12-09_26.1204.51411.md) | `mac`、`ubuntu` | 2026-12-09 | 官方 macOS `arm64` 与 Linux `amd64` 静态差分（`26.1201.41126` → `26.1204.51411`，构建号 `36969`）：中量级更新，连续缩量后首次转增（macOS `.zip` `+16.6` MB、增量包 `123.6` MB；Linux `.deb` `+16.7` MB），Codex 引擎跳过 `0.175` 跨整版升至 `0.176.0-alpha.10`，Chromium 维持 `158.0.8127.108` 做轻量同版重编（`.pak`/快照零变化）；`webview.asar` 全量重建并扩容 `+28.5` MB（42 语言本地听写 `.dict` 词典 + `en_US.trie.gz`、`13` 个商务升级 `.glb` 3D 模型、`graphics-prewarmer.html`、`1.65` MB 根级 CSS、`agent-live.mp4`、`trusted-access` AWS PDF；新增门控 `codex-app-octane-shell` + `data-octane-*` 与 `chatgpt-meetings`；裁撤 `11` 个内部 `-priority`/`-ultrafast`/`-wm` 模型 slug `68 → 57`）；主进程新增 `app-data.js` 宿主及 `connect-app-data-worker`/`record-meeting-click` 两条 IPC（`30 → 32`）；MCP 工具面零增减（`server.mjs` `+14` B 首句 `"Schedule reminders and automations."`）；`9` 个 App 线插件统一对齐至 `26.1204.51411`（`visualize` `1.0.131`），`cua_node` 三线回升（`@oai/cua 0.2.9`/`@oai/cua-repl 0.1.8`/`@oai/sky 0.8.3`；Windows 仍停留 `26.1201.5006.0`） |
 | [26.1201.5006.0](2026-12-05_26.1201.5006.0.md) | `win` | 2026-12-05 | 官方 Windows `x64` MSIX 静态差分（`26.1123.13983.0` → `26.1201.5006.0`，内部映射 `26.1123.101703` → `26.1201.41126` / 构建号 `33981`）：追平 `41126` 跨平台大版本（MSIX `−8.0` MB / 解包 `−25.6` MB），`5` 件 Codex PE 引擎跨整版升至 `0.174.0-alpha.17`（合计 `−26.6` MB），Chromium `158.0.8127.89 → .108` 壳重编（`14` PE + `53` `locales/*.pak`），MCP 工具面首次净增 `+set_thread_speed`（`codex-app-tools` 提供、证实非引擎内置）并新增 `desktop-review` 技能，新增 `runtime-probe-worker`/`windows-appshot-worker`，`computer-use-app-icons.node` 真重编，`webview.asar` 全量重建并闭合三端对照（Win↔macOS `14,496/14,497`、Win↔Linux `14,479/14,481` 同字节；macOS/Linux 维持 `26.1201.41126`） |
 | [26.1201.41126](2026-12-05_26.1201.41126.md) | `mac`、`ubuntu` | 2026-12-05 | 官方 macOS `arm64` 与 Linux `amd64` 静态差分（`26.1123.101703` → `26.1201.41126`，构建号 `33981`）：大版本升级（macOS 增量包 `169.6` MB、Linux `.deb` `−6.3` MB），Codex 引擎跨整版升至 `0.174.0-alpha.17`、Chromium 重编升至 `158.0.8127.108`，MCP 工具面多轮零增减后首次净增 `+set_thread_speed`（`codex-app-tools` + `CODEX_MCP_PARENT_BINDING_ID=app-tools-v1`）并新增 `desktop-review` Agent 技能，主进程新增 `runtime-probe-worker`/`windows-appshot-worker` 及 Linux 专属 `native/browser-use-peer-authorization.node`，`65` 语种新增企业受管登录与 SSH 失败重试文案，`webview.asar` 全量重建（主 chunk `−14.7%`、`581` 仿真 JSON 转 `.codex-gzip`、退场 `gpt-6-instant`） |
 | [26.1123.101703](2026-12-03_26.1123.101703.md) | `mac`、`ubuntu` | 2026-12-03 | 官方 macOS `arm64` 与 Linux `amd64` 静态差分（`26.1123.92249` → `26.1123.101703`，构建号 `33106`）：渲染端小补丁（macOS 增量包 `2.88` MB、Linux `.deb` `−7.5` KB，双端零增删），落地与 Windows `13983.0` 完全一致的四项任务/活动面板调整（按日期分组非折叠标题、排程任务 `automation_id` 不再被 `hide_scheduled` 过滤、活动 pill `isActiveSidebar`、personal-dot 准备步重构）；完成三端 `webview.asar` 逐文件对照（Win `13983.0` 与 macOS `101703` `14,517/14,517` 逐字节相同，精确定位 macOS/Linux 主 chunk 恒差 `4` B 为 `,U:o`），主进程、`65` 语种、MCP 工具面、Codex 引擎（`0.173.0-alpha.4.1`）与 Chromium（`158.0.8127.89`）均无功能变化 |

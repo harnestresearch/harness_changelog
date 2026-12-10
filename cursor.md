@@ -2,9 +2,33 @@
 
 English | [简体中文](zh-CN/cursor.md) · **Highlight** | [Full Detail](full/cursor.md)
 
-> See [cursor/README.md](cursor/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 450 releases (430 Desktop releases up to `3.33.23` + 20 iOS releases up to `ios-1.17.0`; intermediate desktop releases between `3.30.14` and `3.32.10`—including `3.32.4`—are not yet cataloged in this repository; standalone Android unreleased).
+> See [cursor/README.md](cursor/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 452 releases (432 Desktop releases up to `3.33.38` + 20 iOS releases up to `ios-1.17.0`; intermediate desktop releases between `3.30.14` and `3.32.10`—including `3.32.4`—are not yet cataloged in this repository; standalone Android unreleased).
 
-## 3.33.23 (2026-12-04)
+## 3.33.38 (2026-12-09)
+
+See [cursor/2026-12-09_3.33.38.md](cursor/2026-12-09_3.33.38.md) for highlights, or [full/cursor/2026-12-09_3.33.38.md](full/cursor/2026-12-09_3.33.38.md) for full technical details. _(Official CDN release times: Windows `x64` User Setup `2026-12-09 09:14:27` UTC+8 / `01:14:27` GMT, Windows `x64` System Setup `09:14:25` UTC+8 / `01:14:25` GMT, macOS `09:14:24` UTC+8 / `01:14:24` GMT, Ubuntu/Linux `09:19:09` UTC+8 / `01:19:09` GMT; no official release notes published for `3.33.38`. Compares **`3.33.34 → 3.33.38`**. Code-level static diff covers Linux `x86_64` AppImage; Windows/macOS verified for package identity and shared build commit only; iOS out of scope.)_
+
+### Highlights
+
+- **Smart Router Auto-Switch Infrastructure (Engine-Side)**: Adds a server-error-driven model auto-switch state machine in `molten` (`autoSwitchToModel`/`autoSwitchOptimizeFor`) with give-back hold semantics and a `SmartRouterAutoSwitchBanner` usage-banner data channel (not yet rendered in desktop or Agents Window UI bundles).
+- **One-Time Cloud Default Offer & Worktree Projects Nudges**: Upgrades `default_web_users_cloud_in_glass` into a variant-driven `offered → spent` one-time cloud offer (with kill-switch gate) for web cloud-agent users new to glass; extends Projects conversion nudges to local Git worktrees with a second experiment clock, worker connection status, and cloud-agent worktree hold protection until confirmed archival.
+- **Bounded Daemon Shutdown, Windows WMI/MCP Console Fixes & Fully Frozen Protocol/NLS**: Reworks `agent-host-daemon` shutdown (`200 ms` bounded cleanup, staged `SIGTERM → SIGKILL` shell reaping, `stop-caller` audit, WMI Windows process tracking), patches vendored MCP SDK (`windowsHide`) to stop stdio MCP servers popping console windows on Windows, retires DPoP legacy refresh sessions, hardens five-process storage & `ChatTimer` import timeouts, and keeps RPCs (`2,874`), enums, desktop NLS (`0` edits), Electron `43.8.9`, built-in tools, Remote Control, and all `40` native binaries frozen.
+
+---
+
+## Earlier Cataloged Release: 3.33.34 (2026-12-08)
+
+See [cursor/2026-12-08_3.33.34.md](cursor/2026-12-08_3.33.34.md) for highlights, or [full/cursor/2026-12-08_3.33.34.md](full/cursor/2026-12-08_3.33.34.md) for full technical details. _(Official CDN release times: Windows `x64` User Setup `2026-12-08 07:31:25` UTC+8 / `2026-12-07 23:31:25` GMT, Windows `x64` System Setup `07:31:24` UTC+8 / `23:31:24` GMT, macOS `07:31:23` UTC+8 / `23:31:23` GMT, Ubuntu/Linux `07:36:04` UTC+8 / `23:36:04` GMT; no versioned official release notes published for `3.33.34`—`cursor.com/changelog` added an unversioned `2026-12-07` entry "Multiplayer Agents Everywhere you Work". Compares **`3.33.23 → 3.33.34`**. Code-level static diff covers Linux `x86_64` AppImage; Windows/macOS verified for package identity and shared build commit only; iOS out of scope.)_
+
+### Highlights
+
+- **GPG-Verified Linux AppImage Self-Updates, macOS `arm64` Migration & Installer Rename**: Reworks Linux AppImage self-updating with direct downloads, detached GPG signature verification (`gpg2`/`gpg`/`gpgv`), and current-user bundle ownership checks; adds gated macOS universal-to-`arm64` migration with Rosetta detection (`desktop_mac_migrate_universal_to_arm64`, default off); completes the Windows installer rename to `GrokBuildUserSetup`/`GrokBuildSetup` and adds a macOS `.pkg` URL to the update API.
+- **Bring-Your-Own Private Inference & Daemon Egress Proxy Routing**: Introduces ungated environment-driven Private Inference gateway support (`CURSOR_PRIVATE_INFERENCE_*`) across `responses`/`chat_completions`/`messages` API shapes with a persisted Agents Window switch, adds hot-reloadable `client-proxy` routing (`AgentHostClientProxySettings`) to `agent-host-daemon`, and replaces single-shot egress checks with a staged `250 / 1000 / 2500 / 5000 ms` remote-egress decision ladder.
+- **Projects Credits Prompts, Local Hardening & Near-Frozen Protocol/Native Baseline**: Adds `InAppAdService.getCampaignCreditEligibility` (sole new RPC) and default-disabled Projects credits nudges for parallel cloud agents; hardens `molten` with Windows ACL checks, Computer Use sidecar pipe ownership, four-process flush retries, reworked first-party extension gating, and doubled BugBot/PR review templates (`browser-history-thread.cjs`), while keeping Electron `43.8.9`, built-in tools, Remote Control, enums, and all native binaries frozen (`61` substantive file diffs; `−30.5 MB` AppImage drop is purely squashfs packaging).
+
+---
+
+## Earlier Cataloged Release: 3.33.23 (2026-12-04)
 
 See [cursor/2026-12-04_3.33.23.md](cursor/2026-12-04_3.33.23.md) for highlights, or [full/cursor/2026-12-04_3.33.23.md](full/cursor/2026-12-04_3.33.23.md) for full technical details. _(Official CDN release times: Windows `x64` User Setup `2026-12-04 15:15:06` UTC+8 / `07:15:06` GMT, Windows `x64` System Setup & macOS `15:15:04` UTC+8 / `07:15:04` GMT, Ubuntu/Linux `15:19:16` UTC+8 / `07:19:16` GMT; no official release notes published for `3.33.23`. Compares **`3.32.25 → 3.33.23`**. Code-level static diff covers Linux `x86_64` AppImage; Windows/macOS verified for package identity and shared build commit only; iOS out of scope.)_
 
