@@ -2,17 +2,17 @@
 
 [English](../kimi.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/kimi.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 189 个历史版本索引（桌面端 `mac`/`win` 最新 `3.2.31`、Android 最新 `3.2.1`、iOS 最新 `3.1.8`，独立 Linux 端暂未发布；`3.2.25` 至 `3.2.29` 之间的中间桌面版本及 Android `3.1.9`/`3.2.0` 尚未全部入录——Android `3.2.1` 严格对比 `3.2.0 → 3.2.1`）见 [kimi/README.md](kimi/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 190 个历史版本索引（桌面端 `mac`/`win` 最新 `3.2.33`、Android 最新 `3.2.1`、iOS 最新 `3.1.8`，独立 Linux 端暂未发布；`3.2.25` 至 `3.2.29` 之间的中间桌面版本、`3.2.32` 及 Android `3.1.9`/`3.2.0` 尚未全部入录——桌面端 `3.2.33` 折叠覆盖 `3.2.31 → 3.2.33`，Android `3.2.1` 严格对比 `3.2.0 → 3.2.1`）见 [kimi/README.md](kimi/README.md)。
 
-## 最新桌面端深度解析版本：3.2.31（2026-12-04，`mac`、`win`）
+## 最新桌面端深度解析版本：3.2.33（2026-12-10，`mac`、`win`）
 
-核心亮点见 [kimi/2026-12-04_3.2.31.md](kimi/2026-12-04_3.2.31.md)，完整技术细节见 [full/kimi/2026-12-04_3.2.31.md](full/kimi/2026-12-04_3.2.31.md)。_（官方发布日志标题日期 `2026-12-04`；覆盖官方 macOS `arm64` + Windows `x64` 双包的相邻版本 **`3.2.30 → 3.2.31`** 静态差分。macOS Intel 未取样；官方无 Linux 包，记为「无」；iOS/Android 不在范围；未运行目标二进制。）_
+核心亮点见 [kimi/2026-12-10_3.2.33.md](kimi/2026-12-10_3.2.33.md)，完整技术细节见 [full/kimi/2026-12-10_3.2.33.md](full/kimi/2026-12-10_3.2.33.md)。_（官方发布日志标题日期 `2026-12-10`；覆盖官方 macOS `arm64` + Windows `x64` 双包的 **`3.2.31 → 3.2.33`** 静态差分，折叠覆盖 CDN 存在的中间版本 `3.2.32`［`2026-12-09`，仅 HEAD 探测未下载］。macOS Intel 未取样；官方无 Linux 包，记为「无」；iOS/Android 不在范围；未运行目标二进制。）_
 
 ### 核心亮点
 
-- **插件授权变化不再重载会话与手动改名标题同步（串级坐实）**：双端移除旧「状态变化 → 重载会话」路径（`kimiPlugin.reloadActiveSessions` `3 → 0`、`session reload …` `4 → 0`），并新增主进程标题变更广播事件（`onConversationTitlesChanged` `0 → 5`、`onApprovedConversationTitle` `0 → 3/4`）以同步多窗口与会话列表标题。
-- **Office 预览管线升级与 OAuth 回传取消重构（模块级/串级对应）**：内嵌 SheetJS `0.20.3` 本体未变，变化落在 `preview-admission` 重构、新增 macOS 默认 DOCX 编辑器探测（`declaresDocxEditor` `0 → 4`）、大文件末尾 `20 MiB` 预览窗口（`preview.largeTextTailWindow`）、工作台刷盘/导出字节通道与 `@doc-k/embed-sdk` `0.6.1 → 0.12.0`；OAuth 回传重构按原因取消编排（`oauth cancel all reason=` `1 → 2`、市场 OAuth 交付串 `0 → 4`/`0 → 2`）并强化 WebAuthn 权限检查。DOCX/XLSX 渲染兼容性修复行与 OAuth 取消范围行为受混淆限制未静态锁定。
-- **官方未提及的 `daimon` `1.0.17 → 1.0.19` 实质升级、配额加油包与 `−7.6` MB WASM 去重**：`kernel-bundle.mjs` 增长 `+984` KB 且 `sensitive`/`permission mode` 计数上移；新增配额加油包（`subscriptionOpenBooster` `0 → 8`、`kimi-agent:enable-booster`）、动态步数上限（`kimi-agent:step-limit-changed`）、BYOK 断连横幅及后台任务/Hook 拦截文案并下线 `TurnUsageCard`；双端移除 `app.asar` 内 `7.60` MB `occt-import-js.wasm` 冗余副本（`kimi_3.2.31.dmg` `−2.59` MB）并同版本重建 `restic` `0.19.1`（IPC `472 → 476`，`+4 / −0`；Electron `43.7.7` 不变）。
+- **DOCX 在线编辑、自动保存、修订处理与历史版本恢复（`3.2.33` — 串级坐实）**：双端新增 `16` 个 `preview.*` 键覆盖四类保存失败/冲突分支（外部修改、被占用、磁盘满、只读）、只读降级阶梯、逐条修订写回、未落盘守卫与只读还原保护（`preview.historyRestoreReadOnly`），移除 `5` 条旧整档修订视图文案并重构默认编辑器探测（`readApplication` `editors` 模式）与 `file-history-client`。HTML 切回源码视图（`HtmlNode`/`HtmlConfiguration`）、长会话翻页（`historyLoading`/`historyLoadFailed`、`MessageList`/`SessionsView`）与工作台工具栏（`WorkbenchFileSurface`/`WorkbenchPanel` + `24` 类文件图标家族换代）为模块级对应；`3.2.32` 历史会话发送失败修复无静态锚点。
+- **官方未提及的技能录制（Record-to-Skill）新子系统与组织级指令**：新增桌面工作流录制子系统（`build-manifest.json` `recordToSkillEntry: true`、`19` 个 `recording.*` 键、`5` 条 IPC 通道、代码级 macOS 14+ 门槛 `darwin && osMajorVersion >= 14`、`rr-events`/`rr-capability` 工具链及 `18` 条技能文件安全闸），并新增企业管理员组织级指令（`<organizationInstructions>`）、Work 自供工具描述、`KimiCU.app → Kimi Computer Use.app` 更名（含 SHA-256/`codesign`/Team ID 校验）与未加密外链警示（`externalLinkConfirm.*`）。
+- **CAD 分件 UI 与应用中心收缩、`daimon` `1.0.22` 与 `gateway.asar` `+1.8` MB**：下线全部 `44` 个 `preview.modelComponents.*` CAD 分件 UI 键（保留 `occt` 引擎）与 `26` 个 `appsHome.*` 管理面键；`daimon` 小增量升至 `1.0.19 → 1.0.22`（`kernel-bundle.mjs` `+3.8` KB），`gateway.asar` 双端同步增长 `+1.8` MB，`restic` `0.19.1` 再次双端重建，Electron `43.7.7` 不变，IPC 通道 `841 → 842`（`+6 / −5`），依赖仅 `2` 处变更（`@doc-k/embed-sdk` `0.12.0 → 0.13.0`；`@kimi-ascii/runtime` 改为 vendored `.tgz`）。
 
 ---
 
@@ -28,7 +28,19 @@
 
 ---
 
-## 前序桌面端深度解析版本：3.2.30（2026-11-30，`mac`、`win`）
+## 前序桌面端深度解析版本：3.2.31（2026-12-04，`mac`、`win`）
+
+核心亮点见 [kimi/2026-12-04_3.2.31.md](kimi/2026-12-04_3.2.31.md)，完整技术细节见 [full/kimi/2026-12-04_3.2.31.md](full/kimi/2026-12-04_3.2.31.md)。_（官方发布日志标题日期 `2026-12-04`；覆盖官方 macOS `arm64` + Windows `x64` 双包的相邻版本 **`3.2.30 → 3.2.31`** 静态差分。macOS Intel 未取样；官方无 Linux 包，记为「无」；iOS/Android 不在范围；未运行目标二进制。）_
+
+### 核心亮点
+
+- **插件授权变化不再重载会话与手动改名标题同步（串级坐实）**：双端移除旧「状态变化 → 重载会话」路径（`kimiPlugin.reloadActiveSessions` `3 → 0`、`session reload …` `4 → 0`），并新增主进程标题变更广播事件（`onConversationTitlesChanged` `0 → 5`、`onApprovedConversationTitle` `0 → 3/4`）以同步多窗口与会话列表标题。
+- **Office 预览管线升级与 OAuth 回传取消重构（模块级/串级对应）**：内嵌 SheetJS `0.20.3` 本体未变，变化落在 `preview-admission` 重构、新增 macOS 默认 DOCX 编辑器探测（`declaresDocxEditor` `0 → 4`）、大文件末尾 `20 MiB` 预览窗口（`preview.largeTextTailWindow`）、工作台刷盘/导出字节通道与 `@doc-k/embed-sdk` `0.6.1 → 0.12.0`；OAuth 回传重构按原因取消编排（`oauth cancel all reason=` `1 → 2`、市场 OAuth 交付串 `0 → 4`/`0 → 2`）并强化 WebAuthn 权限检查。DOCX/XLSX 渲染兼容性修复行与 OAuth 取消范围行为受混淆限制未静态锁定。
+- **官方未提及的 `daimon` `1.0.17 → 1.0.19` 实质升级、配额加油包与 `−7.6` MB WASM 去重**：`kernel-bundle.mjs` 增长 `+984` KB 且 `sensitive`/`permission mode` 计数上移；新增配额加油包（`subscriptionOpenBooster` `0 → 8`、`kimi-agent:enable-booster`）、动态步数上限（`kimi-agent:step-limit-changed`）、BYOK 断连横幅及后台任务/Hook 拦截文案并下线 `TurnUsageCard`；双端移除 `app.asar` 内 `7.60` MB `occt-import-js.wasm` 冗余副本（`kimi_3.2.31.dmg` `−2.59` MB）并同版本重建 `restic` `0.19.1`（IPC `472 → 476`，`+4 / −0`；Electron `43.7.7` 不变）。
+
+---
+
+## 更早深度解析桌面版本：3.2.30（2026-11-30，`mac`、`win`）
 
 核心亮点见 [kimi/2026-11-30_3.2.30.md](kimi/2026-11-30_3.2.30.md)，完整技术细节见 [full/kimi/2026-11-30_3.2.30.md](full/kimi/2026-11-30_3.2.30.md)。_（官方发布日志标题日期 `2026-11-30`；覆盖官方 macOS `arm64` + Windows `x64` 双包的相邻版本 **`3.2.29 → 3.2.30`** 静态差分。macOS Intel 未取样；官方无 Linux 包，记为「无」；iOS/Android 不在范围；未运行目标二进制。）_
 

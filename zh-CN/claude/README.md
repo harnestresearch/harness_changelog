@@ -2,14 +2,14 @@
 
 [English](../../claude/README.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](../full/claude/README.md)
 
-覆盖 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **550** 个统一版本号（桌面端 **251** 个版本 + 移动端 **299** 个版本）的完整演进索引。
+覆盖 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **551** 个统一版本号（桌面端 **252** 个版本 + 移动端 **299** 个版本）的完整演进索引。
 
 ## 五端覆盖概览
 
 | 平台 | 分发渠道 / 包名 | 收录版本数 | 版本范围 | 最新版本 |
 |---|---|---|---|---|
-| `mac` | macOS（`Claude.app` / Cask & CDN） | 234 | `0.4.8` → `18.57950.1` | [18.57950.1](2026-12-09_18.57950.1.md) |
-| `win` | Windows（`Anthropic.Claude` Winget、Squirrel 与 MSIX） | 212 | `0.4.9` → `18.57950.1` | [18.57950.1](2026-12-09_18.57950.1.md) |
+| `mac` | macOS（`Claude.app` / Cask & CDN） | 235 | `0.4.8` → `18.57950.2` | [18.57950.2](2026-12-10_18.57950.2.md) |
+| `win` | Windows（`Anthropic.Claude` Winget、Squirrel 与 MSIX） | 213 | `0.4.9` → `18.57950.2` | [18.57950.2](2026-12-10_18.57950.2.md) |
 | `ubuntu` | Ubuntu / Debian APT（`claude-desktop`） | 70 | `1.17180.0` → `5.11492.5` | [5.11492.5](2026-11-14_5.11492.5.md) |
 | `ios` | iOS App Store（`com.anthropic.claude`） | 171 | `1.240826.1` → `1.261109.19` | [1.261109.19](2026-11-11_1.261109.19.md) |
 | `android` | Android（`com.anthropic.claude`） | 165 | `1.240805.17` → `1.261207.19` | [1.261207.19](2026-12-08_1.261207.19.md) |
@@ -36,6 +36,7 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心亮点 |
 |---|---|---|---|
+| [18.57950.2](2026-12-10_18.57950.2.md) | `mac`、`win` | 2026-12-10 | 隔日维护热修（距 `18.57950.1` 约 24.5 小时，双端包成员 `0` 增 `0` 删，`ion-dist.asar` 连续第二版双端字节同件、`−21` B）：桌面端与 Web 前端 `en-US` 文案及 `managedConfigSchemas.js` 零变化，开展非英语多语言翻译质量维护（桌面 `25` 语种 + Web `10` 语种，双端保持 `42/43` 桌面语言文件一致）；内嵌引擎三件套同步前进——Claude Code CLI 清单（`2.1.337 → 2.1.341`）、`model-catalog`（`7260 → 7355`）与 Agent SDK（`0.3.337 → 0.3.341`，worker chunk `−118.9 KB`），配套 `bundled-skills` 同步更新（`2026-12-09`）、`CLAUDE_*` 环境变量 `+38/−9` 及移除 `2` 个 staging HTTPS 端点；Electron `45.6.1`（双端 `.text` 零改动、`9` 项 Fuses 不变）、`eipc`（`32` 通道，`+0/−0`）、`node-pty`、系统权限与全部原生二进制均无代码变更（纯重签；VHDX 扇区差 `0.007%`） |
 | [18.57950.1](2026-12-09_18.57950.1.md) | `mac`、`win` | 2026-12-09 | 同日 12.5 小时后的维护热修（双端包成员 `0` 增 `0` 删），彻底收敛 `18.57950.0` 双端打包分叉：`ion-dist.asar` 恢复 macOS 与 Windows 字节同件（`8,682` 文件），macOS 补齐 `42` 个非英语桌面语言包（约 `+380 KB`）并将 `bundled-skills` 从 19 天回退快照（`2026-11-18`）追平并前推至 `2026-12-08`（恢复 `docx`/`pdf`/`pdf-reading`/`pptx`/`xlsx`；Win 同步微调 `draft-design-system.skill`）；唯一产品语义变化为托管策略 `projectsEnabled → projectCoordinatorEnabled`（*"Project coordinator"*、`@next` 门控、`selfHosted` `server → none`）及前端 `+2` 条英语文案；刷新 `model-catalog`（`7210 → 7260`），Electron `45.6.1`（双端 `.text` 零改动）、CLI 清单（`2.1.337`）、Agent SDK（`0.3.337`）、`node-pty`、Cowork 虚拟机镜像及 IPC/环境变量/URL/系统权限面均不变 |
 | [18.57950.0](2026-12-08_18.57950.0.md) | `mac`、`win` | 2026-12-08 | 大型架构、冷启动与功能推进版本：内置浏览器新增 1Password Agentic Autofill 防护、Chrome Web Store CRX 扩展管线与下载隔离；macOS 新增 `webcredentials:claude.ai` 原生 Passkey 桥（`softHarbor`）与代码 diff 解释通道（`diffOverview`）；`resources/frame/` 扩充 `+7.14 MB`（离线 KaTeX `0.16.47`、Design `video.js`、`happy-dom` `lock-worker`、C2PA `0.90.0`、contracts `0.2.99 → 0.2.105`）；前端静态出现 `Claude Duet`（`/duet`）、EAP Artifacts 文件夹（`cai_ancient_locket`）与 `en-US` Web `+3,233/−1,561` / 桌面 `+514/−105` 大更新；macOS 新增零拷贝 `libScriptText.dylib`（`69.39 MB`）并恢复 `1,356` 个启动 `.jsc` 缓存，Windows 升级 `node-pty` `1.2.0-beta.18`（`OpenConsole.exe`/`conpty.dll`），内置 Agent SDK `0.3.337`（`+file_suggestions`）与 CLI 清单 `2.1.337`，iOS 模拟器与 Cowork 虚拟机全面增强，并实证 `ion-dist.asar`/`bundled-skills` 双端 CI 分叉 |
 | [18.35363.2](2026-12-04_18.35363.2.md) | `mac`、`win` | 2026-12-04 | 纯平台底座安全维护更新：Electron `45.4.1 → 45.6.1`（Chromium `156.0.8078.100 → 156.0.8078.129`）重建运行时与刷新 V8 字节码缓存，叠加非英语译文润色（`26` 个桌面端与 `10` 个 Web 语种，“surface → platform”术语统一，`en-US` 未变）；应用代码、内置 Agent SDK（`0.3.335`）、CLI 清单（`2.1.335`）、内置技能与原生模块零改动 |

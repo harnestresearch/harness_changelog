@@ -13,13 +13,13 @@ Curated multi-platform (`mac`, `win`, `ubuntu`, `ios`, `android`) version change
 | Harness | Latest Version | Release Date | Latest Highlights | Full Version History (Highlight) | Full Technical Detail |
 |---|---|---|---|---|---|
 | **Antigravity** | `2.39.0` (Hub) / `2.10.0` (IDE) | 2026-12-08 / 2026-12-04 | [antigravity.md](antigravity.md) | [antigravity/](antigravity/README.md) (14 releases) | [full/antigravity/](full/antigravity/README.md) |
-| **Claude** | `18.57950.1` (`mac`, `win`) / `5.11492.5` (`ubuntu`) / `1.261207.19` (`android`) / `1.261109.19` (`ios`) | 2026-12-09 | [claude.md](claude.md) | [claude/](claude/README.md) (550 releases) | [full/claude/](full/claude/README.md) |
+| **Claude** | `18.57950.2` (`mac`, `win`) / `5.11492.5` (`ubuntu`) / `1.261207.19` (`android`) / `1.261109.19` (`ios`) | 2026-12-10 | [claude.md](claude.md) | [claude/](claude/README.md) (551 releases) | [full/claude/](full/claude/README.md) |
 | **ChatGPT / Codex** | `26.1204.51411` (`mac`, `ubuntu`) / `26.1201.5006.0` (`win`) / `1.2026.335` (`android`) / `1.2026.307` (`ios`) | 2026-12-09 | [codex.md](codex.md) | [codex/](codex/README.md) (428 unified releases) | [full/codex/](full/codex/README.md) |
 | **Cursor** | `3.33.38` / `1.17.0` (`ios`) | 2026-12-09 | [cursor.md](cursor.md) | [cursor/](cursor/README.md) (452 releases) | [full/cursor/](full/cursor/README.md) |
 | **DSH (DeepSeek Harness)** | `0.2.3-alpha.4` (prerelease) | 2026-12-05 | [dsh.md](dsh.md) | [dsh/](dsh/README.md) (7 releases) | [full/dsh/](full/dsh/README.md) |
-| **Grok Bot** | `1.10.0` / `1.30.0` (`android`) / `1.25.0` (`ios`) | 2026-12-09 | [grok-bot.md](grok-bot.md) | [grok-bot/](grok-bot/README.md) (121 releases) | [full/grok-bot/](full/grok-bot/README.md) |
-| **Kimi** | `3.2.31` (`mac`, `win`) / `3.2.1` (`android`) / `3.1.8` (`ios`) | 2026-12-04 | [kimi.md](kimi.md) | [kimi/](kimi/README.md) (189 releases) | [full/kimi/](full/kimi/README.md) |
-| **Qoder** | `0.6.6` (`mac`, `win`, `ubuntu`) / `1.46.0` (`ios`) / `2.1.0` (`android`) | 2026-12-08 | [qoder.md](qoder.md) | [qoder/](qoder/README.md) (66 releases) | [full/qoder/](full/qoder/README.md) |
+| **Grok Bot** | `1.10.1` / `1.30.0` (`android`) / `1.25.0` (`ios`) | 2026-12-10 | [grok-bot.md](grok-bot.md) | [grok-bot/](grok-bot/README.md) (122 releases) | [full/grok-bot/](full/grok-bot/README.md) |
+| **Kimi** | `3.2.33` (`mac`, `win`) / `3.2.1` (`android`) / `3.1.8` (`ios`) | 2026-12-10 | [kimi.md](kimi.md) | [kimi/](kimi/README.md) (190 releases) | [full/kimi/](full/kimi/README.md) |
+| **Qoder** | `0.6.8` (`mac`, `win`, `ubuntu`) / `1.46.0` (`ios`) / `2.1.0` (`android`) | 2026-12-10 | [qoder.md](qoder.md) | [qoder/](qoder/README.md) (67 releases) | [full/qoder/](full/qoder/README.md) |
 | **WorkBuddy** | `5.9.4` (`5.11.0` CN) / `2.9.1` | 2026-11-13 | [workbuddy.md](workbuddy.md) | [workbuddy/](workbuddy/README.md) (133 releases) | [full/workbuddy/](full/workbuddy/README.md) |
 | **ZCode** | `4.2.0` | 2026-12-08 | [zcode.md](zcode.md) | [zcode/](zcode/README.md) (125 releases) | [full/zcode/](full/zcode/README.md) |
 

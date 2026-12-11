@@ -2,15 +2,15 @@
 
 [English](../../qoder/README.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](../full/qoder/README.md)
 
-覆盖 Qoder 自 `1.24.1`（2026-07-16）至 `0.6.6` 桌面端（2026-12-08）/ `2.1.0` Android（2026-12-06）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **66** 个版本条目的完整演进索引（含 **34** 个桌面/跨端版本与 **32** 个移动端独立版本；中间桌面版本 `0.5.14`、`0.5.16`–`0.5.19`、无官方 changelog 条目的 `0.6.0` 与 `0.6.3`–`0.6.5` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）。
+覆盖 Qoder 自 `1.24.1`（2026-07-16）至 `0.6.8` 桌面端（2026-12-10）/ `2.1.0` Android（2026-12-06）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **67** 个版本条目的完整演进索引（含 **35** 个桌面/跨端版本与 **32** 个移动端独立版本；中间桌面版本 `0.5.14`、`0.5.16`–`0.5.19`、无官方 changelog 条目的 `0.6.0`、`0.6.3`–`0.6.5` 与 `0.6.7` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）。
 
 ## 五端覆盖概览
 
 | 平台 | 分发渠道 / 包名 | 收录版本数 | 版本范围 | 最新版本 |
 |---|---|---|---|---|
-| `mac` | macOS（`Qoder.app` 官方 CDN & Homebrew Cask） | 34 | `0.1.0` → `0.6.6` | [0.6.6](2026-12-08_0.6.6.md) |
-| `win` | Windows（`Alibaba.Qoder` 官方安装包 & Winget） | 32 | `0.1.0` → `0.6.6` | [0.6.6](2026-12-08_0.6.6.md) |
-| `ubuntu` | Ubuntu / Linux（`Qoder-linux-amd64.deb` 与 `.rpm` 官方源） | 32 | `0.1.0` → `0.6.6` | [0.6.6](2026-12-08_0.6.6.md) |
+| `mac` | macOS（`Qoder.app` 官方 CDN & Homebrew Cask） | 35 | `0.1.0` → `0.6.8` | [0.6.8](2026-12-10_0.6.8.md) |
+| `win` | Windows（`Alibaba.Qoder` 官方安装包 & Winget） | 33 | `0.1.0` → `0.6.8` | [0.6.8](2026-12-10_0.6.8.md) |
+| `ubuntu` | Ubuntu / Linux（`Qoder-linux-amd64.deb` 与 `.rpm` 官方源） | 33 | `0.1.0` → `0.6.8` | [0.6.8](2026-12-10_0.6.8.md) |
 | `ios` | iOS App Store（`com.qoder.mobile` 国际版与 `com.qoder.app.cn` 国内版） | 27 | `1.24.1` → `1.46.0` | [1.46.0](2026-11-12_1.46.0.md) |
 | `android` | Android（`com.qoder.mobile` 官方 APK CDN 与 Play） | 5 | `0.9.0` → `2.1.0` | [2.1.0](2026-12-06_2.1.0.md) |
 
@@ -18,6 +18,7 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心亮点 |
 |---|---|---|---|
+| [0.6.8](2026-12-10_0.6.8.md) | `mac`、`win`、`ubuntu` | 2026-12-10 | 官方 `0.6.6 → 0.6.8` 三端静态差分（跨过无公告 `0.6.7`；*"PDF Editor"*；Win `.exe +13.66` MB / Linux `.deb +13.84` MB / macOS zip `−5.04` MB，SQLite `199 → 208`、preload IPC `+7/−0`）：`qoder.office` 内建完整 **PDF Editor**（每端约 `+15` MB：`.pdf` 预览器、`pdf`/`pdf-draft` 双视图、含 `20+` 工具的 `office-pdf` Agent SDK 插件、`4` 套运行时、`pdfium.wasm`/`hb-subset.wasm`、`pdf.js` + `169` cmaps、打印字体、`DOCUMENT_RENDER_*` ×10）、**Prompt 润色**（`agent:cancel-prompt-polish`、`PROMPT_POLISH_*` ×7）、知识库（`qoder.qmind` 置顶/总览/**飞书 Drive 与 Wiki 接入**、`qoder.knowledge.wiki` `0.1.1` 联合生成/团队知识统计）、QBot（`feedback:capture-qbot-context`、云电脑忙/结果未知码、`10` 套 hover 动画图集）、市场 Skill 按目录隔离与 HarmonyOS 对端（`0.1.7-ohos-startup.2`、`NATIVE_PEER_*` 超时）修复，及未公告 **`Qwen3.8-Omni-Flash`**（`qmodel_38o`）、AES-256-GCM 本地凭据加密（`LOCAL_CREDENTIAL_*` ×10）、本地自动化（`4` 迁移、`7` 码）、Windows MDM 策略（注册表 `REG_SZ` + `policy.json`）、30 分钟 deadline 封顶 worker 监视器与 `cacheInterceptorV4`、`electronMain.js` 首次收缩（`−245` KB）、`qoder.canvas` `−7.21` MB、macOS `AoqClientSdk` `−11.18` MB 与 `cursor.node` `−254` KB、`Electron Framework` 同版本号重构建 `+1.14` MB、Agent SDK `1.0.62-alpha.30` 与 `qodercli` `1.1.107-hotfix.5`；项目/Issue 引用、受管 SSH 与 SSH 安装更新无新增字符串级证据（疑落 `0.6.7`） |
 | [0.6.6](2026-12-08_0.6.6.md) | `mac`、`win`、`ubuntu` | 2026-12-08 | 官方 `0.6.2 → 0.6.6` 三端静态差分（跨过无公告 `0.6.3`–`0.6.5`；*"Cross-Device Collaboration and an Updated Built-in Browser"*；包体 `+1.55`～`+4.23` MB，SQLite `163 → 174`、preload IPC `+50`、错误码 `+160/−24`）：内置浏览器平台层（`17` 通道、约 `60` 条 `BROWSER_*`、`5` 张迁移、90 天历史/下载）+ macOS 独占 `browser_cookie_source.node`（`8` 浏览器 Keychain PBKDF/Safari 登录态导入）、云任务只读预览（`cloud-session:artifact-chunk-read`）、手机远程设备设置（`DEVICE_SETTINGS_*` ×18）、跨设备 Agent 续聊与未 `@` 回复（`agent-input-publication-cancellation`）、Side Dock 毛玻璃重做（`QoderDockFrostedHostView`）、扩展侧栏与 Skill 三档控制、Word 刷新恢复与远端 Sites 诊断，及未公告的三端内置 **`5.30` MB PDFium WASM 引擎**（替代 `poppler`）、**`MiniMax-M4`** 与 **`MiMo-V2.6-Pro`** + `即将下线` 标签、IM/企微入口、Qoduck 7 部件重绘、窗口置顶/跨屏移动、Issue 停止回执协议、删除 `24` 条旧 Application SDK 错误码、Agent SDK `1.0.62-alpha.26`、`qodercli` `1.1.102-hotfix.6`（`+989/−813`）与 `collab-cli` `0.1.17` GA；置顶同步与 SSH 重连仅弱线索，文件夹冲突与账单链接无新文案 |
 | [0.6.2](2026-12-02_0.6.2.md) | `mac`、`win`、`ubuntu` | 2026-12-02 | 官方 `0.6.1 → 0.6.2` 三端静态差分（*"Everyday Polish"*；热修包体 `+36`～`+478` KB，SQLite/IPC/preload API/内置扩展零变化）：Forge（Beta）低风险直进开发与 `AskUserQuestion` 问询卡片（`qoder-forge-team-plugin` `0.2.6` 重写 4 个角色 SOP，`−748` B）、Remote SSH 同主机单次密码缓存（`Remote SSH password cache`、`passwordAttemptId`、`unverified-*` 状态机）、macOS Dock Liquid Glass 与主题色（`Resources/dock/cursor.node` `+54,336` B 新增 `DockThemeFamily`/`themeFamily`/`orbTint`/`viewDidMoveToWindow`）、连接/通道受限 SSH 服务器 bootstrap 多路复用（`SSH_BOOTSTRAP_PROTOCOL_INVALID`、`QODER_INPUT_<id>` heredoc、`exec sh -s`），及未公告 `billing.open_url` 透传与 `[REDACTED]` 脱敏、Remote Runtime 强制 HTTPS（`RUNTIME_MANIFEST_INVALID`）、Agent SDK `1.0.62-alpha.19`（`dist/` 仅版本号变化）与 `qodercli` `1.1.96-hotfix.11`（`13,966` 解码串零增删）；QBot 欢迎语/附件重试、新本地任务终端/RC、内置 Node MCP 与分割线快速设置均无新串证据，Thin SSH/side-task 仅弱线索 |
 | [0.6.1](2026-12-01_0.6.1.md) | `mac`、`win`、`ubuntu` | 2026-12-01 | 官方 `0.5.21 → 0.6.1` 三端静态差分（跨过无公告的 `0.6.0`；「QBot 云端搭档与 Forge 研发专家」）：QBot 云端搭档（`/api/v1/qbot`、`50+` `QBOT_*` 错误码、10 套角色动画 WebP）、Forge（Beta）多专家研发（`qoder-forge-team-plugin` `0.2.6` 含 5 角色 + 2 前端 Skill、4 张迁移）、统一工作台与外置 Dock（移除模式切换，新增 `externalDock.html` 与 macOS `Resources/dock/cursor.node`）、Cursor 导入与默认回答风格、设置重分组（`+68/−36`、`代码安全`）、Git 入口三档显示、按账号记忆共享与清云留本地（`qoder-memory-plugin` `0.1.4`），以及未公告的 `Step-5`（`jmodel`）、Rust `@napi-rs/keyring`、macOS `secure_input.node`、`sites-management`、私密讨论、后台 ANR 与 SDK `1.0.62-alpha.14` / `qodercli` `1.1.96-hotfix.10`；三条官方修复仅具间接/弱线索或无新串证据 |

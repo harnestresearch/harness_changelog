@@ -2,25 +2,25 @@
 
 [English](../claude.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/claude.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 550 个历史版本索引（桌面端 251 个 + 移动端 299 个）见 [claude/README.md](claude/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 551 个历史版本索引（桌面端 252 个 + 移动端 299 个）见 [claude/README.md](claude/README.md)。
 
-## 最新桌面版本：18.57950.1（macOS / Windows，2026-12-09）
+## 最新桌面版本：18.57950.2（macOS / Windows，2026-12-10）
+
+核心亮点见 [claude/2026-12-10_18.57950.2.md](claude/2026-12-10_18.57950.2.md)，完整技术细节见 [full/claude/2026-12-10_18.57950.2.md](full/claude/2026-12-10_18.57950.2.md)。_（macOS `RELEASES.json` `pub_date` 北京时间 `2026-12-10 04:06:23` / `2026-12-09T20:06:23.018Z`；Windows `RELEASES` 源北京时间 `2026-12-10 04:46:59`；共享构建产物 ID `a2c398029e0bbd446dd069781ec3fae5d4c37b59`；距 `18.57950.1` 约 24.5 小时；官方未发布更新说明。基于官方 macOS `darwin-universal` `.zip` 与 Windows `win32-x64` `.msix` 对 `18.57950.1 → 18.57950.2` 的静态对比。不含 Linux：`2026-12-10` 实拉官方 APT 索引［共 `76` 个包］已上架 `claude-desktop 18.57950.1` `.deb`，`18.57950.2` `.deb` 尚未发布。未执行 macOS `codesign` 信任链或 Windows Authenticode/BlockMap 全量验签，未运行任何包体，静态在场不代表运行时行为或已全量放量。）_
+
+- **隔日维护热修与非英语翻译质量复审**：双端包成员零增零删（macOS `.zip` `−93.4 KB`，Windows `.msix` `−86.5 KB`），连续第二版保持 `ion-dist.asar` 双端逐字节同件（`−21` B，`8,682` 个内部文件）；桌面端（`2,296` 键）与 Web 前端（`51,485` 键）的 `en-US` 文案及 `managedConfigSchemas.js` 均零变化，仅对桌面 `25` 个与 Web `10` 个非英语语言包做措辞与语法润色（双端保持 `42 / 43` 个桌面语言文件字节一致）。
+- **内嵌引擎三件套与内置技能同步推进**：内嵌 Claude Code CLI 清单（`2.1.337 → 2.1.341`）、模型目录 `model-catalog`（`7260 → 7355`）与 Agent SDK（`0.3.337 → 0.3.341`，worker chunk `−118.9 KB`，主导双端 `app.asar` 净缩）全部更新，配套 `bundled-skills` 双端同步前进（`2026-12-09`）、`CLAUDE_*` 环境变量 `+38 / −9` 及移除 `2` 个 staging HTTPS 端点。
+- **原生层与 Electron 底座全线静止**：Electron 维持 `45.6.1`（双端 `.text` 零字节改动、`9` 项 Fuses 不变），`eipc` 通道（`32` 通道，`+0 / −0`）、`node-pty`（`1.2.0-beta.18`）、系统权限/entitlements 与全部原生二进制（`claude-native-binding.node`、`cowork-svc.exe`、`smol-bin` 虚拟机镜像［VHDX 扇区差 `0.007%`］）均无代码变更，全部为纯重签。
+
+---
+
+## 上一桌面版本：18.57950.1（macOS / Windows，2026-12-09）
 
 核心亮点见 [claude/2026-12-09_18.57950.1.md](claude/2026-12-09_18.57950.1.md)，完整技术细节见 [full/claude/2026-12-09_18.57950.1.md](full/claude/2026-12-09_18.57950.1.md)。_（macOS `RELEASES.json` `pub_date` 北京时间 `2026-12-09 03:51:32` / `2026-12-08T19:51:32.348Z`；Windows `RELEASES` 源北京时间 `2026-12-09 05:20:38`；共享构建产物 ID `26d9be8bf6768a2be5278b66ded4d120ac7240a7`；距 `18.57950.0` 约 12.5 小时；官方未发布更新说明。基于官方 macOS `darwin-universal` `.zip` 与 Windows `win32-x64` `.msix` 对 `18.57950.0 → 18.57950.1` 的静态对比。不含 Linux：`2026-12-09` 实拉官方 APT 索引［共 `75` 个包］最高仍为 `18.35363.2`，`18.57950.x` `.deb` 尚未发布。未执行 macOS `codesign` 信任链或 Windows Authenticode/BlockMap 全量验签，未运行任何包体，静态在场不代表已全量放量。）_
 
 - **同日维护热修，彻底收敛双端打包分叉**：双端包成员零增零删（macOS `.zip` `+318.4 KB`，Windows `.msix` `−8.1 KB`），彻底解决 `18.57950.0` 首次出现的跨平台打包分叉——`ion-dist.asar` 在 macOS 与 Windows 恢复逐字节同件（`8,682` 个内部文件一致、构建时间戳与双端内嵌完整性哈希同值）；macOS 补齐全部 `42` 个非英语桌面语言包（约 `+380 KB`，追平至 `42 / 43` 字节一致），并将 `bundled-skills` 从 19 天回退快照（`2026-11-18`）追平并共同前推至 `2026-12-08`（恢复 `docx`/`pdf`/`pdf-reading`/`pptx`/`xlsx` Office 辅助脚本；Windows 同步更新 `draft-design-system.skill`）。
 - **企业托管策略更名为“Project coordinator”（`@next` 门控）**：唯一实质产品语义变化将 `projectsEnabled`（*"Allow projects"*）更名为 `projectCoordinatorEnabled`（*"Project coordinator"*），版本门控调整为 `@next` 并关闭自托管服务端执行面（`server → none`），前端英语文案新增配套的 `2` 条说明，暂未见新增可执行 UI 面板。
 - **刷新模型目录；引擎、底座与接口面全部静止**：内嵌 `model-catalog` 推进 `7210 → 7260`（无增删模型代号），内置 Claude Code CLI 清单（`2.1.337`）、Agent SDK（`0.3.337`）、Electron `45.6.1`（双端 `.text` 零字节改动、`9` 项 Fuses 不变）、`node-pty`（`1.2.0-beta.18`）、Cowork `smol-bin` 镜像（VHDX `0.0%` 扇区差）、IPC 通道、环境变量、URL 与系统权限面均保持零变化；原生层以 Rust/Go CI 工具链例行重建与少量辅助函数增量更新为主。
-
----
-
-## 上一桌面版本：18.57950.0（macOS / Windows，2026-12-08）
-
-核心亮点见 [claude/2026-12-08_18.57950.0.md](claude/2026-12-08_18.57950.0.md)，完整技术细节见 [full/claude/2026-12-08_18.57950.0.md](full/claude/2026-12-08_18.57950.0.md)。_（macOS `RELEASES.json` `pub_date` 北京时间 `2026-12-08 15:18:05` / `2026-12-08T07:18:05.345Z`；Windows `RELEASES` 源北京时间 `2026-12-08 22:36:48`；共享构建产物 ID `c454c0e7492ac348b5559823b4551e6815654124`；官方未发布更新说明。基于官方 macOS `darwin-universal` `.zip` 与 Windows `win32-x64` `.msix` 对 `18.35363.2 → 18.57950.0` 的静态对比。不含 Linux：`2026-12-08` 实拉官方 APT 索引［共 `75` 个包］最高已推进至 `18.35363.2`，`18.57950.0` `.deb` 尚未发布。未执行 macOS `codesign` 信任链或 Windows Authenticode/BlockMap 全量验签，未运行任何包体，静态在场不代表已全量放量。）_
-
-- **内置浏览器 1Password 防护、Chrome 扩展管线、Passkey 与桌面端工作流**：内置浏览器新增 1Password Agentic Autofill 检测与防录屏/防共享/防元素附着隐私隔离、Chrome Web Store CRX 扩展下载与公钥校验及面向 Claude 的下载隔离；macOS 新增 `webcredentials:claude.ai` 权限并配套原生 Passkey 桥（`softHarbor`）与代码 diff 解释通道（`diffOverview`）；桌面 `en-US` 刷新 `+514 / −105` 键（Android 真机/模拟器操控、远端主机命令授权、Git worktree hook 防护、完整账号导入与自动更新静默延迟）。
-- **Artifact Frame 大扩充（`+7.14 MB`）、`Claude Duet` 与 Artifacts 文件夹**：`resources/frame/` 新增离线 KaTeX（`0.16.47`）、Design `video.js`、`happy-dom` `lock-worker`、C2PA `0.90.0` 内容来源凭证与 contracts `0.2.99 → 0.2.105`（`+server`/`trace`/`ui`）；`ion-dist.asar`（`en-US` `+3,233 / −1,561`）静态出现 `Claude Duet`（`/duet`）、第三组 EAP 门控模块 `cai_ancient_locket`（Artifacts 文件夹）、Auto mode 默认权限模式文案、Opus 4.5 退市与 Opus 5.5 链接、Platform 积分/支出上限及插件安全扫描拒绝。
-- **冷启动革新、内置引擎升级、模拟器/终端增强与双端打包分叉**：Electron 维持 `45.6.1`（含 `3–4` 处双端同构 `.text` 微补丁）；macOS 新增零拷贝 `libScriptText.dylib`（`69.39 MB`）并恢复 `1,356` 个启动 `.jsc` 缓存（整包 `+36.15 MB`）；Windows 升级 `node-pty`（`1.2.0-beta.14 → 1.2.0-beta.18`，新增 `OpenConsole.exe` + `conpty.dll` 与 `pty.reparent`）；内置 Agent SDK（`0.3.335 → 0.3.337`，`+file_suggestions`）、CLI 清单（`2.1.335 → 2.1.337`）与 `model-catalog`（`6804 → 7210`）同步推进；iOS 模拟器新增锁屏/推送扩展/Watch/音频/外接屏，原生模块新增文件夹变更历史与 TypeScript 搜索，`smol-bin` 镜像全面更新。实证首次双端 `ion-dist.asar` 分叉（Windows 多 `+608 KB`）及 macOS `bundled-skills` CI 回退 19 天（`2026-11-18`）。
 
 ---
 

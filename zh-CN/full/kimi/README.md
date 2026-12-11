@@ -2,14 +2,14 @@
 
 [English](../../../full/kimi/README.md) | 简体中文 · [精简版 (Highlight)](../../kimi/README.md) | **完整详情 (Full Detail)**
 
-覆盖 Kimi 自 `1.10.1`（2024-09-01）至 `3.2.31` 桌面端 / `android-3.2.1` Android（2026-12-04）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **189** 个版本条目的完整演进索引（含 **91** 个桌面/跨端版本与 **98** 个移动端独立版本；`3.2.25` 至 `3.2.29` 之间的中间桌面版本及 Android `3.1.9`/`3.2.0` 尚未全部入录——`3.2.28` 与 Android `3.2.0` 尚未独立建档，`3.2.26`/`3.2.27` 仍为 `win` 端 `TODO` 占位）。
+覆盖 Kimi 自 `1.10.1`（2024-09-01）至 `3.2.33` 桌面端（2026-12-10）/ `android-3.2.1` Android（2026-12-04）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **190** 个版本条目的完整演进索引（含 **92** 个桌面/跨端版本与 **98** 个移动端独立版本；`3.2.25` 至 `3.2.29` 之间的中间桌面版本、`3.2.32` 及 Android `3.1.9`/`3.2.0` 尚未全部入录——`3.2.28`、`3.2.32` 与 Android `3.2.0` 尚未独立建档，`3.2.26`/`3.2.27` 仍为 `win` 端 `TODO` 占位）。
 
 ## 五端覆盖概览
 
 | 平台 | 分发渠道 / 包名 | 收录版本数 | 版本范围 | 最新版本 |
 |---|---|---|---|---|
-| `mac` | macOS（`Kimi.app` 官方 CDN & Homebrew Cask） | 67 | `2.0.4` → `3.2.31` | [3.2.31](2026-12-04_3.2.31.md) |
-| `win` | Windows（`MoonshotAI.Kimi` 官方安装包 & Winget） | 85 | `2.0.2` → `3.2.31` | [3.2.31](2026-12-04_3.2.31.md) |
+| `mac` | macOS（`Kimi.app` 官方 CDN & Homebrew Cask） | 68 | `2.0.4` → `3.2.33` | [3.2.33](2026-12-10_3.2.33.md) |
+| `win` | Windows（`MoonshotAI.Kimi` 官方安装包 & Winget） | 86 | `2.0.2` → `3.2.33` | [3.2.33](2026-12-10_3.2.33.md) |
 | `ubuntu` | 独立 Kimi Linux 桌面客户端 | 0 | _暂无独立发布版本_ | — |
 | `ios` | iOS App Store（`com.moonshot.kimichat`） | 122 | `1.10.1` → `3.1.8` | [3.1.8](2026-08-11_3.1.8.md) |
 | `android` | Android（`com.moonshot.kimichat` 官方 APK CDN 与应用市场） | 36 | `2.3.1` → `android-3.2.1` | [android-3.2.1](2026-12-04_android-3.2.1.md) |
@@ -18,6 +18,7 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心变更摘要 |
 |---|---|---|---|
+| [3.2.33](2026-12-10_3.2.33.md) | `mac`、`win` | 2026-12-10 | `3.2.31 → 3.2.33` macOS `arm64` + Windows `x64` 双包静态差分（折叠覆盖 CDN 存在的 `3.2.32`；Sentry `3.2.31+9670f8df8d → 3.2.33+a2e66150e7`；Electron `43.7.7` / Chromium `150.0.7871.250` 未变；`daimon` `1.0.19 → 1.0.22`［`kernelCommit` `b48cd2aed → ed8d874bb`、`kernel-bundle.mjs` `+3.8` KB、`cpython-3.12.16+20261208`］；IPC `841 → 842`［`+6/−5`］；`2` 处依赖变更 `@doc-k/embed-sdk` `0.12.0 → 0.13.0` 与 vendored `@kimi-ascii/runtime`；`gateway.asar` `+1.8` MB；`app.asar` `−924/+1,070/37`；`zh-CN` `+41/−88/~0`）：串级坐实 DOCX 在线编辑/自动保存/修订处理/历史恢复（`16` 个 `preview.*` 键、移除 `5` 个旧修订视图键、ObjC `readApplication` `editors` 模式），模块级对应 HTML 源码视图/分页加载/工作台工具栏（新增 `150` 张文件图标 SVG），`3.2.32` 发送失败修复未锁定；官方未提及技能录制（`recordToSkillEntry: true`、`19` 个 `recording.*` 键、`5` 条 IPC、`darwin >= 14` 门槛、`rr-events`/`rr-capability`、`18` 条技能文件安全闸）、`<organizationInstructions>`、`KimiCU.app → Kimi Computer Use.app`、`externalLinkConfirm.*`、下线 `44` 键 CAD `modelComponents` UI 与 `26` 键 `appsHome` 管理面及 `restic` `0.19.1` 同版本重建 |
 | [3.2.31](2026-12-04_3.2.31.md) | `mac`、`win` | 2026-12-04 | 相邻版本 `3.2.30 → 3.2.31` macOS `arm64` + Windows `x64` 双包静态差分（Sentry `3.2.30+d24e90d2ad → 3.2.31+9670f8df8d`；Electron `43.7.7` / Chromium `150.0.7871.250` 未变；`daimon` `1.0.17 → 1.0.19`［`kernel-bundle.mjs` `+984` KB、`sensitive` `74 → 77`、`permission mode` `15 → 18`］；IPC `472 → 476`［`+4/−0`］；唯一依赖变更 `@doc-k/embed-sdk` `0.6.1 → 0.12.0`；`gateway.asar` `+120` KB；`app.asar` `−920/+924/37`）：串级坐实 `kimiPlugin.reloadActiveSessions` `3 → 0` / `session reload` `4 → 0` 与 `onConversationTitlesChanged` `0 → 5` / `onApprovedConversationTitle` `0 → 3/4`，模块/串级对应 Office 预览管线（`preview-admission`、`declaresDocxEditor`、`20 MiB` 尾部窗口、工作台刷盘/导出通道，SheetJS `0.20.3` 本体未变）与 OAuth 回传取消编排重构；官方未提及配额加油包（`kimi-agent:enable-booster`）、动态步数上限、BYOK 断连横幅、`−7.6` MB `occt-import-js.wasm` asar 去重及 `restic` `0.19.1` 同版本重建 |
 | [3.2.30](2026-11-30_3.2.30.md) | `mac`、`win` | 2026-11-30 | 相邻版本 `3.2.29 → 3.2.30` macOS `arm64` + Windows `x64` 双包静态差分（Sentry `3.2.29+9f88ce6cda → 3.2.30+d24e90d2ad`；Electron `43.7.7` / Chromium `150.0.7871.250` 未变；`daimon` `1.0.15 → 1.0.17`；IPC 与 `package.json` 依赖零增删；`gateway.asar` 双端同增 `+108,550` B；`app.asar` `−899/+901/37` 且归一化 `650` 模块仅差 `5` 个 CSS 哈希）：官方未提及移除 `121.8` MB `runtime/tool-node/`（DMG `−38.5` MB）及 `runtime/node` 消毒 `KIMI_DESKTOP_TOOL_NODE_OPTIONS`、`zh-CN` `+6/−1/~9` 键（`globalSearch.*` 历史管理 + `sidebar.collapseAllProjects`/`expandAllProjects` + 3 张搜索 SVG），坐实 `protected_workspace_directory`（`0 → 4`/`0 → 3`），模块级对应任务/PPT/远控变更，Windows 记事本修复未锁定 |
 | [3.2.29](2026-11-26_3.2.29.md) | `mac`、`win` | 2026-11-26 | `3.2.28 → 3.2.29` macOS `arm64` + Windows `x64` 双包静态差分（Sentry `3.2.28+e69611da7c → 3.2.29+9f88ce6cda`；Electron `43.7.7` / Chromium `150.0.7871.250` 未变；`daimon` `1.0.14 → 1.0.15`；`app.asar` `+915/−885/44` 且 `44` 修改路径一致；`gateway.asar` `+6.4` MB）：官方未提及的 `restic` `0.19.1` 本地文件版本历史（`0 → 13` `kimi-agent:file-history-*` 通道、18 个主进程分块、`zh-CN` 新增 `113` 键中占 `111` 键、含 `fileHistoryAbEligible`/`isFileHistoryRuntimeEnabled` 开关），坐实 `obsidianToc` 与 `GlobalSearchModal`（`showMoreMatches`/`searchOlderConversations`），模块级对应文件树/权限/听写/插件授权变更，其余三项标注仅来自官方日志 |

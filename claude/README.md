@@ -2,14 +2,14 @@
 
 English | [简体中文](../zh-CN/claude/README.md) · **Highlight** | [Full Detail](../full/claude/README.md)
 
-Complete multi-platform version history covering **550** unified releases across `mac`, `win`, `ubuntu`, `ios`, and `android` (**251** Desktop releases + **299** Mobile releases).
+Complete multi-platform version history covering **551** unified releases across `mac`, `win`, `ubuntu`, `ios`, and `android` (**252** Desktop releases + **299** Mobile releases).
 
 ## Five-Platform Coverage Overview
 
 | Platform | Distribution / Package | Tracked Releases | Version Range | Latest Version |
 |---|---|---|---|---|
-| `mac` | macOS (`Claude.app` / Cask & CDN) | 234 | `0.4.8` → `18.57950.1` | [18.57950.1](2026-12-09_18.57950.1.md) |
-| `win` | Windows (`Anthropic.Claude` Winget, Squirrel & MSIX) | 212 | `0.4.9` → `18.57950.1` | [18.57950.1](2026-12-09_18.57950.1.md) |
+| `mac` | macOS (`Claude.app` / Cask & CDN) | 235 | `0.4.8` → `18.57950.2` | [18.57950.2](2026-12-10_18.57950.2.md) |
+| `win` | Windows (`Anthropic.Claude` Winget, Squirrel & MSIX) | 213 | `0.4.9` → `18.57950.2` | [18.57950.2](2026-12-10_18.57950.2.md) |
 | `ubuntu` | Ubuntu / Debian APT (`claude-desktop`) | 70 | `1.17180.0` → `5.11492.5` | [5.11492.5](2026-11-14_5.11492.5.md) |
 | `ios` | iOS App Store (`com.anthropic.claude`) | 171 | `1.240826.1` → `1.261109.19` | [1.261109.19](2026-11-11_1.261109.19.md) |
 | `android` | Android (`com.anthropic.claude`) | 165 | `1.240805.17` → `1.261207.19` | [1.261207.19](2026-12-08_1.261207.19.md) |
@@ -36,6 +36,7 @@ Complete multi-platform version history covering **550** unified releases across
 
 | Version | Platforms | Release Date | Highlights |
 |---|---|---|---|
+| [18.57950.2](2026-12-10_18.57950.2.md) | `mac`, `win` | 2026-12-10 | Next-day maintenance hotfix (~24.5 h after `18.57950.1`, `0` added/removed members; `ion-dist.asar` byte-identical across platforms for a second straight release, `−21` B): zero `en-US` copy or `managedConfigSchemas.js` changes, with a non-English localization quality pass across `25` desktop and `10` web locales (`42/43` desktop parity preserved); advances all three embedded engine/metadata components—Claude Code CLI manifest (`2.1.337 → 2.1.341`), `model-catalog` (`7260 → 7355`), and Agent SDK (`0.3.337 → 0.3.341`, `−118.9 KB` worker chunk)—plus synced `bundled-skills` (`2026-12-09`), `CLAUDE_*` env (`+38/−9`), and `−2` staging HTTPS endpoints; keeps Electron `45.6.1` (zero `.text` diffs, `9` Fuses unchanged), `eipc` (`32`, `+0/−0`), `node-pty`, OS permissions, and all native binaries free of code changes (pure re-signs only; VHDX delta `0.007%`) |
 | [18.57950.1](2026-12-09_18.57950.1.md) | `mac`, `win` | 2026-12-09 | Same-day maintenance hotfix (~12.5 h after `18.57950.0`, `0` added/removed members) resolving all cross-platform CI packaging divergences: `ion-dist.asar` re-converges to byte-identical across macOS and Windows (`8,682` files), macOS catches up on all `42` non-English desktop locales (`~+380 KB`) and jumps `bundled-skills` forward from its 19-day `2026-11-18` regression to `2026-12-08` parity with Windows (`docx`/`pdf`/`pdf-reading`/`pptx`/`xlsx` restored; Win updates `draft-design-system.skill`); sole product-semantic change renames managed policy `projectsEnabled` → `projectCoordinatorEnabled` (*"Project coordinator"*, `@next`-gated, `selfHosted` `server → none`) with `+2` English frontend strings; refreshes `model-catalog` (`7210 → 7260`) while keeping Electron `45.6.1` (zero `.text` diffs), CLI manifest (`2.1.337`), Agent SDK (`0.3.337`), `node-pty`, Cowork VM images, IPC/env/URLs, and OS permissions unchanged |
 | [18.57950.0](2026-12-08_18.57950.0.md) | `mac`, `win` | 2026-12-08 | Major startup, architecture & feature release: built-in browser 1Password Agentic Autofill protections, Chrome Web Store CRX extension pipeline & download isolation; macOS `webcredentials:claude.ai` native Passkey bridge (`softHarbor`) & streaming diff explanations (`diffOverview`); `+7.14 MB` Frame runtime expansion (offline KaTeX `0.16.47`, Design `video.js`, `happy-dom` `lock-worker`, C2PA `0.90.0`, contracts `0.2.99 → 0.2.105`); static `Claude Duet` (`/duet`), EAP Artifacts folders (`cai_ancient_locket`) & `en-US` `+3,233/−1,561` web / `+514/−105` desktop updates; macOS zero-copy `libScriptText.dylib` (`69.39 MB`) + restored `1,356` launch `.jsc` caches, Windows `node-pty` `1.2.0-beta.18` (`OpenConsole.exe`/`conpty.dll`), Agent SDK `0.3.337` (`+file_suggestions`), CLI manifest `2.1.337`, expanded iOS Simulator & Cowork VM images, plus cross-platform `ion-dist.asar` / `bundled-skills` CI divergence |
 | [18.35363.2](2026-12-04_18.35363.2.md) | `mac`, `win` | 2026-12-04 | Pure platform maintenance update upgrading Electron `45.4.1 → 45.6.1` (Chromium `156.0.8078.100 → 156.0.8078.129`) with rebuilt runtime binaries and refreshed V8 caches, plus non-English wording polish (`26` desktop & `10` web locales, *"surface → platform"* terminology unification; `en-US` unchanged); zero application, Agent SDK (`0.3.335`), CLI manifest (`2.1.335`), bundled-skill, or native code changes |

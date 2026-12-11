@@ -2,9 +2,21 @@
 
 [English](../qoder.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/qoder.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 66 个历史版本索引（桌面端 `mac`/`win`/`ubuntu` 最新 `0.6.6`、iOS 最新 `1.46.0`、Android 最新 `2.1.0`；`0.5.13` 至 `0.5.20` 之间的中间桌面版本、无官方 changelog 条目的 `0.6.0` 与 `0.6.3`–`0.6.5` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）见 [qoder/README.md](qoder/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 67 个历史版本索引（桌面端 `mac`/`win`/`ubuntu` 最新 `0.6.8`、iOS 最新 `1.46.0`、Android 最新 `2.1.0`；`0.5.13` 至 `0.5.20` 之间的中间桌面版本、无官方 changelog 条目的 `0.6.0`、`0.6.3`–`0.6.5` 与 `0.6.7` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）见 [qoder/README.md](qoder/README.md)。
 
-## 最新桌面版本：0.6.6（macOS / Windows / Linux，2026-12-08）
+## 最新桌面版本：0.6.8（macOS / Windows / Linux，2026-12-10）
+
+核心亮点见 [qoder/2026-12-10_0.6.8.md](qoder/2026-12-10_0.6.8.md)，完整技术细节见 [full/qoder/2026-12-10_0.6.8.md](full/qoder/2026-12-10_0.6.8.md)。_（官方 changelog `2026-12-10` *"PDF Editor"*；三端更新清单 `releaseDate` 为 macOS `2026-12-10T03:41:27.419Z` / Windows `03:51:16.899Z` / Linux `03:27:24.876Z`，三端共享构建提交 `4d193e84e40f85604b7deae4283767804c04584d`。覆盖 `releases/0.6.8/` 的 `0.6.6 → 0.6.8` 三端双包静态差分，跨过无官方 changelog 条目的 `0.6.7`；`.rpm` 仅记清单 SHA-256，macOS `x64`、Windows `arm64` 与 Linux `arm64` 未分析，NSIS 未反汇编，不涵盖 Android/iOS，未运行验证。）_
+
+### 核心亮点
+
+- **内置 PDF Editor 编辑器与 Prompt 润色落地**：在 `qoder.office`（`0.4.0`）内建完整三端 PDF 工具面（约 `+15` MB/端：`.pdf` 预览器、`pdf`/`pdf-draft` 双视图、`pdf-drafts` 会话资源、含 `20+` 工具的 `office-pdf` Agent SDK 插件、`4` 套 PDF 运行时、`pdfium.wasm` + `hb-subset.wasm`、`pdf.js` 与 `169` cmaps、打印字体及 `10` 条 `DOCUMENT_RENDER_*` 错误码）；Prompt polishing 由桩串升级为全生命周期实作（`agent:cancel-prompt-polish`、`7` 条 `PROMPT_POLISH_*` 错误码）。
+- **知识库、QBot、修复落点与证据边界**：强静态证据覆盖知识库（`qoder.qmind` 置顶/总览/上传错误细分/**飞书 Drive 与 Wiki 接入**，`qoder.knowledge.wiki` `0.1.1` Wiki 与知识卡联合生成/更新总览/团队知识统计）、市场 Skill 安装按目录隔离修复（`market-skill-{path,entry-identity}`、`EXTENSION_SKILL_REPLACEMENT_CONFIRMATION_REQUIRED`）与 HarmonyOS 连接修复（`0.1.7-ohos-startup.2`、`NATIVE_PEER_*` 超时、`rc-failed-turn-{outbox,retries}`）。QBot 具部分强证据（`feedback:capture-qbot-context`、云电脑忙/结果未知码、`10` 套 hover 动画图集）；Excel 脏状态、Windows 远端 PPTX 草稿与工作区搜索仅间接/弱线索；项目与 Issue 引用、受管 SSH 及 SSH 安装更新无新增字符串级证据（疑落未分析的 `0.6.7`）。
+- **未公告 `Qwen3.8-Omni-Flash`、本地凭据信封加密、Windows MDM 与主进程/原生瘦身**：`qoder-text` rev `12 → 13` 上架 **`Qwen3.8-Omni-Flash`**（`qmodel_38o`，服务端灰度）；主进程新增 AES-256-GCM 本地凭据信封加密（`LOCAL_CREDENTIAL_*` ×10）与本地自动化（`4` 迁移、`7` 错误码），并首次收缩（`electronMain.js` `−245` KB，退役 `12` 条 `NETWORK_PROXY_*` 与 `9` 条 `QBOT_*` 码）；`qoder.canvas` 收缩 `−7.21` MB，macOS `AoqClientSdk` 减半（`−11.18` MB，抵消 PDF 增量使 macOS 净减 `−5.04` MB，Win/Linux 增 `+13.7`～`+13.8` MB）且 `dock/cursor.node` 回收玻璃主题族（`−254` KB）。Worker（`qodercli` `1.1.107-hotfix.5`）新增 Windows MDM 策略（注册表 `REG_SZ` + `policy.json`），将 `persistent` 监视器重做为 30 分钟 deadline 封顶 + re-arm，升级 `cacheInterceptorV3 → V4`，明确 `AGENTS.md` 注入上限（`24 KiB`/文件、`32 KiB` 总量）并放开 musl Linux SSH 限制；Agent SDK `1.0.62-alpha.30`，`Electron Framework` 在 `43.8.4` 同版本号下重构建 `+1.14` MB。
+
+---
+
+## 前序桌面版本：0.6.6（macOS / Windows / Linux，2026-12-08）
 
 核心亮点见 [qoder/2026-12-08_0.6.6.md](qoder/2026-12-08_0.6.6.md)，完整技术细节见 [full/qoder/2026-12-08_0.6.6.md](full/qoder/2026-12-08_0.6.6.md)。_（官方 changelog `2026-12-08` *"Cross-Device Collaboration and an Updated Built-in Browser"*；三端更新清单 `releaseDate` 为 macOS `2026-12-08T03:26:49.416Z` / Windows `03:03:35.555Z` / Linux `03:00:01.466Z`，三端共享构建提交 `79a444a9a8035eb3165002efbec363cc96ae56e7`。覆盖 `releases/0.6.6/` 的 `0.6.2 → 0.6.6` 三端双包静态差分，跨过无官方 changelog 条目的 `0.6.3`–`0.6.5`；`.rpm` 仅记清单 SHA-256，macOS `x64`、Windows `arm64` 与 Linux `arm64` 未分析，NSIS 未反汇编，不涵盖 Android/iOS，未运行验证。）_
 
