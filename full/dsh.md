@@ -2,9 +2,25 @@
 
 English | [简体中文](../zh-CN/full/dsh.md) · [Highlight](../dsh.md) | **Full Detail**
 
-> See [dsh/README.md](dsh/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering DeepSeek Harness (`@deepseek-ai/dsh` CLI/Web & `@deepseek-ai/dsh-desktop`, currently tracking prerelease `0.2.3-alpha.4`).
+> See [dsh/README.md](dsh/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering DeepSeek Harness (`@deepseek-ai/dsh` CLI/Web & `@deepseek-ai/dsh-desktop`, currently tracking prerelease `0.3.0-alpha.1`).
 
-## 0.2.3-alpha.4 — Prerelease (2026-12-05)
+## 0.3.0-alpha.1 — Prerelease (2026-12-11)
+
+See [dsh/2026-12-11_0.3.0-alpha.1.md](dsh/2026-12-11_0.3.0-alpha.1.md) for full details.
+
+### Overview
+
+`dsh-v0.3.0-alpha.1` (official GitHub Release `published_at` `2026-12-11 21:42:33 UTC+8` / `2026-12-11T13:42:33Z` UTC; git merge commit `741a7ae1a55` at `2026-12-11 20:59:15 +0800`) is the first `0.3.0` **alpha prerelease** succeeding ancestor tag `dsh-v0.2.3-alpha.4` (`da0d9842537`, published `2026-12-05 22:16:33 UTC+8`) across `744` commits (`145` first-parent commits/merges) and `3,763` changed files (`+156,644 / -34,699` lines; `10` brand-new DSH packages + `1` graduated package + `7` renamed packages, `22` added + `1` updated `docs/upgrade-guide` entries; verified strictly from read-only git tag objects and official Release metadata without runtime execution).
+
+### Account Chat Import, Chat Mode, Device Hub, CUA App-Cast/Animations, Linux AppImage, `sdk-preset` & Core Refactors
+
+- **Default-On Account Chat Import, `chat` Preset & Remote Connection Device Hub**: Moves `@deepseek-ai/dsh-deepseek-chat-import` to `packages/account/` (`RETIRED_BUNDLES`, mounted directly in `dsh-web-app` under **Settings → General → Data management**, owner-only, with **From account** export/poll/download + `5 GiB` disk staging at `$DSH_HOME/cache/deepseek-chat-import` and `archiveFd`); ships `preset-chat` (`@deepseek-ai/dsh-latest-reminder`) and unrecorded-Session preset locking (`agent-preset/selected`, blocking subsequent `headless --session-id` adoption); mounts `@deepseek-ai/dsh-device-hub` & `@deepseek-ai/dsh-client-ui-device-info` in `dsh-web-app` for Web **Settings → Remote connection** device presence and remote sign-out (omitted in Desktop Electron window).
+- **Unified Session Panel, Experimental CUA Previews/Animations, CodeMirror & Connectors**: Renames `ctx.sessionActivities` → `ctx.sessionPanelActivities` with weighted auto-collapse past 10 items, hover detail cards, two-press Stop confirmations, and updated Session island glow; expands experimental `@deepseek-ai/dsh-cua-bundle` (OFF by default) with Desktop floating previews (`@deepseek-ai/dsh-app-cast`, `15 fps` default, **Block preview windows**), click-through cobalt borders & virtual pointer (`@deepseek-ai/dsh-cua-animations`, `cua/operation-prepare`), persisted allow/deny + **Ask again**, subagent root-consent sharing, Windows input-gap arbitration (`USER_ACTIVE`), 30 s one-shot window watches on macOS/Windows, and opt-in `computer-use` skill (`offerSkill: false`); adds opt-in CodeMirror preview (`newFilePreview: false`), Connectors pre-install SVG previews + Codex/Claude Code MCP import (name + URL/command only) + pinned CLI sync (`dws 1.0.71`, `@larksuite/cli 1.0.100`, `@tencentcloud/tmeet 1.1.3`, WeCom skills `078e7e10`), and Forge line-anchored comments/filters/right-sidebar PR tab/`glab` hosts/worktree fork-point diffs.
+- **Linux AppImage, `sdk-preset`, PTC `disableNodeApi`, Experimental Tools/Exec-Host, `pi-ai` 1.9.0 & Core Migrations (`22` New + `1` Updated Upgrade Guides)**: Adds `linux-x64` AppImage packaging (`toolsets.appimage: 1.0.3`, `*-linux.yml`, `desktopPlatform: 'linux'`; automated publisher uploads currently `test`/`nightly`), `dsh --profile sdk-preset` (`HIDDEN_BUNDLES`, Web's 5 presets + HMR live reload), PTC `disableNodeApi` (rejecting `per-call`, protocol `5 → 6`) & evaluation `AbortSignal` propagation, `pi-ai` `1.8.0 → 1.9.0` (`-22`/`+55` IDs, `8` OpenRouter capacity reductions) + custom Anthropic `supportsMidConvoToolChanges` + image token estimation, `libreoffice-kit 0.2.5`, IM `WsClientBase.forceReconnect()` (vendor `4.0.1-alpha.4`), experimental Inspector stall CPU profiling/live config/bottom tabs + `@deepseek-ai/dsh-client-ui-slot-inspector`, expanded Sidechat + CLI-installed `@deepseek-ai/dsh-client-ui-rewind`, hidden `exec-host*` rename with managed remote Node bootstrap & `@deepseek-ai/dsh-working-directory-context`, DeepSeek `x-client-platform`/`x-client-version` headers, `@deepseek-ai/dsh-host-environment` + per-batch-only OTel, `agent-loop` → `ctx.agents` (removing declarative `agents`), subagent `continuable: true`, and `SessionData` State Map + two-pass projection publication.
+
+---
+
+## Prior Prerelease: 0.2.3-alpha.4 (2026-12-05)
 
 See [dsh/2026-12-05_0.2.3-alpha.4.md](dsh/2026-12-05_0.2.3-alpha.4.md) for full details.
 

@@ -2,9 +2,21 @@
 
 English | [简体中文](zh-CN/cursor.md) · **Highlight** | [Full Detail](full/cursor.md)
 
-> See [cursor/README.md](cursor/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 452 releases (432 Desktop releases up to `3.33.38` + 20 iOS releases up to `ios-1.17.0`; intermediate desktop releases between `3.30.14` and `3.32.10`—including `3.32.4`—are not yet cataloged in this repository; standalone Android unreleased).
+> See [cursor/README.md](cursor/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 453 releases (433 Desktop releases up to `3.34.8` + 20 iOS releases up to `ios-1.17.0`; intermediate desktop releases between `3.30.14` and `3.32.10`—including `3.32.4`—are not yet cataloged in this repository; standalone Android unreleased).
 
-## 3.33.38 (2026-12-09)
+## 3.34.8 (2026-12-10)
+
+See [cursor/2026-12-10_3.34.8.md](cursor/2026-12-10_3.34.8.md) for highlights, or [full/cursor/2026-12-10_3.34.8.md](full/cursor/2026-12-10_3.34.8.md) for full technical details. _(Official CDN release times: Windows `x64` User Setup `2026-12-10 15:18:27` UTC+8 / `07:18:27` GMT, Windows `x64` System Setup `15:18:26` UTC+8 / `07:18:26` GMT, macOS `15:18:25` UTC+8 / `07:18:25` GMT, Ubuntu/Linux `15:20:54` UTC+8 / `07:20:54` GMT; no official release notes published for `3.34.8`. Compares **`3.33.38 → 3.34.8`**. Code-level static diff covers Linux `x86_64` AppImage; Windows verified for package identity and macOS for shell-level identity only; iOS out of scope.)_
+
+### Highlights
+
+- **Executable Brand Rollback to `cursor` & Full-Line Slim-Down (`−24.6%` Unpacked)**: Reverts the Linux binary name back to `cursor` (`usr/share/cursor/cursor`) and adds Windows `"Cursor"` executable metadata while keeping visible `Grok Build` branding and `grok-build` CLI; shrinks AppImage by `−35.9 MB` (`−259 MB` unpacked, files `−60.5%`), Windows installers by `−29.9 MB`, and macOS DMG by `−175.7 MB` (`−35.9%`, switching to `ULMO`/`lzfse`) via locale pruning (`55 → 17`), `node_modules` trimming, removing two local extensions and Linux-bundled Windows native addons, and smaller rebuilt native binaries (`file_service` `−28.9 MB`).
+- **Origin PR/CI CodeOps Suite & Major Protocol Surge (`+60` Net Unary RPCs)**: Expands unary RPCs (`2,874 → 2,934`), messages (`+294 / −133`), and enums (`+61`) around end-to-end PR review workflows (comment threads, reactions, reviews, change stacks, CODEOWNERS, merge queues, personal gate exemptions, check-run annotations, GrokBot PR review sessions) plus `OriginCi` job/run/log/trace observability and CI secrets.
+- **Six New Daemon Subsystems, Session History Tree & Gate Schema Overhaul**: Adds `agent-host-daemon` Memory V2 / Dream extraction, machine-wide hooks (`/etc/cursor/hooks.json`), `network-relay`, `surface-hub` epoch arbitration + server-pushed settings, `codebase-snapshots`, local agent mailbox subscription tools, engine checkpoint/fork history trees, Admin Setting approvals, Team Connector policy Q&A, LLM Gateway status bar, and `42` default-off gates (hybrid TLS key exchange, realtime voice Opus, `molten` boards/multi-repo terminals, Projects side chats, Orbit Airlock), while migrating gate/config tables and removing `651` legacy gates (`542` default-on) + `244` configs and unfreezing NLS.
+
+---
+
+## Earlier Cataloged Release: 3.33.38 (2026-12-09)
 
 See [cursor/2026-12-09_3.33.38.md](cursor/2026-12-09_3.33.38.md) for highlights, or [full/cursor/2026-12-09_3.33.38.md](full/cursor/2026-12-09_3.33.38.md) for full technical details. _(Official CDN release times: Windows `x64` User Setup `2026-12-09 09:14:27` UTC+8 / `01:14:27` GMT, Windows `x64` System Setup `09:14:25` UTC+8 / `01:14:25` GMT, macOS `09:14:24` UTC+8 / `01:14:24` GMT, Ubuntu/Linux `09:19:09` UTC+8 / `01:19:09` GMT; no official release notes published for `3.33.38`. Compares **`3.33.34 → 3.33.38`**. Code-level static diff covers Linux `x86_64` AppImage; Windows/macOS verified for package identity and shared build commit only; iOS out of scope.)_
 

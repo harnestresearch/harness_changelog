@@ -2,9 +2,22 @@
 
 [English](../dsh.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/dsh.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（当前收录预发布版 `0.2.3-alpha.4`）见 [dsh/README.md](dsh/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（当前收录预发布版 `0.3.0-alpha.1`）见 [dsh/README.md](dsh/README.md)。
 
-## 0.2.3-alpha.4 — 预发布版 Prerelease（2026-12-05）
+## 0.3.0-alpha.1 — 预发布版 Prerelease（2026-12-11）
+
+承接 `dsh-v0.2.3-alpha.4`（`2026-12-05`）的 `0.3.0` 首个 Alpha 预发布版本（`dsh-v0.3.0-alpha.1`，官方 GitHub Release `published_at`：`2026-12-11 21:42:33 UTC+8` / `2026-12-11T13:42:33Z` UTC；早先 git 合并提交 `741a7ae1a55` 于 `2026-12-11 20:59:15 UTC+8`）。亮点、实验门控/平台边界与迁移要点见 [dsh/2026-12-11_0.3.0-alpha.1.md](dsh/2026-12-11_0.3.0-alpha.1.md)，完整技术细节见 [full/dsh/2026-12-11_0.3.0-alpha.1.md](full/dsh/2026-12-11_0.3.0-alpha.1.md)。_（仅基于只读 git 标签 diff 与官方 Release 元数据核验，未做运行时或构建/测试验证。）_
+
+### 核心亮点
+
+- **默认启用 DeepSeek 账号会话导入、内置「聊天模式」与远程连接设备管理**：`@deepseek-ai/dsh-deepseek-chat-import` 转正并默认挂载于 Web 与桌面端（入口迁至 **设置 → 通用 → 数据管理 → 导入 DeepSeek 对话**，仅限 owner，支持直接 **从账号导入** 或最大 `5 GiB` 磁盘暂存 ZIP 上传），并新增内置 **聊天模式** 智能体预设（`preset-chat` + `@deepseek-ai/dsh-latest-reminder`）及未记录预设会话续聊前的预设选择；Web 默认挂载 `@deepseek-ai/dsh-device-hub` 与 `@deepseek-ai/dsh-client-ui-device-info`，在 **设置 → 远程连接**（仅浏览器 Web 设置展示，桌面端省略）提供已登录设备列表、在线状态与远程退出登录。
+- **统一会话面板活动分区、代码评审升级、终端交还与拖拽引用**：以 `ctx.sessionPanelActivities` 统一子智能体、侧边对话、共享任务、后台任务与 Computer Use 面板分区（支持标题折叠、超 10 项权重自动折叠、左侧悬停详情卡、二次确认停止与新版会话岛光晕）；代码评审支持评论跟随代码行定位、列表条件筛选、移动端折叠、右侧栏 PR 标签、`glab` 已登录主机自动服务及工作树分叉点修复；侧栏 Agent 终端支持 **交还给 Agent**，支持从侧栏拖拽会话至输入框插入引用，侧栏与右侧栏拖拽宽度刷新持久保留。
+- **Computer Use 浮窗预览/动画/持久化授权与可选 CodeMirror / 连接器 / Linux AppImage**：实验性 `@deepseek-ai/dsh-cua-bundle`（默认关闭）新增桌面浮窗预览（`@deepseek-ai/dsh-app-cast`，默认 `15 fps`，提供 **阻止预览窗口** 开关）、点击穿透钴蓝窗口边框与虚拟指针（`@deepseek-ai/dsh-cua-animations`）、持久化应用授权/拒绝与 **再次询问**、子智能体共享根会话授权、Windows 输入仲裁（`USER_ACTIVE`）、macOS/Windows 30 秒窗口监视及可选 `computer-use` 行为技能（`offerSkill: false`）；新增可选 CodeMirror 代码预览（`newFilePreview: false`）、连接器预安装 SVG 详情页、Codex/Claude Code MCP 导入（仅复制名称与 URL/命令）与上游 CLI 升级，以及 Linux `x64` 桌面版 AppImage 打包（`toolsets.appimage: 1.0.3`，自动上传暂限 `test`/`nightly`）。
+- **SDK `sdk-preset`、PTC `disableNodeApi`、实验性开发者工具/侧栏对话/撤回/执行宿主与核心重构（新增 `22` 条、更新 `1` 条升级指南）**：新增 `dsh --profile sdk-preset`（复用 Web 五套预设与热重载）、Node PTC `disableNodeApi`（协议 `5 → 6`）与 `run_code` 超时取消透传、`pi-ai` `1.9.0`（`-22`/`+55` ID）+ 自定义 Anthropic 工具变更支持与图片 token 估算、`libreoffice-kit 0.2.5`、IM 半开长连接 `forceReconnect()`、实验性开发者工具主线程卡顿采样/实时配置/Slots 面板、侧栏对话增强 + 命令行独立 Rewind 撤回插件、隐藏 `exec-host*` 更名与托管远端 Node 自动引导、DeepSeek 请求平台/版本头、统一 `dsh-host-environment` 与 OTel 仅按批上报、`agent-loop` → `ctx.agents` 及 `SessionData` State Map。
+
+---
+
+## 前序预发布版：0.2.3-alpha.4（2026-12-05）
 
 承接 `dsh-v0.2.3-alpha.3`（`2026-11-28`）的 `0.2.3` 第四个 Alpha 预发布版本（`dsh-v0.2.3-alpha.4`，官方 GitHub Release `published_at`：`2026-12-05 22:16:33 UTC+8` / `2026-12-05T14:16:33Z` UTC；早先 git 合并提交 `da0d9842537` 于 `2026-12-05 20:54:56 UTC+8`）。亮点、实验门控/平台边界与迁移要点见 [dsh/2026-12-05_0.2.3-alpha.4.md](dsh/2026-12-05_0.2.3-alpha.4.md)，完整技术细节见 [full/dsh/2026-12-05_0.2.3-alpha.4.md](full/dsh/2026-12-05_0.2.3-alpha.4.md)。_（仅基于只读 git 标签 diff 与官方 Release 元数据核验，未做运行时或构建/测试验证。）_
 

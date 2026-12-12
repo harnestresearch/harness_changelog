@@ -2,9 +2,21 @@
 
 [English](../cursor.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/cursor.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 452 个历史版本索引（含 432 个桌面版本至 `3.33.38` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 453 个历史版本索引（含 433 个桌面版本至 `3.34.8` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
 
-## 3.33.38（2026-12-09）
+## 3.34.8（2026-12-10）
+
+核心亮点见 [cursor/2026-12-10_3.34.8.md](cursor/2026-12-10_3.34.8.md)，完整技术细节见 [full/cursor/2026-12-10_3.34.8.md](full/cursor/2026-12-10_3.34.8.md)。_（官方 CDN 发布时间：Windows `x64` User Setup 北京时间 `2026-12-10 15:18:27` / `07:18:27` GMT，Windows `x64` System Setup `15:18:26` / `07:18:26` GMT，macOS `15:18:25` / `07:18:25` GMT，Ubuntu/Linux `15:20:54` / `07:20:54` GMT；官方尚未发布 `3.34.8` 更新说明。本篇对比 **`3.33.38 → 3.34.8`**；代码级静态 diff 覆盖 Linux `x86_64` AppImage，Windows 仅作包身份核对，macOS 仅作壳层身份核对，iOS 不在覆盖范围。）_
+
+### 核心亮点
+
+- **可执行文件名品牌回退为 `cursor` 与全线打包瘦身（解包缩小 `24.6%`）**：将 Linux 主二进制更名回 `cursor`（`usr/share/cursor/cursor`）并补齐三项 Windows `"Cursor"` 品牌元数据，同时维持 `Grok Build` 可见品牌与 `grok-build` CLI；通过精简语言包（`55 → 17`）、裁剪 ~7,000 个 `node_modules` 文件、移除两个本地扩展与 Linux 包内 Windows 原生组件、压缩 Chromium 许可及重建缩水原生模块（`file_service` `−28.9 MB`），使 AppImage 缩小 `35.9 MB`（解包 `−259 MB`、文件数 `−60.5%`）、Windows 安装包各缩小 `29.9 MB`、macOS DMG 缩小 `175.7 MB`（`−35.9%`，换用 `ULMO`/`lzfse`）。
+- **Origin PR/CI CodeOps 全链路与协议大扩容（Unary RPC 净增 `+60`）**：Unary RPC 增至 `2,874 → 2,934`、消息 `+294 / −133`、枚举 `+61`，全面落地 PR 审查工作流（评论线程、表情反应、评审生命周期、变更栈、CODEOWNERS、合并队列、门禁报告与个人豁免、Check-Run 批注与 GrokBot PR 审查会话）及 `OriginCi` 作业/日志/Trace 观测与 CI Secrets。
+- **守护进程六大新子系统、会话历史树与开关表换代瘦身**：`agent-host-daemon` 新增 Memory V2 / Dream 抽取、机器级 hooks（`/etc/cursor/hooks.json`）、`network-relay`、`surface-hub` 多端 epoch 仲裁与服务端推送设置、`codebase-snapshots` 与本地 agent mailbox 订阅工具；引擎新增 checkpoint/fork 会话历史树；企业端新增 Admin Setting 审批、团队连接器策略问答与 LLM Gateway 状态条，预埋 `42` 条默认关闭开关（混合 TLS 密钥交换、实时语音 Opus、`molten` 看板/多仓库终端、Projects 侧聊、Orbit Airlock），并完成开关/配置表结构简化清理（移除 `651` 条旧开关含 `542` 条默认开启、移除 `244` 条配置）与 NLS 解冻。
+
+---
+
+## 较早收录版本：3.33.38（2026-12-09）
 
 核心亮点见 [cursor/2026-12-09_3.33.38.md](cursor/2026-12-09_3.33.38.md)，完整技术细节见 [full/cursor/2026-12-09_3.33.38.md](full/cursor/2026-12-09_3.33.38.md)。_（官方 CDN 发布时间：Windows `x64` User Setup 北京时间 `2026-12-09 09:14:27` / `01:14:27` GMT，Windows `x64` System Setup `09:14:25` / `01:14:25` GMT，macOS `09:14:24` / `01:14:24` GMT，Ubuntu/Linux `09:19:09` / `01:19:09` GMT；官方尚未发布 `3.33.38` 更新说明。本篇对比 **`3.33.34 → 3.33.38`**；代码级静态 diff 覆盖 Linux `x86_64` AppImage，Windows/macOS 仅作包身份与同一构建核对，iOS 不在覆盖范围。）_
 

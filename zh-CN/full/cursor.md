@@ -2,9 +2,22 @@
 
 [English](../../full/cursor.md) | 简体中文 · [精简版 (Highlight)](../cursor.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 452 个历史版本索引（含 432 个桌面版本至 `3.33.38` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 453 个历史版本索引（含 433 个桌面版本至 `3.34.8` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
 
-## 3.33.38（2026-12-09）
+## 3.34.8（2026-12-10）
+
+详细改动见 [cursor/2026-12-10_3.34.8.md](cursor/2026-12-10_3.34.8.md)。_（官方 CDN `Last-Modified`：Win User `2026-12-10 07:18:27` GMT / 北京时间 `15:18:27`，Win System `07:18:26` GMT / `15:18:26`，macOS `07:18:25` GMT / `15:18:25`，Linux `07:20:54` GMT / `15:20:54`；三端统一 API `commitSha` / `realCommit` `c46d33c724e6701d300a14fedf90b9b3af416377` vs. `product.json` `commit` `…370`，回归双哈希模式；官方尚未发布更新说明。本篇对比 **`3.33.38 → 3.34.8`**；Linux `x86_64` AppImage 为全维度代码级静态 diff 载体，Win 仅作包身份核验，Mac 仅作壳层身份核验，iOS 不在覆盖范围。）_
+
+- **可执行名品牌回退（`grokbuild → cursor`）与全线打包瘦身（解包 `−259 MB` / `−24.6%`）**
+  - `product.json` 将 `linuxExecutableName` 退回 `"cursor"`（Electron `43.8.9` 主二进制 `224,775,416` B 更名回 `usr/share/cursor/cursor`，仅 1 处内嵌数字串不同）并新增 `win32ExeProductName`/`win32ExeFileDescription`/`win32UninstallDisplayName = "Cursor"`，但保持 `displayBrand`/`cliCommandName = "grok-build"`、`Name=Grok Build`、`bin/grok-build` 与 Win/macOS `GrokBuild*` 包名。Linux 文件数 `12,736 → 5,035`（`−60.5%`，同路径实质差异 `366` 个）：语言包 `55 → 17` 个 `.pak`、裁剪约 7,000 个 `node_modules` 文件（`typescript.js −5.5 MB`）、移除 `cursor-file-service` 并借 `skipPackagingLocalExtensions` 排除 `cursor-local-agent-runtime`、从 Linux 包剥离 Windows 原生件与 `BUILD.bazel`/`oxlint.config.mts`、压缩 `LICENSES.chromium.html.gz`、换装 `libvulkan.so.1`（`2.5 → 0.65 MB`）及全线缩水重建原生模块（`file_service.linux-x64-gnu.node` `−28.9 MB`/`−66%`、`cursor_proclist`/`keymapping`/`policy-watcher`/`kerberos` `−74~87%`、迁入 `agent-exec` 的 `tree-sitter` 三件套 `−50~66%`）；AppImage `−35.9 MB`、Win `−29.9 MB`（Authenticode `15,656` B 不变）、Mac DMG `−175.7 MB`（`−35.9%`，`UDZO → ULMO/lzfse`；`.pkg` heap 采用不透明 `c0 25 0e e0…` 封装，`arm64`-only 仅作推断）。
+- **Origin PR/CI CodeOps（`molten/engine.cjs` `+1,153,315` B）与守护进程六大新子系统（`daemon.cjs` `+905,170` B）**
+  - `molten/engine.cjs`（协议注册表 `+239` 类型）新增 Origin PR 审查全链路（评论线程/表情、评审流、变更栈、CODEOWNERS 快照与归属、`EvaluatedMergeQueue`、`PullRequestGateReport` + 个人豁免、Check-Run 批注、分支操作、`CompareCommits`、GrokBot PR 审查会话）、`OriginCi` 作业/日志/Trace 观测、会话 checkpoint/fork 历史树（`GetAgentHostHistoryTree`/`SetAgentHostHistoryTreeLabel`）、本地 agent mailbox 与订阅工具（`StreamLocalAgentMailbox`、`List`/`CallLocalSubscriptionTool`）及数百条机器可读大写诊断码。`daemon.cjs`（内嵌 `src/` `167 → 214`，`+54/−7`）新增 **Memory V2 / Dream**（`capture`/`dream`/`memory-access`/`memory-files`）、**机器级 hooks**（`/etc/cursor/hooks.json`，60s 超时，`COMMAND_BLOCKED_BY_HOOK`）、**`network-relay`**、**`surface-hub`**（`SurfaceChannelEpochs` 多端仲裁 + `PushAgentHostClientSettings`）、**`codebase-snapshots`**（9 模块 + `ConfigureAgentHostCodebaseSnapshots`）、工作区/本地项目索引、`backend-managed-mcp-oauth.ts` 与 `spacex-refresh-requests.ts`。
+- **协议大扩容（Unary RPC 净增 `+60`）、开关表换代（`1,143 → 534`）、企业治理与安全基线**
+  - 服务维持 `82`，Unary RPC 增至 **`2,874 → 2,934`（净增 `+60`**：`GrokBotService +33`、`GrokBotThirdPartyService +12`、`BackgroundComposerService +11`、`OriginCiSecretsService +10`、`RelayService +5`、`AppPublish`/`XaiUnification +1`，扣减 `DashboardService +35/−45`、`AiService −2`、`AgentStoreService −1`），`desktop` 消息 `8,931 → 9,092`（`+294/−133`，`237` 条变更），`glass` `9,220 → 9,403`，四命名空间枚举 `+61`（`aiserver +47`/`agent +7`/`origin +5`/`anyrun +2`）。开关/配置表去除 `name`/`client` 字段：开关 `1,143 → 534`（移除 `651` 条旧客户端开关含 `542` 条默认开启且同步清除消费点；新增 `42` 条默认 `false`，覆盖 `desktop_hybrid_tls_key_exchange`、`realtime_voice_opus`、`molten_board`/`multi_repo_terminals`/`pr_shared_release`、`orbit_airlock_required`/`spacex_*`、`origin_*`、`project_*`、`tracked_tasks_*`、`local_projects`），配置 `308 → 64`（`−244/+0`），桌面 NLS 解冻（`13` 组删/`13` 组增/`26` 组改）。`workbench.glass.main.js`（`+636.6 KB`）与 `desktop`（`+257.9 KB`）新增 LLM Gateway 状态条、Admin Setting 审批卡片/diff、约 60 条消息的团队连接器问答/预演及 Projects 侧聊；`workbench` 新增 `api.cursor.com` + `listed-mcp-servers-only.invalid`（`68→70` 主机）与 `+3` 个 `x-cursor-*` 头（`30→33`），`dbsc` `2→0`，`setWindowOpenHandler` `6→10`（`contextIsolation`/`sandbox`/`webSecurity` 不变；内置工具与远控不变；新增 Android 会话来源标记）。
+
+---
+
+## 较早收录版本：3.33.38（2026-12-09）
 
 详细改动见 [cursor/2026-12-09_3.33.38.md](cursor/2026-12-09_3.33.38.md)。_（官方 CDN `Last-Modified`：Win User `2026-12-09 01:14:27` GMT / 北京时间 `09:14:27`，Win System `01:14:25` GMT / `09:14:25`，macOS `01:14:24` GMT / `09:14:24`，Linux `01:19:09` GMT / `09:19:09`；三端统一构建 `a8bfc87b85413db79ee7568771c0de26b85f5150`，结束 `3.31+` 以来 `commit`/`realCommit` 双哈希模式；官方尚未发布更新说明。本篇对比 **`3.33.34 → 3.33.38`**；Linux `x86_64` AppImage 为全维度代码级静态 diff 载体，Win/Mac 仅作包身份核验，iOS 不在覆盖范围。）_
 
