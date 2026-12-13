@@ -2,9 +2,21 @@
 
 English | [简体中文](zh-CN/cursor.md) · **Highlight** | [Full Detail](full/cursor.md)
 
-> See [cursor/README.md](cursor/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 453 releases (433 Desktop releases up to `3.34.8` + 20 iOS releases up to `ios-1.17.0`; intermediate desktop releases between `3.30.14` and `3.32.10`—including `3.32.4`—are not yet cataloged in this repository; standalone Android unreleased).
+> See [cursor/README.md](cursor/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 454 releases (434 Desktop releases up to `3.34.14` + 20 iOS releases up to `ios-1.17.0`; intermediate desktop releases between `3.30.14` and `3.32.10`—including `3.32.4`—are not yet cataloged in this repository; standalone Android unreleased).
 
-## 3.34.8 (2026-12-10)
+## 3.34.14 (2026-12-12)
+
+See [cursor/2026-12-12_3.34.14.md](cursor/2026-12-12_3.34.14.md) for highlights, or [full/cursor/2026-12-12_3.34.14.md](full/cursor/2026-12-12_3.34.14.md) for full technical details. _(Official CDN release times: Windows `x64` User Setup `2026-12-12 07:07:37` UTC+8 / `2026-12-11 23:07:37` GMT, Windows `x64` System Setup `07:07:36` UTC+8 / `23:07:36` GMT, macOS `07:07:36` UTC+8 / `23:07:36` GMT, Ubuntu/Linux `07:11:24` UTC+8 / `23:11:24` GMT; no official release notes published for `3.34.14`. Compares **`3.34.8 → 3.34.14`**. Code-level static diff covers Linux `x86_64` AppImage; Windows verified for package identity and macOS for shell-level identity only; iOS out of scope.)_
+
+### Highlights
+
+- **Mid-Session LLM Gateway Credential Rotation & Local SSRF-Protected WebFetch**: Adds bidirectional in-stream credential refresh (`+4` messages, sole protocol-semantics increment) so long-running agent/inference sessions can renew LLM Gateway bearer credentials mid-turn, and ships a local daemon `WebFetch` service with private/loopback IPv6 blocking, redirect limits, and worker-wide outbound fetch guards (including Private Inference refusal for Cursor-owned fetch hosts).
+- **Daemon Network/Reconnect Observability & Chat-Importer Hardening**: Rolls out POSIX errno, proxy, and TLS failure classification across five bundles alongside four new daemon telemetry dimensions (`ARCHS`/`OS`/`FATAL_KINDS`/`START_SIGNALS`), `tls_failed` proxy tracking, chat-importer daemon wait diagnostics, legacy session token cleanup on refresh refusal, and `9` default-off daemon wait/reconnect gates.
+- **Server-Side Model Locking, Usage-Limit CTA Gates & Frozen Patch Baseline**: Adds engine support for server-enforced free-user model locking (`molten_free_model_server_lock`), stages `7` default-off usage-limit/upgrade CTA gates, and removes client-side admin model-policy / structured allowlist evaluation tokens from the workbench, while keeping all `82` services, `2,934` unary RPCs, four enum namespaces, desktop NLS (`nls.keys.json`), Electron `43.8.9`, and all native libraries completely unchanged (`+13 KB` unpacked; `86` substantive file diffs).
+
+---
+
+## Earlier Cataloged Release: 3.34.8 (2026-12-10)
 
 See [cursor/2026-12-10_3.34.8.md](cursor/2026-12-10_3.34.8.md) for highlights, or [full/cursor/2026-12-10_3.34.8.md](full/cursor/2026-12-10_3.34.8.md) for full technical details. _(Official CDN release times: Windows `x64` User Setup `2026-12-10 15:18:27` UTC+8 / `07:18:27` GMT, Windows `x64` System Setup `15:18:26` UTC+8 / `07:18:26` GMT, macOS `15:18:25` UTC+8 / `07:18:25` GMT, Ubuntu/Linux `15:20:54` UTC+8 / `07:20:54` GMT; no official release notes published for `3.34.8`. Compares **`3.33.38 → 3.34.8`**. Code-level static diff covers Linux `x86_64` AppImage; Windows verified for package identity and macOS for shell-level identity only; iOS out of scope.)_
 

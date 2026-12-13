@@ -2,9 +2,20 @@
 
 [English](../antigravity.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/antigravity.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（覆盖 **Antigravity Desktop / Hub `2.39.0`** 与 **Antigravity IDE `2.10.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（覆盖 **Antigravity Desktop / Hub `2.40.0`** 与 **Antigravity IDE `2.10.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
 
-## Antigravity Desktop（Hub）2.39.0（2026-12-08）
+## Antigravity Desktop（Hub）2.40.0（2026-12-11）
+
+核心亮点见 [antigravity/2026-12-11_2.40.0.md](antigravity/2026-12-11_2.40.0.md)，完整技术细节见 [full/antigravity/2026-12-11_2.40.0.md](full/antigravity/2026-12-11_2.40.0.md)。_（本地链路架构迁移 + 桌面控制壳层连续第五轮扩容［`+3` 新文件 / `53` 修改；`windows-x64` 首次随包分发 `agy-desktop-helper.exe`；macOS helper `+59%`、RTC `+40%`］+ 后端 Go `language_server` rebase［`+4.50` MB，构建 `2.40.0-5902526466359296`，六端均核实 `cl/1042482837`］；六端 GCS 入桶 `2026-12-12 08:07:33–08:08:06 UTC+8` 与下载页发布时刻逐秒吻合；Windows 内层 PE `x64` `10/10` / `arm64` 点测 `3/3` 全签；签名仅离线解析。）_
+
+### 核心亮点
+
+- **本地链路迁移、证书信任持久化与官方 `v2.40.0` 实证（`10` 项改进 + `24` 项修复）**：LS 本地通信拆分为 Hub 渲染（`WINDOW_ORIGIN`）与 Mendel 同步转明文 `http://127.0.0.1`（`--http_server_port`）、主进程 `ActuatorService` 暂留 TLS（配套新 `actuator/rendererProxy.js` 代理），撤除旧全局回环放行（`setupLocalCertTrust`）并由新 `certTrust.js` 按 session 持久化 verify proc 且在 `NetworkService` 重启后自动重绑（壳层实锤官方修复 #24）；完成内置浏览器 guest 由 `<webview>` 向 `WebContentsView` 迁移并落地 `antigravity://` 应用内深链路由与宿主聚焦（修复 #23）；落地远程 SSH 旧 server 自动重启升级（改进 #9）并撤除 `remoteActivity` 探测；LS 侧扩容 `AdminControls`（`+257`）、远程权限预设天花板、MDM 消费者登录禁逐出、`BlockedSkills`、`9` 项远程智能体状态/配额 RPC 与 `2` 项远程插件令牌/会话 RPC（改进 #6–#8）；标签静音按钮 UI、回到顶部、侧栏内联 `Plugins`、大图封顶、diff 提速与七个新合作方插件归属 Hub webapp/Marketplace。
+- **官方未单列的桌面控制第五轮扩容（Windows `agy-desktop-helper.exe` 首次入包）与背景记忆整理器（RPC `379 → 397`，净 `+18 / −0`）**：`app.asar`（`1,194 → 1,197` 文件，六端逐字节一致）新增 `resolve_apps` 只读预检（`ComputerResolvedApp`/`ComputerRunningAppCandidate`）、`OPEN_FILE`（拒收 Finder）、`MENU`（`ax_menu`）、`middle_click`/`triple_click`/`hold_ms`（LS CUA 枚举 `22 → 26`）、`0` ms 前台归还、Insiders 免重启实时激活/拆除（`syncComputerUseRegistration()`）、纯内存会话域 `finalScreenshots.js`、H.264 预览能力协商、macOS helper `+59%` / RTC `+40%`，并**首次在 `windows-x64` `resources/bin/` 随包分发已签名的 `agy-desktop-helper.exe`（`657.6` KB，仅 `x64`）**；`language_server`（按 `_Handler` 唯一标记净 `+18 / −0` RPC）落地未公告的**自主背景记忆整理器**（`memory` `+781`、`NativeMemory` `19 → 269` + `5` 项 RPC、`MEMORY.md`/`preferences.md`/`topics/<slug>.md`、anti-wipeout 保护、`knowledge/archive/`）、Claude 前缀优先提示词缓存（`PingPromptCache`）、`SetProjectArchived` 与 `+5 / −1` Mendel 前缀开关（具名化 `2.39.0` `/feedback` 与 `Move to Project`，撤出 `enable-inline-personal-whisper`）；消息式 `*ToolConfig`（`55 = 55`，八连冻结）、模型目录、Electron `44.9.1` 与 `chrome-devtools-mcp` `1.12.0` 冻结。
+
+---
+
+## 前序 Hub 版本：2.39.0（2026-12-08）
 
 核心亮点见 [antigravity/2026-12-08_2.39.0.md](antigravity/2026-12-08_2.39.0.md)，完整技术细节见 [full/antigravity/2026-12-08_2.39.0.md](full/antigravity/2026-12-08_2.39.0.md)。_（桌面控制壳层连续第四轮扩容［`+2` 新文件 / `33` 修改，macOS helper `+53.2%`］+ 后端 Go `language_server` rebase［`+2.89` MB，构建 `2.39.0-6460267027103744`，六端均核实 `cl/1038497264`］；六端 GCS 入桶 `2026-12-08 09:47:49–09:48:15 UTC+8` 与下载页发布时刻逐秒吻合；Windows 内层 PE 维持 `9/9` 全签；签名仅离线解析。）_
 

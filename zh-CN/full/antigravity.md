@@ -2,9 +2,22 @@
 
 [English](../../full/antigravity.md) | 简体中文 · [精简版 (Highlight)](../antigravity.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（覆盖 **Antigravity Desktop / Hub `2.39.0`** 与 **Antigravity IDE `2.10.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（覆盖 **Antigravity Desktop / Hub `2.40.0`** 与 **Antigravity IDE `2.10.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
 
-## Antigravity Desktop（Hub）2.39.0（2026-12-08）
+## Antigravity Desktop（Hub）2.40.0（2026-12-11）
+
+详细改动见 [antigravity/2026-12-11_2.40.0.md](antigravity/2026-12-11_2.40.0.md)。
+
+- **本地链路迁移、证书信任持久化、浏览器 `WebContentsView` 与桌面控制第五轮扩容（`1,194 → 1,197` 文件；`+3` 新文件 / `53` 修改）**
+  - `app.asar`（`7,635,095` B［`+297,204` B］，SHA-256 `5648860b… → 2b9919d7…`，六端逐字节一致，提取 `21,772,668` B［`+296,424` B］；`chrome-devtools-mcp` `1.12.0` 不变）将 Hub `WINDOW_ORIGIN` 与 `mendelFlagSync.js` 迁至明文 `http://127.0.0.1`（`--http_server_port`、双模式 `HTTP_PORT_PATTERN`/`HTTPS_PORT_PATTERN`，主进程 `ActuatorService` 暂留 TLS 配新 `dist/actuator/rendererProxy.js`［`403` 行］），并撤除 `setupLocalCertTrust` 改以 `dist/certTrust.js`（`94` 行，按 session 持久化 `setPersistentCertificateVerifyProc` + `main.js` `child-process-gone` `NetworkService` 重启重绑——实锤官方修复 #24）；完成 `<webview>` → `WebContentsView` 迁移（`isAllowedWebviewContents` 拒 `webview`、`ipcHandlers.js` `assertMainFrameSender`/`resolveMainFrameOwnedGuest`）并落地 `antigravity://` 应用内深链与宿主聚焦（修复 #23）；`remoteManager.js` 落地远端 SSH 旧 server 自动重启升级（`isNewerRelease` → 单次 `replace`，attach-only 报 `SERVER_TOO_OLD`——改进 #9）并撤除 `sshConnection.remoteActivity()`。
+  - 官方未单列的第五轮 CUA 扩容新增 `resolve_apps`（`app_precheck`、`ComputerResolvedApp`/`ComputerRunningAppCandidate`）、`OPEN_FILE`（拒收 Finder）、`MENU`（`ax_menu`）、`middle_click`/`triple_click`/`hold_ms`（`0..5000` ms）与悬停遮挡重试、`0` ms `fg_restore`、Insiders 免重启实时 `syncComputerUseRegistration()`、纯内存会话域 `dist/desktopHost/finalScreenshots.js`（`683` 行 + `openFinishedApp`）、helper 预热、H.264 SPS level / 多查看器能力协商（`rtcSender.js`/`previewManager.js`）、`HARD_DENIED_SYSTEM_UTILITY_BUNDLE_IDS`、macOS `agy-desktop-helper` `+59.0%`（`5,846,784` B）与 `agy-desktop-rtc` `+39.9%`（`14,871,104` B），并**首次在 `windows-x64` `resources/bin/` 随包分发已签名的 `agy-desktop-helper.exe`（`657,560` B）**（复测 `2.38.0`/`2.39.0` 均无；`windows-arm64` 仍无）。
+- **Go `language_server` rebase（`2.40.0-5902526466359296`，`cl/1042482837`，基线 `1040617935`，`+4.50` MB）—— 背景记忆整理器与六端同构建核验**
+  - `language_server`（`darwin-arm` `208,904,640` B `+4,503,728` B、`darwin-x64` `219,410,640` B、`linux-x64` `250,864,640` B、`linux-arm` `235,492,352` B、`windows-x64` `230,495,896` B、`windows-arm64` `215,884,952` B；`strings` `+40,197 / −38,954`）连续四版全六端核实 `cl/1042482837`：按唯一 `_Handler` 标记核实 Connect-RPC **`379 → 397`（净 `+18 / −0`）**：`5` 项 `NativeMemory` RPC（`List`/`Get`/`Put`/`Delete`/`Clear`）、`9` 项远程智能体管理/在线状态/邀请/成员/头像/配额 RPC、`2` 项远程插件令牌/会话 RPC（`GetRemotePluginAccessToken`、`ValidateRemotePluginSession`）、`SetProjectArchived` 与 `PingPromptCache`。
+  - 落地未公告的**自主背景记忆整理器**（`memory` `+781`、`NativeMemory` `19 → 269`：`MEMORY.md`/`preferences.md`/`topics/<slug>.md`、`memory_{read,write,search,delete}`、`finish_consolidation`、`>40%/45%` anti-wipeout 保护、`knowledge/archive/`）、`AdminControls`（`+257`，远程预设天花板 + MDM 消费者登录禁逐出）、`BlockedSkills`、Claude 前缀优先提示词缓存（`claude-cache-prefix-first`）、Swarm AI credits 配额控制、CUA 枚举 `22 → 26` 与 `+5 / −1` Mendel 前缀开关（`131 → 135`：具名化 `enable-feedback-slash-command`/`enable-move-conversation-to-project`，收编 `enable-agy-hub-cua-fg-screen-indicator`，新增 `enable-agent-plugins-spec-1-1`/`enable-image-gen-delight`，撤出 `enable-inline-personal-whisper`）。消息式 `*ToolConfig`（`55 = 55`，八连冻结）与模型目录不变；Windows PE 离线普查确认 `x64` 内层 `10/10` 全签、`arm64` 核心件 `3/3` 全签；六端 GCS 入桶（`2026-12-12 08:07:33–08:08:06 UTC+8`）与下载页发布时刻逐秒吻合。
+
+---
+
+## 前序 Hub 版本：2.39.0（2026-12-08）
 
 详细改动见 [antigravity/2026-12-08_2.39.0.md](antigravity/2026-12-08_2.39.0.md)。
 

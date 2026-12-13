@@ -2,9 +2,21 @@
 
 [English](../qoder.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/qoder.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 67 个历史版本索引（桌面端 `mac`/`win`/`ubuntu` 最新 `0.6.8`、iOS 最新 `1.46.0`、Android 最新 `2.1.0`；`0.5.13` 至 `0.5.20` 之间的中间桌面版本、无官方 changelog 条目的 `0.6.0`、`0.6.3`–`0.6.5` 与 `0.6.7` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）见 [qoder/README.md](qoder/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 68 个历史版本索引（桌面端 `mac`/`win`/`ubuntu` 最新 `0.6.9`、iOS 最新 `1.46.0`、Android 最新 `2.1.0`；`0.5.13` 至 `0.5.20` 之间的中间桌面版本、无官方 changelog 条目的 `0.6.0`、`0.6.3`–`0.6.5` 与 `0.6.7` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）见 [qoder/README.md](qoder/README.md)。
 
-## 最新桌面版本：0.6.8（macOS / Windows / Linux，2026-12-10）
+## 最新桌面版本：0.6.9（macOS / Windows / Linux，2026-12-11）
+
+核心亮点见 [qoder/2026-12-11_0.6.9.md](qoder/2026-12-11_0.6.9.md)，完整技术细节见 [full/qoder/2026-12-11_0.6.9.md](full/qoder/2026-12-11_0.6.9.md)。_（官方 changelog `2026-12-11`「日常优化」/ *"Everyday Polish"*；三端更新清单 `releaseDate` 为 macOS `2026-12-11T11:20:16.395Z` / Windows `10:50:51.970Z`［`latest.yml`，`latest-win.yml` 返回 404］/ Linux `10:19:55.800Z`，三端共享构建提交 `66064d24f486b6aee69eeecd42dc839294620170`。覆盖 `releases/0.6.9/` 的严格相邻 `0.6.8 → 0.6.9` 三端双包静态差分；`.rpm` 仅记清单 SHA-256，macOS `x64`、Windows `arm64` 与 Linux `arm64` 未分析，NSIS 未反汇编，不涵盖 Android/iOS，未运行验证。）_
+
+### 核心亮点
+
+- **自定义团队模型修改自动生效与添加失败对话框内重试**：本版唯一实质功能簇——整体退役 BYOK 团队模型配置前台确认流（删 `catalogUpdate` i18n 子树约 `28` 键 / `47` 条中文文案、`BYOK_CATALOG_UPDATE_*` ×2 + `CATALOG_UPDATE_RESULT`、唯一删除的 preload 通道 `byok:catalog-update-resolve`、`desktopTeamModelUpdateChoices` 与 `byok_catalog_update_result`），改为后台静默加载（`BYOK background catalog load completed`），使团队模型名称/上下文长度修改自动生效。添加模型失败新增 `reloadProviders`（「重新加载」）重试按钮、强调保留现有配置的新 `status.error` 文案与 `BYOK user settings unavailable` 遥测，并补齐个人模型编辑/删除/可见性/换 Key 文案面。
+- **官方修复与证据边界**：强静态证据覆盖「Cloud connection」标签语言修复（补齐 `settings.byok.cloudConnection`［`Cloud connection`/`云端连接`/`雲端連線`］与 `directConnection`）。主屏幕 `@` 菜单后台刷新闪烁修复**字符串级不可证**（除上述 `4` 条模型文案外渲染层文案零变化、项目选择组件逻辑一致、无新通道/新码，落点在混淆渲染代码层）。
+- **轻量热修包体、Worker Windows MDM 直连 `advapi32.dll` 与运行时更新**：三端 `app.asar` 一致净缩 `−21.4` KB（`electronMain.js` 连续第二版收缩 `−10,590` B，逐字节复核确认 `__qoder_v62_*` 恢复体系完整保留；SQLite `167 === 167` 零变化；Linux `.deb` `+314` KB 纯为 FPM 重压缩差异，`Installed-Size −13` KB 且 `Qoder` 主二进制同哈希）。Electron 维持 `43.8.4`，Agent SDK 升至 `1.0.62-alpha.35`（带入 `METHOD_NOT_FOUND`），`qodercli` 升至 `1.1.107-hotfix.6`（`+7,495` B，`+4/−2` 解码串：Windows MDM 改为直连 `C:\Windows\System32\advapi32.dll` `RegGetValueW` 并细化报错 + 新增 `AGENT_SDK_DAEMON_IDLE_TIMEOUT_MS`），`qoder-office-xlsx` 在 macOS/Windows 完成第 13 次连换（Linux 未换）。
+
+---
+
+## 前序桌面版本：0.6.8（macOS / Windows / Linux，2026-12-10）
 
 核心亮点见 [qoder/2026-12-10_0.6.8.md](qoder/2026-12-10_0.6.8.md)，完整技术细节见 [full/qoder/2026-12-10_0.6.8.md](full/qoder/2026-12-10_0.6.8.md)。_（官方 changelog `2026-12-10` *"PDF Editor"*；三端更新清单 `releaseDate` 为 macOS `2026-12-10T03:41:27.419Z` / Windows `03:51:16.899Z` / Linux `03:27:24.876Z`，三端共享构建提交 `4d193e84e40f85604b7deae4283767804c04584d`。覆盖 `releases/0.6.8/` 的 `0.6.6 → 0.6.8` 三端双包静态差分，跨过无官方 changelog 条目的 `0.6.7`；`.rpm` 仅记清单 SHA-256，macOS `x64`、Windows `arm64` 与 Linux `arm64` 未分析，NSIS 未反汇编，不涵盖 Android/iOS，未运行验证。）_
 

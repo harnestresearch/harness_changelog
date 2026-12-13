@@ -2,9 +2,19 @@
 
 [English](../../full/qoder.md) | 简体中文 · [精简版 (Highlight)](../qoder.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 67 个历史版本索引（桌面端 `mac`/`win`/`ubuntu` 最新 `0.6.8`、iOS 最新 `1.46.0`、Android 最新 `2.1.0`；`0.5.13` 至 `0.5.20` 之间的中间桌面版本、无官方 changelog 条目的 `0.6.0`、`0.6.3`–`0.6.5` 与 `0.6.7` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）见 [qoder/README.md](qoder/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 68 个历史版本索引（桌面端 `mac`/`win`/`ubuntu` 最新 `0.6.9`、iOS 最新 `1.46.0`、Android 最新 `2.1.0`；`0.5.13` 至 `0.5.20` 之间的中间桌面版本、无官方 changelog 条目的 `0.6.0`、`0.6.3`–`0.6.5` 与 `0.6.7` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）见 [qoder/README.md](qoder/README.md)。
 
-## 最新桌面版本：0.6.8（macOS / Windows / Linux，2026-12-10）
+## 最新桌面版本：0.6.9（macOS / Windows / Linux，2026-12-11）
+
+详细改动见 [qoder/2026-12-11_0.6.9.md](qoder/2026-12-11_0.6.9.md)。基于严格相邻对 **`0.6.8 → 0.6.9`** 官方带版本路径 `releases/0.6.9/` 三端双包（macOS `arm64` / Windows `x64` / Linux `amd64` `.deb`）的静态对比（官方 changelog `2026-12-11`「日常优化」/ *"Everyday Polish"*；更新清单 `releaseDate` 为 macOS `2026-12-11T11:20:16.395Z` / Windows `10:50:51.970Z`［`latest.yml`，`latest-win.yml` 返回 404 `NoSuchKey`］/ Linux `10:19:55.800Z`；三端共享提交 `66064d24f486b6aee69eeecd42dc839294620170`，`buildNumber` macOS `100926966` / Windows `100910319`；`.rpm` 仅记清单 SHA-256，macOS `x64`、Windows `arm64` 与 Linux `arm64` 未分析；NSIS 未反汇编；不涵盖 Android/iOS；未运行客户端）：
+
+- **BYOK 团队配置确认流退役、重试打磨与本地化修复**：本版唯一实质功能簇——整套移除 BYOK 团队模型配置前台确认流（`catalogUpdate` i18n 子树约 `28` 键 / `47` 条中文与 `11` 条英文文案、`BYOK_CATALOG_UPDATE_CONFLICT`/`LIMIT_EXCEEDED`/`CATALOG_UPDATE_RESULT`、唯一删除的 preload 通道 `byok:catalog-update-resolve`［`index.cjs` `−84` B / `mcpAppGuest.cjs` `−55` B］、`desktopTeamModelUpdateChoices` 与 `byok_catalog_update_result`），新增 `BYOK background catalog load completed` / `BYOK user settings unavailable` 遥测、`reloadProviders` 重试按钮、明确保留现有配置的 `status.error` 文案、个人模型编辑/删除/可见性/换 Key 文案面，以及缺失的 `settings.byok.cloudConnection`（`Cloud connection`/`云端连接`/`雲端連線`）与 `directConnection` 键。主屏幕 `@` 菜单闪烁修复字符串级不可证（除 BYOK 外渲染层文案零变化，`project.focusedProjects`/`recentProjects` 逻辑一致）。
+- **轻量化收缩包体、三端一致性与 FPM 重压缩差异**：三端 `app.asar` 一致净缩（`−21,412` / `−21,424` / `−21,413` B），`electronMain.js` 连续第二版收缩（`14,917,915 → 14,907,325` B，`−10,590` B；逐字节复核确认 `__qoder_v62_chat_session_recovery_*` / v60 兼容恢复 / `turnFileChangeSet` 完整保留），渲染层主 bundle `BtyWvVtu.js → D3V2ty01.js`（`−4,082` B，`50` 个 asset chunk 全轮换），SQLite 迁移（`167 === 167`）、内置扩展（`13 === 13`）、工具名（`33 === 33`）与 `exposeInMainWorld` API 零变化，主进程全口径 `UPPER_CASE` 码 `6,005 → 6,003`（`−3/+1`，新增 `METHOD_NOT_FOUND`）。macOS zip `+11,595` B（`.app` 展开 `−14,349` B，`91` 处同体积重签）；Windows `.exe` `+11,136` B / `app.zip` `+21,230` B（`1,377` 文件、`57` 处重签，解包 `Qoder.exe` `239,196,144` B Authenticode 签名表维持 `14,832` B）；Linux `.deb` `+314,068` B 纯属 FPM `data.tar.xz` 重压缩流差异（`Installed-Size −13` KB、`data.tar` 仅 `6` 文件变化、`224,689,400` B `Qoder` 主二进制同体积同哈希）。
+- **Worker `advapi32.dll` MDM 细化、Daemon 空闲超时与 `office-xlsx` 第 13 次连换**：Electron 维持 `43.8.4`；Agent SDK `1.0.62-alpha.30 → 1.0.62-alpha.35`（`dist/index.js` `253,992` B 同体积换哈希）；`qodercli` `1.1.107-hotfix.5 → 1.1.107-hotfix.6`（`+7,495` B，三端同哈希 `4dffe99f…`；解码串 `14,179 → 14,181`［`+4 / −2`］，密钥 `xXbeUvXQ6fdy → JFFVKW7U3ttB`，得分 `1.000`），将 Windows MDM 注册表读取改为直连 `C:\Windows\System32\advapi32.dll` `RegGetValueW` 并细分报错，新增 `AGENT_SDK_DAEMON_IDLE_TIMEOUT_MS`。伴生 `pdf-process.mjs`（`784,485` B，`af4545aa…`）三端同体积重建；内置插件仅 `qoder-office-xlsx` 换包（第 13 次连换：macOS `−433` B、Windows `+1,034` B，Linux 沿用 `3cd9c90e…`）。
+
+---
+
+## 前序桌面版本：0.6.8（macOS / Windows / Linux，2026-12-10）
 
 详细改动见 [qoder/2026-12-10_0.6.8.md](qoder/2026-12-10_0.6.8.md)。基于跨版本对 **`0.6.6 → 0.6.8`** 官方带版本路径 `releases/0.6.8/` 三端双包（macOS `arm64` / Windows `x64` / Linux `amd64` `.deb`）的静态对比（官方 changelog `2026-12-10` *"PDF Editor"*；更新清单 `releaseDate` 为 macOS `2026-12-10T03:41:27.419Z` / Windows `03:51:16.899Z` / Linux `03:27:24.876Z`；三端共享提交 `4d193e84e40f85604b7deae4283767804c04584d`，`buildNumber` macOS `100122515` / Windows `100122509`；跨过无官方 changelog 条目的 CDN 中间版本 `0.6.7`［提交 `d35d3dde`，仅记清单］；`.rpm` 仅记清单 SHA-256，macOS `x64`、Windows `arm64` 与 Linux `arm64` 未分析；NSIS 未反汇编；不涵盖 Android/iOS；未运行客户端）：
 

@@ -2,9 +2,25 @@
 
 English | [简体中文](../zh-CN/full/dsh.md) · [Highlight](../dsh.md) | **Full Detail**
 
-> See [dsh/README.md](dsh/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering DeepSeek Harness (`@deepseek-ai/dsh` CLI/Web & `@deepseek-ai/dsh-desktop`, currently tracking prerelease `0.3.0-alpha.1`).
+> See [dsh/README.md](dsh/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering DeepSeek Harness (`@deepseek-ai/dsh` CLI/Web & `@deepseek-ai/dsh-desktop`, currently tracking prerelease `0.3.0-rc.1`).
 
-## 0.3.0-alpha.1 — Prerelease (2026-12-11)
+## 0.3.0-rc.1 — Prerelease (2026-12-12)
+
+See [dsh/2026-12-12_0.3.0-rc.1.md](dsh/2026-12-12_0.3.0-rc.1.md) for full details.
+
+### Overview
+
+`dsh-v0.3.0-rc.1` (official GitHub Release `published_at` `2026-12-12 20:06:13 UTC+8` / `2026-12-12T12:06:13Z` UTC; git merge commit `bb6cdc38265` at `2026-12-12 18:18:00 +0800`) is the first `0.3.0` **release candidate** succeeding ancestor tag `dsh-v0.3.0-alpha.1` (`741a7ae1a55`, published `2026-12-11 21:42:33 UTC+8`) across `21` commits (`11` first-parent commits/merges) and `693` changed files (`+3,342 / -3,647` lines: `470` `package.json` manifests + `223` non-manifest files; `0` added / `1` removed package, `1` added `docs/upgrade-guide` entry; official RC1 release notes cumulatively summarize `dsh-v0.2.2-rc.5...dsh-v0.3.0-rc.1`; verified strictly from read-only git tag objects and official Release metadata without runtime execution).
+
+### CUA Main-List Promotion, Preferences/Animator Polish, Windows Helper Job Fix, Subagent Row Actions & Rewind Removal
+
+- **CUA Main-List Promotion, Preferences Redesign, Animator Tracking & Preview Dismissal**: Moves `@deepseek-ai/dsh-cua-bundle` from `MORE_BUNDLES` to index `0` of `EXTENSION_BUNDLES` (still OFF by default; demotes `@deepseek-ai/dsh-experimental-auto-review` to `MORE_BUNDLES`); separates CUA toggles into a **Preferences** section on macOS/Windows, flips `blockPreview` UI to positive **Show live previews**, adds volatile `ui-cua.blockAnimations` (default `false`) + `ctx.cuaAnimationPreference` + owner-only `cuaAccess/animationsAvailable` + animator `configure { reducedMotion }` static mode (gated on built animator binary existence), and clarifies Level 1 disabled system-input model guidance; updates `@deepseek-ai/dsh-app-cast` to remember dismissed `(sessionId, windowId)` pairs in Host memory until restart (dropping wire `visit` and simplifying `dismiss(id)`/`retry(id)`); updates `@deepseek-ai/dsh-cua-animations` to clear overlays on `turn/end` (adding `@deepseek-ai/dsh-session`), raise pointer `StayMs` `10_000 → 30_000 ms`, skip `<80` DIP Windows targets, replace idle polling with macOS SkyLight / Windows WinEvent tracking, and stream `CUA_ANIMATOR_DIAGNOSTIC` warnings.
+- **Windows CUA Shared Helper Kill-on-Close Job & Session Panel Subagent Actions**: Adds `SharedJob.cs` in `@deepseek-ai/dsh-cua-windows` (`--host-pid` from native Windows Host, Medium-integrity current-user SDDL `O:<sid>D:P(A;;GA;;;<sid>)S:(ML;;NW;;;ME)`, non-inheritable `HandTo`, and `CREATE_BREAKAWAY_FROM_JOB` permitted by `JOB_OBJECT_LIMIT_BREAKAWAY_OK` in `@deepseek-ai/dsh-win32-process`) so Windows terminates the idle shared helper on Host exit during Desktop auto-updates (WSL omits `--host-pid` so the connector holds the Job); adds keyed `conversation.session.panel.activity.item.actions` slot in `@deepseek-ai/dsh-client-ui-session-panel` occupied by `SubagentRowActions` (`@deepseek-ai/dsh-client-ui-subagent`) restoring open-in-sidebar for local subagent rows, plus `HoverCard` dwell restart when `disabled` flips back to `false`.
+- **Breaking Removal of `@deepseek-ai/dsh-client-ui-rewind` & Vendor `4.2.0` Family Graduation (`1` New Upgrade Guide)**: Deletes standalone CLI-installed `@deepseek-ai/dsh-client-ui-rewind` (`62` files, `+67 / -2,424` lines), `ctx.rewind`, and `rewind` Remote with upgrade guide `docs/upgrade-guide/v0.3.0-alpha.1/client-ui-rewind-removed/` (existing `origin: 'rewind'` Sessions remain readable); graduates all `18` `vendor/*` packages (`cordis 4.2.0`, `cosmokit 1.10.0`, `schemastery 3.20.0`, `im/* 4.0.1`/`5.0.1`, etc.) from `*-alpha.4` to stable semver (`0` code diffs) and bumps `451` manifests to `0.3.0-rc.1`.
+
+---
+
+## Prior Prerelease: 0.3.0-alpha.1 (2026-12-11)
 
 See [dsh/2026-12-11_0.3.0-alpha.1.md](dsh/2026-12-11_0.3.0-alpha.1.md) for full details.
 

@@ -2,9 +2,22 @@
 
 English | [简体中文](zh-CN/dsh.md) · **Highlight** | [Full Detail](full/dsh.md)
 
-> See [dsh/README.md](dsh/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering DeepSeek Harness (`@deepseek-ai/dsh` CLI/Web & `@deepseek-ai/dsh-desktop`, currently tracking prerelease `0.3.0-alpha.1`).
+> See [dsh/README.md](dsh/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering DeepSeek Harness (`@deepseek-ai/dsh` CLI/Web & `@deepseek-ai/dsh-desktop`, currently tracking prerelease `0.3.0-rc.1`).
 
-## 0.3.0-alpha.1 — Prerelease (2026-12-11)
+## 0.3.0-rc.1 — Prerelease (2026-12-12)
+
+Prerelease (`dsh-v0.3.0-rc.1`, official GitHub Release `published_at`: `2026-12-12 20:06:13 UTC+8` / `2026-12-12T12:06:13Z` UTC; git merge commit `bb6cdc38265` at `2026-12-12 18:18:00 UTC+8`) succeeding `dsh-v0.3.0-alpha.1` (`2026-12-11`). Official RC1 notes cumulatively summarize the `0.3.0` series since `dsh-v0.2.2-rc.5`; see [dsh/2026-12-12_0.3.0-rc.1.md](dsh/2026-12-12_0.3.0-rc.1.md) for incremental highlights, gating/platform boundaries, and breaking-change summaries, or [full/dsh/2026-12-12_0.3.0-rc.1.md](full/dsh/2026-12-12_0.3.0-rc.1.md) for full technical details. _(Read-only git tag diff and official Release metadata only; no runtime execution or build/test verification.)_
+
+### Highlights
+
+- **Computer Use Promoted to Plugins Main List & Redesigned Preferences**: Promotes **Computer use** (`@deepseek-ai/dsh-cua-bundle`, still **OFF by default**) from **Plugins → More → Experimental plugins** to the top of the main **Plugins** list (moving **Auto review** to **More**); splits CUA toggles into a dedicated **Preferences** section on macOS and Windows with positive **Show live previews** (default ON), a new **Show operation animations** switch (default ON; turning it OFF uses static reduced-motion mode without pointer-travel delay), refined system-input approval copy, and clearer model guidance when system input is disabled in settings.
+- **Session-Scoped CUA Preview Dismissal, Turn-End Fade-Out & Event-Driven Tracking**: Closing a Desktop Computer Use floating preview window now keeps that window hidden in memory for the rest of that Session until restart; window borders and the virtual pointer fade out on `turn/end` (extending active-turn idle pointer stay `10 s → 30 s` and skipping `<80` DIP Windows windows), while macOS and Windows animators drop idle polling in favor of event-driven tracking and stream native warnings to Host logs.
+- **Windows Desktop Auto-Update Fix & Restored Subagent Open-in-Sidebar Action**: Ties the Windows CUA shared native helper to a Host-held, Medium-integrity named kill-on-close Job so Windows terminates it immediately on Host exit during Desktop auto-updates instead of blocking directory replacement; adds `conversation.session.panel.activity.item.actions` in the Session panel to restore the row-end **open-in-sidebar** button on local Subagent rows.
+- **Removed Experimental Rewind Plugin & Vendor Family Graduation (`1` New Upgrade Guide)**: Removes the standalone CLI-installed `@deepseek-ai/dsh-client-ui-rewind` plugin from `0.3.0-alpha.1` (existing `origin: 'rewind'` Sessions remain readable as ordinary Sessions; profiles that installed it must remove it before upgrading), graduates all `18` `vendor/*` packages from `*-alpha.4` to stable semver (`0` code changes), and bumps `451` workspace packages to `0.3.0-rc.1`.
+
+---
+
+## Prior Prerelease: 0.3.0-alpha.1 (2026-12-11)
 
 Prerelease (`dsh-v0.3.0-alpha.1`, official GitHub Release `published_at`: `2026-12-11 21:42:33 UTC+8` / `2026-12-11T13:42:33Z` UTC; git merge commit `741a7ae1a55` at `2026-12-11 20:59:15 UTC+8`) succeeding `dsh-v0.2.3-alpha.4` (`2026-12-05`). See [dsh/2026-12-11_0.3.0-alpha.1.md](dsh/2026-12-11_0.3.0-alpha.1.md) for highlights, gating/platform boundaries, and breaking-change summaries, or [full/dsh/2026-12-11_0.3.0-alpha.1.md](full/dsh/2026-12-11_0.3.0-alpha.1.md) for full technical details. _(Read-only git tag diff and official Release metadata only; no runtime execution or build/test verification.)_
 

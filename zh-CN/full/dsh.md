@@ -2,9 +2,25 @@
 
 [English](../../full/dsh.md) | 简体中文 · [精简版 (Highlight)](../dsh.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（当前收录预发布版 `0.3.0-alpha.1`）见 [dsh/README.md](dsh/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（当前收录预发布版 `0.3.0-rc.1`）见 [dsh/README.md](dsh/README.md)。
 
-## 0.3.0-alpha.1 — 预发布版 Prerelease（2026-12-11）
+## 0.3.0-rc.1 — 预发布版 Prerelease（2026-12-12）
+
+详细改动见 [dsh/2026-12-12_0.3.0-rc.1.md](dsh/2026-12-12_0.3.0-rc.1.md)。
+
+### 版本概览
+
+`dsh-v0.3.0-rc.1`（官方 GitHub Release `published_at` `2026-12-12 20:06:13 UTC+8` / `2026-12-12T12:06:13Z` UTC；早先 git 合并提交 `bb6cdc38265` 于 `2026-12-12 18:18:00 +0800`）是承接祖先标签 `dsh-v0.3.0-alpha.1`（`741a7ae1a55`，官方发布于 `2026-12-11 21:42:33 UTC+8`）的首个 `0.3.0` **候选版本（Release Candidate）**，涵盖 `21` 个提交（主线 `11` 个 first-parent 提交/合并）与 `693` 个改动文件（`+3,342 / -3,647` 行：`470` 个 `package.json` 清单 + `223` 个非清单文件；新增 `0` / 移除 `1` 个包，新增 `1` 条 `docs/upgrade-guide`；官方 RC1 说明累计汇总 `dsh-v0.2.2-rc.5...dsh-v0.3.0-rc.1`；严格基于只读 git 标签对象与官方 Release 元数据核验，未执行动态运行）。
+
+### CUA 主列表置顶、偏好设置/动画器演进、Windows Helper Job 修复、子智能体行操作与移除 Rewind
+
+- **CUA 主列表置顶、偏好设置改版、动画器跟踪与浮窗关闭记忆**：将 `@deepseek-ai/dsh-cua-bundle` 由 `MORE_BUNDLES` 移至 `EXTENSION_BUNDLES` 索引 `0`（仍默认关闭，`@deepseek-ai/dsh-experimental-auto-review` 移至 `MORE_BUNDLES`）；macOS/Windows 拆分独立 **偏好设置** 分区、将 `blockPreview` 界面翻转为正向 **显示实时预览**、新增热更新 `ui-cua.blockAnimations`（默认 `false`）+ `ctx.cuaAnimationPreference` + 仅限 owner `cuaAccess/animationsAvailable` 与动画器 `configure { reducedMotion }` 静态模式（按原生二进制存在门控），并明确 Level 1 禁用系统输入模型提示；`@deepseek-ai/dsh-app-cast` 新增 Host 内存 `(sessionId, windowId)` 关闭抑制（移除传输 `visit` 并简化 `dismiss(id)`/`retry(id)`）；`@deepseek-ai/dsh-cua-animations` 监听 `turn/end` 清理浮层（新增 `@deepseek-ai/dsh-session`）、将指针 `StayMs` 延至 `30_000 ms`、跳过 `<80` DIP Windows 窗口、改用 macOS SkyLight / Windows WinEvent 事件驱动跟踪并流式上报 `CUA_ANIMATOR_DIAGNOSTIC`。
+- **Windows CUA 共享服务 kill-on-close Job 与会话面板子智能体行操作**：`@deepseek-ai/dsh-cua-windows` 新增 `SharedJob.cs`（原生 Windows Host 传 `--host-pid`、Medium 完整性当前用户 SDDL `O:<sid>D:P(A;;GA;;;<sid>)S:(ML;;NW;;;ME)`、不可继承 `HandTo` 与 `CREATE_BREAKAWAY_FROM_JOB`，由 `@deepseek-ai/dsh-win32-process` `JOB_OBJECT_LIMIT_BREAKAWAY_OK` 放行），在桌面端自动更新 Host 退出时由内核立即终止共享服务（WSL 省略 `--host-pid` 由连接器持有）；`@deepseek-ai/dsh-client-ui-session-panel` 新增键控槽位 `conversation.session.panel.activity.item.actions`，由 `@deepseek-ai/dsh-client-ui-subagent` `SubagentRowActions` 恢复本地子智能体行右侧栏打开按钮，并更新 `HoverCard` 在 `disabled` 恢复 `false` 时重启停留计时。
+- **移除 `@deepseek-ai/dsh-client-ui-rewind` 与 Vendor `4.2.0` 家族转正（新增 `1` 条升级指南）**：删除命令行独立安装包 `@deepseek-ai/dsh-client-ui-rewind`（`62` 文件、`+67 / -2,424` 行）、`ctx.rewind` 与 `rewind` Remote，新增 `docs/upgrade-guide/v0.3.0-alpha.1/client-ui-rewind-removed/`（既有 `origin: 'rewind'` 会话保持可读）；全部 `18` 个 `vendor/*` 包（`cordis 4.2.0`、`cosmokit 1.10.0`、`schemastery 3.20.0`、`im/* 4.0.1`/`5.0.1` 等）零代码 diff 由 `*-alpha.4` 转正为稳定版本，`451` 个工作区清单升至 `0.3.0-rc.1`。
+
+---
+
+## 前序预发布版：0.3.0-alpha.1（2026-12-11）
 
 详细改动见 [dsh/2026-12-11_0.3.0-alpha.1.md](dsh/2026-12-11_0.3.0-alpha.1.md)。
 

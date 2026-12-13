@@ -2,9 +2,22 @@
 
 [English](../dsh.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/dsh.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（当前收录预发布版 `0.3.0-alpha.1`）见 [dsh/README.md](dsh/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（当前收录预发布版 `0.3.0-rc.1`）见 [dsh/README.md](dsh/README.md)。
 
-## 0.3.0-alpha.1 — 预发布版 Prerelease（2026-12-11）
+## 0.3.0-rc.1 — 预发布版 Prerelease（2026-12-12）
+
+承接 `dsh-v0.3.0-alpha.1`（`2026-12-11`）的 `0.3.0` 首个候选版本（`dsh-v0.3.0-rc.1`，官方 GitHub Release `published_at`：`2026-12-12 20:06:13 UTC+8` / `2026-12-12T12:06:13Z` UTC；早先 git 合并提交 `bb6cdc38265` 于 `2026-12-12 18:18:00 UTC+8`）。官方 RC1 说明累计汇总了自 `dsh-v0.2.2-rc.5` 以来的演进；本版增量亮点、实验门控/平台边界与迁移要点见 [dsh/2026-12-12_0.3.0-rc.1.md](dsh/2026-12-12_0.3.0-rc.1.md)，完整技术细节见 [full/dsh/2026-12-12_0.3.0-rc.1.md](full/dsh/2026-12-12_0.3.0-rc.1.md)。_（仅基于只读 git 标签 diff 与官方 Release 元数据核验，未做运行时或构建/测试验证。）_
+
+### 核心亮点
+
+- **Computer Use 升至插件页主列表首位与偏好设置改版**：将 **自动电脑操作**（`@deepseek-ai/dsh-cua-bundle`，仍**默认关闭**）从 **插件 → 更多 → 实验性插件** 升至主列表首位（**自动评审** 移至 **更多**）；macOS 与 Windows 统一抽出独立 **偏好设置** 分区，将预览开关翻转为正向 **显示实时预览**（默认开），新增默认开启的 **显示操作动画** 开关（关闭切换为静态减弱动态模式且免除指针移动等待），润色系统键鼠审批说明，并在系统输入关闭时向模型明确提示系用户在设置中关闭。
+- **CUA 浮窗会话内记住关闭、回合结束淡出与事件驱动跟踪**：桌面端关闭 Computer Use 实时预览浮窗后在当前会话内存内不再重弹直至重启；窗口边框与虚拟指针改为在 `turn/end` 回合结束即刻淡出（回合内指针停留 `10 秒 → 30 秒`，Windows 跳过 `<80` DIP 窗口），macOS 与 Windows 动画器移除空闲轮询改为事件驱动跟踪并将原生警告转发至 Host 日志。
+- **修复 Windows 桌面端自动更新 CUA 辅助进程占目录与恢复子智能体右侧栏打开**：Windows CUA 共享原生服务接入由原生 Windows Host 持有句柄的 Medium 完整性命名 kill-on-close Job，桌面端自动更新退出 Host 时内核即刻终止服务释放 `.exe` 占用；会话面板新增 `conversation.session.panel.activity.item.actions` 行尾槽位，恢复本地子智能体行一键在右侧栏打开按钮。
+- **移除实验性 Rewind 撤回插件与 Vendor 家族转正（新增 `1` 条升级指南）**：移除 `0.3.0-alpha.1` 引入的命令行独立实验包 `@deepseek-ai/dsh-client-ui-rewind`（既有 `origin: 'rewind'` 会话继续作为普通会话可读；安装过该包的 profile 升级前须移除），全部 `18` 个 `vendor/*` 包零代码变更由 `*-alpha.4` 转正为稳定版本号，并同步将 `451` 个工作区包升至 `0.3.0-rc.1`。
+
+---
+
+## 前序预发布版：0.3.0-alpha.1（2026-12-11）
 
 承接 `dsh-v0.2.3-alpha.4`（`2026-12-05`）的 `0.3.0` 首个 Alpha 预发布版本（`dsh-v0.3.0-alpha.1`，官方 GitHub Release `published_at`：`2026-12-11 21:42:33 UTC+8` / `2026-12-11T13:42:33Z` UTC；早先 git 合并提交 `741a7ae1a55` 于 `2026-12-11 20:59:15 UTC+8`）。亮点、实验门控/平台边界与迁移要点见 [dsh/2026-12-11_0.3.0-alpha.1.md](dsh/2026-12-11_0.3.0-alpha.1.md)，完整技术细节见 [full/dsh/2026-12-11_0.3.0-alpha.1.md](full/dsh/2026-12-11_0.3.0-alpha.1.md)。_（仅基于只读 git 标签 diff 与官方 Release 元数据核验，未做运行时或构建/测试验证。）_
 
