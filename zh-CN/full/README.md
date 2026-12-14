@@ -11,8 +11,8 @@
 | Harness | 最新版本 | 发布日期 | 最新技术摘要 | 完整技术索引 | 对应精简版（Highlight） |
 |---|---|---|---|---|---|
 | **Antigravity** | `2.40.0`（Hub）/ `2.10.0`（IDE） | 2026-12-11 / 2026-12-04 | [antigravity.md](antigravity.md) | [antigravity/](antigravity/README.md)（共 15 个版本） | [../antigravity/](../antigravity/README.md) |
-| **Claude** | `19.9903.0`（`mac`、`win`）/ `5.11492.5`（`ubuntu`）/ `1.261210.19`（`android`）/ `1.261109.19`（`ios`） | 2026-12-11 | [claude.md](claude.md) | [claude/](claude/README.md)（共 554 个版本） | [../claude/](../claude/README.md) |
-| **ChatGPT / Codex** | `26.1209.32027`（`mac`、`ubuntu`）/ `26.1209.2770.0`（`win`）/ `1.2026.335`（`android`）/ `1.2026.307`（`ios`） | 2026-12-12 | [codex.md](codex.md) | [codex/](codex/README.md)（共 434 个统一版本） | [../codex/](../codex/README.md) |
+| **Claude** | `19.9903.0`（`mac`、`win`）/ `5.11492.5`（`ubuntu`）/ `1.261211.19`（`android`）/ `1.261109.19`（`ios`） | 2026-12-12 | [claude.md](claude.md) | [claude/](claude/README.md)（共 555 个版本） | [../claude/](../claude/README.md) |
+| **ChatGPT / Codex** | `26.1209.41427`（`mac`、`ubuntu`）/ `26.1209.5187.0`（`win`）/ `1.2026.335`（`android`）/ `1.2026.307`（`ios`） | 2026-12-13 | [codex.md](codex.md) | [codex/](codex/README.md)（共 437 个统一版本） | [../codex/](../codex/README.md) |
 | **Cursor** | `3.34.14` / `1.17.0`（`ios`） | 2026-12-12 | [cursor.md](cursor.md) | [cursor/](cursor/README.md)（共 454 个版本） | [../cursor/](../cursor/README.md) |
 | **DSH (DeepSeek Harness)** | `0.3.0-rc.1`（预发布） | 2026-12-12 | [dsh.md](dsh.md) | [dsh/](dsh/README.md)（共 9 个版本） | [../dsh/](../dsh/README.md) |
 | **Grok Bot** | `1.11.1` / `1.31.0`（`android`）/ `1.25.0`（`ios`） | 2026-12-11 | [grok-bot.md](grok-bot.md) | [grok-bot/](grok-bot/README.md)（共 126 个版本） | [../grok-bot/](../grok-bot/README.md) |

@@ -2,45 +2,45 @@
 
 [English](../codex.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/codex.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 434 个统一版本索引（`26.x` 桌面端 225 个 + `1.x` 移动端及早期 macOS 209 个）见 [codex/README.md](codex/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 437 个统一版本索引（`26.x` 桌面端 228 个 + `1.x` 移动端及早期 macOS 209 个）见 [codex/README.md](codex/README.md)。
 
-## 最新 macOS / Linux 桌面版：26.1209.32027（macOS / Linux，2026-12-12）
+## 最新 Windows 桌面版：26.1209.5187.0（Windows，2026-12-13）
+
+核心亮点见 [codex/2026-12-13_26.1209.5187.0.md](codex/2026-12-13_26.1209.5187.0.md)，完整技术细节见 [full/codex/2026-12-13_26.1209.5187.0.md](full/codex/2026-12-13_26.1209.5187.0.md)。_（官方 CDN 固定入口 `ChatGPT-x64.msix` `Last-Modified`：`Sun, 13 Dec 2026 06:59:19 GMT` / 北京时间 `2026-12-13 14:59:19`；版本化直链 `releases/26.1209.5187.0/ChatGPT-x64.msix` `Last-Modified`：`06:59:01 GMT`，同 `content-length: 773,705,386` B；`windows-release.json` `releaseDate`：`2026-12-13T06:59:27Z`；官方未发布更新说明。基于官方 Windows `x64` MSIX 严格对比 `26.1209.4107.0` → `26.1209.5187.0` 的静态差分，内部跨平台桌面线由 `26.1209.32027`［`39845`］推进至 `26.1209.41427`［`40556`］并闭合 `26.1209.41427` 线三端字节级对照。未运行任何包体，未做完整 MSIX/Authenticode 密码学验签，静态接线不代表服务端已放量。）_
+
+- **Codex PE 引擎族稳定版补丁升级（`0.177.3 → 0.177.4`）**：三端同步小补丁轮（MSIX `+56,454` B / 解包 `+418,900` B；全包 `2,933 → 2,933` 零增删、`123` 变），全部 `5` 件 Codex PE 引擎真实重编（`codex.exe` `+391,168` B、`sandbox-service` `+28,160` B、`code-mode-host` `−6,144` B、`sandbox-setup`/`command-runner` 等尺寸时间戳轮换，共享 `buildCommit 58a34cde… → 50c90d2e…`），内置工具面零增减；Chromium 停留在 `159.0.8154.59` 零重编（`18` 件壳族 PE 纯重签，中级 CA `G 026 [EOC] → G 028 [EOC]`）。
+- **渲染端：Onboarding 漏斗遥测下沉、推广抑制与三端 `41427` 字节级收敛**：主 chunk `448563.52dbe3f1e8`（`−1,756` B，**与 macOS `41427` 同哈希同字节**）将 `codex_onboarding` 与 `workspace_lookup_result` 下沉至 `942151`、`968828` 与换号 `295540 → 896463` 三个异步 chunk（各 `+2.2` KB），落地按 `outcome` 上报的引导遥测与 `"/"` 路由 `hideFirstNewThreadOnboardingPromos`，闭合三端对照（**Win↔macOS `14,920/14,921`**、**Win↔Linux `14,903/14,905`**）。
+- **主进程与渲染端：`local-work-originator-cutoff-at-ms`、工作模式 `defaultToEveryday` 与 MCP 零变化**：主进程 `early-bootstrap-868`（`+137` B）与 `early-bootstrap-916`（`+169` B）新增全局状态键 `local-work-originator-cutoff-at-ms`（`localWorkOriginatorCutoffAtMs`）及可选 Zod 项 `defaultToEveryday`（`STEPS_PROSE` 回退，渲染端 `925098` `+68` B 同步跟进）；`app-server-host.js`/`sqlite-writer.js`/`thread-catalog-entry-worker.js`、MCP（`server.mjs` `05b114c1…`、`.mcp.json`）、技能与 `cua_node` 版本均零变化。
+
+---
+
+## 上一 Windows 桌面版：26.1209.4107.0（Windows，2026-12-13）
+
+核心亮点见 [codex/2026-12-13_26.1209.4107.0.md](codex/2026-12-13_26.1209.4107.0.md)，完整技术细节见 [full/codex/2026-12-13_26.1209.4107.0.md](full/codex/2026-12-13_26.1209.4107.0.md)。_（官方 CDN 固定入口 `ChatGPT-x64.msix` `Last-Modified`：`Sat, 12 Dec 2026 22:54:58 GMT` / 北京时间 `2026-12-13 06:54:58`；版本化直链 `releases/26.1209.4107.0/ChatGPT-x64.msix` `Last-Modified`：`22:54:39 GMT`，同 `content-length: 773,648,932` B；`windows-release.json` `releaseDate`：`2026-12-12T22:55:07Z`；官方未发布更新说明。基于官方 Windows `x64` MSIX 严格对比 `26.1209.2770.0` → `26.1209.4107.0` 的静态差分，内部跨平台桌面线由 `26.1209.22210`［`38863`］推进至 `26.1209.32027`［`39845`］并闭合 `26.1209.32027` 线三端字节级对照；同期 `2026-12-13` 渠道核查观测到下一线 `26.1209.41427` 已在 macOS Sparkle［构建号 `40556`］与 Ubuntu/Debian APT 上架且 `windows-store-update.json` 已切至 `26.1209.5187.0`［CDN MSIX 404］，均未下载取证。未运行任何包体，未做完整 MSIX/Authenticode 密码学验签，静态接线不代表服务端已放量。）_
+
+- **Codex PE 引擎族稳定版补丁升级（`0.177.1 → 0.177.3`，跳过 `0.177.2`）**：小补丁追平轮（MSIX `+80,929` B / 解包 `+124,404` B；全包 `2,933 → 2,933` 零增删、`123` 变），全部 `5` 件 Codex PE 引擎真实重编（`codex.exe` `+95,232` B、`code-mode-host` `−2,048` B、`sandbox-setup` `−1,024` B、`sandbox-service` `−512` B、`command-runner` 等尺寸时间戳轮换），内置工具面零增减（`apply_patch` 预设串 `+2` 经 Linux `0.177.3` 对照证实为全平台同增）；Chromium 停留在 `159.0.8154.59` 零重编（`18` 件壳族 PE 纯重签，中级 CA `G 022 [AOC] → G 026 [EOC]`）。
+- **渲染端与主进程：DeviceCheck 降级面、`usage_based` 席位识别与三端 `32027` 字节级收敛**：主 chunk `448563.33b4b6548c`（`+10,175` B，**与 macOS `32027` 同哈希同字节**）引入 Statsig 门控 **`586806084`**（`deviceCheckFallbackEnabled()`）、`devicecheck_native_unavailable`/`devicecheck_unsupported_device` 错误事件（主进程主 bundle `916` `+482` B 同步承接，`com.apple.devicecheck.error` `2 → 3`）与 `usage_based` 席位识别，闭合三端对照（**Win↔macOS `14,918/14,920`**、**Win↔Linux `14,903/14,905`**）。
+- **主进程本地线程目录 `originator` 迁移与 MCP 零变化**：SQLite 迁移 **`20261212005100`** 于 `app-server-host.js`（`+369` B）、`sqlite-writer.js`（`+740` B）、`early-bootstrap-868`（`+367` B）与 `thread-catalog-entry-worker.js`（`+71` B，Zod `originator`）同构落地，为 `local_thread_catalog` 增加 `originator TEXT` 列并重置本地同步状态与扫描检查点；MCP（`server.mjs` `05b114c1…`、`.mcp.json`）、技能与 `cua_node` 版本均零变化。
+
+---
+
+## 最新 macOS / Linux 桌面版：26.1209.41427（macOS / Linux，2026-12-13）
+
+核心亮点见 [codex/2026-12-13_26.1209.41427.md](codex/2026-12-13_26.1209.41427.md)，完整技术细节见 [full/codex/2026-12-13_26.1209.41427.md](full/codex/2026-12-13_26.1209.41427.md)。_（官方 macOS Sparkle `appcast.xml` `pubDate`：`2026-12-13 00:27:44 UTC` / 北京时间 `2026-12-13 08:27:44`，构建号 `40556`，`arm64`，最低 macOS `13.0`，HTTP `Last-Modified` `00:30:06 GMT`；Ubuntu/Debian APT `stable` `.deb`：`InRelease` `Date` `2026-12-12 23:35:14 UTC` / `2026-12-13 07:35:14` UTC+8，池直链 HTTP `Last-Modified` `00:29:23 GMT` / `08:29:23` UTC+8，`amd64`；官方未发布更新说明。基于官方 macOS `arm64` `.zip`［raw-message Ed25519 Sparkle 验签通过］与 Linux `amd64` `.deb`［`gpgv` 验签 `InRelease` → `Packages` 校验链闭合］严格对比 `26.1209.32027`［`39845`］→ `26.1209.41427`［`40556`］的静态差分，闭合 Sparkle `41427 ↔ 40556` 版本号与构建号分叉，并与 Windows `26.1209.5187.0` 共享 `41427`/`40556` 跨平台线。未运行任何包体，静态接线不代表服务端已放量。）_
+
+- **Codex CLI 引擎稳定版补丁升级（`0.177.3 → 0.177.4`）**：小补丁偏中量更新（macOS `.zip` `+168,255` B、Sparkle 增量包 `26.79` MB ≈ `3.9%`；Linux `.deb` `+92,812` B；双端全包零增删），内置 Codex CLI 引擎双端真重编（macOS `MacOS/codex` `+671.4` KB；Linux `codex` `+248.8` KB、`code-mode-host` `−4` KB；共享 `buildCommit 58a34cde… → 50c90d2e…`），内置工具面零增减，Chromium 停留在 `159.0.8154.59`。
+- **渲染端：Onboarding 漏斗遥测下沉与首新线程引导抑制（静态接线）**：渲染端主 chunk `448563`（双端 `−1,756` B，双端 `webview.asar` 共享交集 `14,903/14,905` 同字节）将 `codex_onboarding` 与 `workspace_lookup_result` 下沉至 `942151`、`968828` 与换号 `295540 → 896463` 三个异步 chunk（各 `+2.2` KB），落地按 `outcome` 上报的引导遥测（`authLoading`/`authMethod`/`projectlessOnboardingCompleted`/`workspaceRootsCount`）与 `"/"` 路由 `hideFirstNewThreadOnboardingPromos` 抑制入口。
+- **主进程与渲染端：`local-work-originator-cutoff-at-ms`、工作模式 `defaultToEveryday` 与 MCP 零变化**：主进程 `early-bootstrap-868`（`+137` B）与 `early-bootstrap-916`（`+169` B，双端同哈希）新增全局状态键 `local-work-originator-cutoff-at-ms`（`localWorkOriginatorCutoffAtMs`）及可选 Zod 项 `defaultToEveryday`（`STEPS_PROSE` 回退，渲染端 `925098` `+68` B 同步跟进）；MCP（`server.mjs` `05b114c1…`、`.mcp.json`）、技能与 `cua_node` 版本均零变化。
+
+---
+
+## 上一 macOS / Linux 桌面版：26.1209.32027（macOS / Linux，2026-12-12）
 
 核心亮点见 [codex/2026-12-12_26.1209.32027.md](codex/2026-12-12_26.1209.32027.md)，完整技术细节见 [full/codex/2026-12-12_26.1209.32027.md](full/codex/2026-12-12_26.1209.32027.md)。_（官方 macOS Sparkle `appcast.xml` `pubDate`：`2026-12-12 06:57:12 UTC` / 北京时间 `2026-12-12 14:57:12`，构建号 `39845`，`arm64`，最低 macOS `13.0`，HTTP `Last-Modified` `06:59:17 GMT`；Ubuntu/Debian APT `stable` `.deb`：`InRelease` `Date` `2026-12-12 05:14:35 UTC` / `13:14:35` UTC+8，池直链 HTTP `Last-Modified` `06:57:27 GMT` / `14:57:27` UTC+8，`latest/chatgpt_amd64.deb` 观测时间 `14:58:14` UTC+8，`amd64`；官方未发布更新说明。基于官方 macOS `arm64` `.zip`［raw-message Ed25519 Sparkle 验签通过］与 Linux `amd64` `.deb`［`gpgv` 验签 `InRelease` → `Packages` 校验链闭合］严格对比 `26.1209.22210`［`38863`］→ `26.1209.32027`［`39845`］的静态差分；同日 `18:03 CST` Windows CDN 核查确认 `windows-store-update.json` 已切 `26.1209.4107.0` / `releaseVersion 26.1209.32027`，但版本化 MSIX 返回 HTTP 404 且固定入口仍停留 `26.1209.2770.0`。未运行任何包体，静态接线不代表服务端已放量。）_
 
 - **Codex CLI 引擎稳定版补丁升级（`0.177.1 → 0.177.3`，跳过 `0.177.2`）**：小补丁更新（macOS `.zip` `+50,993` B、Sparkle 增量包 `19.98` MB ≈ `2.9%`；Linux `.deb` `+89,964` B；双端全包零增删），内置 Codex CLI 引擎双端真重编（macOS `MacOS/codex` `+122` KB、`buildCommit 68bee04c… → 58a34cde…`；Linux `codex` `+62.6` KB、`code-mode-host` `+4` KB），内置工具面零增减，Chromium 停留在 `159.0.8154.59`。
 - **渲染端与主进程：DeviceCheck 降级冷却重试面及 `usage_based` 席位识别（静态接线）**：渲染端主 chunk `448563`（双端 `+10,175` B，双端 `webview.asar` 共享交集 `14,903/14,905` 同字节）新增 Statsig 门控 **`586806084`**（`deviceCheckFallbackEnabled()`）、冷却重试跟踪（`retryDeviceCheckAt` / `deviceCheckCoolingDown()`）与结构化 `devicecheck_*` 错误分类族，主进程主 bundle `916`（`+481` B，双端同哈希）同步扩张对应错误族与 `com.apple.devicecheck.error` 通知引用；账户选择器同步新增 `account_user.seat_type === "usage_based"` 识别。
 - **主进程本地线程目录新增 `originator` 列与 MCP 零变化**：`app-server-host.js`、`sqlite-writer.js` 与 `thread-catalog-entry-worker.js` 三处同构落地 SQLite 迁移 **`20261212005100_add_local_thread_catalog_originator`**，为 `local_thread_catalog` 表增加可空 `originator TEXT` 列并重置本地同步状态与扫描检查点强制全量重对账；MCP（`server.mjs` `05b114c1…`、`.mcp.json`）、技能与 `cua_node` 版本均零变化。
-
----
-
-## 上一 macOS / Linux 桌面版：26.1209.22210（macOS / Linux，2026-12-12）
-
-核心亮点见 [codex/2026-12-12_26.1209.22210.md](codex/2026-12-12_26.1209.22210.md)，完整技术细节见 [full/codex/2026-12-12_26.1209.22210.md](full/codex/2026-12-12_26.1209.22210.md)。_（官方 macOS Sparkle `appcast.xml` `pubDate`：`2026-12-11 16:59:42 UTC` / 北京时间 `2026-12-12 00:59:42`，构建号 `38863`，`arm64`，最低 macOS `13.0`，HTTP `Last-Modified` `17:01:49 GMT`；Ubuntu/Debian APT `stable` `.deb`：`InRelease` `Date` `2026-12-11 07:35:42 UTC` / `15:35:42` UTC+8，池直链 HTTP `Last-Modified` `2026-12-11 16:58:19 GMT` / 北京时间 `2026-12-12 00:58:19`，`amd64`；官方未发布更新说明。基于官方 macOS `arm64` `.zip`［raw-message Ed25519 Sparkle 验签通过］与 Linux `amd64` `.deb`［`gpgv` 验签 `InRelease` → `Packages` 校验链闭合］严格对比 `26.1209.21633`［`38623`］→ `26.1209.22210`［`38863`］的静态差分，为 `21633` 收敛后的首轮三端同步小补丁轮。未运行任何包体，未做完整 macOS `codesign`/逐件 Mach-O UUID/公证/CMS 链校验，静态接线不代表服务端已放量。）_
-
-- **Codex CLI 引擎稳定版化重编（`0.177.0-alpha.2.1 → 0.177.1`）**：本轮小补丁（macOS `.zip` `+8,755` B、Sparkle 增量包 `19.9` MB ≈ `2.9%`；Linux `.deb` `−1,840` B；双端零增删）唯一结构性变化，退去 pre-release 后缀并在双端真重编（macOS `CodexCLI.app` 全树更新、`MacOS/codex` `−3,472` B、`buildCommit 39d015fb… → 68bee04c…`；Linux `codex` `+29,952` B），引擎内置工具面零增减，Chromium 停留在 `159.0.8154.59`。
-- **主进程新增 transport 域鉴权主体与线程翻页/恢复边界收紧**：`app-server-host.js`（`+373` B，跨平台同构）将 `getRequestAuthenticatedPrincipal(e)` 扩展 `"transport"` 分支并新增 `getConnectedTransportPrincipal()`（连接态 `connected`、无 pending 鉴权且未过期时返回连接侧主体），`app-server-host-691` 同步收紧 `olderPageBeforeItemId` 回退、显式清理 `openingPrefix: void 0` 及 `&&` + 字符串型 `olderCursor` resume 守卫。
-- **渲染端唯一遥测标签回退（`+activity_label`）与 MCP 零变化**：渲染端主 chunk `448563`（双端 `+688` B，双端 `webview.asar` 共享交集 `14,903/14,905` 同字节）在 `8` 类集合中仅新增 `grpc_event` **`activity_label`**（`CodexEphemeralGenerationTokenUsage` 特征标签回退）；MCP（`server.mjs` `05b114c1…`、`.mcp.json`）、技能与 `cua_node` 版本均零变化（Linux `23` 变、macOS `165` 变含 `156` 件等尺寸 `2026-12-11 07:24–07:26 UTC` 批量重签）。
-
----
-
-## 最新 Windows 桌面版：26.1209.2770.0（Windows，2026-12-12）
-
-核心亮点见 [codex/2026-12-12_26.1209.2770.0.md](codex/2026-12-12_26.1209.2770.0.md)，完整技术细节见 [full/codex/2026-12-12_26.1209.2770.0.md](full/codex/2026-12-12_26.1209.2770.0.md)。_（官方 CDN 固定入口 `ChatGPT-x64.msix` `Last-Modified`：`Fri, 11 Dec 2026 20:07:20 GMT` / 北京时间 `2026-12-12 04:07:20`；版本化直链 `releases/26.1209.2770.0/ChatGPT-x64.msix` `Last-Modified`：`20:07:00 GMT`，同 `content-length: 773,568,003` B；`windows-release.json` `releaseDate`：`2026-12-11T20:07:30Z`；官方未发布更新说明。基于官方 Windows `x64` MSIX 严格对比 `26.1209.2433.0` → `26.1209.2770.0` 的静态差分，内部跨平台桌面线由 `26.1209.21633`［`38623`］推进至 `26.1209.22210`［`38863`］并闭合 `26.1209.22210` 线三端字节级对照。未运行任何包体，未做完整 MSIX/Authenticode 密码学验签，静态接线不代表服务端已放量。）_
-
-- **Codex PE 引擎族稳定版化重编（`0.177.0-alpha.2.1 → 0.177.1`）**：本轮小补丁（MSIX `−42,130` B / 解包 `−65,600` B；全包 `2,933 → 2,933` 零增删、`123` 变）唯一结构性二进制变化——全部 `5` 件 Codex PE 引擎退去 pre-release 后缀真重编（`codex.exe` `−78,336` B、`sandbox-service` `+27,648` B、`code-mode-host` `+2,560` B、`sandbox-setup` `+1,024` B、`command-runner` 等尺寸时间戳轮换），内置工具名命中数逐项相同；Chromium 停留在 `159.0.8154.59` 零重编（`18` 件壳族 PE 纯重签，中级 CA `G 023 → G 022 [AOC]`）。
-- **主进程新增 transport 域鉴权主体与线程翻页/恢复微调**：`app-server-host.js`（`+373` B，与 macOS/Linux `26.1209.22210` 同构）将 `getRequestAuthenticatedPrincipal(e)` 扩展 `"transport"` 分支并引入 `getConnectedTransportPrincipal()`（连接态 `connected`、无 pending 鉴权且未过期时返回连接侧主体），Windows 分包 `app-server-host-240` 同步收紧 `olderPageBeforeItemId` 回退、显式 `openingPrefix: void 0` 及 `&&` + 字符串型 `olderCursor` resume 守卫；IPC/RPC 集合不变。
-- **渲染端单点遥测标签回退（`+activity_label`）与三端 `22210` 字节级收敛**：主 chunk `448563.6989a96064`（`+688` B，**与 macOS `22210` 同哈希同字节**）在 `8` 类跟踪集合中仅新增 `grpc_event` **`activity_label`**（`CodexEphemeralGenerationTokenUsage` 特征标签回退），并闭合三端对照（**Win↔macOS `14,920/14,921`**、**Win↔Linux `14,903/14,905`**）；MCP（`server.mjs` `05b114c1…`、`.mcp.json`）、技能与 `cua_node` 版本零变化。
-
----
-
-## 上一 Windows 桌面版：26.1209.2433.0（Windows，2026-12-11）
-
-核心亮点见 [codex/2026-12-11_26.1209.2433.0.md](codex/2026-12-11_26.1209.2433.0.md)，完整技术细节见 [full/codex/2026-12-11_26.1209.2433.0.md](full/codex/2026-12-11_26.1209.2433.0.md)。_（官方 CDN 固定入口 `ChatGPT-x64.msix` `Last-Modified`：`Fri, 11 Dec 2026 09:56:26 GMT` / 北京时间 `2026-12-11 17:56:26`；版本化直链 `releases/26.1209.2433.0/ChatGPT-x64.msix` `Last-Modified`：`09:56:08 GMT`，同 `content-length: 773,610,133` B；`windows-release.json` `releaseDate`：`2026-12-11T09:56:34Z`；官方未发布更新说明。基于官方 Windows `x64` MSIX 严格对比 `26.1201.5006.0` → `26.1209.2433.0` 的静态差分，内部跨平台桌面线跨两轮由 `26.1201.41126`［`33981`］一步升至 `26.1209.21633`［`38623`］，直接取代早间未上架的 `26.1209.2095.0` / `21055` 指针并闭合 `26.1209.21633` 线三端收敛。未运行任何包体，未做完整 MSIX/Authenticode 密码学验签，静态接线不代表服务端已放量。）_
-
-- **跨两线大更新追平 `26.1209.21633`（Codex `0.177.0-alpha.2.1` + Chromium `159.0.8154.59`）**：大型更新（MSIX `+45.8` MB / 解包 `+82.0` MB），`5` 件 Codex PE 引擎跨两整版升至 `0.177.0-alpha.2.1`（`codex.exe` `+2.96%` / `+11.2` MB），Chromium 跨大版本升至 `159.0.8154.59`（`chrome.dll` `+3.5` MB、`ChatGPT.exe` `+537` KB 等 `12` 件 PE 重编 + `55` 个 `locales/*.pak`、`resources.pak` 与 V8 快照；签发 CA 由 `G 028 [EOC]` 切至 `G 023 [AOC]`）。
-- **`browser-use-peer-authorization.node` 首次进入 Windows、IPC 减半（`30 → 18`）与 `+64.2` MB 渲染端收敛**：Windows 首次带入 **`native/browser-use-peer-authorization.node`**（`767` KB PE `x64`），补齐三端同字节的 `app-data.js` 与 `document-search-worker.js`，主进程 `codex_desktop:*` IPC 缩减 `30 → 18`（`−15 / +3`，与 Linux `21633` 等集）；`webview.asar` 重建 `+64.2` MB（`+graphics-prewarmer.html`、Sentinel CSP、主 chunk `448563.36528c8104` 与 macOS `21633` 同哈希），闭合三端收敛（Win↔macOS `14,920/14,921`、Win↔Linux `14,903/14,905`）。
-- **Windows 首获 `CODEX_MCP_PARENT_BINDING_ID`、自动化扩张、技能重做与 `cua_node` 对齐**：`codex-app-tools/.mcp.json` 移除 `omit_tools_from: ["deferred"]`、新增 `CODEX_APP_TOOLS_CALLER_HOST_ID`，并在 Windows 首次加入 **`CODEX_MCP_PARENT_BINDING_ID = "app-tools-v1"`**（`8` 工具审批不变）；`server.mjs`（`+12.3` KB，三端同哈希）扩张 `heartbeat`/`cron` 自动化（MCP 工具集净增减静态未定论待 `tools/list`），移除 `desktop-review`、重做 `hatch-pet`，`cua_node` 三端版本对齐（`@oai/cua 0.2.9`、`@oai/cua-repl 0.1.8`、`@oai/sky 0.8.5`）。
 
 ---
 
@@ -55,6 +55,15 @@
 ---
 
 ## 其他平台近期重点版本
+
+- **Desktop（Windows）`26.1209.2770.0`（2026-12-12）** — [精简版](codex/2026-12-12_26.1209.2770.0.md) · [完整详情](full/codex/2026-12-12_26.1209.2770.0.md)
+  - 小补丁更新（MSIX `−42.1` KB / 解包 `−65.6` KB，内部 `26.1209.22210` / `38863`，零增删、`123` 变），全部 `5` 件 Codex PE 引擎稳定版化升至 `0.177.1`（Chromium `159.0.8154.59` 纯重签，中级 CA `G 023 → G 022 [AOC]`），`app-server-host.js` 新增 `getRequestAuthenticatedPrincipal("transport") → getConnectedTransportPrincipal()` + `app-server-host-240` 三处翻页/恢复微调，主 chunk `448563.6989a96064` 唯一新增 `+activity_label` 并闭合三端 `22210` 收敛（Win↔macOS `14,920/14,921`、Win↔Linux `14,903/14,905`），MCP、技能与 `cua_node` 版本零变化。
+
+- **Desktop（macOS / Linux）`26.1209.22210`（2026-12-12）** — [精简版](codex/2026-12-12_26.1209.22210.md) · [完整详情](full/codex/2026-12-12_26.1209.22210.md)
+  - 小补丁更新（macOS `.zip` `+8.8` KB、增量包 `19.9` MB ≈ `2.9%`；Linux `.deb` `−1.8` KB；双端零增删），将 Codex CLI 引擎由预发布转为稳定版（`0.177.0-alpha.2.1 → 0.177.1`，Chromium `159.0.8154.59` 不变），在 `app-server-host.js` 新增 `getRequestAuthenticatedPrincipal("transport") → getConnectedTransportPrincipal()` 并配合 `app-server-host-691` 三处翻页/恢复微调，在渲染端主 chunk `448563`（`+688` B，双端 `14,903/14,905` 同字节）新增 `+activity_label` 用量遥测回退，MCP（`server.mjs` `05b114c1…`、`.mcp.json`）、技能与 `cua_node` 版本均零变化。
+
+- **Desktop（Windows）`26.1209.2433.0`（2026-12-11）** — [精简版](codex/2026-12-11_26.1209.2433.0.md) · [完整详情](full/codex/2026-12-11_26.1209.2433.0.md)
+  - 跨两轮大更新（MSIX `+45.8` MB / 解包 `+82.0` MB，内部 `26.1209.21633` / `38623`，直接取代未上架的 `2095.0`/`21055`），`5` 件 Codex PE 引擎跨两整版升至 `0.177.0-alpha.2.1`、Chromium 跨大版本升至 `159.0.8154.59`（`12` 件 PE 重编 + `55` 个 `locales/*.pak`），Windows 首次带入 `native/browser-use-peer-authorization.node`，主进程 `codex_desktop:*` IPC 减半（`30 → 18`），`webview.asar` 重建 `+64.2` MB（闭合三端 `21633` 收敛：Win↔macOS `14,920/14,921`、Win↔Linux `14,903/14,905`），Windows `.mcp.json` 首获 `CODEX_MCP_PARENT_BINDING_ID`（`−desktop-review`、重做 `hatch-pet`），`cua_node` 三端对齐。
 
 - **Desktop（macOS）`26.1209.21633`（2026-12-11）** — [精简版](codex/2026-12-11_26.1209.21633.md) · [完整详情](full/codex/2026-12-11_26.1209.21633.md)
   - 小补丁对齐更新（macOS `.zip` `+9.82` MB、增量包 `10.3` MB ≈ `1.5%`），闭合与 Linux `21633` 的版本号分叉（双端 `webview.asar` `14,903/14,905` 同字节），恢复 `plugin-signatures/openai-bundled/` 整树（`+37` 文件），主 chunk `448563` `+1,768` B（`+local-computer-disabled`、`+location-unavailable`、`−persistent-mode-tip-seen-v1`），Codex 引擎（`0.177.0-alpha.2.1`）、Chromium（`159.0.8154.59`）、`cua_node`、主进程与 MCP 工具面零功能变化（`121` 件等尺寸批量重签）。
