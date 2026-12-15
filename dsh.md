@@ -2,9 +2,22 @@
 
 English | [简体中文](zh-CN/dsh.md) · **Highlight** | [Full Detail](full/dsh.md)
 
-> See [dsh/README.md](dsh/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering DeepSeek Harness (`@deepseek-ai/dsh` CLI/Web & `@deepseek-ai/dsh-desktop`, currently tracking prerelease `0.3.0-rc.1`).
+> See [dsh/README.md](dsh/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering DeepSeek Harness (`@deepseek-ai/dsh` CLI/Web & `@deepseek-ai/dsh-desktop`, currently tracking prerelease `0.3.0-rc.2`).
 
-## 0.3.0-rc.1 — Prerelease (2026-12-12)
+## 0.3.0-rc.2 — Prerelease (2026-12-14)
+
+Prerelease (`dsh-v0.3.0-rc.2`, official GitHub Release `published_at`: `2026-12-14 16:36:36 UTC+8` / `2026-12-14T08:36:36Z` UTC; git release tag commit `3c8592f5417` at `2026-12-14 15:17:45 UTC+8`) succeeding `dsh-v0.3.0-rc.1` (`2026-12-12`). See [dsh/2026-12-14_0.3.0-rc.2.md](dsh/2026-12-14_0.3.0-rc.2.md) for highlights, official-vs-source comparison, gating/platform boundaries, and migration summaries, or [full/dsh/2026-12-14_0.3.0-rc.2.md](full/dsh/2026-12-14_0.3.0-rc.2.md) for full technical details. _(Read-only git tag diff and official Release metadata only; no runtime execution or build/test verification.)_
+
+### Highlights
+
+- **Computer Use Graduated to Built-in Plugin Settings (`2` New + `7` Updated Upgrade Guides)**: Moves **Computer use** from experimental bundle `@deepseek-ai/dsh-cua-bundle` (retired with automatic first-start profile migration; **Auto authorization review** returns to the main Plugins list) into **Plugins → Built-in plugin settings** on macOS and Windows (`ui-cua.enabled`, still **OFF by default**, omitted on Linux). Disabling it unloads the native provider, previews, and animations while preserving saved application permissions, and Web browsers now hide the Desktop-only **Show live previews** switch.
+- **Official `cua-mcp` Profile Template & Website Guides**: Ships `cua-mcp` in `PROFILE_TEMPLATES` so external MCP clients can launch the standalone Computer Use MCP stdio server directly with `dsh --profile cua-mcp` without hand-writing a profile manifest (auto-initialized on first use; supports `DSH_CUA_CONSENT` and `DSH_CUA_WORKSPACE`), alongside new bilingual **Computer use** and **Computer use MCP** guides (including macOS permission steps for npm-only installs).
+- **Signed Windows CUA Helper for npm Releases & CUA Reliability Fixes**: Adds Windows `win-x64` Authenticode signing and publish-time SHA-256 verification to the npm release pipeline (joining existing macOS helper signing); fixes Windows `toggleMouse` up release for held system mouse buttons, parent Session panel activity/icons for delegated subagent apps, and CUA drag animations (dispatching drag input at slide start after the 200 ms grip and delaying cooldown past hold/slide + 200 ms).
+- **Legacy `agents` Config Compatibility, Session Panel Fold Fix & Log/IM Polish**: Accepts and ignores deprecated `agents` in legacy profiles at startup (silent for empty/falsy values, one warning per load for non-empty values); keeps manually expanded activity sections counted in the Session panel's 10-item auto-fold budget so expanding one fold no longer unfolds other sections; silences unchanged 10-minute DeepSeek model-listing refresh logs; and fixes Feishu/Lark CommonMark emphasis flanking spaces.
+
+---
+
+## Prior Prerelease: 0.3.0-rc.1 (2026-12-12)
 
 Prerelease (`dsh-v0.3.0-rc.1`, official GitHub Release `published_at`: `2026-12-12 20:06:13 UTC+8` / `2026-12-12T12:06:13Z` UTC; git merge commit `bb6cdc38265` at `2026-12-12 18:18:00 UTC+8`) succeeding `dsh-v0.3.0-alpha.1` (`2026-12-11`). Official RC1 notes cumulatively summarize the `0.3.0` series since `dsh-v0.2.2-rc.5`; see [dsh/2026-12-12_0.3.0-rc.1.md](dsh/2026-12-12_0.3.0-rc.1.md) for incremental highlights, gating/platform boundaries, and breaking-change summaries, or [full/dsh/2026-12-12_0.3.0-rc.1.md](full/dsh/2026-12-12_0.3.0-rc.1.md) for full technical details. _(Read-only git tag diff and official Release metadata only; no runtime execution or build/test verification.)_
 

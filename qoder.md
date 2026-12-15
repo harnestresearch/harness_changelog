@@ -2,7 +2,19 @@
 
 English | [简体中文](zh-CN/qoder.md) · **Highlight** | [Full Detail](full/qoder.md)
 
-> See [qoder/README.md](qoder/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 68 releases (up to `0.6.9` Desktop across `mac`/`win`/`ubuntu`, `1.46.0` iOS, and `2.1.0` Android; intermediate desktop versions between `0.5.13` and `0.5.20`, unannounced CDN `0.6.0`, `0.6.3`–`0.6.5`, and `0.6.7`, and intermediate Android `0.11.0` were never cataloged in this repository—Android `2.0.0` covers strictly `0.11.0 → 2.0.0`).
+> See [qoder/README.md](qoder/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 69 releases (up to `0.6.9` Desktop across `mac`/`win`/`ubuntu`, `1.46.0` iOS, and `2.2.0` Android; intermediate desktop versions between `0.5.13` and `0.5.20`, unannounced CDN `0.6.0`, `0.6.3`–`0.6.5`, and `0.6.7`, and intermediate Android `0.11.0` were never cataloged in this repository—Android `2.0.0` covers strictly `0.11.0 → 2.0.0`).
+
+## Latest Android Release: 2.2.0 (Android, 2026-12-14)
+
+See [qoder/2026-12-14_2.2.0.md](qoder/2026-12-14_2.2.0.md) for highlights, or [full/qoder/2026-12-14_2.2.0.md](full/qoder/2026-12-14_2.2.0.md) for full technical details. _(Date from official CDN rolling `qoder.apk` HTTP `Last-Modified`: `2026-12-13 16:21:07` UTC / `2026-12-14 00:21:07` UTC+8. Official mobile changelog still stops at `0.11.0` [`2026-11-25`] with no `2.x` entries, and Google Play shows `"Updated on Dec 13, 2026"` with generic copy and no explicit version number. Adjacent two-APK static diff `2.1.0` [`versionCode` `78`] → `2.2.0` [`versionCode` `81`], `+708,733` B, skipping `79`–`80`, identical release signing key, zero permission/component changes, zero production feature regressions; Desktop and iOS uncovered, not executed at runtime.)_
+
+### Highlights
+
+- **Full Local Automation Management & Session Grouping**: Largest feature addition (`+70` `automation.*` strings, `3` endpoints, `4` DTO pairs)—supports creating, editing, toggling, running now, and deleting desktop-hosted local automations from mobile with async desktop receipt checks, optimistic overlays, `local_automation.{tasks,runs}_synced` SSE sync, hourly/biweekly/yearly schedules, independent vs. merged outputs, 4 city timezones, grouped Home automation sessions (`RemoteLocalAutomationSessionGroupDTO`), and removal of `11` leftover `2.1.0` debug/fixture strings (`automation.fixture*` / `automation.example_*`).
+- **Remote Device Removal, Connect Desktop Onboarding & Cloud Input Images**: Adds `/api/v1/remote/devices/{device_id}/removals` and legacy hostname removal (`DeviceRemovalReceipt` with `PENDING_CLOSE` + revision conflict checks, `RemoteDevice.deviceSettingsContractVersion`, remote-control settings & policy-denial telemetry), Connect Desktop onboarding (`desktop_connection_computer.png`, `710×444`, `9` strings), and cloud-session input image upload/preview/download-grant APIs (`/api/v1/qcloud/cloud-sessions/{attachment_operation}`, `.../input-images/{file_id}/download-url`, `/api/v1/remote/files/config`, `CloudInputImageConfig`/`Grant`, `X-QAS-Input-Image-Preview`, mount-path prompt injection).
+- **Enterprise Screen Watermark, `QBot → Bot` Rename & Model Retirement Notices**: Adds `MobileWatermarkPolicy` under `SashMobilePolicy.watermark` (`remote.mobile.watermark.*`, `ACTIVITY`/`DIALOG`/`WINDOW` layers, `DATE_CHANGED` midnight refresh, adaptive WebView background detection); renames `QBot`/`Qbot` to **`Bot`** across `35+` bilingual keys (`+qbot.settings_device_allowed`) and upgrades all 4 `qbot_device_authorization_*.gif` assets to `1074×744` (`+371` KB); adds `retireAt` to `AvailableModelDTO` with **"Retiring" / 「即将下线」** tags and switch prompts, plus SSE notification telemetry and VM card deferred loading / resume-time read-only cache reads.
+
+---
 
 ## Latest Desktop Release: 0.6.9 (macOS / Windows / Linux, 2026-12-11)
 
@@ -40,7 +52,7 @@ See [qoder/2026-12-08_0.6.6.md](qoder/2026-12-08_0.6.6.md) for highlights, or [f
 
 ---
 
-## Latest Android Release: 2.1.0 (Android, 2026-12-06)
+## Previous Android Release: 2.1.0 (Android, 2026-12-06)
 
 See [qoder/2026-12-06_2.1.0.md](qoder/2026-12-06_2.1.0.md) for highlights, or [full/qoder/2026-12-06_2.1.0.md](full/qoder/2026-12-06_2.1.0.md) for full technical details. _(Date from official CDN rolling `qoder.apk` HTTP `Last-Modified`: `2026-12-06 06:24:38` UTC / `2026-12-06 14:24:38` UTC+8. Official mobile changelog still stops at `0.11.0` [`2026-11-25`] with no `2.0.x` or `2.1.0` entries, and Google Play displays `"Updated on Dec 5, 2026"` without a version number—predating the `2026-12-06` `2.1.0` build. Adjacent two-APK static diff `2.0.1` [`versionCode` `76`] → `2.1.0` [`versionCode` `78`], `+13,673` B, skipping `77`, same release signing key, zero feature regressions; Desktop and iOS uncovered, not executed at runtime.)_
 

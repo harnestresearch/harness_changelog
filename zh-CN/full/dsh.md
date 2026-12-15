@@ -2,9 +2,25 @@
 
 [English](../../full/dsh.md) | 简体中文 · [精简版 (Highlight)](../dsh.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（当前收录预发布版 `0.3.0-rc.1`）见 [dsh/README.md](dsh/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（当前收录预发布版 `0.3.0-rc.2`）见 [dsh/README.md](dsh/README.md)。
 
-## 0.3.0-rc.1 — 预发布版 Prerelease（2026-12-12）
+## 0.3.0-rc.2 — 预发布版 Prerelease（2026-12-14）
+
+详细改动见 [dsh/2026-12-14_0.3.0-rc.2.md](dsh/2026-12-14_0.3.0-rc.2.md)。
+
+### 版本概览
+
+`dsh-v0.3.0-rc.2`（官方 GitHub Release `published_at` `2026-12-14 16:36:36 UTC+8` / `2026-12-14T08:36:36Z` UTC；对应 git 标签提交 `3c8592f5417` 于 `2026-12-14 15:17:45 +0800`，其中升版提交 `694d792285d` 经 PR #10388 于 `2026-12-13 01:38:02 +0800` 并入）是承接祖先标签 `dsh-v0.3.0-rc.1`（`bb6cdc38265`，官方发布于 `2026-12-12 20:06:13 UTC+8`）的第二个 `0.3.0` **候选版本（Release Candidate）**，涵盖 `68` 个提交（主线 `17` 个 first-parent 提交/合并）与含 `-M` 重命名检测共 `4,112` 个改动文件（`+19,767 / -56,664` 行：`451` 个 `package.json` 清单 + `3,661` 个非清单文件含 `1,425` 处重命名；新增 `0` / 移除 `1` / 迁目录 `7` 个包，新增 `2` 条并更新 `7` 条 `docs/upgrade-guide`；严格基于只读 git 标签对象与官方 Release 元数据核验，未执行动态运行）。
+
+### Computer Use 内置化、`cua-mcp` 模板、Windows npm 签名与核心/界面修复
+
+- **Computer Use 移入内置插件配置、退役 `cua-bundle` 与桌面端专属实时预览（PR #10309、#10385）**：删除 `@deepseek-ai/dsh-cua-bundle`，将 `6` 个包迁至 `packages/computer-use/*`、`frame-forwarding` 迁至 `packages/shared-texture/frame-forwarding`，并将 `@deepseek-ai/dsh-experimental-auto-review` 恢复至 `EXTENSION_BUNDLES`；`@deepseek-ai/dsh-web-app` 导出 `./cua.patch.yml` 挂载 `ui-cua`（热更新 `enabled: false` 默认提供 `ctx.cuaEnabled`）与延迟加载的 `ComputerUseGroup`（`@deepseek-ai/dsh-cua/runtime-group`），`office-frame-forwarding-bundle` 将 `frame-forwarding` 覆写为 `inject: []` 共享帧接收器；`ui-plugin-manager` 新增键控槽位 `plugins.item.control` 与 `ctx.pluginNavigation.openItem(id)`，`app-boot` 新增 `migrateCuaBundle()`（`yaml ^2.8.1`）自动迁移旧 profile；`PermissionPanel.tsx` 以 `ctx.shortcuts.runtime === 'desktop'` 门控 **显示实时预览**。
+- **官方 `cua-mcp` 模板与 Windows npm Authenticode 签名（PR #10320、#10354、#10387）**：`PROFILE_TEMPLATES` 新增 `'cua-mcp': { bundles: ['@deepseek-ai/dsh-cua-mcp'] }`（共 `7` 个随附模板，移出 `OPTIONAL_BUNDLES` 并留在 `HIDDEN_BUNDLES`）以支持 `dsh --profile cua-mcp` 直接启动，并上线双语官网指南；在自托管签名机 `dsh-win-package-trial` 新增 `sign: true` Windows `win-x64` Authenticode 签名（`cua-helper-package-windows.yml`、`sign-windows.ts`），发布脚本 `scripts/release/publish.ts` 接入 `verifyWindowsHelperTarball()` 校验清单与全文件 SHA-256，配套 `cua_windows_run_id` 产物复用。
+- **旧版 `agents` 兼容、会话面板折叠预算、CUA 原生修复与仓库治理（PR #10488、#10500、#10504、#10356、#10307、#10413、#9823、#10477）**：`AgentLoop.Config` `agents` 由 `z.never()` 改为忽略的 `z.any<unknown>()`；`SessionPanel.tsx` 不再将手动展开分区移出 10 项折叠预算；`HeldInputs.IsHeld()` 修复 Windows `toggleMouse` 松开已按住系统鼠标；`dsh-cua-animations` 改为滑动开始即投递拖拽输入并将冷却顺延至长按/滑动结束 + 200 ms；`ApplicationAccess.activeApplications()` 修复子智能体委派应用在父会话面板的活动与图标显示；`ModelListingCache` 仅在列表变化时打印加载日志；`vendor/im/adapter-lark` 补齐 CommonMark 行内强调空格（`vendor/*` 零升版）；`450` 个工作区清单升至 `0.3.0-rc.2`；新增 `cua-bundle-retired` 与 `cua-native-cleanup` 两条升级指南并同步文档/快照/CI 治理提交。
+
+---
+
+## 前序预发布版：0.3.0-rc.1（2026-12-12）
 
 详细改动见 [dsh/2026-12-12_0.3.0-rc.1.md](dsh/2026-12-12_0.3.0-rc.1.md)。
 

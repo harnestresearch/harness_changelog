@@ -2,7 +2,7 @@
 
 [English](../codex.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/codex.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 437 个统一版本索引（`26.x` 桌面端 228 个 + `1.x` 移动端及早期 macOS 209 个）见 [codex/README.md](codex/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 438 个统一版本索引（`26.x` 桌面端 228 个 + `1.x` 移动端及早期 macOS 210 个）见 [codex/README.md](codex/README.md)。
 
 ## 最新 Windows 桌面版：26.1209.5187.0（Windows，2026-12-13）
 
@@ -44,13 +44,13 @@
 
 ---
 
-## 最新 Android 版：1.2026.335（Android，2026-12-05 Play）
+## 最新 Android 版：1.2026.342（Android，2026-12-13 Play）
 
-核心亮点见 [codex/2026-12-05_android-1.2026.335.md](codex/2026-12-05_android-1.2026.335.md)，完整技术细节见 [full/codex/2026-12-05_android-1.2026.335.md](full/codex/2026-12-05_android-1.2026.335.md)。_（Google Play 美区确认 `1.2026.335`，显示 `"Updated on Dec 4, 2026"`、内嵌时间戳 `1796430526` = 北京时间 `2026-12-05 08:28:46`；APKPure 归档日 `2026-12-05`，对比 `1.2026.328` / `2632815`；Play 无 What's New，官方更新日志无 Android 条目。基于由 `4` 扩至 `20` 个 APK 的归档 XAPK 样本只读静态对比，不含 iOS 与桌面端，未运行 APK、未做 `apksigner` 完整 RSA 密码学验签，客户端静态就绪不代表线上已开放。）_
+核心亮点见 [codex/2026-12-13_android-1.2026.342.md](codex/2026-12-13_android-1.2026.342.md)，完整技术细节见 [full/codex/2026-12-13_android-1.2026.342.md](full/codex/2026-12-13_android-1.2026.342.md)。_（Google Play 美区确认 `1.2026.342`，显示 `"Updated on Dec 12, 2026"`、内嵌时间戳 `1797128188` = 北京时间 `2026-12-13 10:16:28`；APKPure 归档日 `2026-12-13`，对比 `1.2026.335` / `2633521`；Play 无 What's New，官方更新日志无 Android 条目。基于同为 `20` 个 APK 拆分的归档 XAPK 样本只读静态对比，不含 iOS 与桌面端，未运行 APK、未做 `apksigner` 完整 RSA 密码学验签，客户端静态就绪不代表线上已开放。）_
 
-- **最低系统要求下探（`minSdk 32 → 29`）与 `kotlin-reflect` 整库裁剪**：最低系统要求由 Android 12L 降至 **Android 10**（与 Play `"Requires Android 10.0+"` 印证），权限（`88 ↔ 88`）与组件（`139 ↔ 139`）零变化；整库裁除 `kotlin-reflect`（`1,379 → 0` 类），DEX 由 `11` 回落至 `10`（总类 `−1,021`）、`base` APK 反降 `35 KB`，同时升级 Compose（`1.12.1 → 1.13.0`）、Material 3（`1.4.0 → 1.5.0`）与 Emoji2（`1.4.0 → 1.7.0`）。
-- **Codex History 宿主桥进场与 Subagent 只读提示（JS 包未随包）**：新增 `14` 个 `codex_feature` Valdi 桥接类与 `3` 个 `codex.api` 类，新增 **`codex://threads/`** 深链与远程线程 `threadAccess` 路由参数并配套 Subagent 只读文案（`"This subagent chat is read-only."`）；全部 `114` 个 `.valdimodule` 均不含 `codex_feature` JS 包（预计 OTA 或延后打包），MCP `2026-07-28` 追平状态与 `codex_app` 工具面保持不变。
-- **Community 帖子、Team Chat、工作区屏幕读取、Dot 主题、用法洞察与本地 Outbox**：静态接入 `/community/posts/{post_id}` 及公共档案/封面审核文案、Team Chat + 工作区短信审批 + Google/Outlook 多插件连接引导、工作区屏幕读取授权弹窗（`"Allow this workspace to read your screen when you ask?"`）、Dot 同步配色主题与云环境管理界面、用法洞察面板（`"Token activity"`、`"Peak daily tokens"`、`"Longest streak"`）、**`Fast mode`**、Credits 购买结果事件及 SQLite `outboxRow` + `OutboxDrainWorker` 队列（`gpt-*` slug `9 ↔ 9` 零增减）。
+- **广告个性化同意层进场、多人协同编辑器下线与 Codex Remote 瘦身**：在 `1.2026.335` 广告底座上补齐用户同意 UI（`"Choose your ads experience"`、`"Your conversations are never shared with advertisers"`、Bazaar 同意动画、`4` 项广告事件）；整面移除实时多人协同编辑器（`117` 类、`2` 个 Valdi 模块、`101 → 2` 串）；将 `codexremote` 由 `53` 类精简至 `5` 类（裁除 Slingshot 传输/配对/历史遥测，并将 `CodexRemoteWidgetActivity` 转为 activity-alias），同时完整保留 `codex://threads/`、Codex 桥接类、`codex_app` 与 MCP `2026-07-28` 追平状态。
+- **Valdi 构建管线换挡与内嵌 Conscrypt TLS Provider**：全部 `119` 个 Valdi 模块（`+7 / −2`）改用 JS 压缩混淆、source map 与 `.valdi-sha256` 完整性清单（平均体积约减半）；`libopenai_xplat_export.so` 新增 `quickjs-2026-06-04-valdi-v4`、JS 字节码缓存与完整 CSS 动画/过渡引擎；新增内嵌 **`libconscrypt_jni.so`**（`2.83` MB，`bundled_conscrypt_enabled`，支持 MTC 与后量子算法）；`META-INF` `137 ↔ 137` 第三方依赖零升级。
+- **消费、助理与生产力功能大扩张**：静态接入 Passkeys 与安全密钥、商户侧虚拟卡号钱包（`"Merchants see a different card number"`）、Credits 购买流、助理审批代购、在线个人数据移除、Santa 节日语音、长按电源键助理引导、需挂 Dot 通话的屏幕读取、Workbook 试算表问答（`"Never infer A1"`）、Topic、社区帖子 pin/try、图片 Layers 编辑、Pages/Spaces 两段确认回收站、`42+` 语言 KMP 听写词典 `.cvr`、`/skills` + `/persimmon/reward` 深链与 `VIBRATE` 权限（`+1`；无新增 `gpt-*` 模型 slug）。
 
 ---
 
@@ -101,6 +101,8 @@
   - 支持多账号管理与无缝工作区切换过渡屏、Code Review 置顶与最近 PR 记忆、Pages 多人协作文档、图片内文字直接编辑、宽屏交互图表与 `gpt-5-t-mini` 模型。
 - **Desktop（Linux / macOS）`26.1103.60933`（2026-11-09）** — [精简版](codex/2026-11-09_26.1103.60933.md) · [完整详情](full/codex/2026-11-09_26.1103.60933.md)
   - 修复多账号快速切换时的侧栏状态串写问题，细化企业策略禁用输入框原因提示，支持回复文字批注与选中 Page 作为上下文，并为删除会话增加确认提示。
+- **Android `1.2026.335`（2026-12-05 Play）** — [精简版](codex/2026-12-05_android-1.2026.335.md) · [完整详情](full/codex/2026-12-05_android-1.2026.335.md)
+  - `minSdkVersion` 由 `32` 降至 `29`（Android 10+），整库裁除 `kotlin-reflect`（`1,379 → 0` 类、DEX `11 → 10`、`base` `−35 KB`）并升级 Compose `1.13.0` / Material 3 `1.5.0` / Emoji2 `1.7.0`，落地 Codex History 宿主桥（`codex://threads/`、`threadAccess`、Subagent 只读文案；JS 包未随包），静态合入 Community 帖子/公共档案、Team Chat + 短信审批、工作区屏幕读取授权、Dot 配色主题与云环境管理、用法洞察面板、Fast mode、Credits 购买结果事件及 SQLite `outboxRow` + `OutboxDrainWorker`。
 - **Android `1.2026.328`（2026-11-28 Play）** — [精简版](codex/2026-11-28_android-1.2026.328.md) · [完整详情](full/codex/2026-11-28_android-1.2026.328.md)
   - Android Executor 由旧 `exec_server.relay` / `/system/bin/sh` 切换至 `OfflineRelay` + RMCP 插件权限（`android_phone_plugin_ids`），MCP 首次追平桌面端 `2026-07-28` 并新增 `thread/reverted` RPC，Codex Computer Use（`NOVNC`/`WEBRTC`、`DOTS`/`WORK`）全面静态接线，`chatgpt_maltese` 实体落地，新增 `CREDENTIAL_MANAGER_QUERY_CANDIDATE_CREDENTIALS` 预查 Passkey，`chatgpt_finance_connections` 扩容 `+355 KB`，补齐 Valdi 密钥库/扫码/`dil_plot`、`/health` 深链、Dots V2 语音与 AI 代拨免责、图内文字编辑/Sketch/Image Checkout 与高校计划。
 - **Android `1.2026.314`（2026-11-16 APKPure 归档）** — [精简版](codex/2026-11-16_android-1.2026.314.md) · [完整详情](full/codex/2026-11-16_android-1.2026.314.md)

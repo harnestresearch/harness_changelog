@@ -2,9 +2,22 @@
 
 [English](../dsh.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/dsh.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（当前收录预发布版 `0.3.0-rc.1`）见 [dsh/README.md](dsh/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（当前收录预发布版 `0.3.0-rc.2`）见 [dsh/README.md](dsh/README.md)。
 
-## 0.3.0-rc.1 — 预发布版 Prerelease（2026-12-12）
+## 0.3.0-rc.2 — 预发布版 Prerelease（2026-12-14）
+
+承接 `dsh-v0.3.0-rc.1`（`2026-12-12`）的 `0.3.0` 第二个候选版本（`dsh-v0.3.0-rc.2`，官方 GitHub Release `published_at`：`2026-12-14 16:36:36 UTC+8` / `2026-12-14T08:36:36Z` UTC；对应 git 标签提交 `3c8592f5417` 于 `2026-12-14 15:17:45 UTC+8`）。增量亮点、官方与源码对照、门控/平台边界与迁移要点见 [dsh/2026-12-14_0.3.0-rc.2.md](dsh/2026-12-14_0.3.0-rc.2.md)，完整技术细节见 [full/dsh/2026-12-14_0.3.0-rc.2.md](full/dsh/2026-12-14_0.3.0-rc.2.md)。_（仅基于只读 git 标签 diff 与官方 Release 元数据核验，未做运行时或构建/测试验证。）_
+
+### 核心亮点
+
+- **自动电脑操作（Computer Use）移入「内置插件配置」（新增 `2` 条、更新 `7` 条升级指南）**：将 **自动电脑操作** 从实验组合包 `@deepseek-ai/dsh-cua-bundle`（退役并支持首次启动自动迁移；**自动评审** 恢复至插件主列表）转入 macOS 与 Windows 的 **插件 → 内置插件配置**（`ui-cua.enabled`，仍**默认关闭**，Linux 不展示）。关闭后卸载原生驱动、预览与动画并保留已保存的应用授权，同时浏览器 Web 端隐藏仅限桌面端的 **显示实时预览** 开关。
+- **官方 `cua-mcp` Profile 模板与双语官网指南**：在 `PROFILE_TEMPLATES` 内置 `cua-mcp` 模板，外部 MCP 客户端可直接通过 `dsh --profile cua-mcp` 启动独立 Computer Use MCP stdio 服务而无需手写 profile 清单（首次使用自动初始化，支持 `DSH_CUA_CONSENT` 与 `DSH_CUA_WORKSPACE`），同步新增中英双语 **自动电脑操作** 与 **自动电脑操作 MCP** 官方指南（含纯 npm 安装 macOS 授权步骤）。
+- **经 npm 发布的 Windows CUA 辅助程序签名与 CUA 稳定性修复**：为经 npm 发布的 Windows `win-x64` CUA 辅助程序新增 Authenticode 签名与发布前 SHA-256 校验（对齐既有 macOS 签名流）；修复 Windows `toggleMouse` 释放已按住系统鼠标、子智能体委派应用的父会话面板活动与图标跟踪，以及双端拖拽动画时机（200 ms 握持结束滑动开始即投递输入，后续冷却顺延至长按/滑动结束 + 200 ms）。
+- **兼容旧版 `agents` 配置、修复会话面板折叠预算与日志/IM 优化**：启动时容忍并忽略旧版 profile 弃用的 `agents` 配置（空数组/假值静默，非空值每次加载报一次告警）；会话面板手动展开的活动分区继续计入 10 项自动折叠预算，不再误展开其他分区；DeepSeek 模型列表后台刷新仅在列表变化时打日志；修复飞书/Lark 适配器 CommonMark 行内强调侧翼空格。
+
+---
+
+## 前序预发布版：0.3.0-rc.1（2026-12-12）
 
 承接 `dsh-v0.3.0-alpha.1`（`2026-12-11`）的 `0.3.0` 首个候选版本（`dsh-v0.3.0-rc.1`，官方 GitHub Release `published_at`：`2026-12-12 20:06:13 UTC+8` / `2026-12-12T12:06:13Z` UTC；早先 git 合并提交 `bb6cdc38265` 于 `2026-12-12 18:18:00 UTC+8`）。官方 RC1 说明累计汇总了自 `dsh-v0.2.2-rc.5` 以来的演进；本版增量亮点、实验门控/平台边界与迁移要点见 [dsh/2026-12-12_0.3.0-rc.1.md](dsh/2026-12-12_0.3.0-rc.1.md)，完整技术细节见 [full/dsh/2026-12-12_0.3.0-rc.1.md](full/dsh/2026-12-12_0.3.0-rc.1.md)。_（仅基于只读 git 标签 diff 与官方 Release 元数据核验，未做运行时或构建/测试验证。）_
 

@@ -2,9 +2,25 @@
 
 English | [简体中文](../zh-CN/full/dsh.md) · [Highlight](../dsh.md) | **Full Detail**
 
-> See [dsh/README.md](dsh/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering DeepSeek Harness (`@deepseek-ai/dsh` CLI/Web & `@deepseek-ai/dsh-desktop`, currently tracking prerelease `0.3.0-rc.1`).
+> See [dsh/README.md](dsh/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering DeepSeek Harness (`@deepseek-ai/dsh` CLI/Web & `@deepseek-ai/dsh-desktop`, currently tracking prerelease `0.3.0-rc.2`).
 
-## 0.3.0-rc.1 — Prerelease (2026-12-12)
+## 0.3.0-rc.2 — Prerelease (2026-12-14)
+
+See [dsh/2026-12-14_0.3.0-rc.2.md](dsh/2026-12-14_0.3.0-rc.2.md) for full details.
+
+### Overview
+
+`dsh-v0.3.0-rc.2` (official GitHub Release `published_at` `2026-12-14 16:36:36 UTC+8` / `2026-12-14T08:36:36Z` UTC; git release tag commit `3c8592f5417` at `2026-12-14 15:17:45 +0800`, with version bump commit `694d792285d` in PR #10388 at `2026-12-13 01:38:02 +0800`) is the second `0.3.0` **release candidate** succeeding ancestor tag `dsh-v0.3.0-rc.1` (`bb6cdc38265`, published `2026-12-12 20:06:13 UTC+8`) across `68` commits (`17` first-parent commits/merges) and `4,112` changed files with `-M` rename detection (`+19,767 / -56,664` lines: `451` `package.json` manifests + `3,661` non-manifest files incl. `1,425` renames; `0` added / `1` removed / `7` moved packages, `2` added + `7` updated `docs/upgrade-guide` entries; verified strictly from read-only git tag objects and official Release metadata without runtime execution).
+
+### Built-in Computer Use Settings, `cua-mcp` Template, Signed Windows npm Helper & Core/UI Fixes
+
+- **Built-in Computer Use Settings, Retired `cua-bundle` & Desktop-Only Live Previews (`PR #10309`, #10385)**: Deletes `@deepseek-ai/dsh-cua-bundle`, promotes `6` packages to `packages/computer-use/*` and `frame-forwarding` to `packages/shared-texture/frame-forwarding`, and restores `@deepseek-ai/dsh-experimental-auto-review` to `EXTENSION_BUNDLES`; exports `@deepseek-ai/dsh-web-app/cua.patch.yml` mounting `ui-cua` (`enabled: false` volatile default providing `ctx.cuaEnabled`) and lazy `ComputerUseGroup` (`@deepseek-ai/dsh-cua/runtime-group`), overrides `frame-forwarding` (`inject: []`) in `office-frame-forwarding-bundle`, adds keyed slot `plugins.item.control` & `ctx.pluginNavigation.openItem(id)` in `ui-plugin-manager`, adds automatic `migrateCuaBundle()` (`yaml ^2.8.1`) in `app-boot`, and gates **Show live previews** in `PermissionPanel.tsx` on `ctx.shortcuts.runtime === 'desktop'`.
+- **Official `cua-mcp` Profile Template & Windows npm Authenticode Signing (`PR #10320`, #10354, #10387)**: Adds `'cua-mcp': { bundles: ['@deepseek-ai/dsh-cua-mcp'] }` to `PROFILE_TEMPLATES` (`7` shipped templates; removed from `OPTIONAL_BUNDLES`, kept in `HIDDEN_BUNDLES`) for direct `dsh --profile cua-mcp` launch alongside bilingual website guides; adds `sign: true` Windows `win-x64` Authenticode signing on `dsh-win-package-trial` (`cua-helper-package-windows.yml`, `sign-windows.ts`), publish-time `verifyWindowsHelperTarball()` in `scripts/release/publish.ts`, and `cua_windows_run_id` reuse in `release-publish.yml`.
+- **Legacy `agents` Compatibility, Session Panel Fold Budget, CUA Native Fixes & Repo Hygiene (`PR #10488`, #10500, #10504, #10356, #10307, #10413, #9823, #10477)**: Relaxes `AgentLoop.Config` `agents` from `z.never()` to ignored `z.any<unknown>()`; keeps manually expanded sections in `SessionPanel.tsx`'s 10-item fold budget; adds `HeldInputs.IsHeld()` so Windows `toggleMouse` up releases held system mouse buttons without `useSystemInput`; updates `dsh-cua-animations` to dispatch drags at slide start and extend cooldown past hold/slide + 200 ms; exposes `ApplicationAccess.activeApplications()` for delegated subagent panel activity/icons; logs DeepSeek model listings in `ModelListingCache` only on change; preserves CommonMark emphasis flanking in `vendor/im/adapter-lark` (`0` vendor version bumps); bumps `450` workspace manifests to `0.3.0-rc.2`; and adds `cua-bundle-retired` & `cua-native-cleanup` upgrade guides alongside doc/snapshot/CI hygiene merges.
+
+---
+
+## Prior Prerelease: 0.3.0-rc.1 (2026-12-12)
 
 See [dsh/2026-12-12_0.3.0-rc.1.md](dsh/2026-12-12_0.3.0-rc.1.md) for full details.
 

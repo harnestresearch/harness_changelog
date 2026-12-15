@@ -2,7 +2,19 @@
 
 [English](../qoder.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/qoder.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 68 个历史版本索引（桌面端 `mac`/`win`/`ubuntu` 最新 `0.6.9`、iOS 最新 `1.46.0`、Android 最新 `2.1.0`；`0.5.13` 至 `0.5.20` 之间的中间桌面版本、无官方 changelog 条目的 `0.6.0`、`0.6.3`–`0.6.5` 与 `0.6.7` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）见 [qoder/README.md](qoder/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 69 个历史版本索引（桌面端 `mac`/`win`/`ubuntu` 最新 `0.6.9`、iOS 最新 `1.46.0`、Android 最新 `2.2.0`；`0.5.13` 至 `0.5.20` 之间的中间桌面版本、无官方 changelog 条目的 `0.6.0`、`0.6.3`–`0.6.5` 与 `0.6.7` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）见 [qoder/README.md](qoder/README.md)。
+
+## 最新 Android 版本：2.2.0（Android，2026-12-14）
+
+核心亮点见 [qoder/2026-12-14_2.2.0.md](qoder/2026-12-14_2.2.0.md)，完整技术细节见 [full/qoder/2026-12-14_2.2.0.md](full/qoder/2026-12-14_2.2.0.md)。_（日期取自官方滚动 CDN `qoder.apk` HTTP `Last-Modified`：`2026-12-13 16:21:07` UTC / 北京时间 `2026-12-14 00:21:07`。官方移动端 changelog 仍停在 `0.11.0`［`2026-11-25`］未收录 `2.x`，Google Play 显示 `"Updated on Dec 13, 2026"` 与通用更新文案且不显示版本号。相邻双包纯静态差分 `2.1.0`［`versionCode` `78`］→ `2.2.0`［`versionCode` `81`］，`+708,733` B，跳过 `79`–`80`，同官方发布证书，权限与组件零变化，无正式功能回退；不涵盖桌面端与 iOS，未运行验证。）_
+
+### 核心亮点
+
+- **本地自动化完整管理与会话分组**：本版最大主功能（新增 `70+` 条 `automation.*` 文案、`3` 条接口与 `4` 对 DTO）——支持在移动端对桌面端本地自动化进行新建/编辑/启停/立即运行/删除，具备异步回执核对、乐观覆盖与 `local_automation.{tasks,runs}_synced` SSE 同步，新增每小时/隔周/年调度、独立/合并输出、四城市时区与首页会话分组（`RemoteLocalAutomationSessionGroupDTO`），并清理下线 `2.1.0` 遗留的 `11` 条 Debug/示例模拟数据文案（`automation.fixture*` / `automation.example_*`）。
+- **远程设备删除、连接桌面端引导与云会话输入图片**：新增 `/api/v1/remote/devices/{device_id}/removals` 与旧版主机名删除接口（`DeviceRemovalReceipt` 含 `PENDING_CLOSE` 与 revision 冲突校验、`RemoteDevice.deviceSettingsContractVersion` 及远程控制设置/策略拒绝遥测族），新增连接桌面端引导流与插画 `desktop_connection_computer.png`（`710×444`，`9` 条文案），并新增云会话输入图片附件上传/预览/下载授权与远程文件配置接口（`/api/v1/qcloud/cloud-sessions/{attachment_operation}`、`.../input-images/{file_id}/download-url`、`/api/v1/remote/files/config`、`CloudInputImageConfig`/`Grant`、`X-QAS-Input-Image-Preview` 与挂载路径提示注入）。
+- **企业屏幕水印、`QBot → Bot` 更名与模型下线提醒**：在 `SashMobilePolicy.watermark` 下新增 `MobileWatermarkPolicy`（`remote.mobile.watermark.*`，支持 `ACTIVITY`/`DIALOG`/`WINDOW` 层级、`DATE_CHANGED` 跨日刷新与 WebView 深浅背景自适应）；将 `35+` 条双语文案由 `QBot`/`Qbot` 统一更名为 **`Bot`**（新增 `qbot.settings_device_allowed`）并将 `4` 张授权引导 GIF 升级至 `1074×744`（`+371` KB）；`AvailableModelDTO` 新增 `retireAt` 与「即将下线 / Retiring」停用切换提示，配套 SSE 通知埋点与 VM 卡片延迟加载/恢复期只读缓存。
+
+---
 
 ## 最新桌面版本：0.6.9（macOS / Windows / Linux，2026-12-11）
 
@@ -40,7 +52,7 @@
 
 ---
 
-## 最新 Android 版本：2.1.0（Android，2026-12-06）
+## 前序 Android 版本：2.1.0（Android，2026-12-06）
 
 核心亮点见 [qoder/2026-12-06_2.1.0.md](qoder/2026-12-06_2.1.0.md)，完整技术细节见 [full/qoder/2026-12-06_2.1.0.md](full/qoder/2026-12-06_2.1.0.md)。_（日期取自官方滚动 CDN `qoder.apk` HTTP `Last-Modified`：`2026-12-06 06:24:38` UTC / 北京时间 `2026-12-06 14:24:38`。官方移动端 changelog 仍停在 `0.11.0`［`2026-11-25`］未收录 `2.0.x`/`2.1.0`，Google Play 仅显示 `"Updated on Dec 5, 2026"` 且不再显示版本号，早于 `12-06` 构建的 `2.1.0`。相邻双包纯静态差分 `2.0.1`［`versionCode` `76`］→ `2.1.0`［`versionCode` `78`］，`+13,673` B，跳过 `77`，同官方发布证书，无功能回退；不涵盖桌面端与 iOS，未运行验证。）_
 

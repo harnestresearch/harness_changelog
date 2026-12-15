@@ -2,7 +2,7 @@
 
 [English](../../codex/README.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](../full/codex/README.md)
 
-覆盖 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **437** 个统一版本号（`26.x` 桌面端系列 **228** 个版本 + `1.x` 移动端及早期 macOS 系列 **209** 个版本，另含独立分析文档 [android-1.2026.300](2026-10-31_android-1.2026.300.md)）的完整索引。
+覆盖 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **438** 个统一版本号（`26.x` 桌面端系列 **228** 个版本 + `1.x` 移动端及早期 macOS 系列 **210** 个版本，另含独立分析文档 [android-1.2026.300](2026-10-31_android-1.2026.300.md)）的完整索引。
 
 ## 五端覆盖概览
 
@@ -12,7 +12,7 @@
 | `win` | Windows（`OpenAI.ChatGPT` / `OpenAI.Codex` MSIX & Winget） | 21 | `26.1013.4894.0` → `26.1209.5187.0` | [26.1209.5187.0](2026-12-13_26.1209.5187.0.md) |
 | `ubuntu` | Ubuntu / Debian APT（`chatgpt` `.deb`） | 79 | `26.803.81509` → `26.1209.41427` | [26.1209.41427](2026-12-13_26.1209.41427.md) |
 | `ios` | iOS App Store（`com.openai.chat`） | 136 | `1.2024.233` → `1.2026.307` | [1.2026.307](2026-11-09_1.2026.307.md) |
-| `android` | Android（`com.openai.chatgpt`） | 138 | `1.0.0016` → `1.2026.335` | [android-1.2026.335](2026-12-05_android-1.2026.335.md) |
+| `android` | Android（`com.openai.chatgpt`） | 139 | `1.0.0016` → `1.2026.342` | [android-1.2026.342](2026-12-13_android-1.2026.342.md) |
 
 ## `26.x` 桌面端系列索引（`mac` / `win` / `ubuntu`，最新 → 最早）
 
@@ -251,6 +251,7 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心亮点 |
 |---|---|---|---|
+| [android-1.2026.342](2026-12-13_android-1.2026.342.md) | `android` | 2026-12-13（Play） | 归档 XAPK 静态差分（`2633521 → 2634224`，客户端静态就绪）：补齐广告个性化同意 UI（`"Choose your ads experience"`、Bazaar 同意动画、`4` 项广告事件），整面下线实时多人协同编辑器（`117` 类、`2` 个 Valdi 模块），精简 Codex Remote（`53 → 5` 类，裁除 Slingshot 传输/配对/历史遥测，保留 `codex://threads/` 与 MCP `2026-07-28`），全部 `119` 个 Valdi 模块改走 JS 混淆与 `.valdi-sha256` 完整性清单（体积约减半）并升级 `quickjs-2026-06-04-valdi-v4`/JS 字节码缓存/CSS 动画，内嵌 `libconscrypt_jni.so`（`2.83` MB，支持 MTC 与后量子算法），并静态合入 Passkeys、虚拟卡号钱包、Credits 购买流、助理代购与数据移除、Santa 节日语音、需挂 Dot 通话的屏幕读取、Workbook（`"Never infer A1"`）、Topic、社区置顶/试用、图片 Layers 编辑、Pages 回收站、`42+` 语言 KMP 听写 `.cvr` 及 `/skills` + `/persimmon/reward` 深链 |
 | [android-1.2026.335](2026-12-05_android-1.2026.335.md) | `android` | 2026-12-05（Play） | 归档 XAPK 静态差分（`2632815 → 2633521`，客户端静态就绪）：`minSdkVersion 32 → 29`（降至 Android 10+），整库裁除 `kotlin-reflect`（`1,379 → 0` 类、DEX `11 → 10`、`base` `−35 KB`）并升级 Compose `1.13.0` / Material 3 `1.5.0` / Emoji2 `1.7.0`，Codex History 宿主桥进场（`codex://threads/`、`threadAccess`、Subagent 只读文案；JS 包未随包），静态合入 Community 帖子/公共档案、Team Chat + 短信审批、工作区屏幕读取授权、Dot 配色主题与云环境管理、用法洞察面板、Fast mode、Credits 购买结果事件及 SQLite `outboxRow` + `OutboxDrainWorker` |
 | [android-1.2026.328](2026-11-28_android-1.2026.328.md) | `android` | 2026-11-28（Play） | 归档 XAPK 静态差分（`2632129 → 2632815`，客户端静态就绪）：Android Executor 弃用旧 `exec_server.relay`/`/system/bin/sh` 转向 `OfflineRelay` + RMCP 插件权限（`android_phone_plugin_ids`）、MCP 首次升至 `2026-07-28` 追平桌面端 + `thread/reverted` RPC、Codex Computer Use（`NOVNC`/`WEBRTC`、`DOTS`/`WORK`）全面上安卓、`chatgpt_maltese` 内嵌音频播放落地、新增 `CREDENTIAL_MANAGER_QUERY_CANDIDATE_CREDENTIALS` Passkey 预查、`chatgpt_finance_connections` `+355 KB`、Valdi 硬件密钥库/二维码/`dil_plot`、`/health` 深链、Dots V2 语音与 AI 代拨免责、图内文字编辑/Sketch/Image Checkout 及高校计划 |
 | [android-1.2026.314](2026-11-16_android-1.2026.314.md) | `android` | 2026-11-16（APKPure 归档） | 归档 XAPK 静态差分（`2630718 → 2631431`，仅限客户端静态接线）：`RmcpHttp2Server` + Netty `4.1.140.Final` 与签名 RMCP grant 字符串、MCP Discovery/Skills 类型、`thread/delete` RPC 与移动端 Codex Remote 界面组件串、新增 `CALL_PHONE` / `FOREGROUND_SERVICE_MEDIA_PLAYBACK` 权限与 `DeviceNotificationListener` / `ReadAloudPlaybackService` 清单组件、扫码登录文案及 Wallet/比价/Learning/`"dot"` 静态模块与字符串 |

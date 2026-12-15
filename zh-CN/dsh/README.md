@@ -2,15 +2,15 @@
 
 [English](../../dsh/README.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](../full/dsh/README.md)
 
-覆盖 **DSH (DeepSeek Harness)**（`@deepseek-ai/dsh` CLI/Web 与 `@deepseek-ai/dsh-desktop`，`https://github.com/deepseek-ai/deepseek-harness`）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端的版本演进索引，当前已收录 **9** 个预发布版本（`0.2.2-rc.3` – `0.3.0-rc.1`，2026-11-13 至 2026-12-12）。
+覆盖 **DSH (DeepSeek Harness)**（`@deepseek-ai/dsh` CLI/Web 与 `@deepseek-ai/dsh-desktop`，`https://github.com/deepseek-ai/deepseek-harness`）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端的版本演进索引，当前已收录 **10** 个预发布版本（`0.2.2-rc.3` – `0.3.0-rc.2`，2026-11-13 至 2026-12-14）。
 
 ## 五端覆盖概览
 
 | 平台 | 分发渠道 / 包名 | 收录版本数 | 版本范围 | 最新版本 |
 |---|---|---|---|---|
-| `mac` | macOS（`@deepseek-ai/dsh` npm CLI/Web 与 `@deepseek-ai/dsh-desktop` `mac-arm64` / `mac-x64`） | 9 | `0.2.2-rc.3` – `0.3.0-rc.1` | [0.3.0-rc.1](2026-12-12_0.3.0-rc.1.md)（预发布） |
-| `win` | Windows（`@deepseek-ai/dsh` npm CLI/Web 与 `@deepseek-ai/dsh-desktop` `win-x64` NSIS） | 9 | `0.2.2-rc.3` – `0.3.0-rc.1` | [0.3.0-rc.1](2026-12-12_0.3.0-rc.1.md)（预发布） |
-| `ubuntu` | Ubuntu / Linux（`@deepseek-ai/dsh` npm CLI/Web，自 `0.3.0-alpha.1` 新增 `@deepseek-ai/dsh-desktop` `linux-x64` AppImage） | 9 | `0.2.2-rc.3` – `0.3.0-rc.1` | [0.3.0-rc.1](2026-12-12_0.3.0-rc.1.md)（预发布） |
+| `mac` | macOS（`@deepseek-ai/dsh` npm CLI/Web 与 `@deepseek-ai/dsh-desktop` `mac-arm64` / `mac-x64`） | 10 | `0.2.2-rc.3` – `0.3.0-rc.2` | [0.3.0-rc.2](2026-12-14_0.3.0-rc.2.md)（预发布） |
+| `win` | Windows（`@deepseek-ai/dsh` npm CLI/Web 与 `@deepseek-ai/dsh-desktop` `win-x64` NSIS） | 10 | `0.2.2-rc.3` – `0.3.0-rc.2` | [0.3.0-rc.2](2026-12-14_0.3.0-rc.2.md)（预发布） |
+| `ubuntu` | Ubuntu / Linux（`@deepseek-ai/dsh` npm CLI/Web，自 `0.3.0-alpha.1` 新增 `@deepseek-ai/dsh-desktop` `linux-x64` AppImage） | 10 | `0.2.2-rc.3` – `0.3.0-rc.2` | [0.3.0-rc.2](2026-12-14_0.3.0-rc.2.md)（预发布） |
 | `ios` | 独立 DSH iOS 客户端 | 0 | _暂无独立移动端版本_ | — |
 | `android` | 独立 DSH Android 客户端 | 0 | _暂无独立移动端版本_ | — |
 
@@ -18,6 +18,7 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心亮点 |
 |---|---|---|---|
+| [0.3.0-rc.2](2026-12-14_0.3.0-rc.2.md) _（预发布）_ | `mac`、`win`、`ubuntu` | 2026-12-14 | **自动电脑操作（Computer Use）** 从实验组合包 `@deepseek-ai/dsh-cua-bundle`（退役并支持首次启动自动迁移，**自动评审** 回到插件主列表）转入 **插件 → 内置插件配置**（`ui-cua.enabled`，仍默认关闭，仅 macOS/Windows 显示；浏览器 Web 端隐藏仅限桌面端的 **显示实时预览**）；新增官方 `cua-mcp` profile 模板（`dsh --profile cua-mcp`）与中英双语使用指南；经 npm 发布的 Windows `win-x64` CUA 辅助程序接入 Authenticode 签名与发布前 SHA-256 校验；兼容旧版 profile 弃用 `agents` 配置不再启动报错；修复会话面板展开折叠活动分区误展开其他分区的问题；修复 Windows `toggleMouse` 系统鼠标释放、子智能体委派 CUA 应用活动/图标、拖拽动画投递与冷却时机、DeepSeek 模型列表日志去噪及飞书/Lark CommonMark 强调空格（新增 `2` 条、更新 `7` 条升级指南） |
 | [0.3.0-rc.1](2026-12-12_0.3.0-rc.1.md) _（预发布）_ | `mac`、`win`、`ubuntu` | 2026-12-12 | `0.3.0` 首个候选版本（官方发布说明累计汇总 `0.2.2-rc.5 → 0.3.0-rc.1`；相较 `0.3.0-alpha.1` 的增量）：**Computer use**（`@deepseek-ai/dsh-cua-bundle`，仍默认关闭）升至插件页主列表首位（**自动评审** 移至 **更多**）；macOS/Windows 拆分独立 CUA **偏好设置** 分区、预览开关翻转为正向 **显示实时预览**（默认开）、新增默认开启的 **显示操作动画**（关闭切静态减弱动态模式）并润色系统键鼠文案与模型提示；CUA 桌面浮窗关闭后在当前会话内存内不再重弹直至重启；CUA 动画器改为回合结束（`turn/end`）即淡出、回合内指针停留 `10 秒 → 30 秒`、改用事件驱动窗口跟踪与原生告警转发；Windows CUA 共享服务接入 Host 持有的 kill-on-close Job 解决桌面端自动更新 `.exe` 占用；会话面板新增行尾操作槽位恢复子智能体 **在右侧栏打开** 按钮；移除命令行独立实验包 `@deepseek-ai/dsh-client-ui-rewind`（新增 `1` 条破坏性升级指南，既有 `origin: 'rewind'` 会话仍可读）；`18` 个 `vendor/*` 包全部转正为稳定版本号 |
 | [0.3.0-alpha.1](2026-12-11_0.3.0-alpha.1.md) _（预发布）_ | `mac`、`win`、`ubuntu` | 2026-12-11 | 默认开启 **DeepSeek 账号会话导入**（迁至 **设置 → 通用**，`5 GiB` 磁盘暂存）与内置 **聊天模式** 预设（`preset-chat` + `dsh-latest-reminder`），未记录预设会话续聊前支持选预设；**远程连接** 新增已登录设备与在线状态管理（Web 设置，`dsh-device-hub` + `dsh-client-ui-device-info`）；统一会话面板实时活动分区（`ctx.sessionPanelActivities`、自动折叠、悬停详情、二次确认停止）并优化会话岛；代码评审支持评论锚定代码行、条件筛选、移动端折叠、右侧栏 PR 标签、`glab` 已登录主机与工作树分叉点修复；侧栏终端「交还给 Agent」、拖拽会话插入引用与侧栏宽度持久化；实验性 CUA 新增桌面浮窗预览（`dsh-app-cast`）、钴蓝窗口边框与虚拟指针（`dsh-cua-animations`）、持久化应用授权/拒绝、子智能体共享授权、Windows 输入仲裁、30 秒窗口监视与可选 `computer-use` 技能；新增可选 CodeMirror 代码预览、连接器预安装预览页、Codex/Claude Code MCP 导入与固定 CLI 同步；新增 Linux `x64` 桌面 AppImage 打包、`sdk-preset` 配置、PTC `disableNodeApi`（协议 6）与超时取消透传、`pi-ai` `1.9.0`、实验性开发者工具卡顿检测与 **Slots** 检查器、侧栏对话更新与独立 Rewind 撤回插件、`exec-host*` 更名与托管远端 Node 引导、`agent-loop` → `ctx.agents` 及 `SessionData` State Map（新增 `22` 条、更新 `1` 条升级指南） |
 | [0.2.3-alpha.4](2026-12-05_0.2.3-alpha.4.md) _（预发布）_ | `mac`、`win`、`ubuntu` | 2026-12-05 | 实验性 SSH **Environment** 远端执行插件（列入 `HIDDEN_BUNDLES` 且默认关闭，在沙箱策略下将文件/搜索/Shell/PTC 路由至 `~/.ssh/config` 主机）与实验性 **会话续跑** 插件（稳定重启自动续跑、快速异常退出弹出 Web 恢复卡片）；命令行安装的 IM 包新增侧栏 **机器人** 管理（扫码/凭据接入飞书/Lark 与 QQ）、QQ 合并转发与附件解析，另新增独立 MTProto **Telegram** 适配器（未入 `im-bundle`）；Windows `x64` 桌面版与 npm 包随包附带瘦身 `.NET Framework` CUA 辅助程序，新增 Windows 后台键鼠、默认阻止系统键鼠需显式开启、macOS 用户操作仲裁与多桌面/遮挡处理及 CUA 对话操作卡片/截图；桌面端开放 `stable`/`develop`/隐藏 `nightly` 三渠道并默认启用隐藏 `remote-config` 缓存；会话日志默认限发 `deepseek.com` 且 OTel 默认按批上报；`dsh-session` 拆分 `dsh-session-store`/`dsh-session-data`、`pi-ai` 升至 `1.8.0`（Gemini `xhigh`）、可替换 `ui-react`、TS 6/7/`tsrs` 构建、插件升级修复技能、工作区「归档所有会话」、启动/界面提速、自有 Markdown 公式语法及 Cordis `ctx.emit()` 错误隔离（新增 `24` 条、更新 `1` 条升级指南） |
