@@ -2,7 +2,22 @@
 
 [English](../../full/zcode.md) | 简体中文 · [精简版 (Highlight)](../zcode.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 125 个历史版本索引（`0.1.7` → `4.2.0`，覆盖桌面三端 `mac` / `win` / `ubuntu`；`3.18.2` 至 `4.1.2` 之间的中间版本含基线 `4.0.0` 及 CDN 未公开公告的 `4.1.0` 暂未单独收录；独立 `ios` / `android` 端暂未发布）见 [zcode/README.md](zcode/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 126 个历史版本索引（`0.1.7` → `4.2.1`，覆盖桌面三端 `mac` / `win` / `ubuntu`；`3.18.2` 至 `4.1.2` 之间的中间版本含基线 `4.0.0` 及 CDN 未公开公告的 `4.1.0` 暂未单独收录；独立 `ios` / `android` 端暂未发布）见 [zcode/README.md](zcode/README.md)。
+
+## 4.2.1（2026-12-15）
+
+官方正式版（发布于 `2026-12-15`，静态逆向严格对比 **`4.2.0 → 4.2.1`** 覆盖 Windows `x64` `.exe`［含 NSIS 主安装脚本头部］、macOS `arm64` `.dmg`/`.zip` 与 Linux `x64` `.AppImage`/`.deb`；构建号 `4.2.0.11320 → 4.2.1.11467`，上游提交 `f472766a → 87f28184`，Electron `44.7.0` 与 `zcode-builtin.json` 不变；更新通道 `channel=1/2/3` 全部返回 `4.2.1`，同期 GitHub Releases 仍停在 `v4.0.0`）。详细改动见 [zcode/2026-12-15_4.2.1.md](zcode/2026-12-15_4.2.1.md)。
+
+- **三端一致应用增量（`app.asar` `+129.0` KB、`zcode.cjs` `+91,310` B）**
+  - 三端 `app.asar` JS/资源增删改集合完全一致（`real_add=550 / real_rem=549 / pure_rename=2,107 / JS modified=25`），`zcode.cjs`（`+91,310` B）三端及容器间逐字节相同，三端安装树均为 `added=0 / removed=0` 且共享 8 件内容变化文件（含 CUA 客户端/服务端/文档与重建的 `sshcrypto.node`），内置模型配置 `zcode-builtin.json` 与 Electron 运行时均未变化。
+- **会话操作撤销/重做与工作流额度暂停全链**
+  - 新增本地会话 `applyLocalSessionAction`（`pin`/`unpin`/`archive`）、`beforeRevision`/`afterRevision` 乐观并发（`host/chunk-V5Y4MGRO`）及 SQLite `tasks` 表 `pinned_revision`/`archived_revision` 列与触发器（`scheduler/index.js`，同步纳入 `cli_deleted`）；补全 36 键 `chat.workflow.quota.*`、跨进程持久化的 `quotaResume`（`reduceRunStarted`）、`setWorkflowRunAutoResume`（`extension-host/index.js`）以及 `canPurchase` 横幅购买门控（`styles-*.js`）。
+- **Windows NSIS 文件关联重构与电脑操作（CUA）修复**
+  - Windows NSIS 主安装脚本头部（字符串段 `+9,837` B、`+91/-65` 串）将 29 种扩展名由直写 `Software\Classes\.<ext>` 迁移至 `dev.zcode.app.*` ProgId + `OpenWithProgids`、默认关联备份恢复（`file-association-default-restored`）与 `SHChangeNotify(0x08000000)`。CUA（`computer-use-client.mjs` `+6,354` B、`mcp/server.js` `+5,721` B、`windows-helper.js` `+1,320` B）禁止无障碍写入后回退键盘重发、新增网页表单 `value_commit`（`unverified`）回执、改用增量 `StringDecoder("utf8")` 解码 Broker 响应并实施按键名显式白名单。
+- **Bash 解析器重写、Git 仓库边界、诊断遥测、席位密钥与未公告发现**
+  - 重写 Bash 解析器为带 `syntaxDepth` 上限的偏移扫描器（`findClosingShellDelimiter`），新增 `w5o` 复合命令目录跟踪与 `git -C` `sameAsCurrentRepository`（`dev:ino` 校验），接线 `onDetected → abort` 即时中止重复循环请求，新增 `classifyModelConnectivityFailure`（+18 键 `zcode.error.modelFailure.*`）与 `classifyIpv4/classifyIpv6 → base_url_host` 遥测净化，团队密钥强制绑定 `customerNumber`/`normalizeSeatId`/`useApiKeyUserId`，Linux AppImage 启动子进程删除 `ARGV0`（`buildDesktopChildBaseEnv`），另检出未公告的 `Bash` 重定向写入 `MEMORY.md` 拦截（`memory.index.generated`）、`pendingLastOnlineWrites`、`mapAsrErrorCode` 与 `quota_alert_expose`。
+
+---
 
 ## 4.2.0（2026-12-08）
 

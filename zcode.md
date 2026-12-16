@@ -2,7 +2,18 @@
 
 English | [简体中文](zh-CN/zcode.md) · **Highlight** | [Full Detail](full/zcode.md)
 
-> See [zcode/README.md](zcode/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 125 historical releases (`0.1.7` → `4.2.0` across `mac` / `win` / `ubuntu`; intermediate releases between `3.18.2` and `4.1.2`—including the `4.0.0` baseline and unannounced CDN `4.1.0`—are not yet cataloged separately; standalone `ios` / `android` unreleased).
+> See [zcode/README.md](zcode/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 126 historical releases (`0.1.7` → `4.2.1` across `mac` / `win` / `ubuntu`; intermediate releases between `3.18.2` and `4.1.2`—including the `4.0.0` baseline and unannounced CDN `4.1.0`—are not yet cataloged separately; standalone `ios` / `android` unreleased).
+
+## 4.2.1 (2026-12-15)
+
+Official public release (`Released Dec 15, 2026`; static diff strictly compares **`4.2.0 → 4.2.1`** across Windows `x64`, macOS `arm64`, and Linux `x64`, promoted across update channels `1`/`2`/`3` while GitHub Releases remained at `v4.0.0`). See [zcode/2026-12-15_4.2.1.md](zcode/2026-12-15_4.2.1.md) for highlights, or [full/zcode/2026-12-15_4.2.1.md](full/zcode/2026-12-15_4.2.1.md) for full technical details.
+
+- **Conversation Action Undo/Redo & Workflow Quota Pause Controls**: Adds one-click undo/redo for local session `pin`/`unpin`/`archive` actions backed by SQLite optimistic revisions, displays a workflow quota-pause reminder card with countdowns and model-change notes, persists per-workflow Auto-Continue toggles across restarts, and hides the quota banner purchase CTA when a resource pack is already owned (`canPurchase`).
+- **Windows File Associations Fixed (Non-Hijacking)**: Switches Windows NSIS file-association registration to namespaced `dev.zcode.app.*` ProgIds under `OpenWithProgids` so ZCode no longer overrides default apps, adds backup/restoration of prior default associations on cleanup, and calls `SHChangeNotify` to refresh Explorer immediately.
+- **Computer Use (CUA) & Model Diagnostics Fixes**: Stops re-dispatching accessibility writes as synthetic keystrokes (fixing duplicate inputs/observations), switches broker response decoding to incremental UTF-8 (`StringDecoder`) to fix garbled Chinese text, enforces a key-name allowlist, adds `unverified` commit receipts for web form fills, surfaces classified model-unavailable errors before sending a message, and strips custom server URLs from connection-test telemetry (`base_url_host` categories).
+- **Bash Parser Rewrite, Git Repo Guard, Agent Safety & Unannounced Changes**: Rewrites the Bash parser with nesting-depth bounds to prevent quote-pattern hangs, restricts `git -C` / compound directory changes to the current repository (`dev:ino` root matching), aborts in-flight requests immediately on repetition-loop interception, binds team plan seat keys to normalized `customerNumber` IDs, removes `ARGV0` from Linux AppImage child environments, and adds unannounced `Bash` `MEMORY.md` redirection blocking (`memory.index.generated`), task-sync offline write draining, `cli_deleted` SQLite trigger integration, and expanded ASR error mapping (Electron `44.7.0` and `zcode-builtin.json` unchanged).
+
+---
 
 ## 4.2.0 (2026-12-08)
 

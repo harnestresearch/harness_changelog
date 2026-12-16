@@ -2,16 +2,17 @@
 
 [English](../grok-bot.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/grok-bot.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 126 个历史版本索引（桌面端 99 个 + 移动端 27 个：iOS 23 个 + Android 4 个；`1.3.0`–`1.6.0` 中间桌面版本及 `1.27.0` 等更早 Android 版本尚未单独入仓，桌面端 `1.11.1` 严格覆盖 `1.11.0 → 1.11.1`，桌面端 `1.11.0` 严格覆盖 `1.10.2 → 1.11.0`，桌面端 `1.10.2` 严格覆盖 `1.10.1 → 1.10.2`，桌面端 `1.10.1` 严格覆盖 `1.10.0 → 1.10.1`，桌面端 `1.10.0` 严格覆盖 `1.9.0 → 1.10.0`，桌面端 `1.9.0` 严格覆盖 `1.7.0 → 1.9.0`，桌面端 `1.7.0` 仅覆盖 `1.6.0 → 1.7.0`，Android `1.28.0` 仅覆盖 `1.27.0 → 1.28.0`，Android `1.29.0` 覆盖 `1.28.0 → 1.29.0`，Android `1.30.0` 覆盖 `1.29.0 → 1.30.0`，Android `1.31.0` 覆盖 `1.30.0 → 1.31.0`）见 [grok-bot/README.md](grok-bot/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 128 个历史版本索引（桌面端 101 个 + 移动端 27 个：iOS 23 个 + Android 4 个；`1.3.0`–`1.6.0` 中间桌面版本及 `1.27.0` 等更早 Android 版本尚未单独入仓，桌面端 `1.11.3` 严格覆盖 `1.11.2 → 1.11.3`，桌面端 `1.11.2` 严格覆盖 `1.11.1 → 1.11.2`，桌面端 `1.11.1` 严格覆盖 `1.11.0 → 1.11.1`，桌面端 `1.11.0` 严格覆盖 `1.10.2 → 1.11.0`，桌面端 `1.10.2` 严格覆盖 `1.10.1 → 1.10.2`，桌面端 `1.10.1` 严格覆盖 `1.10.0 → 1.10.1`，桌面端 `1.10.0` 严格覆盖 `1.9.0 → 1.10.0`，桌面端 `1.9.0` 严格覆盖 `1.7.0 → 1.9.0`，桌面端 `1.7.0` 仅覆盖 `1.6.0 → 1.7.0`，Android `1.28.0` 仅覆盖 `1.27.0 → 1.28.0`，Android `1.29.0` 覆盖 `1.28.0 → 1.29.0`，Android `1.30.0` 覆盖 `1.29.0 → 1.30.0`，Android `1.31.0` 覆盖 `1.30.0 → 1.31.0`）见 [grok-bot/README.md](grok-bot/README.md)。
 
-## 最新桌面版本：1.11.1（2026-12-11，官方包 `Last-Modified` 北京时间）
+## 最新桌面版本：1.11.3（2026-12-15，官方包 `Last-Modified` 北京时间）
 
-核心亮点见 [grok-bot/2026-12-11_1.11.1.md](grok-bot/2026-12-11_1.11.1.md)，完整技术细节见 [full/grok-bot/2026-12-11_1.11.1.md](full/grok-bot/2026-12-11_1.11.1.md)。
+核心亮点见 [grok-bot/2026-12-15_1.11.3.md](grok-bot/2026-12-15_1.11.3.md)，完整技术细节见 [full/grok-bot/2026-12-15_1.11.3.md](full/grok-bot/2026-12-15_1.11.3.md)。
 
-> **核验范围**：官方 update API 与 HTTP `HEAD` 元数据确认 `mac`、`win`、`ubuntu` 统一为 `1.11.1`（`commitSha: 67ecf8bbbfe86f0920c3e9f52850c082312efed2`，官方包 `Last-Modified` 北京时间 `2026-12-11 17:08:40–17:16:21` / UTC `09:08:40–09:16:21`，无官方更新说明）。严格对比 `1.11.0 → 1.11.1` 的干净内容级静态实证覆盖 **Linux `x64` `.deb`** 与 **Windows `x64` `Setup.exe`**，而 **macOS `arm64` `.dmg`** 因 `1.11.1` 卷内 `app.asar` 存在 extent 分片，核验口径收敛为 ASAR 头部文件尺寸清单（`1,159 = 1,159` 文件、唯一尺寸变化为 `main-app.cjs` `+43` B）与已 SHA 验证的核心 bundle（Linux `AppImage`/`.rpm` 仅核对 API + `HEAD` 元数据，`darwin-x64` 未解包，未运行被测程序）。
+> **核验范围**：官方 update API 与 HTTP `HEAD` 元数据确认 `mac`、`win`、`ubuntu` 统一为 `1.11.3`（`commitSha: 54b433c79d03a12404eb11ca3cb74992591d2e8a`，官方包 `Last-Modified` 北京时间 `2026-12-15 02:15:59–02:25:18` / UTC `2026-12-14 18:15:59–18:25:18`，无官方更新说明），严格对比 `1.11.2 → 1.11.3` 的干净内容级静态实证完整覆盖 **macOS `arm64` `.dmg`、Windows `x64` `Setup.exe` 与 Linux `x64` `.deb` 全部三端主安装包**（macOS `.dmg` `app.asar` 连续两版恢复干净；Linux `AppImage`/`.rpm` 仅核对 API + `HEAD` 元数据，`darwin-x64` 未解包，未运行被测程序，默认关闭的静态接线不代表服务端已放量）。
 
-- **收紧附件上传初始化阶段的重试、取消与令牌清理逻辑**：`electron-main/main-app.cjs`（三端同增量 `+43` B，系本版唯一逻辑改动）在 `beginGrokBotAttachmentUpload` 返回后先统一捕获非空 `uploadToken`，再执行 `AbortSignal.throwIfAborted()` 与 mode 分派（在途取消仍可经异常清理路径调用 `abortGrokBotAttachmentUpload` 释放服务端会话），并改为在重试回调开头显式检查 `throwIfAborted()` 且对 `begin` RPC 固定使用 `20` 秒 `{ timeoutMs }` 常量选项。
-- **微补丁版本，协议层、Preload、特性开关与文案全部零变化**：`proto.cjs`、`preload.cjs`、`preload-voice-host.cjs` 三端均与 `1.11.0` 逐字节一致（`629` 个 `GrokBotService` RPC、`3,358` 张 Protobuf 表、`95` 条 `cursor:` `GrokBotService` 路由、`730` 个 preload 标识符、`228`/`454`/`10` 三类特性开关面全部不变；渲染层非 UUID 字符串 `+0 / −0`，chunk 基名零增减）。
+- **推荐返积分（Referral Credits）静态接线（默认关闭）**：新增默认关闭的特性开关 `grok_bot_referral_credits` 与动态配置 `grok_bot_referral_credits_offer`（兜底单人上限 `$25`、好友订阅返 `$15`、好友连邮箱返 `$10`，有效期与上线时间 `launchAt` 均默认 `null`），新增本版唯一新渲染文件 `chunk-referral-credits` 供既有邀请弹窗 `chunk-bonfire-dialog`、`chunk-view` 与 `index.eager-app` 调用，并在 `10` 种语言中新增 `21` 条推荐文案（移除 `0` 条）。
+- **GitHub 自动化触发事件白名单对齐（新增 `pr-closed` 与 `issue-assigned`）**：将 `electron-main/main-core.cjs` 经 constants 桥暴露的 `GITHUB_EVENT_KINDS` 白名单由 `13` 项扩充至 `15` 项，补齐 `pr-closed` 与 `issue-assigned`，与 `node-agent-coordinator`（`1.11.2` 已含完整 `15` 项）及渲染层既有引用对齐。
+- **协议层、Preload 桥与其余模块全部零逻辑变化**：`proto.cjs` 与 `plugin-zip-archive.cjs` 连续四版（`1.11.0`–`1.11.3`）在三端逐字节一致（`629` 个 `GrokBotService` RPC 与 `3,358` 张 Protobuf 表不变），`preload.cjs`、`preload-voice-host.cjs` 与 `screen-recording-probe.cjs` 与 `1.11.2` 逐字节一致（`95` 条 `cursor:` 路由与 `730` 个 preload 标识符干净无变化）；其余 bundle 仅轮换构建元数据。
 
 ---
 
@@ -27,17 +28,17 @@
 
 ---
 
-## 上一已收录桌面版本：1.11.0（2026-12-11，官方包 `Last-Modified` 北京时间）
+## 上一已收录桌面版本：1.11.2（2026-12-12，官方包 `Last-Modified` 北京时间）
 
-核心亮点见 [grok-bot/2026-12-11_1.11.0.md](grok-bot/2026-12-11_1.11.0.md)，完整技术细节见 [full/grok-bot/2026-12-11_1.11.0.md](full/grok-bot/2026-12-11_1.11.0.md)。
+核心亮点见 [grok-bot/2026-12-12_1.11.2.md](grok-bot/2026-12-12_1.11.2.md)，完整技术细节见 [full/grok-bot/2026-12-12_1.11.2.md](full/grok-bot/2026-12-12_1.11.2.md)。
 
-> **核验范围**：官方 update API 与 HTTP `HEAD` 元数据确认 `mac`、`win`、`ubuntu` 统一为 `1.11.0`（`commitSha: 01cdb5240ce35b5568f47d850ee95710c93903cf`，官方包 `Last-Modified` 北京时间 `2026-12-11 03:43:50–03:50:58` / UTC `2026-12-10 19:43:50–19:50:58`，无官方更新说明），**逆向静态实证完整覆盖 macOS `arm64` `.dmg`、Windows `x64` `Setup.exe` 与 Linux `x64` `.deb` 全部三端主安装包**并严格对比 `1.10.2 → 1.11.0`（核心协议、preload、voice-host 与 local-exec 产物已验证三端逐字节一致；Linux `AppImage`/`.rpm` 仅核对 API + `HEAD` 元数据，`darwin-x64` 未解包，未运行被测程序，客户端静态接线不代表服务端已放量）。
+> **核验范围**：官方 update API 与 HTTP `HEAD` 元数据确认 `mac`、`win`、`ubuntu` 统一为 `1.11.2`（`commitSha: fbd6f860e21a4bbff413c1768682f7b80d35cee2`，官方包 `Last-Modified` 北京时间 `2026-12-12 12:12:51–12:19:00` / UTC `04:12:51–04:19:00`，无官方更新说明），严格对比 `1.11.1 → 1.11.2` 的干净内容级静态实证完整覆盖 **macOS `arm64` `.dmg`、Windows `x64` `Setup.exe` 与 Linux `x64` `.deb` 全部三端主安装包**（`1.11.1` 的 macOS `.dmg` `app.asar` extent 分片伪影本版未复现；Linux `AppImage`/`.rpm` 仅核对 API + `HEAD` 元数据，`darwin-x64` 未解包，未运行被测程序，无开关静态接线不代表服务端已放量）。
 
-- **Windows 本地电脑控制（CUA）与元素恢复栈**：`local-exec-daemon` 新增 `16` 个 `computer_use_*` 工具、`cursor-cua-sidecar.exe`（`x86_64`/`aarch64`）边车传输与 `anysphere/element-recovery` 元素恢复，主进程绑定 `sand_enable_local_cua_windows` / `sand_local_cua_element_recovery` 开关，渲染层新增 Windows CUA 目录模块。
-- **语音通话 Harness 接线、扩展 `box:` IPC 与新语音人格**：桌面 `cursor:` wire 新增 `VoiceCallHarnessSession`/`Tool`、`MintSandVoiceCallSecret` 与 `SetGrokBotAgentVoice`，同步新增 `11` 条 `box:` IPC 通道（Agent 增删查、宿主/MCP 设置、语音通话状态/录制/在线态）、`voice-call-harness-legs` 渲染模块与第 `41` 个语音人格 `claudia`。
-- **购物车直连 Wire、SMS 手机号绑定与协调器新工具**：将购物车操作迁上 `cursor:` wire 直连并接入图片预描述（`StartGrokBotImagePrecaption`）；桌面接线短信验证码/二维码绑定手机号（`Send`/`ConfirmGrokBotMessagingPhoneCode`、`reportPhoneCallRecordingPlay`）；协调器新增 `FlightChange`、`OfferMessagingSetup`、`ReportEventListings`、`SetPurchaseAutoApprove` 四项工具。
-- **Vault 环境变量密钥、Projects、Skill Diff 卡、STL 3D 预览与用量限额卡**：落地金库环境变量密钥（`grok_bot_vault_env_secrets`、管理弹窗与沙箱 `ShellArgs.secret_scope_ids`）、Projects（`grok_bot_projects`）、按轮次审阅的 Skill Diff 卡片（`grok_bot_skill_diff_cards`）、聊天内联 STL 3D 模型预览（`sand_desktop_stl_preview` + `stl-loader.worker`）、用量限额引导卡（`reportUsageLimitCard`）、Page 角色化访问审批、Agent 偏好试用/接收人/反馈接线及 `notify_only_me` 线程回复状态。
-- **桌面端撤下多人群聊房间共享与大规模协议扩张**：客户端整体撤下多人群聊房间共享面（`main-core` 主数组移除 `grok_bot_multiplayer`、`cursor:` wire 移除 `CreateGrokBotRoom`、渲染层移除跨机房间共享文案，服务端 RPC 定义仍在 `proto.cjs` 保留），同时 `GrokBotService` 新增 `+23` 个 Unary RPC（`606 → 629`）与 `+102` 张 Protobuf 表（含桌面端 proto-only 的 Support Share、Checkpoint Trace、客户自托管 Worker 团队管理、SCIM 管理与 MCP 调用拒绝协议族）。
+- **语音通话图片通道 `show-pictures` / `openingPictures` 与共享拍照复用模块**：跨 `preload.cjs`、`main-core.cjs`、`preload-voice-host.cjs` 与 `main-app.cjs` 同步静态接线语音通话传图能力（最多 `2` 张含 Apple `.heic`/`.heif`/`.hif` 的 base64 data URL 图片，`XAI_IMAGE_BUFFER = 2`，注入 xAI Realtime `input_image.update`），并将 `chunk-reference-photo-dialog` 中的画布 JPEG 捕获助手抽离为本版唯一新渲染文件 `chunk-try-on-photos` 复用至主入口、Spotlight 与 eager-app。
+- **附件预上传 Store 多会话作用域重构与在途取消补完**：将 `main-app.cjs` 附件预上传 store 改为按 `(agentId, sessionId)` 会话分域存储（并发闸门计入 `parked` 条目上限 `12`），并在中止时等待已发出的 `beginGrokBotAttachmentUpload` 在途请求完成而非中途丢弃。
+- **Windows 原子写 `renameSync` 专属重试修复**：在共享 fs 工具中为同步原子写新增仅 `win32` 生效的 `renameWithRetry`（`EBUSY`/`EPERM`/`EACCES` 下按 `10`/`20`/`40`/`80`/`160` ms 以 `Atomics.wait` 退避），落入 `main-core`、`local-exec-daemon`、`node-agent-coordinator`、`main` 与 `local-meeting-recorder` 五个 bundle，macOS 与 Linux 行为保持零变化。
+- **结构化遥测升级、Spotlight 快捷键重注册、逐帧导航守卫与本地 CUA 容错**：将主进程约 `25` 处告警转为结构化事件并透传原始 `Error` 对象（`screen-recording-probe` 收敛为 `{ error: Error }`），新增 macOS 全局快捷键 `2` 秒轮询重注册（`spotlight.shortcut-retry`）与 `will-frame-navigate` 逐帧校验，并在 `local-exec-daemon` 本地 CUA 边车轮询中新增 `closed_without_reply` 重试分类。
+- **协议层、特性开关与渲染层文案全部零变化**：`proto.cjs` 连续三版（`1.11.0`–`1.11.2`）在三端逐字节一致（`629` 个 `GrokBotService` RPC、`3,358` 张 Protobuf 表、`95` 条 `cursor:` 路由、`45` 条 `box:` 通道、`228`/`454`/`10` 三类特性开关面及 `730` 个 preload 标识符不变；渲染层非 UUID 字符串 `+0 / −0`）。
 
 ---
 

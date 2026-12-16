@@ -2,9 +2,20 @@
 
 English | [简体中文](zh-CN/antigravity.md) · **Highlight** | [Full Detail](full/antigravity.md)
 
-> See [antigravity/README.md](antigravity/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.40.0`)** and **Antigravity IDE (`2.10.0`)**.
+> See [antigravity/README.md](antigravity/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.40.1`)** and **Antigravity IDE (`2.10.0`)**.
 
-## Antigravity Desktop (Hub) 2.40.0 (2026-12-11)
+## Antigravity Desktop (Hub) 2.40.1 (2026-12-14)
+
+See [antigravity/2026-12-14_2.40.1.md](antigravity/2026-12-14_2.40.1.md) for highlights, or [full/antigravity/2026-12-14_2.40.1.md](full/antigravity/2026-12-14_2.40.1.md) for full technical details. _(Targeted background disk-write maintenance patch: fourth version-only Electron shell [`package.json` version line only; macOS non-LS binaries `LC_UUID`/`__TEXT` identical] + same-branch Go `language_server` patch [`+16,464` B, build `2.40.1-4785096906113024`, `cl/1044234510` on unrebased baseline `1040617935` verified across all six targets for a 5th release]; GCS `Last-Modified` `2026-12-15 04:23:58–04:24:27 UTC+8` matches download-page release times to the second; Windows PE signing `10/10` on `x64` / `3/3` on `arm64`; offline signature parse only.)_
+
+### Highlights
+
+- **Background Disk-Write Convergence in `language_server` (Direct Match to Official `v2.40.1` Summary)**: All substantive code changes (`google3/` symbol-path diff `+8 / −1`) converge on three disk write paths mapping directly onto the official summary (*"reduces background disk I/O during active sessions and long-running background commands"*): **`taskLogWriter`** buffered command-log writing (`flush`/`hasOutput`/`trimPendingErrorBuffer` + `splitCompleteUTF8Bytes` in `oneharness/internal/tools`), **`dbtrajectory`** `ON CONFLICT` step upsert (`buildStepOnConflict` + `stepIndexKey` + SQL predicate `LENGTH(steps.%s) IS NOT LENGTH(excluded.%s)` + `TruncateSteps`/`saveStepToDB` deferwraps), and **`BattleModeFS.AppendFile`** (exact flush thresholds and quantitative I/O reduction figures are runtime behaviors and not verified statically; the two lazy-loaded `Fixes (2)` descriptions were not retrievable statically).
+- **Version-Only Shell & Zero Registry Drift**: Across all `1,197` extracted `app.asar` files (byte-identical across all six official targets), only `package.json` `version` changes (`2.40.0` → `2.40.1`), freezing all `2.40.0` shell surfaces byte-for-byte; every tracked `language_server` static registry remains strictly unchanged (`397` RPCs, `135` Mendel-prefixed flags, `601` quoted kebab keys, `26` CUA actions, `67` `*ToolConfig` entries [message-style `55` frozen for a 9th consecutive release], `731` `*.proto` files, all `15` tracked themes `±0`, models, Electron `44.9.1`, and `chrome-devtools-mcp` `1.12.0`).
+
+---
+
+## Prior Hub Release: 2.40.0 (2026-12-11)
 
 See [antigravity/2026-12-11_2.40.0.md](antigravity/2026-12-11_2.40.0.md) for highlights, or [full/antigravity/2026-12-11_2.40.0.md](full/antigravity/2026-12-11_2.40.0.md) for full technical details. _(Local transport architecture migration + fifth consecutive Computer Use shell expansion [`+3` new files / `53` modified; first shipped `windows-x64` `agy-desktop-helper.exe`; macOS helper `+59%` & RTC `+40%`] + rebased Go `language_server` [`+4.50` MB, build `2.40.0-5902526466359296`, `cl/1042482837` verified across all six targets]; GCS `Last-Modified` `2026-12-12 08:07:33–08:08:06 UTC+8` matches download-page release times to the second; Windows PE signing `10/10` on `x64` / `3/3` spot-checked on `arm64`; offline signature parse only.)_
 

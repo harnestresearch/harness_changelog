@@ -2,9 +2,21 @@
 
 English | [简体中文](zh-CN/cursor.md) · **Highlight** | [Full Detail](full/cursor.md)
 
-> See [cursor/README.md](cursor/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 454 releases (434 Desktop releases up to `3.34.14` + 20 iOS releases up to `ios-1.17.0`; intermediate desktop releases between `3.30.14` and `3.32.10`—including `3.32.4`—are not yet cataloged in this repository; standalone Android unreleased).
+> See [cursor/README.md](cursor/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 455 releases (435 Desktop releases up to `3.34.23` + 20 iOS releases up to `ios-1.17.0`; intermediate desktop releases between `3.30.14` and `3.32.10`—including `3.32.4`—are not yet cataloged in this repository; standalone Android unreleased).
 
-## 3.34.14 (2026-12-12)
+## 3.34.23 (2026-12-15)
+
+See [cursor/2026-12-15_3.34.23.md](cursor/2026-12-15_3.34.23.md) for highlights, or [full/cursor/2026-12-15_3.34.23.md](full/cursor/2026-12-15_3.34.23.md) for full technical details. _(Official CDN release times: Windows `x64` User Setup `2026-12-15 00:33:46` UTC+8 / `2026-12-14 16:33:46` GMT, Windows `x64` System Setup `00:33:45` UTC+8 / `16:33:45` GMT, macOS `00:33:44` UTC+8 / `16:33:44` GMT, Ubuntu/Linux `00:37:12` UTC+8 / `16:37:12` GMT; no official release notes published for `3.34.23`. Compares **`3.34.14 → 3.34.23`**. Code-level static diff covers Linux `x86_64` AppImage; Windows verified for package identity and macOS for shell-level identity only; iOS out of scope.)_
+
+### Highlights
+
+- **WSL Remote Host Subsystem & Explicit WSL 1 Sandbox Boundary**: Adds end-to-end WSL remote-host integration (`openWslWorkspace`, distro discovery/picker, pinned & recent distros, `wslrelay` port forwarding, `wsl --install` guidance, 12 `WSL_*` error codes, and chat-importer WSL authority decoding), with UI copy explicitly noting that WSL 1 does not support command sandboxing (requiring WSL 2).
+- **SOCKS Proxy, Direct-to-Tunnel Port Forwarding & Cloud Agent OS Picker**: Adds daemon SOCKS4/5 tunnel capability (`DAEMON_CAPABILITY_SOCKS_PROXY_V1`), four `TunnelTcp` half-close stream types, direct-loopback-first probing with tunnel fallback and `verifyLoopbackOwner` validation, plus a Cloud Agent OS selector (`CloudAgentPlatform`: macOS/Ubuntu/Windows), `RunTarget` source routing, and commit/signature-pinned environment builds.
+- **Upgrade-Required Model CTAs, Local Hardening & Third Consecutive Frozen RPC Baseline**: Extends `3.34.14`'s server-side model locking with `AvailableModel.requires_upgrade`, two `2026_12` picker experiment configs, and paid-plan upgrade copy; adds PTY/exec credential & env sanitization, daemon disk-space migration guards, default-off background wakeup delegation, and HTTP/2 error classification while keeping all `82` services, `2,934` unary RPCs, desktop `nls.keys.json`, Electron `43.8.9`, and `product.json` keys frozen (`cursor-tunnel` rebuilt `−4 KB`).
+
+---
+
+## Earlier Cataloged Release: 3.34.14 (2026-12-12)
 
 See [cursor/2026-12-12_3.34.14.md](cursor/2026-12-12_3.34.14.md) for highlights, or [full/cursor/2026-12-12_3.34.14.md](full/cursor/2026-12-12_3.34.14.md) for full technical details. _(Official CDN release times: Windows `x64` User Setup `2026-12-12 07:07:37` UTC+8 / `2026-12-11 23:07:37` GMT, Windows `x64` System Setup `07:07:36` UTC+8 / `23:07:36` GMT, macOS `07:07:36` UTC+8 / `23:07:36` GMT, Ubuntu/Linux `07:11:24` UTC+8 / `23:11:24` GMT; no official release notes published for `3.34.14`. Compares **`3.34.8 → 3.34.14`**. Code-level static diff covers Linux `x86_64` AppImage; Windows verified for package identity and macOS for shell-level identity only; iOS out of scope.)_
 

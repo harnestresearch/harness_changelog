@@ -2,9 +2,21 @@
 
 [English](../cursor.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/cursor.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 454 个历史版本索引（含 434 个桌面版本至 `3.34.14` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 455 个历史版本索引（含 435 个桌面版本至 `3.34.23` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
 
-## 3.34.14（2026-12-12）
+## 3.34.23（2026-12-15）
+
+核心亮点见 [cursor/2026-12-15_3.34.23.md](cursor/2026-12-15_3.34.23.md)，完整技术细节见 [full/cursor/2026-12-15_3.34.23.md](full/cursor/2026-12-15_3.34.23.md)。_（官方 CDN 发布时间：Windows `x64` User Setup 北京时间 `2026-12-15 00:33:46` / `2026-12-14 16:33:46` GMT，Windows `x64` System Setup `00:33:45` / `16:33:45` GMT，macOS `00:33:44` / `16:33:44` GMT，Ubuntu/Linux `00:37:12` / `16:37:12` GMT；官方尚未发布 `3.34.23` 更新说明。本篇对比 **`3.34.14 → 3.34.23`**；代码级静态 diff 覆盖 Linux `x86_64` AppImage，Windows 仅作包身份核对，macOS 仅作壳层身份核对，iOS 不在覆盖范围。）_
+
+### 核心亮点
+
+- **WSL 远程主机子系统与 WSL 1 沙盒边界明示**：完整引入 WSL 远程主机接入能力（`openWslWorkspace`、发行版枚举/选择器、置顶与最近使用、`wslrelay` 转发、`wsl --install` 安装引导、12 条 `WSL_*` 错误码及聊天导入器 WSL authority 解码），并在 UI 文案中明确提示 WSL 1 不支持命令沙盒（需升级至 WSL 2 开启）。
+- **SOCKS 代理/直连回退 TCP 隧道与云端智能体 OS 选择器**：守护进程新增 SOCKS4/5 隧道能力（`DAEMON_CAPABILITY_SOCKS_PROXY_V1`），引擎侧新增 `TunnelTcp` 四型半关协议、直连回环探测→隧道降级回退与 `verifyLoopbackOwner` 归属校验；同步新增云端智能体 OS 选择器（`CloudAgentPlatform`：macOS/Ubuntu/Windows）、`RunTarget` 运行目标及基于 commit/签名的环境构建校验。
+- **需升级模型展示 CTA、本地安全加固与连续第三版冻结 RPC 基线**：承接 `3.34.14` 服务端模型锁新增 `AvailableModel.requires_upgrade`、两条 `2026_12` 实验配置与付费升级文案；同步补齐 PTY/子进程凭据与环境变量消毒、守护进程磁盘空间迁移守卫、默认关闭后台唤醒移交与 HTTP/2 错误分类；全部 `82` 项服务、`2,934` 个 Unary RPC、桌面 `nls.keys.json`、Electron `43.8.9` 与 `product.json` 键集保持冻结（`cursor-tunnel` 真实重建缩小 `4 KB`）。
+
+---
+
+## 较早收录版本：3.34.14（2026-12-12）
 
 核心亮点见 [cursor/2026-12-12_3.34.14.md](cursor/2026-12-12_3.34.14.md)，完整技术细节见 [full/cursor/2026-12-12_3.34.14.md](full/cursor/2026-12-12_3.34.14.md)。_（官方 CDN 发布时间：Windows `x64` User Setup 北京时间 `2026-12-12 07:07:37` / `2026-12-11 23:07:37` GMT，Windows `x64` System Setup `07:07:36` / `23:07:36` GMT，macOS `07:07:36` / `23:07:36` GMT，Ubuntu/Linux `07:11:24` / `23:11:24` GMT；官方尚未发布 `3.34.14` 更新说明。本篇对比 **`3.34.8 → 3.34.14`**；代码级静态 diff 覆盖 Linux `x86_64` AppImage，Windows 仅作包身份核对，macOS 仅作壳层身份核对，iOS 不在覆盖范围。）_
 

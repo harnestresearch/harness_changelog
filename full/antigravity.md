@@ -2,9 +2,21 @@
 
 English | [简体中文](../zh-CN/full/antigravity.md) · [Highlight](../antigravity.md) | **Full Detail**
 
-> See [antigravity/README.md](antigravity/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.40.0`)** and **Antigravity IDE (`2.10.0`)**.
+> See [antigravity/README.md](antigravity/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.40.1`)** and **Antigravity IDE (`2.10.0`)**.
 
-## Antigravity Desktop (Hub) 2.40.0 (2026-12-11)
+## Antigravity Desktop (Hub) 2.40.1 (2026-12-14)
+
+See [antigravity/2026-12-14_2.40.1.md](antigravity/2026-12-14_2.40.1.md) for full details.
+
+- **Fourth Version-Only Electron Shell (`1,197` Files, `package.json` Version Line Only) & macOS Same-Build Re-Signing**
+  - `app.asar` (`7,635,095` B [`±0` B], SHA-256 `2b9919d7… → 83737eca…`, byte-identical across all six targets, extracted `21,772,668` B [`±0`]; Electron `44.9.1`, `app-update.yml`, `node_modules/`, and `chrome-devtools-mcp` `1.12.0` unchanged) differs solely in `package.json` `"version": "2.40.0" → "2.40.1"`, freezing all `2.40.0` shell surfaces byte-for-byte. Offline Mach-O verification across all eight non-LS macOS native binaries confirms identical `LC_UUID` and `__TEXT` section hashes (bundle-time re-signing only; Helper `Info.plist` updates `CFBundleVersion` only); Windows offline PE audit maintains `10/10` signed inner application PEs on `windows-x64` (`8` Google LLC/DigiCert rotated per release + `2` byte-identical Microsoft redistributables) and `3/3` core executables on `windows-arm64` (no `agy-desktop-helper.exe`).
+- **Same-Branch Go `language_server` Write-Path Patch (`2.40.1-4785096906113024`, `cl/1044234510`, Unrebased Baseline `1040617935`, `+16,464` B `darwin-arm`) & Frozen Registries**
+  - Verified at `cl/1044234510` across all six targets for a 5th consecutive release (`darwin-arm` `208,921,104` B `+16,464` B, `darwin-x64` `219,418,960` B `+8,320` B, `linux-x64` `250,876,928` B `+12,288` B, `linux-arm` `235,557,888` B `+65,536` B, `windows-x64` `230,508,696` B `+12,800` B, `windows-arm64` `215,897,240` B `+12,288` B; `Built on Dec 14 2026 10:54:07` PST / epoch `1797274447`): full `google3/` symbol-path diff (`+8 / −1`, `208,528 → 208,535`) converges exclusively on three write paths matching both halves of official `v2.40.1` (*"active sessions and long-running background commands"*): **`taskLogWriter`** (`flush`/`hasOutput`/`trimPendingErrorBuffer` + `splitCompleteUTF8Bytes`), **`dbtrajectory`** (`buildStepOnConflict` + `stepIndexKey` + SQL `LENGTH(steps.%s) IS NOT LENGTH(excluded.%s)` + `saveStepToDB`/`TruncateSteps` deferwraps, removing `Close.deferwrap1`), and **`BattleModeFS.AppendFile`**.
+  - **Zero unannounced feature drift & coverage notes**: Connect-RPCs (`397 = 397`), Mendel-prefixed flags (`135 = 135`), quoted kebab keys (`601 = 601`), CUA enum (`26 = 26`), `*ToolConfig` (`67 = 67`, message-style `55` frozen for a 9th release), `*.proto` files (`731 = 731`), and all `15` tracked themes (`±0`) stay frozen; six-target GCS `Last-Modified` (`2026-12-15 04:23:58–04:24:27 UTC+8`) matches download-page release times to the second; lazy-loaded `Fixes (2)` descriptions were not retrievable statically, and `2.41.0` in the releases feed (no changelog entry yet) was left out of scope.
+
+---
+
+## Prior Hub Release: 2.40.0 (2026-12-11)
 
 See [antigravity/2026-12-11_2.40.0.md](antigravity/2026-12-11_2.40.0.md) for full details.
 

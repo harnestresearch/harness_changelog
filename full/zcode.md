@@ -2,7 +2,22 @@
 
 English | [简体中文](../zh-CN/full/zcode.md) · [Highlight](../zcode.md) | **Full Detail**
 
-> See [zcode/README.md](zcode/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 125 historical releases (`0.1.7` → `4.2.0` across `mac` / `win` / `ubuntu`; intermediate releases between `3.18.2` and `4.1.2`—including baseline `4.0.0` and unannounced CDN `4.1.0`—are not yet cataloged separately; standalone `ios` / `android` unreleased).
+> See [zcode/README.md](zcode/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 126 historical releases (`0.1.7` → `4.2.1` across `mac` / `win` / `ubuntu`; intermediate releases between `3.18.2` and `4.1.2`—including baseline `4.0.0` and unannounced CDN `4.1.0`—are not yet cataloged separately; standalone `ios` / `android` unreleased).
+
+## 4.2.1 (2026-12-15)
+
+Official public release (`Released Dec 15, 2026`; static diff strictly compares **`4.2.0 → 4.2.1`** across Windows `x64` `.exe` [incl. main NSIS installer header], macOS `arm64` `.dmg`/`.zip`, and Linux `x64` `.AppImage`/`.deb`; build `4.2.0.11320 → 4.2.1.11467`, upstream commit `f472766a → 87f28184`, Electron `44.7.0` and `zcode-builtin.json` unchanged; update channels `1`/`2`/`3` all serve `4.2.1` while GitHub Releases remained at `v4.0.0`). See [zcode/2026-12-15_4.2.1.md](zcode/2026-12-15_4.2.1.md) for full details.
+
+- **Identical Cross-Platform App Delta (`app.asar` `+129.0` KB, `zcode.cjs` `+91,310` B)**
+  - `app.asar` JS/asset deltas match across Windows/macOS/Linux (`real_add=550 / real_rem=549 / pure_rename=2,107 / JS modified=25`), `zcode.cjs` (`+91,310` B) is byte-identical across all three platforms and containers, install trees record `added=0 / removed=0` with 8 shared changed payloads (incl. CUA client/server/docs and rebuilt `sshcrypto.node`), and `zcode-builtin.json` / Electron runtime are unchanged.
+- **Session Action Undo/Redo & Workflow Quota Pause Pipeline**
+  - Adds `applyLocalSessionAction` (`pin`/`unpin`/`archive` for local sessions), `beforeRevision`/`afterRevision` optimistic concurrency (`host/chunk-V5Y4MGRO`), and SQLite `tasks` columns `pinned_revision`/`archived_revision` + triggers (`scheduler/index.js`, also incorporating `cli_deleted`); wires 36 `chat.workflow.quota.*` keys + persisted `quotaResume` (`reduceRunStarted`), `setWorkflowRunAutoResume` (`extension-host/index.js`), and `canPurchase` quota-banner purchase gating (`styles-*.js`).
+- **Windows NSIS File-Association Rewrite & Computer Use (CUA) Fixes**
+  - Main NSIS header (`+9,837` B string table, `+91/-65` strings) migrates 29 extensions from direct `Software\Classes\.<ext>` overrides to namespaced `dev.zcode.app.*` ProgIds + `OpenWithProgids`, backup/restore (`file-association-default-restored`), and `SHChangeNotify(0x08000000)`. CUA (`computer-use-client.mjs` `+6,354` B, `mcp/server.js` `+5,721` B, `windows-helper.js` `+1,320` B) stops synthetic key fallback after a11y writes, adds `value_commit` (`unverified`) web form receipts, switches broker responses to incremental `StringDecoder("utf8")`, and enforces an explicit key allowlist.
+- **Bash Parser Rewrite, Git Repo Guard, Diagnostics, Seat Keys & Unannounced Findings**
+  - Rewrites Bash parsing into an offset scanner with `syntaxDepth` bounds (`findClosingShellDelimiter`), adds `w5o` compound-command directory tracking and `git -C` `sameAsCurrentRepository` (`dev:ino` check), wires `onDetected → abort` for immediate repetition-loop cancellation, adds `classifyModelConnectivityFailure` (+18 `zcode.error.modelFailure.*` keys), scrubs custom `baseUrl` telemetry via `classifyIpv4/classifyIpv6 → base_url_host`, binds team seat keys via `customerNumber`/`normalizeSeatId`/`useApiKeyUserId`, strips `ARGV0` on Linux AppImage (`buildDesktopChildBaseEnv`), and adds unannounced `Bash` `MEMORY.md` redirection blocking (`memory.index.generated`), `pendingLastOnlineWrites`, `mapAsrErrorCode`, and `quota_alert_expose`.
+
+---
 
 ## 4.2.0 (2026-12-08)
 

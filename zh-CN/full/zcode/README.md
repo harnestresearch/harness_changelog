@@ -2,15 +2,15 @@
 
 [English](../../../full/zcode/README.md) | 简体中文 · [精简版 (Highlight)](../../zcode/README.md) | **完整详情 (Full Detail)**
 
-覆盖 ZCode 自 `0.1.7`（2025-11-27）至 `4.2.0`（2026-12-08）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **125** 个统一版本号的演进索引（`3.18.2` 至 `4.1.2` 之间的中间桌面版本含基线 `4.0.0` 与未公开公告的 CDN `4.1.0` 暂未单独收录）。
+覆盖 ZCode 自 `0.1.7`（2025-11-27）至 `4.2.1`（2026-12-15）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **126** 个统一版本号的演进索引（`3.18.2` 至 `4.1.2` 之间的中间桌面版本含基线 `4.0.0` 与未公开公告的 CDN `4.1.0` 暂未单独收录）。
 
 ## 五端覆盖概览
 
 | 平台 | 分发渠道 / 包名 | 收录版本数 | 版本范围 | 最新版本 |
 |---|---|---|---|---|
-| `mac` | macOS（`z-code` / `ZCode.app` CDN & Homebrew Cask） | 76 | `0.1.7` → `4.2.0` | [4.2.0](2026-12-08_4.2.0.md) |
-| `win` | Windows（`ZhipuAI.ZCode` Winget & CDN） | 123 | `0.1.7` → `4.2.0` | [4.2.0](2026-12-08_4.2.0.md) |
-| `ubuntu` | Ubuntu / Linux（`ZCode` `.deb` & AppImage CDN / AUR） | 56 | `2.13.0` → `4.2.0` | [4.2.0](2026-12-08_4.2.0.md) |
+| `mac` | macOS（`z-code` / `ZCode.app` CDN & Homebrew Cask） | 77 | `0.1.7` → `4.2.1` | [4.2.1](2026-12-15_4.2.1.md) |
+| `win` | Windows（`ZhipuAI.ZCode` Winget & CDN） | 124 | `0.1.7` → `4.2.1` | [4.2.1](2026-12-15_4.2.1.md) |
+| `ubuntu` | Ubuntu / Linux（`ZCode` `.deb` & AppImage CDN / AUR） | 57 | `2.13.0` → `4.2.1` | [4.2.1](2026-12-15_4.2.1.md) |
 | `ios` | 独立 ZCode iOS 客户端 | 0 | _暂无独立发布版本_ | — |
 | `android` | 独立 ZCode Android 客户端 | 0 | _暂无独立发布版本_ | — |
 
@@ -18,6 +18,7 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心变更摘要 |
 |---|---|---|---|
+| [4.2.1](2026-12-15_4.2.1.md) | `mac`、`win`、`ubuntu` | 2026-12-15 | 官方 `4.2.0 → 4.2.1` 三端真实双包静态对比（`4.2.0.11320 → 4.2.1.11467`，提交 `f472766a → 87f28184`，Electron `44.7.0` 与 `zcode-builtin.json` 不变；`app.asar` `+129.0` KB、`zcode.cjs` `+91,310` B 三端逐字节一致）：`applyLocalSessionAction` + SQLite `pinned_revision`/`archived_revision` 触发器（含 `cli_deleted`）、36 键 `chat.workflow.quota.*` + 持久化 `quotaResume`（`reduceRunStarted`）、`setWorkflowRunAutoResume`、`canPurchase` 横幅购买门控、Windows NSIS 主安装脚本头部重构（字符串段 `+9,837` B：`dev.zcode.app.*`、`OpenWithProgids`、`file-association-default-restored`、`SHChangeNotify`）、CUA `strategy` 防二次重发 + `StringDecoder("utf8")` + 按键白名单 + `value_commit` 网页回执（`computer-use-client.mjs` `+6,354` B、`mcp/server.js` `+5,721` B、`windows-helper.js` `+1,320` B）、重写偏移 Bash 扫描器（`syntaxDepth`）、`git -C` `sameAsCurrentRepository`（`dev:ino`）、`onDetected → abort`、`classifyModelConnectivityFailure`（+18 键 `zcode.error.modelFailure.*`）、`base_url_host` 遥测净化、`customerNumber`/`normalizeSeatId`/`useApiKeyUserId` 席位绑定、Linux AppImage `buildDesktopChildBaseEnv`（`ARGV0`），以及未明述的 `Bash` `MEMORY.md` 重定向拦截（`memory.index.generated`）、`pendingLastOnlineWrites`、`mapAsrErrorCode` 与 `quota_alert_expose` |
 | [4.2.0](2026-12-08_4.2.0.md) | `mac`、`win`、`ubuntu` | 2026-12-08 | 官方 `4.1.2 → 4.2.0` 三端真实双包静态对比（`4.1.2.11125 → 4.2.0.11320`，提交 `1452eca4 → f472766a`，Electron `44.7.0` 不变；`app.asar` `+152.0` KB、`zcode.cjs` `+193,797` B 三端逐字节一致）：`zcode-builtin.json` rev `47 → 53`（`google-interactions` `store: false` + `google-generative-ai` + 4 款 Gemini 4、`MiniMax-M4`、TokenHub `15`/`14` 款）、`createRepetitionLoopDetector`（`deflateSync` `< 0.08` + `>= 5` 次重复调用）与 `detectRepeatedToolResultWarnings`、移除 `applyMemoryFilePermission`、`UndeclaredWorldRun`、`exchangeZaiBusinessToken`、`truncateDescription`、`migrateDesktopDataBaseDir`（`chunk-CT5CTCKE` `+23.1` KB、`PRAGMA integrity_check`/`REINDEX`、`getProjectMemoriesRoot` 修复）、Windows `Uninstall ZCode.exe` NSIS 头部 `+16,592` B（`65001/8` UTF-8 与 `0x400` 重解析点校验）、失败闭环 `[REDACTED]` 日志脱敏（`model-io`）、`codingPlanBoosterPack.*`（`getCodingPlanCredits`）、macOS `Info.plist` 与 Windows NSIS 注册 29 种打开扩展名（Linux `.desktop` 未注册）、Linux `attachLinuxWindowTransformState`、Git 分支对比/冲突/多选展开与 SFTP `sftp-channel-closed`，以及未明述的 `BotStorageCorruptionError` 备份恢复、`GLM-5.3`/`GLM-5.4` `1M → 500K` 上下文与闲时套餐移除 `GLM-5.4`、`x-zcode-anomaly-guard`、`canonicalizeCuaHelperArch` 与 `interrupt_source`/`app_login_result` 遥测 |
 | [4.1.2](2026-12-01_4.1.2.md) | `mac`、`win`、`ubuntu` | 2026-12-01 | 官方 `4.0.0 → 4.1.2` 三端真实双包静态对比（`4.0.0.10870 → 4.1.2.11125`，提交 `3bc8a247 → 1452eca4`，Electron `44.7.0` 不变；`app.asar` `+3.62` MB 含 `IntlProvider` `+3.42` MB 五语增量，`zcode.cjs` `+64,461` B 三端逐字节一致）：`resources/chrome-extension/`（v0.1.3、`ChromeExtensionBridgeServer` CDP 1.3）与 `browser-use-plugin` `0.5.3`、`createManagedWorktreeRouter` + 设置「Worktrees」（`+50` 键、`unborn-head`）、`zcode-builtin.json` rev `47`（`GLM-5.4` `1M`/PDF）+ `resolveSubagentDefaultFlashSelection`（`GLM-5.3-Flash`）、`parked` 子智能体、超 10 页 PDF 分页引用、`WorkspaceFileChangeSummary`、`toWellFormedModelRequest`、Windows 独有 `zcode-update-signature.exe`（`WINTRUST`/`CRYPT32`/`KERNEL32`）、`shouldDisableGitFilters`、`zcode-html://` HMAC 与 `BrowserPreviewSourceUrl`，以及未明述的 `uniqCommandIsDangerous`、`0027_session_owner_project_path` + `verifyDeletionOwner`、`chokidar` 热补丁与 `v4/telemetry/turn-failure` |
 | [3.18.2](2026-11-13_3.18.2.md) | `mac`、`win`、`ubuntu` | 2026-11-13 | 承接 `3.17.2` 的官方正式版（二进制对比基线为预览版 `3.18.1`）：数据目录迁移 `credential-key-share` 密钥共享 IPC、Linux 主进程接线 `0600` 私有文件密钥回退（`enablePrivateFileKeyFallback`）、Start Plan 材料解耦与 `zai_cn` → `bigmodel` 映射及 Windows 更新器修复 |

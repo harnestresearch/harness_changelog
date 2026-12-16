@@ -2,7 +2,18 @@
 
 [English](../zcode.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/zcode.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 125 个历史版本索引（`0.1.7` → `4.2.0`，覆盖桌面三端 `mac` / `win` / `ubuntu`；`3.18.2` 至 `4.1.2` 之间的中间版本含基线 `4.0.0` 及 CDN 未公开公告的 `4.1.0` 暂未单独收录；独立 `ios` / `android` 端暂未发布）见 [zcode/README.md](zcode/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 126 个历史版本索引（`0.1.7` → `4.2.1`，覆盖桌面三端 `mac` / `win` / `ubuntu`；`3.18.2` 至 `4.1.2` 之间的中间版本含基线 `4.0.0` 及 CDN 未公开公告的 `4.1.0` 暂未单独收录；独立 `ios` / `android` 端暂未发布）见 [zcode/README.md](zcode/README.md)。
+
+## 4.2.1（2026-12-15）
+
+官方正式版（发布于 `2026-12-15`，静态逆向严格对比 **`4.2.0 → 4.2.1`** 覆盖 Windows `x64`、macOS `arm64` 与 Linux `x64`；三端更新通道 `channel=1/2/3` 已全量返回 `4.2.1`，核实时 GitHub Releases 仍停在 `v4.0.0`）。核心亮点见 [zcode/2026-12-15_4.2.1.md](zcode/2026-12-15_4.2.1.md)，完整技术细节见 [full/zcode/2026-12-15_4.2.1.md](full/zcode/2026-12-15_4.2.1.md)。
+
+- **会话操作撤销/重做与工作流额度暂停控制**：本地会话置顶、取消置顶与归档新增一键撤销/重做（由 SQLite 修订列与触发器做乐观并发保障）；工作流因用量上限暂停时展示倒计时提醒卡，支持按工作流关闭「自动继续」且重启保留；额度提示横幅新增 `canPurchase` 门控，已有资源包时隐藏购买入口。
+- **修复 Windows 安装抢占默认文件打开方式**：Windows NSIS 安装脚本改用 `dev.zcode.app.*` ProgId 与 `OpenWithProgids` 仅注册为候选打开方式，新增安装前默认关联备份与恢复机制，并调用 `SHChangeNotify` 立即刷新 Explorer。
+- **电脑操作（CUA）与模型连通性诊断修复**：无障碍通道写入值不再回退合成键盘重发（消除双重输入与观察结果重复）；Broker 响应改为增量 UTF-8（`StringDecoder`）修复中文乱码；按键动作收窄为显式白名单并增加网页表单 `unverified` 回执；模型不可用时前置展示分类报错与「去设置」入口，连接测试上报剥离自定义服务地址原文仅报主机分类（`base_url_host`）。
+- **Bash 解析器重写、Git 仓库边界守卫、智能体安全与未公告发现**：重写 Bash 解析器并增设嵌套深度上限修复引号卡死；收紧 `git -C` 与复合命令目录切换仅限当前仓库（以 `dev:ino` 防符号链接绕过）；重复回复拦截即时中止在途请求；团队套餐席位密钥强制绑定归一化 `customerNumber`；Linux AppImage 子进程清除 `ARGV0`；官方未公告改动含 `Bash` 重定向写入 `MEMORY.md` 拦截（`memory.index.generated`）、任务同步离线写集排空、`cli_deleted` 触发器集成与语音输入 ASR 错误码映射（Electron `44.7.0` 与 `zcode-builtin.json` 未变化）。
+
+---
 
 ## 4.2.0（2026-12-08）
 

@@ -2,9 +2,20 @@
 
 [English](../antigravity.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/antigravity.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（覆盖 **Antigravity Desktop / Hub `2.40.0`** 与 **Antigravity IDE `2.10.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（覆盖 **Antigravity Desktop / Hub `2.40.1`** 与 **Antigravity IDE `2.10.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
 
-## Antigravity Desktop（Hub）2.40.0（2026-12-11）
+## Antigravity Desktop（Hub）2.40.1（2026-12-14）
+
+核心亮点见 [antigravity/2026-12-14_2.40.1.md](antigravity/2026-12-14_2.40.1.md)，完整技术细节见 [full/antigravity/2026-12-14_2.40.1.md](full/antigravity/2026-12-14_2.40.1.md)。_（后台磁盘写入收敛维护补丁：第四个纯版本号 Electron 壳层［仅 `package.json` version 行；macOS 非 LS 原生件 `LC_UUID`/`__TEXT` 全等］+ 同基线 Go `language_server` 定向补丁［`+16,464` B，构建 `2.40.1-4785096906113024`，连续五版全六端核实 `cl/1044234510`、基线 `1040617935` 未 rebase］；六端 GCS 入桶 `2026-12-15 04:23:58–04:24:27 UTC+8` 与下载页发布时刻逐秒吻合；Windows 内层 PE `x64` `10/10` / `arm64` `3/3` 全签维持；签名仅离线解析。）_
+
+### 核心亮点
+
+- **后端 `language_server` 后台磁盘写入收敛补丁（与官方 `v2.40.1` 摘要逐句对应）**：全部实质代码改动（`google3/` 符号路径差集 `+8 / −1`）精准收敛于三面写路径，与官方摘要（*“reduces background disk I/O during active sessions and long-running background commands”*）逐句对应：**`taskLogWriter`** 缓冲写三件套（`flush`/`hasOutput`/`trimPendingErrorBuffer` + `splitCompleteUTF8Bytes`，对应长时后台命令日志）、**`dbtrajectory`** `ON CONFLICT` 步骤 upsert（`buildStepOnConflict` + `stepIndexKey` + SQL 校验串 `LENGTH(steps.%s) IS NOT LENGTH(excluded.%s)` + `TruncateSteps`/`saveStepToDB` deferwrap，对应活跃会话步骤落盘），以及 **`BattleModeFS.AppendFile`**（具体刷新阈值与降耗数字为运行时行为、静态不证；官方页面懒加载的 `Fixes (2)` 逐条文案静态不可得）。
+- **壳层纯版本号递增与全量注册表零漂移**：`app.asar` 全部 `1,197` 文件（六端逐字节一致）仅 `package.json` 版本号更新（`2.40.0` → `2.40.1`），`2.40.0` 全部壳层能力原样冻结；`language_server` 全部静态注册表零变化（`397` 项 RPC、`135` 项 Mendel 前缀开关、`601` 项引号 kebab 键、`26` 项 CUA 动作、`67` 项 `*ToolConfig`［消息式 `55` 连续九版冻结］、`731` 个 `*.proto` 文件、十五项追踪主题计数全 `±0`、模型目录、Electron `44.9.1` 与 `chrome-devtools-mcp` `1.12.0` 均冻结）。
+
+---
+
+## 前序 Hub 版本：2.40.0（2026-12-11）
 
 核心亮点见 [antigravity/2026-12-11_2.40.0.md](antigravity/2026-12-11_2.40.0.md)，完整技术细节见 [full/antigravity/2026-12-11_2.40.0.md](full/antigravity/2026-12-11_2.40.0.md)。_（本地链路架构迁移 + 桌面控制壳层连续第五轮扩容［`+3` 新文件 / `53` 修改；`windows-x64` 首次随包分发 `agy-desktop-helper.exe`；macOS helper `+59%`、RTC `+40%`］+ 后端 Go `language_server` rebase［`+4.50` MB，构建 `2.40.0-5902526466359296`，六端均核实 `cl/1042482837`］；六端 GCS 入桶 `2026-12-12 08:07:33–08:08:06 UTC+8` 与下载页发布时刻逐秒吻合；Windows 内层 PE `x64` `10/10` / `arm64` 点测 `3/3` 全签；签名仅离线解析。）_
 

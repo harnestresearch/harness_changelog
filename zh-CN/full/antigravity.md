@@ -2,9 +2,21 @@
 
 [English](../../full/antigravity.md) | 简体中文 · [精简版 (Highlight)](../antigravity.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（覆盖 **Antigravity Desktop / Hub `2.40.0`** 与 **Antigravity IDE `2.10.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（覆盖 **Antigravity Desktop / Hub `2.40.1`** 与 **Antigravity IDE `2.10.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
 
-## Antigravity Desktop（Hub）2.40.0（2026-12-11）
+## Antigravity Desktop（Hub）2.40.1（2026-12-14）
+
+详细改动见 [antigravity/2026-12-14_2.40.1.md](antigravity/2026-12-14_2.40.1.md)。
+
+- **第四个纯版本号 Electron 壳层（`1,197` 文件，仅 `package.json` 版本行）与 macOS 同构建重签名**
+  - `app.asar`（`7,635,095` B［`±0` B］，SHA-256 `2b9919d7… → 83737eca…`，六端逐字节一致，提取 `21,772,668` B［`±0`］；Electron `44.9.1`、`app-update.yml`、`node_modules/` 与 `chrome-devtools-mcp` `1.12.0` 均不变）唯一差异为 `package.json` `"version": "2.40.0" → "2.40.1"`，`2.40.0` 全部壳层功能面逐字节冻结。macOS 除 LS 外八个原生件离线 Mach-O 核验 `LC_UUID` 与 `__TEXT` 哈希双一致（仅捆绑期重签名；Helper `Info.plist` 仅变 `CFBundleVersion`）；Windows 离线 PE 普查维持 `windows-x64` 内层应用 PE `10/10` 全签（`8` 件 Google LLC/DigiCert 每版轮换 + `2` 件微软运行库跨版全同）与 `windows-arm64` 核心件 `3/3` 全签（仍无 `agy-desktop-helper.exe`）。
+- **同分支 Go `language_server` 写路径补丁（`2.40.1-4785096906113024`，`cl/1044234510`，基线 `1040617935` 未 rebase，`darwin-arm` `+16,464` B）与全量注册表冻结**
+  - 连续五版全六端核实 `cl/1044234510`（`darwin-arm` `208,921,104` B `+16,464` B、`darwin-x64` `219,418,960` B `+8,320` B、`linux-x64` `250,876,928` B `+12,288` B、`linux-arm` `235,557,888` B `+65,536` B、`windows-x64` `230,508,696` B `+12,800` B、`windows-arm64` `215,897,240` B `+12,288` B；`Built on Dec 14 2026 10:54:07` PST / epoch `1797274447`）：`google3/` 符号路径全集差集（`+8 / −1`，`208,528 → 208,535`）全部落在三面写路径，逐句呼应官方 `v2.40.1` 摘要（*“active sessions and long-running background commands”*）：**`taskLogWriter`**（`flush`/`hasOutput`/`trimPendingErrorBuffer` + `splitCompleteUTF8Bytes`）、**`dbtrajectory`**（`buildStepOnConflict` + `stepIndexKey` + SQL 断言 `LENGTH(steps.%s) IS NOT LENGTH(excluded.%s)` + `saveStepToDB`/`TruncateSteps` deferwrap，移除 `Close.deferwrap1`）及 **`BattleModeFS.AppendFile`**。
+  - **零未公告功能漂移与覆盖说明**：Connect-RPC（`397 = 397`）、Mendel 前缀开关（`135 = 135`）、引号 kebab 键（`601 = 601`）、CUA 枚举（`26 = 26`）、`*ToolConfig`（`67 = 67`，消息式 `55` 连续九版冻结）、`*.proto` 文件集（`731 = 731`）与十五项追踪主题计数（全 `±0`）全部冻结；六端 GCS 入桶（`2026-12-15 04:23:58–04:24:27 UTC+8`）与下载页发布时刻逐秒吻合；懒加载 `Fixes (2)` 逐条文案静态不可得，releases feed 已列的 `2.41.0`（无 changelog 条目）不在本版范围。
+
+---
+
+## 前序 Hub 版本：2.40.0（2026-12-11）
 
 详细改动见 [antigravity/2026-12-11_2.40.0.md](antigravity/2026-12-11_2.40.0.md)。
 

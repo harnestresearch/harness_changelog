@@ -2,9 +2,22 @@
 
 [English](../../full/cursor.md) | 简体中文 · [精简版 (Highlight)](../cursor.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 454 个历史版本索引（含 434 个桌面版本至 `3.34.14` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 455 个历史版本索引（含 435 个桌面版本至 `3.34.23` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
 
-## 3.34.14（2026-12-12）
+## 3.34.23（2026-12-15）
+
+详细改动见 [cursor/2026-12-15_3.34.23.md](cursor/2026-12-15_3.34.23.md)。_（官方 CDN `Last-Modified`：Win User `2026-12-14 16:33:46` GMT / 北京时间 `2026-12-15 00:33:46`，Win System `16:33:45` GMT / `00:33:45`，macOS DMG 与 `.pkg` `16:33:44` GMT / `00:33:44`，Linux `16:37:12` GMT / `00:37:12`；三端统一 API `commitSha` / `realCommit` `33714e40ca193af7d35bce37ea8f21bc8f26ec32` vs. `product.json` `commit` `33714e40…ec30`，延续双哈希模式；官方尚未发布更新说明。本篇对比 **`3.34.14 → 3.34.23`**；Linux `x86_64` AppImage 为全维度代码级静态 diff 载体，Win 仅作包身份核验，Mac 仅作壳层身份核验，iOS 不在覆盖范围。）_
+
+- **WSL 远程主机子系统（`molten/engine.cjs` `+165,071` B）与 SOCKS 代理 / `TunnelTcp`（`daemon.cjs` `+25,131` B、`cursor-agent-host/dist/main.js` `+19,422` B）**
+  - `molten/dist/engine/engine.cjs`（`+165.1 KB`，本版最大单体增长）新增完整 WSL 发行版管理（`listDistros`/`installedWslDistros`/`adoptWslWithoutConnecting`/`mirroredNetworking`/`wslconfig`/`pinnedWslHost`/`cursorRecentDistros`）、`wslrelay` 端口转发、`12` 条 `WSL_*` 错误码与 `wsl_*` 遥测，配套 `out/main.js`（`+4,043` B：`openWslWorkspace`/`isWslHostsCliHandoffEnabled`/`molten_wsl_hosts`）、`electron-main/host.cjs`（`+8,928` B：`listInstalledWslDistros`/`LxssManager`）、`import-process.cjs`（`+3,186` B：`decodeWslRemoteAuthority`/`isSafeWslDistro`）与 `molten` `i18n-locales`（`zh-CN` `+58/−0` 含明示*"WSL 1 不支持命令沙盒"*文案）。`daemon.cjs`（`src/` `220 → 224`）新增 `DAEMON_CAPABILITY_SOCKS_PROXY_V1`（`84 → 85`）与 `src/socks/socks-tunnel.ts`（`SOCKS4_GRANTED`/`SOCKS5_REFUSALS`/`RELAY_WAIT_AFTER_REFUSED_DIAL_MS`），引擎侧新增 `TunnelTcp` 四型半关协议（`TunnelTcpOpen`/`Opened`/`Request`/`Response`）、直连回环→降级隧道梯子（`probeDirectLoopback`/`demoteDirectToTunnel`）、**`verifyLoopbackOwner`** 归属校验、空闲断开计时、`cursor-files.js`（`+7,539` B）远程监听与 `anysphere-ui`（`+2,550` B，导出 `378 → 381`）`+AGENT_HOST_DAEMON_NETWORK_RELAYS`。
+- **云端智能体 OS 选择器、`requires_upgrade` 升级 CTA 与守护进程 / PTY 安全加固**
+  - 新增唯一新枚举 `aiserver.v1.CloudAgentPlatform`（`MACOS`/`UBUNTU`/`WINDOWS`/`UNSPECIFIED`）、`+3/−0` 条 Connect-RPC 消息（`NoRepoSource`/`RepoSource`/`RunTarget`）、`DevcontainerStartingPoint +no:21 run_target`、`pty-host.cjs`（`+5,278` B）/`host.cjs` `cloud_agent_os_picker_*` 与构建产物钉扎/签名拒收（`pin_unsigned`/`refused_bad_sig`）。扩展 `AvailableModelsRequest +no:20 include_upgrade_required_models` 与 `AvailableModel +no:52 requires_upgrade` 并配 `+2` 动态配置（`locked`/`plus_model_picker_show_all_models_2026_12`）实现锁定模型展示与升级引导。新增唯一工作台开关 `agent_host_daemon_owns_wakeups`（默认 `false`）、composer 发送连续性/会话恢复归因、`ERR_HTTP2_*` + `SQLITE_FULL`/`SQLITE_IOERR`/`ENOTCONN`、守护进程 `disk-space.ts`/`session-storage-reconciliation.ts`（移除 `legacy-session-migration.ts`）/`default-agent-links-dir.ts`/`surface-request-context.ts`、私有推理 `WebFetch` 守卫扩面、`remote-pty`/`terminal-output-worker`/`host.cjs` 环境变量消毒（`BASH_ENV`/`OPENSSL_*`/`CURSOR_*`/`GROK_BUILD_*`）及 `cursorAgentHost.networkFixAtLaunch.<gate>` 本地覆盖重构（两条 `*_no_in_process_fallback` 本地读值逻辑默认 `true`）。
+- **连续第三版零 RPC 基线（解包 `+477,733` B / `+0.060%`）与 `cursor-tunnel` 真实重建**
+  - 服务数（`82`）、Unary RPC（`2,934 → 2,934`，总方法 `3,074`）、`agent`/`origin`/`anyrun` 枚举、桌面 `nls.keys.json`（`472,635` B 连续两版逐字节相同）、`product.json` 键集、Electron `43.8.9` 主二进制（`224,775,416` B 逐字节相同）、全部 `.node`/`.so` 库及 `17`+`9` 个语言 `.pak`、主机（`29`/`66`）、`x-cursor-*`（逐位 `12`/`38`）、DPoP（`98`/`26`）与窗口加固均零变化；**`bin/cursor-tunnel` 真实重建（`−4,096` B ELF 节表偏移差）**。同路径实质差异 `81` 处（`+355.0 KB`；`12+`-hex 与 UUID 归一化后 `1,254` 处伪差）；开关 `550 → 551`（`+1` 默认 `false`，零翻转）、运行时配置 `64 → 66`（`+2`）、typed-config 默认值 `123 → 123`（值级一致）、守护进程本地默认表 `27 → 28`（`+1` `false`）。AppImage `+106.5 KB`、Win `+69.1/+68.6 KB`（Authenticode 连续六版维持 `15,656` B）、Mac DMG `+110.9 KB`（`ULMO`/`lzfse` 连续三版不可读）+ `.pkg` `+142.1 KB`（xar TOC 逐项一致）。
+
+---
+
+## 较早收录版本：3.34.14（2026-12-12）
 
 详细改动见 [cursor/2026-12-12_3.34.14.md](cursor/2026-12-12_3.34.14.md)。_（官方 CDN `Last-Modified`：Win User `2026-12-11 23:07:37` GMT / 北京时间 `2026-12-12 07:07:37`，Win System `23:07:36` GMT / `07:07:36`，macOS DMG 与 `.pkg` `23:07:36` GMT / `07:07:36`，Linux `23:11:24` GMT / `07:11:24`；三端统一 API `commitSha` / `realCommit` `7150af14776f93fecc5aa6e07b0ad37930f6e921` vs. `product.json` `commit` `7150af14…920`，延续双哈希模式；官方尚未发布更新说明。本篇对比 **`3.34.8 → 3.34.14`**；Linux `x86_64` AppImage 为全维度代码级静态 diff 载体，Win 仅作包身份核验，Mac 仅作壳层身份核验，iOS 不在覆盖范围。）_
 
