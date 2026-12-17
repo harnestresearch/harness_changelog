@@ -2,9 +2,20 @@
 
 English | [简体中文](zh-CN/antigravity.md) · **Highlight** | [Full Detail](full/antigravity.md)
 
-> See [antigravity/README.md](antigravity/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.40.1`)** and **Antigravity IDE (`2.10.0`)**.
+> See [antigravity/README.md](antigravity/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.41.1`)** and **Antigravity IDE (`2.10.0`)**.
 
-## Antigravity Desktop (Hub) 2.40.1 (2026-12-14)
+## Antigravity Desktop (Hub) 2.41.1 (2026-12-15)
+
+See [antigravity/2026-12-15_2.41.1.md](antigravity/2026-12-15_2.41.1.md) for highlights, or [full/antigravity/2026-12-15_2.41.1.md](full/antigravity/2026-12-15_2.41.1.md) for full technical details. _(Branch re-landing of `2.40.1`'s background disk-write patch onto `2.41.x`: fifth version-only Electron shell [`package.json` version line only; all nine non-LS macOS binaries `LC_UUID`/`__TEXT` identical] + same-branch Go `language_server` patch [`+64` B, build `2.41.1-6030960702128128`, `cl/1044616450` on unrebased `2.41.0` baseline `1043649421` verified across all six targets for a 6th release]; GCS `Last-Modified` `2026-12-15 12:50:56–12:51:32 UTC+8` matches download-page release times to the second; Windows inner PE signing `11/11` on `x64` / `9/9` on `arm64`; offline signature parse only.)_
+
+### Highlights
+
+- **Exact Re-Landing of `2.40.1`'s Write-Path Patch & Full `Fixes (2)` Corroboration**: Full fix descriptions retrieved from `/api/changelog-details/hub.json` (which also surfaced `2.40.1`'s near-verbatim fixes) corroborate both items directly in Go `language_server` via an identical `+8 / −1` `google3/` symbol-path diff against `2.41.0` (all `0` hits in `2.41.0`): **`taskLogWriter`** buffered command-log writing (`flush`/`hasOutput`/`trimPendingErrorBuffer` + `splitCompleteUTF8Bytes`) + **`BattleModeFS.AppendFile`** (Fix #1: incremental background command log appending) and **`dbtrajectory`** `ON CONFLICT` step upsert (`buildStepOnConflict` + `stepIndexKey` + SQL predicates `LENGTH(steps.%s) IS NOT LENGTH(excluded.%s)` / `steps.%s IS NOT excluded.%s` + `saveStepToDB`/`TruncateSteps` deferwraps; Fix #2: skipping redundant local DB writes on unchanged conversation step state).
+- **Version-Only Shell, Zero Registry Drift & Intermediate `2.41.0` Pull**: Across all `1,194` extracted `app.asar` files (byte-identical across all six targets), only `package.json` `version` changes (`2.41.0` → `2.41.1`), and every tracked `language_server` static registry stays frozen (`415` RPCs, `135` Mendel-prefixed flags, `604` quoted kebab keys, `26` CUA actions, `66` `*ToolConfig`, `741` `*.proto`, `34` models, `15` themes `±0`, Electron `44.9.1`, `chrome-devtools-mcp` `1.12.0`). Intermediate `2.41.0` (`4809739280973824` — rebased `+8.05` MB LS, RPC `397 → 415`, `45` modified / `3` deleted shell files removing `certTrust.js`/`pinnedLsCert.js`/`testCerts.js`, plus first-time `windows-x64` `agy-desktop-rtc.exe`, without the write-path patch) was removed from the auto-updater feed within 17 hours and superseded by `2.41.1`.
+
+---
+
+## Prior Hub Release: 2.40.1 (2026-12-14)
 
 See [antigravity/2026-12-14_2.40.1.md](antigravity/2026-12-14_2.40.1.md) for highlights, or [full/antigravity/2026-12-14_2.40.1.md](full/antigravity/2026-12-14_2.40.1.md) for full technical details. _(Targeted background disk-write maintenance patch: fourth version-only Electron shell [`package.json` version line only; macOS non-LS binaries `LC_UUID`/`__TEXT` identical] + same-branch Go `language_server` patch [`+16,464` B, build `2.40.1-4785096906113024`, `cl/1044234510` on unrebased baseline `1040617935` verified across all six targets for a 5th release]; GCS `Last-Modified` `2026-12-15 04:23:58–04:24:27 UTC+8` matches download-page release times to the second; Windows PE signing `10/10` on `x64` / `3/3` on `arm64`; offline signature parse only.)_
 

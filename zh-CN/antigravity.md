@@ -2,9 +2,20 @@
 
 [English](../antigravity.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/antigravity.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（覆盖 **Antigravity Desktop / Hub `2.40.1`** 与 **Antigravity IDE `2.10.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（覆盖 **Antigravity Desktop / Hub `2.41.1`** 与 **Antigravity IDE `2.10.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
 
-## Antigravity Desktop（Hub）2.40.1（2026-12-14）
+## Antigravity Desktop（Hub）2.41.1（2026-12-15）
+
+核心亮点见 [antigravity/2026-12-15_2.41.1.md](antigravity/2026-12-15_2.41.1.md)，完整技术细节见 [full/antigravity/2026-12-15_2.41.1.md](full/antigravity/2026-12-15_2.41.1.md)。_（`2.40.1` 同款后台磁盘写入补丁在 `2.41.x` 分支的重落：第五个纯版本号 Electron 壳层［仅 `package.json` version 行；macOS 全部九件非 LS 原生件 `LC_UUID`/`__TEXT` 全等］+ 同基线 Go `language_server` 补丁［`+64` B，构建 `2.41.1-6030960702128128`，连续六版全六端核实 `cl/1044616450`、沿用 `2.41.0` 基线 `1043649421` 未 rebase］；六端 GCS 入桶 `2026-12-15 12:50:56–12:51:32 UTC+8` 与下载页发布时刻逐秒吻合；Windows 内层 PE `x64` `11/11` / `arm64` `9/9` 全签；签名仅离线解析。）_
+
+### 核心亮点
+
+- **`2.40.1` 写路径补丁逐行重落与官方 `Fixes (2)` 全文实证**：经官方 `/api/changelog-details/hub.json` 取得两条修复全文（并同步取得近乎逐字同题的 `2.40.1` 两条修复），均获 Go `language_server` 逐行复现的 `+8 / −1` `google3/` 符号路径差集（在 `2.41.0` 全 `0` 命中）实证：**`taskLogWriter`** 缓冲写三件套（`flush`/`hasOutput`/`trimPendingErrorBuffer` + `splitCompleteUTF8Bytes`）与 **`BattleModeFS.AppendFile`**（Fix #1：后台命令日志增量追加写），以及 **`dbtrajectory`** `ON CONFLICT` 步骤 upsert（`buildStepOnConflict` + `stepIndexKey` + 两条 SQL 校验断言 `LENGTH(steps.%s) IS NOT LENGTH(excluded.%s)` / `steps.%s IS NOT excluded.%s` + `saveStepToDB`/`TruncateSteps` deferwrap；Fix #2：跳过未变会话步骤的冗余本地数据库写）。
+- **壳层纯版本号递增、全量注册表零漂移与中间版 `2.41.0` 撤下**：`app.asar` 全部 `1,194` 文件（六端逐字节一致）仅 `package.json` 版本号更新（`2.41.0` → `2.41.1`），全部追踪 `language_server` 静态注册表零漂移（`415` RPC、`135` Mendel 前缀开关、`604` 引号 kebab 键、`26` CUA、`66` `*ToolConfig`、`741` proto、`34` 模型、十五项主题全 `±0`、Electron `44.9.1` 与 `chrome-devtools-mcp` `1.12.0`）。中间版 `2.41.0`（`4809739280973824` —— rebase 后 LS `+8.05` MB、RPC `397 → 415`、壳层 `45` 改 / `3` 删并撤除 `certTrust.js`/`pinnedLsCert.js`/`testCerts.js`、`windows-x64` 首次随包分发 `agy-desktop-rtc.exe`，但不含该写路径补丁）在登上 feed 不足 17 小时后被撤下并由 `2.41.1` 替代。
+
+---
+
+## 前序 Hub 版本：2.40.1（2026-12-14）
 
 核心亮点见 [antigravity/2026-12-14_2.40.1.md](antigravity/2026-12-14_2.40.1.md)，完整技术细节见 [full/antigravity/2026-12-14_2.40.1.md](full/antigravity/2026-12-14_2.40.1.md)。_（后台磁盘写入收敛维护补丁：第四个纯版本号 Electron 壳层［仅 `package.json` version 行；macOS 非 LS 原生件 `LC_UUID`/`__TEXT` 全等］+ 同基线 Go `language_server` 定向补丁［`+16,464` B，构建 `2.40.1-4785096906113024`，连续五版全六端核实 `cl/1044234510`、基线 `1040617935` 未 rebase］；六端 GCS 入桶 `2026-12-15 04:23:58–04:24:27 UTC+8` 与下载页发布时刻逐秒吻合；Windows 内层 PE `x64` `10/10` / `arm64` `3/3` 全签维持；签名仅离线解析。）_
 

@@ -2,9 +2,21 @@
 
 [English](../../full/antigravity.md) | 简体中文 · [精简版 (Highlight)](../antigravity.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（覆盖 **Antigravity Desktop / Hub `2.40.1`** 与 **Antigravity IDE `2.10.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（覆盖 **Antigravity Desktop / Hub `2.41.1`** 与 **Antigravity IDE `2.10.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
 
-## Antigravity Desktop（Hub）2.40.1（2026-12-14）
+## Antigravity Desktop（Hub）2.41.1（2026-12-15）
+
+详细改动见 [antigravity/2026-12-15_2.41.1.md](antigravity/2026-12-15_2.41.1.md)。
+
+- **第五个纯版本号 Electron 壳层（`1,194` 文件，仅 `package.json` 版本行）与 macOS/Windows 签名核验**
+  - `app.asar`（`7,675,748` B［相对 `2.41.0` `±0` B］，SHA-256 `e74906a2… → e9b27e45…`，两版均六端逐字节一致，提取 `22,440,777` B［`±0`］；Electron `44.9.1`、`app-update.yml`、`default_app.asar`、`node_modules/` 与 `chrome-devtools-mcp` `1.12.0` 均不变）唯一差异为 `package.json` `"version": "2.41.0" → "2.41.1"`。macOS 除 LS 外全部九个原生件离线 Mach-O 核验 `LC_UUID` 与 `__TEXT` 哈希双一致（仅捆绑期重签名）；Windows 离线 PE 普查确认 `windows-x64` 内层应用 PE `11/11` 全签（`9` 件 Google LLC/DigiCert 每版轮换含 `resources/elevate.exe` 与 `2.41.0` 新增的 `agy-desktop-rtc.exe` + `2` 件微软运行库跨版全同）与 `windows-arm64` `9/9` 全签（仍无 `agy-desktop-helper.exe`/`agy-desktop-rtc.exe`）。
+- **同分支 Go `language_server` 写路径补丁重落（`2.41.1-6030960702128128`，`cl/1044616450`，基线 `1043649421` 未 rebase，`darwin-arm` `+64` B）与全量注册表冻结**
+  - 连续六版全六端核实 `cl/1044616450`（`darwin-arm` `216,971,168` B `+64` B、`darwin-x64` `227,986,800` B `+12,432` B、`linux-x64` `267,985,896` B `+12,288` B、`linux-arm` `251,745,256` B `±0` B［同大小重编译，SHA-256 与 CL 切换］、`windows-x64` `239,346,328` B `+12,800` B、`windows-arm64` `224,192,152` B `+12,288` B；`Built on Dec 14 2026 18:44:40` PST / epoch `1797302680`）：`google3/` 符号路径全集差集（`+8 / −1`，`213,838 → 213,845`）**与 `2.40.0 → 2.40.1` 逐行完全一致**且全部八项新增在 `2.41.0` 中均为 `0` 命中（`taskLogWriter` `flush`/`hasOutput`/`trimPendingErrorBuffer` + `splitCompleteUTF8Bytes` + `BattleModeFS.AppendFile`；`dbtrajectory.buildStepOnConflict` + `stepIndexKey` + 两条 SQL 断言 `LENGTH(steps.%s) IS NOT LENGTH(excluded.%s)` / `steps.%s IS NOT excluded.%s` + `saveStepToDB`/`TruncateSteps` deferwrap，移除 `Close.deferwrap1`）。
+  - **官方 `Fixes (2)` 全文取得、零漂移与 `2.41.0` feed 撤下**：官方 `/api/changelog-details/hub.json` 取得 `v2.41.1` 两条修复全文（及近乎逐字同题的 `v2.40.1` 两条），三线互证跨分支重落；Connect-RPC（`415 = 415`）、Mendel 前缀开关（`135 = 135`）、引号 kebab 键（`604 = 604`）、CUA 枚举（`26 = 26`）、`*ToolConfig`（`66 = 66`）、`*.proto`（`741 = 741`）、模型（`34 = 34`）与十五项追踪主题计数（全 `±0`）全部冻结；六端 GCS 入桶（`2026-12-15 12:50:56–12:51:32 UTC+8`）与下载页发布时刻逐秒吻合；中间版 `2.41.0`（`4809739280973824` —— 详页另列边界备档：壳层 `45` 改 / `3` 删撤除 `certTrust.js`/`pinnedLsCert.js`/`testCerts.js`、LS `+8,050,000` B rebase `RPC 397 → 415`、macOS 三副件重编译、`windows-x64` 首次随包 `agy-desktop-rtc.exe`）在发布不足 17 小时后已从 releases feed 撤下。
+
+---
+
+## 前序 Hub 版本：2.40.1（2026-12-14）
 
 详细改动见 [antigravity/2026-12-14_2.40.1.md](antigravity/2026-12-14_2.40.1.md)。
 

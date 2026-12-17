@@ -2,14 +2,14 @@
 
 [English](../../claude/README.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](../full/claude/README.md)
 
-覆盖 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **555** 个统一版本号（桌面端 **253** 个版本 + 移动端 **302** 个版本）的完整演进索引。
+覆盖 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **556** 个统一版本号（桌面端 **254** 个版本 + 移动端 **302** 个版本）的完整演进索引。
 
 ## 五端覆盖概览
 
 | 平台 | 分发渠道 / 包名 | 收录版本数 | 版本范围 | 最新版本 |
 |---|---|---|---|---|
-| `mac` | macOS（`Claude.app` / Cask & CDN） | 236 | `0.4.8` → `19.9903.0` | [19.9903.0](2026-12-10_19.9903.0.md) |
-| `win` | Windows（`Anthropic.Claude` Winget、Squirrel 与 MSIX） | 214 | `0.4.9` → `19.9903.0` | [19.9903.0](2026-12-10_19.9903.0.md) |
+| `mac` | macOS（`Claude.app` / Cask & CDN） | 237 | `0.4.8` → `19.28495.1` | [19.28495.1](2026-12-16_19.28495.1.md) |
+| `win` | Windows（`Anthropic.Claude` Winget、Squirrel 与 MSIX） | 215 | `0.4.9` → `19.28495.1` | [19.28495.1](2026-12-16_19.28495.1.md) |
 | `ubuntu` | Ubuntu / Debian APT（`claude-desktop`） | 70 | `1.17180.0` → `5.11492.5` | [5.11492.5](2026-11-14_5.11492.5.md) |
 | `ios` | iOS App Store（`com.anthropic.claude`） | 171 | `1.240826.1` → `1.261109.19` | [1.261109.19](2026-11-11_1.261109.19.md) |
 | `android` | Android（`com.anthropic.claude`） | 168 | `1.240805.17` → `1.261211.19` | [1.261211.19](2026-12-12_1.261211.19.md) |
@@ -37,6 +37,7 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心亮点 |
 |---|---|---|---|
+| [19.28495.1](2026-12-16_19.28495.1.md) | `mac`、`win` | 2026-12-16 | 实质功能与原生大版本且整包瘦身（macOS `.zip` `−2.44 MB`、Win `.msix` `−6.54 MB`，外层成员 `0` 增 `0` 删；`19.9903.1 → 19.28495.1`，中间热修 `19.9903.0 → 19.9903.1` 已单列记录；Linux `19.28495.1` `.deb` 已上架 APT 但未纳入）：`ion-dist.asar` 双端大瘦身（`−34.89 / −34.21 MB`：`assets/v1/` `−19.6 MB`、非英语语言包大清理 `−12.6 MB`、`frame-shell-chrome.js` `−1.53 MB`），同时 `app.asar` 反向大增（`+13.01 / +8.88 MB`）；Electron 底座静止在 `45.7.0`（`9` 项 Fuses、签名证书链与 macOS entitlements 不变），Anthropic 原生层全面重建（`claude-native-binding.node` `+528/+781 KB`、`swift_addon.node` `+517 KB`、`libScriptText.dylib` `+3.82 MB`、`github-mcp-server` `+1.74 MB/+898 KB`、Win `OpenConsole.exe`/`conpty.dll`、`cowork-svc.exe`）；桌面 `en-US`（`+135/−26` 至 `2,453` 键）新增远程 SSH Mac iOS 模拟器、按动作/可过期权限与手机审批、站点级浏览器同意及金融站硬防护、Windows Claude Science “this PC” 自带算力、Git worktree 批量清理与 SSH 清理诊断、macOS 多窗口菜单及 Computer Use 动作叙述；Web `en-US`（`+3,171/−2,311` 至 `53,945` 键）新增 Claude Duet 池化组织预算、组织管理台、协作 `Documents` 新工件、自托管主机语音与 5 组第三方/自托管部署文档；推进 CLI（`2.1.345 → 2.1.347`，`+CLAUDE_LAUNCHER_OLDEST_VERSION`）与 Agent SDK（`+4.4 KB`），静态 `model-catalog` 转为运行时签名 sidecar，第三方门控由 `3 → 7`（`+amber_tributary_heron`、`−cai_dreamy_mountain`），`eipc` 五版后首次扩容（`+claude.frolickingQuilt`），Web 非英语语言包每语种大删 `−9,723`/`−9,133` 键 |
 | [19.9903.0](2026-12-10_19.9903.0.md) | `mac`、`win` | 2026-12-10 | `18.x → 19.x` 实质版本升级（macOS `.zip` `+2.84 MB`、Win `.msix` `+1.90 MB`，包成员 `0` 增 `0` 删；Linux `19.9903.0` `.deb` 已上架 APT 但未纳入，后续 `19.9903.1` 未纳入）：双端同步升级 Electron `45.6.1 → 45.7.0`（`9` 项 Fuses、签名证书与 macOS entitlements 不变）并迎来原生层全面重建潮（`claude-native-binding.node` `+461/+631 KB`、`computer_use.node`、`claude-ios-sim`、`cowork-svc.exe`、`smol-bin`［macOS `arm64` `+1 MB`、Win VHDX 约 `27.7 MB`］）；新增双端同件 `ML-KEM-768 + X25519` 后量子混合 KEM 与 RustCrypto PQ 署名，Windows `AppxManifest.xml` 新增隐藏应用入口 `ClaudeDirect`；桌面 `en-US`（`+146/−108` 至 `2,344` 键）新增“other Claude setup”跨机迁移、组织服务器 Anthropic 许可校验、SSH 远程主机诊断、iOS 模拟器控制、Claude Science 自带算力、Apple Xcode 插件（Xcode 27+）与 Cowork 磁盘清理，`managedConfigSchemas.js` 新增 `anthropicAws`/`anthropicGoogleCloud`；`ion-dist.asar` 重构（`8,682 → 6,939` 文件、React `19.2.7 → 19.3.1`、`highlightWorker` 换装、`en-US` `+1,600`），`model-catalog` `7355 → 7400` 而 CLI（`2.1.341`）、Agent SDK（`0.3.341`）与 `eipc`（`32` 通道）不变；打破三处跨平台合流（`ion-dist.asar` 退回独立构建［Win `+1.59 MB`］、macOS 非英语翻译滞后［`48–60` 桌面键 / `1,423` Web 键］及 macOS `bundled-skills` 回退至 `2026-11-18`） |
 | [18.57950.2](2026-12-10_18.57950.2.md) | `mac`、`win` | 2026-12-10 | 隔日维护热修（距 `18.57950.1` 约 24.5 小时，双端包成员 `0` 增 `0` 删，`ion-dist.asar` 连续第二版双端字节同件、`−21` B）：桌面端与 Web 前端 `en-US` 文案及 `managedConfigSchemas.js` 零变化，开展非英语多语言翻译质量维护（桌面 `25` 语种 + Web `10` 语种，双端保持 `42/43` 桌面语言文件一致）；内嵌引擎三件套同步前进——Claude Code CLI 清单（`2.1.337 → 2.1.341`）、`model-catalog`（`7260 → 7355`）与 Agent SDK（`0.3.337 → 0.3.341`，worker chunk `−118.9 KB`），配套 `bundled-skills` 同步更新（`2026-12-09`）、`CLAUDE_*` 环境变量 `+38/−9` 及移除 `2` 个 staging HTTPS 端点；Electron `45.6.1`（双端 `.text` 零改动、`9` 项 Fuses 不变）、`eipc`（`32` 通道，`+0/−0`）、`node-pty`、系统权限与全部原生二进制均无代码变更（纯重签；VHDX 扇区差 `0.007%`） |
 | [18.57950.1](2026-12-09_18.57950.1.md) | `mac`、`win` | 2026-12-09 | 同日 12.5 小时后的维护热修（双端包成员 `0` 增 `0` 删），彻底收敛 `18.57950.0` 双端打包分叉：`ion-dist.asar` 恢复 macOS 与 Windows 字节同件（`8,682` 文件），macOS 补齐 `42` 个非英语桌面语言包（约 `+380 KB`）并将 `bundled-skills` 从 19 天回退快照（`2026-11-18`）追平并前推至 `2026-12-08`（恢复 `docx`/`pdf`/`pdf-reading`/`pptx`/`xlsx`；Win 同步微调 `draft-design-system.skill`）；唯一产品语义变化为托管策略 `projectsEnabled → projectCoordinatorEnabled`（*"Project coordinator"*、`@next` 门控、`selfHosted` `server → none`）及前端 `+2` 条英语文案；刷新 `model-catalog`（`7210 → 7260`），Electron `45.6.1`（双端 `.text` 零改动）、CLI 清单（`2.1.337`）、Agent SDK（`0.3.337`）、`node-pty`、Cowork 虚拟机镜像及 IPC/环境变量/URL/系统权限面均不变 |

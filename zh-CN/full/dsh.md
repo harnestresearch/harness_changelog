@@ -2,9 +2,25 @@
 
 [English](../../full/dsh.md) | 简体中文 · [精简版 (Highlight)](../dsh.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（当前收录预发布版 `0.3.0-rc.2`）见 [dsh/README.md](dsh/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（当前收录预发布版 `0.3.0-rc.3`）见 [dsh/README.md](dsh/README.md)。
 
-## 0.3.0-rc.2 — 预发布版 Prerelease（2026-12-14）
+## 0.3.0-rc.3 — 预发布版 Prerelease（2026-12-16）
+
+详细改动见 [dsh/2026-12-16_0.3.0-rc.3.md](dsh/2026-12-16_0.3.0-rc.3.md)。
+
+### 版本概览
+
+`dsh-v0.3.0-rc.3`（官方 GitHub Release `published_at` `2026-12-16 16:22:41 UTC+8` / `2026-12-16T08:22:41Z` UTC；对应 git 标签提交 `181d6850adc` 于 `2026-12-16 14:24:43 +0800`，其中 vendor 补丁升版 `024c564b684` 经 PR #10629、版本升版 `6ad8a335721` 经 PR #10630 先行并入，随后合入 PR #10598 与 #10635）是承接祖先标签 `dsh-v0.3.0-rc.2`（`3c8592f5417`，官方发布于 `2026-12-14 16:36:36 UTC+8`）的第三个 `0.3.0` **候选版本（Release Candidate）**，涵盖 `98` 个提交（主线 `13` 个 first-parent 提交/合并）与 `713` 个改动文件（`+6,445 / -1,665` 行：`469` 个修改的 `package.json` 清单 + `244` 个非清单文件，`0` 重命名/删除；包总数 `509 → 509`，新增 `3` 条并更新 `0` 条 `docs/upgrade-guide`；严格基于只读 git 标签对象与官方 Release 元数据核验，未执行动态运行）。
+
+### Computer Use 默认启用、审批超时与首次提示、投屏虚拟指针、聊天工具白名单与原生修复
+
+- **Computer Use 默认启用、默认技能、阻塞截止时间与首次使用提示（PR #10585、#10396、#10592、#10598）**：将 macOS/Windows 上 `ui-cua.enabled` 默认值由 `false` 改为 `true`（Linux 省略，`blockSystemInput: true` 不变），并将 `CuaConfigFields.offerSkill` 默认值改为 `true`（扩充 `assets/computer-use.md` `+131 / -17` 与强制阅读描述）；`dsh-user-questions` 新增 `timeoutMs` / `QuestionDeadline` / `watchTimeout` / `holdTimeout`（LiveShare 均标为 `owner-only`）与 `ASK_TIMED_OUT`，`ui-user-questions` 与 `ui-approval` 新增 `autoReject` 倒计时与 `mainView`/交互取消逻辑，`CuaConfigFields.approvalTimeoutMs` 默认 `30_000` 并门控在 `ctx.get('cuaInputPreference') !== undefined`（`web-app/cua.patch.yml` 净 diff 为 `0` 行）；新增一次性输入框引导卡片 `cua-first-use`（`isCuaFirstUseQuestion()` 宿主专属 `detail` 判别、`CuaPermissionStore` `firstUseDismissed`、`firstUseGate` 跨会话同步关闭、8 种语言、macOS 权限提醒，手动关闭免除本次紧随应用审批超时）。
+- **投屏预览虚拟指针浮层、拖拽防丢失与 macOS 附属窗口复用（PR #10397、#10611、#10635）**：`dsh-app-cast` 新增 `ctx.appCastOverlays` 与键控根槽位 `app-cast.overlay`，`dsh-cua-animations/client` 注册 `key: 'cua-pointer'`（`PointerCue` Zod Schema、CSS 插值 `Pointer.tsx`、原生 `watch`/`unwatch` 与 `{"event":"cursor"}`，`native/build.mjs` 原子 `renameSync` 替换 `dsh-cua-animator`）；`Panel.tsx` 将拖拽/缩放迁移至 window 捕获阶段监听与 `blur` 并以 `data-dragging` 全屏 `::before` 遮罩隔绝嵌入式页面；macOS 经 `SLSWindowIteratorGetParentID` 与 AX（`presentationTargets`）解析活跃捕获、门控 `includeChildWindows(for:)`、子窗口离开时恢复父 `overlayTarget`，并在 `frameAttacher()` 保留隐藏 `FrameRx` 接收器直至 `channel.closed`。
+- **聊天工具白名单、macOS/Windows CUA 原生修复与发版升版（PR #10622、#10556、#10506、#10553、#10629、#10630）**：`dsh-tool-registry-native` 新增 `Config.allow?: string[]`，`dsh-working-directory-context` 新增 `Config.required?: boolean`（`web-app` 与 `sdk-preset` `presets/chat.patch.yml` 均设为 `allow: [web_search, web_fetch]` 与 `required: false`）；macOS `FeedbackPanel` 显示前通过 SkyLight 设置 `IgnoreForScreencaptureWindowSelection`；Windows `HeldInputs.cs` 将已入队窗口消息按住状态与系统键鼠并轨跟踪（`mode: "system" | "window"`、STA 逆序释放、展开组合键/点击/拖拽、丢弃已销毁控件）；排除顶级 `Windows.UI.Core.CoreWindow` 句柄并移除 `WindowCapture.cs` 严格 `PixelWidth`/`PixelHeight` `WINDOW_CHANGED` 异常；新增 `3` 条升级指南（`cua-default-enabled`、`computer-use-skill`、`chat-tools`）；`18` 个 `vendor/*` 包补丁升版（零源码 diff，发布 `adapter-lark 4.0.2`），`450` 个工作区清单升至 `0.3.0-rc.3`。
+
+---
+
+## 前序预发布版：0.3.0-rc.2（2026-12-14）
 
 详细改动见 [dsh/2026-12-14_0.3.0-rc.2.md](dsh/2026-12-14_0.3.0-rc.2.md)。
 

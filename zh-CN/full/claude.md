@@ -2,9 +2,25 @@
 
 [English](../../full/claude.md) | 简体中文 · [精简版 (Highlight)](../claude.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 555 个历史版本索引（桌面端 253 个 + 移动端 302 个）见 [claude/README.md](claude/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 556 个历史版本索引（桌面端 254 个 + 移动端 302 个）见 [claude/README.md](claude/README.md)。
 
-## 最新桌面版本：19.9903.0（macOS / Windows，2026-12-10）
+## 最新桌面版本：19.28495.1（macOS / Windows，2026-12-16）
+
+详细改动见 [claude/2026-12-16_19.28495.1.md](claude/2026-12-16_19.28495.1.md)。基于官方 macOS（`darwin-universal` `.zip`，`435,331,246` B，`−2,440,343` B，SHA-256 `6239450f…`，`330` 成员［`0` 增删、`68` 变更］；经 Homebrew Cask 提交 `f271fe9bd0e1` 互证）与 Windows（`win32-x64` `.msix`，`327,588,767` B，`−6,535,665` B，SHA-256 `3c8053d0…`，`175` 成员［`0` 增删、`29` 变更］；`AppxSignature.p7x` `500` 行证书链与 `19.9903.1` `0` 行差异）严格对比 **`19.9903.1` → `19.28495.1`** 的静态差分（共享构建 ID `be6e82c95ab7bafdada597dc61e8c231289b62a4`［`2026-12-15T16:39:32Z`］；macOS `RELEASES.json` `pub_date` `2026-12-15T16:58:19.809Z` / 北京时间 `2026-12-16 00:58:19`；Windows `RELEASES` `2026-12-15T17:16:13Z` / 北京时间 `2026-12-16 01:16:13`；中间热修 `19.9903.0 → 19.9903.1`［`2026-12-11`，产物 ID `f254c3e7…`，桌面 `en-US` `+0/−0`，CLI `2.1.341 → 2.1.345`，SDK `sdk-KSKCkGed → sdk-WVHPXbEC`］已单列于单版详情；**不含 Linux**，`2026-12-16` 实拉 APT 索引［共 `80` 个包］已收录 `19.9903.1` 与 `19.28495.1` `.deb`［`200,155,364` B，SHA-256 `ee0369ee…`］但未解包；未做 macOS `codesign` 信任链或 Windows Authenticode/BlockMap 全量验签，未运行包体）：
+
+- **包体重分布（`ion-dist` `−34 MB` vs. `app.asar` `+13.0 / +8.9 MB`）、`3 → 7` 门控扩容与 Electron `45.7.0` 静止**：
+  - **`ion-dist.asar`** 双端大瘦身 `−34,890,185` B（macOS → `200.97 MB`）/ `−34,208,676` B（Win → `201.65 MB`），内部 `6,939 → 7,015` 文件（`assets/v1/` `−19.6 MB`、`i18n/` `−12.6 MB`、`frame-shell-chrome.js` `−1.53 MB`；双端 `6,953 / 7,015`［`99.1%`］逐字节一致）；**`app.asar`** 反向大增 `+13,009,244` B（macOS）/ `+8,879,597` B（Win），`office365-mcp-stdio.mjs` `+391,466` B、`managedConfigSchemas.js` `+4,660` B（`+alsoRequires`）。**`custom-3p-gated-imports.json`**（`19,893` B）由 `3 → 7`（`+5 / −1`：退役 `cai_dreamy_mountain`，新增 `amber_tributary_heron`［约 `200` 个 preload + 20-hex 前缀 `253 KB` 主体］、`crispy_waterfall`、`cai_joyful_thunder`、`cai_velveteen_candle`、`cai_velveteen_clover`，`7` 门 secret 全部按端寻址）。
+  - **Electron `45.7.0` 静止**（`Electron Framework` `432.78 MB` `±0` B 纯重签［`5,602` B 差］、Win `app/version` `45.7.0`、`claude.exe` `±0` B［`93,311` B 头/资源/签名轮换］、`9` 项 Fuses `010011011` 连续五版不变、macOS entitlements `7deba477…` 不变、双端同一签署会话 `2026-12-15T16:54–16:56Z`），伴随自有原生层真实重建潮（`claude-native-binding.node` `+527,600` B / `+781,312` B、`swift_addon.node` `+516,672` B、`libScriptText.dylib` `+3,821,184` B、`github-mcp-server` `+1,735,472` B / `+897,536` B、`claude-ios-sim` `−64,640` B、Win `OpenConsole.exe` `+26,912` B / `conpty.dll` `+9,456` B、`cowork-svc.exe` `+10,240` B）。
+- **内嵌三件套、`eipc` 五版后首次扩容、`CLAUDE_*` 环境变量与 URL**：
+  - **CLI manifest `2.1.345 → 2.1.347`**（`commit 7167d167 → e75e57a3`，`buildDate 2026-12-14T08:09:13Z`，新增 `CLAUDE_LAUNCHER_OLDEST_VERSION` 桌面版本回退契约）；**Agent SDK** `sdk-WVHPXbEC.js → sdk-cmz4m9sW.js`（`+4,400` B，SHA-256 `63740f44…`，双端字节同件）；**静态内嵌 `model-catalog` 快照（`19.9903.0` 中的 `7400`）全语料 `0` 命中**——改为运行时签名 sidecar（loader chunk `11,348 → 11,688` B 保留 `claude-code-model-catalog-v1\0`、签名 PEM、sidecar 错误族与同源 `downloads.claude.ai/model-catalog/v1/catalog.json` 校验）。
+  - **`eipc` `33 → 34`（`+claude.frolickingQuilt`）**，连续五版静止后首次扩容；**`CLAUDE_*` 环境变量双端完全同集 `+33`**（macOS `1,253`［`−8`］/ Win `1,228`［`−26`］：`CLAUDE_CODE_CCR_EARLY_*`、`CLAUDE_CODE_ENABLE_CHAPTERS`、`CLAUDE_CODE_POST_TURN_MEMORY_ASK_FIRST`、`CLAUDE_CODE_SIGNED_CALLS_READS_PACKED`、`CLAUDE_CODE_HOST_GATEWAY_KEY_HELPER`、`CLAUDE_GIT_HTTP_HELPER_DIR`、`CLAUDE_LAUNCHER_OLDEST_VERSION` 等）；**聚合 URL 双端同向 `+29 / −20`**（`462`/`461`：新增 `5` 条 `third-party/claude-desktop/{code,credential-helper,entra-broker,gateway,mdm}` 部署文档、内容上报表单、危机求助线与 Azure/Entra 端点；移除 `12` 条 OOXML schema URL）。
+- **三层产品文案大改与非英语语言包大清理**：
+  - 桌面 `en-US`（`+135 / −26` 至 `2,453` 键，双端同件）新增远程 SSH iOS 模拟器编排（`20+` 键）、按动作/可过期权限同意 + 手机审批（`20+` 键）、Windows Claude Science “this PC” 自带算力、Git worktree 清理 + SSH 会话清理诊断、站点级浏览器同意 + 金融站硬防护、macOS 多窗口管理菜单与 Computer Use 动作叙述；Web `en-US`（`+3,171 / −2,311` 至 `53,945` 键，双端同件）新增 Claude Duet 促销额度与组织池化预算、组织管理台、MCP 凭据 UX、协作 `Documents` 与自托管会话主机语音。
+  - `ion-dist` 非英语 `10` 语种双端大删键（macOS `−9,723` → `43,361` / Win `−9,133` → `43,952`，Win 每语种多留 `591` 键）；桌面非英语包 macOS 继续落后 Win（核心 `20` 语种缺 `4` 键、`30+` 语种落后 `34` 键；Win `yo.json` 单文件 `607` 处值改）；`bundled-skills` 双端前进但仍分离（macOS `1797025253`［`2026-12-11`］vs. Win `1797351727`［`2026-12-15`］）。
+
+---
+
+## 上一桌面版本：19.9903.0（macOS / Windows，2026-12-10）
 
 详细改动见 [claude/2026-12-10_19.9903.0.md](claude/2026-12-10_19.9903.0.md)。基于官方 macOS（`darwin-universal` `.zip`，`437,141,559` B，`+2,841,241` B，SHA-256 `a490fc5c…`，`330` 成员［`0` 增删、`58` 变更］；经 Homebrew Cask 提交 `28fc7be9b7` 恢复）与 Windows（`win32-x64` `.msix`，`334,118,763` B，`+1,901,749` B，SHA-256 `eb822b83…`，`175` 成员［`0` 增删、`33` 变更］；`AppxSignature.p7x` DigiCert 证书链与 `18.57950.2` `0` 行差异）严格对比 **`18.57950.2` → `19.9903.0`** 的静态差分（共享构建 ID `12b14dcbe79700be693fe7914cb6e58b278f80f9`［`2026-12-10T06:59:35Z`］；macOS `RELEASES.json` `pub_date` `2026-12-10T07:16:09Z` / 北京时间 `2026-12-10 15:16:09`；Windows `RELEASES` `2026-12-10T16:12:06Z` / 北京时间 `2026-12-11 00:12:06`；距 `18.57950.2` macOS 约 11 小时 / Win 约 19.5 小时；**不含 Linux**，`2026-12-11` 实拉 APT 索引［共 `78` 个包］已收录 `18.57950.2` 与 `19.9903.0` `.deb`［`204,783,632` B，SHA-256 `41a377c1…`］但未解包；后续热修 `19.9903.1` 亦未纳入；未做 macOS `codesign` 信任链或 Windows Authenticode/BlockMap 全量验签，未运行包体）：
 
@@ -17,22 +33,6 @@
 - **`ion-dist.asar` 大重构（`React 19.3.1`）与三处跨平台合流打破**：
   - `ion-dist.asar` 重构（`8,682 → 6,939` 文件、`+6,202/−7,945/~49`、React `19.2.7 → 19.3.1`、`pierreWorker*` → `highlightWorker`［`931 KB`］+ `highlightWorkerWithWasm`［`1.55 MB`］、`+images/artifact-icons/`、`en-US` `+1,600` 至 `53,085` 键），`3` 组 3P 门控保留并按平台拆分 `secret` 前缀。
   - 三处跨平台合流打破：（1）`ion-dist.asar` 退回双端独立构建（macOS `234.27 MB`［`1796886400`］vs Win `235.86 MB`［`1796886102`］，`+1.59 MB` 全在非英语 i18n）；（2）非英语 i18n 分化——Win 拉满新翻译快照，macOS 每语种滞后 `48–60` 桌面键与 `1,423` Web 键（`frame-shell` 滞后 `22`）；（3）`bundled-skills` 分裂——macOS 回退至 `1794960783`（`2026-11-18`），Win 前进至 `1796875379`（`2026-12-10`）。
-
----
-
-## 上一桌面版本：18.57950.2（macOS / Windows，2026-12-10）
-
-详细改动见 [claude/2026-12-10_18.57950.2.md](claude/2026-12-10_18.57950.2.md)。基于官方 macOS（`darwin-universal` `.zip`，`434,300,318` B，`−95,633` B，SHA-256 `124a5925…`，`330` 成员［`0` 增删、`57` 变更］）与 Windows（`win32-x64` `.msix`，`332,217,014` B，`−88,565` B，SHA-256 `4b416b9f…`，`175` 成员［`0` 增删、`27` 变更］；`AppxSignature.p7x` DigiCert 证书链与 `18.57950.1` `692` 行 `0` 差异）严格对比 **`18.57950.1` → `18.57950.2`** 的静态差分（共享构建 ID `a2c398029e0bbd446dd069781ec3fae5d4c37b59`［`2026-12-09T19:44:36Z`］；macOS `RELEASES.json` `pub_date` `2026-12-09T20:06:23.018Z` / 北京时间 `2026-12-10 04:06:23`；Windows `RELEASES` 北京时间 `2026-12-10 04:46:59`；距 `18.57950.1` 约 24.5 小时；**不含 Linux**，`2026-12-10` 实拉 APT 索引［共 `76` 个包］已收录 `claude-desktop 18.57950.1` `.deb`［`204,624,272` B］，`18.57950.2` `.deb` 尚未发布；未做 macOS `codesign` 信任链或 Windows Authenticode/BlockMap 全量验签，未运行包体）：
-
-- **隔日纯维护热修、`ion-dist.asar` 连续双端同件（第 `2` 版）与非英语翻译质量维护**：
-  - **`ion-dist.asar` 保持双端字节同件（`−21` B）**：双端继续打包完全相同的 `234,063,087` B 归档（SHA-256 `dceaefff…`、`8,682 / 8,682` 内部文件一致、共享 `build-timestamp` `1796845855`［`2026-12-09T19:50:55Z`］，且 macOS `Info.plist` 与 Windows `claude.exe` 内嵌完整性哈希同为 `3ea1fac9…`）。内部仅 `+18 / −18 / ~15`（`4` 处 rename）；`custom-3p-gated-imports.json` 维持同一组 `3` 门（`cai_ancient_locket`/`cai_dreamy_mountain`/`cai_vast_rain`），`secret` 入口 chunk 前缀随产物重建轮换。
-  - **L10n 质量复审（`en-US` 双层零变化）**：桌面端（`2,296` 键）与 Web 前端（`51,485` 键）的 `en-US` 文案及 `managedConfigSchemas.js`（`860df952…`）均零变化；桌面 `25` 个（`±1–57` B）与 Web `10` 个（`±1–181` 处，如德语 *zu* 清理、简体中文“跟进→关注”、俄语等）非英语语言包完成措辞修正，双端维持 `42 / 43` 个桌面语言文件字节一致（唯一残差仍为 Win `en-US.json` `+2,308` B CRLF）。
-- **内嵌引擎元数据三件套全部推进 + 协议面与内置技能更新**：
-  - 同步推进 **Claude Code CLI manifest `2.1.337 → 2.1.341`**（`commit 880a43ce… → 8712e182…`，`buildDate 2026-12-09T16:26:00Z`，承载 chunk `+386` B，英文 prose 文案 diff 为零）、**`model-catalog` `7260 → 7355`**（`issued_at 2026-12-09T19:38:21Z`）与 **`@anthropic-ai/claude-agent-sdk` `0.3.337 → 0.3.341`**（`sdk-D6_-X8TX.js` `870,122` B → `sdk-KSKCkGed.js` `751,209` B，**`−118,913` B**，双端同件，主导 `app.asar` 净缩：macOS `−210,842` B / Win `−198,049` B；新增 `sdkAsksWhenAutoModeCannotCheck`）；`bundled-skills` 双端同步推进至 `agentSkillsRef` `1796837483`（`6` 个共享 `.skill` 双端同字节）。
-  - **`eipc` 稳定在 `32` 通道（`+0 / −0`，marker UUID 轮换）**；**`CLAUDE_*` 环境变量双端同向 `+38 / −9`**（macOS `1,313 → 1,342` / Win `1,309 → 1,338`，由 SDK `0.3.341` + `CLAUDE_RUNNER_*` 7 件族带入，退役 `AMBER_ASTROLABE`/`BASALT_COVE`/`GORSE_PLOVER` 等）；**聚合 URL 净减 `−2`**（`1,584 → 1,582` / `1,583 → 1,581`，移除 `https://beacon.claude-ai.staging.ant.dev` 与 `https://claude-staging.fedstart.com`；仅变化文件子集出现的 `14` 条 URL 经全语料核对在 `18.57950.1` 均已存在）。
-- **原生层与 Electron 底座全线零代码改动**：
-  - Electron `45.6.1`（`9` 项 Fuses `010011011`，连续三版逐字节不变）**双端 `.text` 零字节代码改动**（macOS `Electron Framework` FAT 双切片仅 `8` 处 `__TEXT` 之外的镜像摘要/CMS 差区合计 `18,736` B；Windows `claude.exe` 仅 `6` 处头/版本资源/ASAR 清单/Authenticode 重签差区合计 `3,681` B；macOS entitlements 逐字节一致，Windows `AppxManifest.xml` `±0` B）。
-  - `18.57950.1` 的工具链重建潮未再现，全部 `±0` B 原生件（`claude-native-binding.node`、`cowork-svc.exe`、`node-pty`、Windows `21` 个 DLL/EXE、macOS `8` 个原生件、`smol-bin` 镜像［Win VHDX 扇区差收敛至 `5 / 73,728` = `0.007%`］）均为纯重签（Win `claude-native-binding.node`/`chrome-native-host.exe` 同步轮换 `.rdata` 构建时间戳槽），macOS `libScriptText.dylib` 随主进程 JS 同步缩减 `−98,400` B。
 
 ---
 

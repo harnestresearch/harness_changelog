@@ -2,9 +2,22 @@
 
 English | [简体中文](zh-CN/dsh.md) · **Highlight** | [Full Detail](full/dsh.md)
 
-> See [dsh/README.md](dsh/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering DeepSeek Harness (`@deepseek-ai/dsh` CLI/Web & `@deepseek-ai/dsh-desktop`, currently tracking prerelease `0.3.0-rc.2`).
+> See [dsh/README.md](dsh/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering DeepSeek Harness (`@deepseek-ai/dsh` CLI/Web & `@deepseek-ai/dsh-desktop`, currently tracking prerelease `0.3.0-rc.3`).
 
-## 0.3.0-rc.2 — Prerelease (2026-12-14)
+## 0.3.0-rc.3 — Prerelease (2026-12-16)
+
+Prerelease (`dsh-v0.3.0-rc.3`, official GitHub Release `published_at`: `2026-12-16 16:22:41 UTC+8` / `2026-12-16T08:22:41Z` UTC; git release tag commit `181d6850adc` at `2026-12-16 14:24:43 UTC+8`) succeeding `dsh-v0.3.0-rc.2` (`2026-12-14`). See [dsh/2026-12-16_0.3.0-rc.3.md](dsh/2026-12-16_0.3.0-rc.3.md) for highlights, official-vs-source comparison, gating/platform boundaries, and migration summaries, or [full/dsh/2026-12-16_0.3.0-rc.3.md](full/dsh/2026-12-16_0.3.0-rc.3.md) for full technical details. _(Read-only git tag diff and official Release metadata only; no runtime execution or build/test verification.)_
+
+### Highlights
+
+- **Computer Use & `computer-use` Skill Enabled by Default (`3` New Upgrade Guides)**: Switches **Computer use** (`ui-cua.enabled`) to **ON by default** on macOS and Windows for profiles that do not explicitly set it to `false` (Linux omitted; explicit `false`, saved app grants, and default-blocked system input unchanged), and enables the built-in `computer-use` skill by default (`offerSkill: true`, with updated disruption/failure/approval rules and a mandatory-read-before-use description).
+- **One-Time First-Use Notice & 30-Second Auto-Reject Countdown**: Shows a one-time in-composer introduction card (**New feature: computer use**, 8 locales; highlights macOS Accessibility & Screen Recording permissions with a prominent **Plugin settings** button on macOS) before the first application selection on Web/Desktop profiles with no saved grants, and adds a Host-enforced **30-second** countdown (`Reject (Ns)` / `Got it (Ns)`) to CUA prompts (permanently cleared on pointer move, focus, keypress, or switching the Session into view; waived on the immediate app approval after manual first-use dismissal).
+- **Virtual Pointer in Floating Previews & Preview Reliability**: Renders the agent's virtual pointer (movement, drag trace lines, single/double-click ripples, or static reduced-motion indicator) over Desktop Computer Use screen-cast previews without opening a second capture stream; keeps preview drags/resizes active through pointer-capture loss (shielding embedded pages); and reuses a live parent preview for attached macOS child windows/sheets/menus.
+- **Chat Mode Web-Tools Scope & macOS/Windows CUA Fixes**: Restricts built-in **Chat** mode (Web, Desktop, `sdk-preset`) to `web_search` and `web_fetch` (other tools return `UNKNOWN_TOOL`) and omits the routine `Current working directory` line; excludes the macOS click-through pointer/glow panel from screenshot window pickers via SkyLight; unifies Windows held-input tracking so queued window-message and system presses release in reverse order on failure/cancellation/reset/disconnect (unwinding interrupted chords, clicks, and drags); and excludes transient top-level UWP `CoreWindow` handles while dropping strict scaled-capture pixel-size failures on Windows.
+
+---
+
+## Prior Prerelease: 0.3.0-rc.2 (2026-12-14)
 
 Prerelease (`dsh-v0.3.0-rc.2`, official GitHub Release `published_at`: `2026-12-14 16:36:36 UTC+8` / `2026-12-14T08:36:36Z` UTC; git release tag commit `3c8592f5417` at `2026-12-14 15:17:45 UTC+8`) succeeding `dsh-v0.3.0-rc.1` (`2026-12-12`). See [dsh/2026-12-14_0.3.0-rc.2.md](dsh/2026-12-14_0.3.0-rc.2.md) for highlights, official-vs-source comparison, gating/platform boundaries, and migration summaries, or [full/dsh/2026-12-14_0.3.0-rc.2.md](full/dsh/2026-12-14_0.3.0-rc.2.md) for full technical details. _(Read-only git tag diff and official Release metadata only; no runtime execution or build/test verification.)_
 

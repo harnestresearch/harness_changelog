@@ -2,9 +2,25 @@
 
 English | [简体中文](../zh-CN/full/dsh.md) · [Highlight](../dsh.md) | **Full Detail**
 
-> See [dsh/README.md](dsh/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering DeepSeek Harness (`@deepseek-ai/dsh` CLI/Web & `@deepseek-ai/dsh-desktop`, currently tracking prerelease `0.3.0-rc.2`).
+> See [dsh/README.md](dsh/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering DeepSeek Harness (`@deepseek-ai/dsh` CLI/Web & `@deepseek-ai/dsh-desktop`, currently tracking prerelease `0.3.0-rc.3`).
 
-## 0.3.0-rc.2 — Prerelease (2026-12-14)
+## 0.3.0-rc.3 — Prerelease (2026-12-16)
+
+See [dsh/2026-12-16_0.3.0-rc.3.md](dsh/2026-12-16_0.3.0-rc.3.md) for full details.
+
+### Overview
+
+`dsh-v0.3.0-rc.3` (official GitHub Release `published_at` `2026-12-16 16:22:41 UTC+8` / `2026-12-16T08:22:41Z` UTC; git release tag commit `181d6850adc` at `2026-12-16 14:24:43 +0800`, with vendor patch bump `024c564b684` in PR #10629 and version bump `6ad8a335721` in PR #10630 followed by PR #10598 & #10635) is the third `0.3.0` **release candidate** succeeding ancestor tag `dsh-v0.3.0-rc.2` (`3c8592f5417`, published `2026-12-14 16:36:36 UTC+8`) across `98` commits (`13` first-parent commits/merges) and `713` changed files (`+6,445 / -1,665` lines: `469` modified `package.json` manifests + `244` non-manifest files, `0` renames/deletes; `509 → 509` packages, `3` added + `0` updated `docs/upgrade-guide` entries; verified strictly from read-only git tag objects and official Release metadata without runtime execution).
+
+### Default-On Computer Use, Approval Timeouts & First-Use Notice, Preview Virtual Pointer, Chat Tool Allowlist & Native Fixes
+
+- **Default-On Computer Use, Default `computer-use` Skill, Blocking Deadlines & First-Use Notice (`PR #10585`, #10396, #10592, #10598)**: Flips `ui-cua.enabled` default `false → true` on macOS/Windows (Linux omitted; `blockSystemInput: true` unchanged) and `CuaConfigFields.offerSkill` default `false → true` with expanded `assets/computer-use.md` (`+131 / -17`) and mandatory-read description; adds `timeoutMs` / `QuestionDeadline` / `watchTimeout` / `holdTimeout` (both `owner-only` in LiveShare) & `ASK_TIMED_OUT` to `dsh-user-questions`, `autoReject` countdown + `mainView`/interaction holds to `ui-user-questions` & `ui-approval`, and `CuaConfigFields.approvalTimeoutMs` (`default 30_000`, gated to `ctx.get('cuaInputPreference') !== undefined` with `0`-line net diff on `web-app/cua.patch.yml`); adds one-time in-composer `cua-first-use` notice (`isCuaFirstUseQuestion()` host-only `detail` discriminator, `firstUseDismissed` in `CuaPermissionStore`, `firstUseGate` cross-Session dismissal, `8` locales, macOS permission prompt, waiving timeout on the immediate app approval).
+- **Preview Virtual Pointer Overlay, Drag Resilience & macOS Attached-Window Reuse (`PR #10397`, #10611, #10635)**: Adds `ctx.appCastOverlays` and keyed root slot `app-cast.overlay` in `dsh-app-cast`, plus `dsh-cua-animations/client` (`key: 'cua-pointer'`, `PointerCue` Zod schema, CSS-interpolated `Pointer.tsx`, native `watch`/`unwatch` & `{"event":"cursor"}`, atomic `renameSync` rebuild of `dsh-cua-animator` in `native/build.mjs`); moves `Panel.tsx` drag/resize tracking to window capture-phase listeners + `blur` with `data-dragging` fullscreen `::before` shield; resolves live macOS captures via `SLSWindowIteratorGetParentID` + AX (`presentationTargets`), gates `includeChildWindows(for:)`, restores parent `overlayTarget` when a child leaves, and retains hidden `FrameRx` receivers in `frameAttacher()` until `channel.closed`.
+- **Chat Tool Allowlist, macOS/Windows Native CUA Fixes & Release Bumps (`PR #10622`, #10556, #10506, #10553, #10629, #10630)**: Adds `Config.allow?: string[]` to `dsh-tool-registry-native` and `Config.required?: boolean` to `dsh-working-directory-context` (both `web-app` & `sdk-preset` `presets/chat.patch.yml` set `allow: [web_search, web_fetch]` and `required: false`); sets SkyLight `IgnoreForScreencaptureWindowSelection` on macOS `FeedbackPanel` before order-in; tracks queued Windows window-message holds alongside system holds in `HeldInputs.cs` (`mode: "system" | "window"`, STA reverse-order release, chord/click/drag unwinding, dropping gone controls); excludes top-level `Windows.UI.Core.CoreWindow` handles and removes strict `PixelWidth`/`PixelHeight` `WINDOW_CHANGED` throws in `WindowCapture.cs`; adds `3` upgrade guides (`cua-default-enabled`, `computer-use-skill`, `chat-tools`); patch-bumps all `18` `vendor/*` packages (`0` code diffs, releasing `adapter-lark 4.0.2`) and bumps `450` manifests to `0.3.0-rc.3`.
+
+---
+
+## Prior Prerelease: 0.3.0-rc.2 (2026-12-14)
 
 See [dsh/2026-12-14_0.3.0-rc.2.md](dsh/2026-12-14_0.3.0-rc.2.md) for full details.
 

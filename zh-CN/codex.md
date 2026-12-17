@@ -2,7 +2,27 @@
 
 [English](../codex.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/codex.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 442 个统一版本索引（`26.x` 桌面端 232 个 + `1.x` 移动端及早期 macOS 210 个）见 [codex/README.md](codex/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 444 个统一版本索引（`26.x` 桌面端 234 个 + `1.x` 移动端及早期 macOS 210 个）见 [codex/README.md](codex/README.md)。
+
+## 最新 macOS / Linux 桌面版：26.1212.42035（macOS / Linux，2026-12-16）
+
+核心亮点见 [codex/2026-12-16_26.1212.42035.md](codex/2026-12-16_26.1212.42035.md)，完整技术细节见 [full/codex/2026-12-16_26.1212.42035.md](full/codex/2026-12-16_26.1212.42035.md)。_（官方 macOS Sparkle `appcast.xml` `pubDate`：`2026-12-16 07:38:30 UTC` / 北京时间 `2026-12-16 15:38:30`，构建号 `42895`，`arm64`，最低 macOS `13.0`，HTTP `Last-Modified` `07:40:49 GMT`；Ubuntu/Debian APT `stable` `.deb`：`InRelease` `Date` `2026-12-16 07:00:45 UTC` / `15:00:45` UTC+8，池直链 HTTP `Last-Modified` `07:37:38 GMT` / `15:37:38` UTC+8，`latest/chatgpt_amd64.deb` `Last-Modified` `07:38:29 GMT` / `15:38:29` UTC+8，`amd64`；官方未发布更新说明。基于官方 macOS `arm64` `.zip`［raw-message Ed25519 Sparkle 验签通过］与 Linux `amd64` `.deb`［`gpgv` 验签 `InRelease` → `Packages` 校验链闭合］严格对比 `26.1212.41233`［`42490`］→ `26.1212.42035`［`42895`］的静态差分；macOS `appcast.xml` 中间条目 `26.1212.41730`［`42668`，`11:05:15` UTC+8，Linux APT 无对应包］未拆包。同日约 `18:00 CST` Windows CDN 核查确认 `windows-store-update.json` 已于 `15:45:55` UTC+8 从 `26.1212.5073.0` / `41233` 直接跳切至 `26.1212.5555.0` / `releaseVersion 26.1212.42035`［跳过从未在公开 CDN 挂出的 `5073.0`］，但 `windows-release.json` 仍停留 `26.1212.4238.0`［其版本化直链仍返回 HTTP 200］，版本化 `5555.0` MSIX 返回 HTTP 404，固定入口仍停留 `26.1212.4238.0`。未运行任何包体，静态接线不代表服务端已放量。）_
+
+- **Chromium 跨 patch 升级（`159.0.8154.59 → 159.0.8154.108`），Electron 维持 `42.3.0`**：自 `26.1209.21055`（`158 → 159`，上游 `8154` 分支前进 `846` 提交）以来首个 Chromium 实质版本变化，Electron 保持 `42.3.0` 不变。macOS 侧 `Codex Framework` 整树改名（`+280 / −280`）并重编主二进制（`+429.2` KB / `+0.15%`，全量 `.zip` `+185.7` KB，Sparkle 增量包 `22.93` MB ≈ `3.19%`）；Linux 侧重编 `ChatGPT`（`+69.6` KB）、`4` 个共享库、`resources.pak`、`55` 个 `locales/*.pak`、crashpad 与 V8 快照（`.deb` `−7.4` KB / `Installed-Size +72` KB）。
+- **渲染端极小改动：`getMenuPortalContainer` 预备接线（`+421` B，静态观察）**：`webview.asar`（双端 `+421` B，共享交集 `15,091 / 15,093` 连续第三版同字节）全树 `8` 类功能字符串集合（含 `grpc_event`）完全等值且计数零漂移；唯一真代码变化位于 `832345`（`+421` B），为目的地/探索菜单新增可选 `getMenuPortalContainer?.()` 捕获挂载容器（provider 未随包，当前行为预计等价）。
+- **主进程 JS 源码静止与连续第三版零引擎重编**：`app.asar`（macOS `+4` B、Linux `0` B，各 `53` 变）无 `.js` 源码改动，仅更新 `package.json`、两份 `.codex-native-module-build.json` 与 `49` 件等尺寸再生成 `.owl-cjs-cache` 及索引（抽验仅头部 `7` 字节 stamp 差）。Codex CLI（`0.178.0-alpha.5`）、`Skydive.app`、`Codex Computer Use.app`、`cua_node` 依赖与 MCP（`9` 工具、`server.mjs`）逐字节不变；`4` 项 App 线插件升至 `26.1212.42035` 并常规重签（`browser-service.mjs` 仅版本串轮换）。
+
+---
+
+## 上一 macOS / Linux 桌面版：26.1212.41233（macOS / Linux，2026-12-16）
+
+核心亮点见 [codex/2026-12-16_26.1212.41233.md](codex/2026-12-16_26.1212.41233.md)，完整技术细节见 [full/codex/2026-12-16_26.1212.41233.md](full/codex/2026-12-16_26.1212.41233.md)。_（官方 macOS Sparkle `appcast.xml` `pubDate`：`2026-12-16 00:01:22 UTC` / 北京时间 `2026-12-16 08:01:22`，构建号 `42490`，`arm64`，最低 macOS `13.0`，HTTP `Last-Modified` `00:04:04 GMT`；Ubuntu/Debian APT `stable` `.deb`：`InRelease` `Date` `2026-12-15 21:53:20 UTC` / `2026-12-16 05:53:20` UTC+8，池直链 HTTP `Last-Modified` `00:01:39 GMT` / `08:01:39` UTC+8，`latest/chatgpt_amd64.deb` `Last-Modified` `00:02:28 GMT` / `08:02:28` UTC+8，`amd64`；官方未发布更新说明。基于官方 macOS `arm64` `.zip`［raw-message Ed25519 Sparkle 验签通过］与 Linux `amd64` `.deb`［`gpgv` 验签 `InRelease` → `Packages` 校验链闭合］严格对比 `26.1212.32238`［`41890`］→ `26.1212.41233`［`42490`］的静态差分；同日 `10:01 CST` Windows CDN 核查确认 `windows-store-update.json` 已于 `08:09:36` UTC+8 切至 `26.1212.5073.0` / `releaseVersion 26.1212.41233`，但 `windows-release.json` 仍停留 `26.1212.4238.0`［其版本化直链仍返回 HTTP 200］，版本化 `5073.0` MSIX 返回 HTTP 404，固定入口仍停留 `26.1212.4238.0`。未运行任何包体，静态接线不代表服务端已放量。）_
+
+- **已追踪版本中最小增量（macOS `.zip` `+5.6` KB、增量包 `2.85` MB，Linux `.deb` `−12.5` KB）**：极小同步版本（macOS `.zip` `+5,577` B / `+0.0008%`，Sparkle 增量包 `2.85` MB ≈ `0.40%`；Linux `.deb` `−12,468` B / `Installed-Size +2` KB；双端全包零增删，macOS `132` 变 / Linux `21` 变，Linux `.deb` **无任何二进制变化件**）。
+- **唯一实质变动：渲染端遥测面扩张（`785732`，`+11` 项 `grpc_event` 事件名，静态观察）**：`webview.asar`（双端同增 `+2,020` B，共享交集 `15,091 / 15,093` 同字节）维持主 chunk `785732`（双端同增 `+2,013` B），伴随唯一换号分块（`903295 → 735515`，`−858` B），CSP 零变化；七类非遥测字符串集合（`kebab`、`ipc`、`rpc`、`gate`、`date`、`slug`、`persist`）连出现计数均零漂移，唯一新增为 **`11` 项遥测事件名**，覆盖 Artifacts（`artifact_session`/`codex_artifacts`/`execute_artifact_code`/`inspect_artifact`）、Spaces Sheets / 办公文档（`create_presentation`/`create_spaces_sheet`/`create_spreadsheet`/`import_spaces_sheet`）、Desktop Routing（`desktop_routing_calls`/`desktop_routing_turn`）与 Voice Chat（`voice_chat`）。
+- **主进程、引擎、壳层、伴随应用、CUA 与 MCP 全面静止**：双端 `app.asar` 体积零变化（`0` B 差量），唯一变化件仅为 `package.json` 版本/构建号两行（`65` 语种菜单、`.mcp.json` `9` 工具、`server.mjs` 与早期引导模块均逐字节不变）；Codex CLI（`0.178.0-alpha.5`）与 Chromium（`159.0.8154.59`）连续第二版零重编，macOS 专属 `Skydive.app` / `Codex Computer Use.app` / `computer-*` 插件（`1.0.1002552`）及 `@oai/cua` / `@oai/cua-repl` 文档亦零变化，`browser-service.mjs` 仅轮换两处版本串并伴随常规 App 线插件重签。
+
+---
 
 ## 最新 Windows 桌面版：26.1212.4238.0（Windows，2026-12-15）
 
@@ -24,26 +44,6 @@
 
 ---
 
-## 最新 macOS / Linux 桌面版：26.1212.32238（macOS / Linux，2026-12-15）
-
-核心亮点见 [codex/2026-12-15_26.1212.32238.md](codex/2026-12-15_26.1212.32238.md)，完整技术细节见 [full/codex/2026-12-15_26.1212.32238.md](full/codex/2026-12-15_26.1212.32238.md)。_（官方 macOS Sparkle `appcast.xml` `pubDate`：`2026-12-15 08:30:00 UTC` / 北京时间 `2026-12-15 16:30:00`，构建号 `41890`，`arm64`，最低 macOS `13.0`，HTTP `Last-Modified` `08:32:10 GMT`；Ubuntu/Debian APT `stable` `.deb`：`InRelease` `Date` `2026-12-15 07:16:33 UTC` / `15:16:33` UTC+8，池直链 HTTP `Last-Modified` `08:30:43 GMT` / `16:30:43` UTC+8，`latest/chatgpt_amd64.deb` `Last-Modified` `08:31:31 GMT` / `16:31:31` UTC+8，`amd64`；官方未发布更新说明。基于官方 macOS `arm64` `.zip`［raw-message Ed25519 Sparkle 验签通过］与 Linux `amd64` `.deb`［`gpgv` 验签 `InRelease` → `Packages` 校验链闭合］严格对比 `26.1212.21740`［`41015`］→ `26.1212.32238`［`41890`］的静态差分；同日 `18:03 CST` Windows CDN 核查确认 `windows-store-update.json` 已于 `16:42:27` UTC+8 切至 `26.1212.4238.0` / `releaseVersion 26.1212.32238`，但 `windows-release.json` 仍停留 `26.1212.2500.0`，版本化 `4238.0` 与 `2500.0` MSIX 均返回 HTTP 404，固定入口仍停留 `26.1212.2500.0`。未运行任何包体，静态接线不代表服务端已放量。）_
-
-- **macOS `Skydive.app` 伴随应用重建（`26.1213.1002518 → 26.1214.1002552`）与 Computer-Use 同步轮换**：双端同步小幅更新（macOS `.zip` `+525.9` KB、Sparkle 增量包 `55.5` MB ≈ `7.7%`；Linux `.deb` `+765.0` KB / `Installed-Size +378` KB；双端全包零增删），macOS 专属 `Skydive.app` 真重编主二进制 `MacOS/Skydive`（`+71.2` KB）并更新 `DockArtwork` plist、图标与 `Assets.car`，配套 `Codex Computer Use.app` 及四个 macOS 专属 `computer-*` 插件同步轮换 `1.0.1002518 → 1.0.1002552`。
-- **原生菜单 `65` 语种刷新（退场 `space.newPage`）与主进程零代码变化**：双端 `app.asar`（均 `−3,689` B）主进程 JS 零改动，仅更新 `package.json` 版本元数据与全部 `65` 份 `native-menu-locales/*.json`，全语言移除 Space「新建页面」菜单键（`sidebarFeatureNavigation.space.newPage`）并打磨更新确认、关于页构建日期、工作区策略恢复及退出确认文案。
-- **渲染端轻重建（`785732` `+637` B）、CUA 文档刷新与引擎/MCP 零变化（静态接线）**：`webview.asar`（双端共享交集 `15,091/15,093` 同字节）维持主 chunk `785732`（`+637` B，主 chunk 八类集合全等），全树口径新增 model-picker power-slider orbit/lenses `data-*` 属性（`+5`）与遥测事件（`burst_canceled`/`persistent_mode`），CSP 零变化；`@oai/cua` 简化文档发射流程且 `@oai/cua-repl` 新增 model change announcement 触发 `await cua.rewriteDocumentation()`；Codex CLI（`0.178.0-alpha.5`）、Electron/Chromium（`159.0.8154.59`）与 MCP（`9` 工具、`server.mjs`）零重编/零功能变化。
-
----
-
-## 上一 macOS / Linux 桌面版：26.1212.21740（macOS / Linux，2026-12-15）
-
-核心亮点见 [codex/2026-12-15_26.1212.21740.md](codex/2026-12-15_26.1212.21740.md)，完整技术细节见 [full/codex/2026-12-15_26.1212.21740.md](full/codex/2026-12-15_26.1212.21740.md)。_（官方 macOS Sparkle `appcast.xml` `pubDate`：`2026-12-14 16:45:38 UTC` / 北京时间 `2026-12-15 00:45:38`，构建号 `41015`，`arm64`，最低 macOS `13.0`，HTTP `Last-Modified` `16:47:59 GMT`；Ubuntu/Debian APT `stable` `.deb`：`InRelease` `Date` `2026-12-14 03:10:43 UTC` / `11:10:43` UTC+8，池直链 HTTP `Last-Modified` `16:46:24 GMT` / `00:46:24` UTC+8，`latest/chatgpt_amd64.deb` 观测时间 `00:47:13` UTC+8，`amd64`；官方未发布更新说明。基于官方 macOS `arm64` `.zip`［raw-message Ed25519 Sparkle 验签通过］与 Linux `amd64` `.deb`［`gpgv` 验签 `InRelease` → `Packages` 校验链闭合］严格对比 `26.1209.41427`［`40556`］→ `26.1212.21740`［`41015`］的静态差分；同日 `05:02 CST` Windows CDN 核查确认 `windows-store-update.json` 已于 `00:56:00` UTC+8 切至 `26.1212.2500.0` / `releaseVersion 26.1212.21740`，但版本化 MSIX 返回 HTTP 404 且固定入口仍停留 `26.1209.5187.0`。未运行任何包体，静态接线不代表服务端已放量。）_
-
-- **macOS 专属伴随应用 `Skydive.app` 进场与本地 PDF / XLSX 解析栈**：中大量级更新（macOS `.zip` `+30.4` MB、Sparkle 增量包 `174.4` MB ≈ `24.3%`；Linux `.deb` `+1.36` MB / `Installed-Size +16` MB），macOS 端新增 `42` 文件伴随应用 **`Skydive.app`**（`com.openai.sky.dive` `26.1213.1002518`、`18.2` MB Swift 二进制、`LiveKitWebRTC.framework`、`SkydiveHelper.plist` LaunchAgent，配套 `codex-app-skydive` RPC 并退场 `native-companion`）；双端同步新增 PDF/XLSX 解析栈（`cmaps/` ×169、`standard_fonts/` ×16、`unpdf`/`ssf`/`sax`）并重构 **`visualize`** 插件（撤除 `19` 篇单图文档 → 模块化 `components/*` + `acorn.mjs`/`check.mjs`/`save.py`）。
-- **MCP 新增 `create_side_chat`、Codex CLI 换挡 `0.178.0-alpha.5` 与主进程 `projectTurnMetadata`**：`codex_app` `.mcp.json` 新增 **`create_side_chat`**（`approval_mode: "prompt"`，`app-server-host-817` 可选 `prompt`），`server.mjs`（`+3.4` KB，打破多版 `05b114c1…` 纪录）引入六通道 model-context encoder；Codex CLI 引擎由稳定版切回 **`0.177.4 → 0.178.0-alpha.5`**（macOS `+6.3` MB / Linux `+7.5` MB，`buildCommit 50c90d2e… → 9776d3c2…`，无新顶层内置工具；Chromium `159.0.8154.59` 同版壳重编），Node 升至 `v24.24.0`，`@oai/sky` 升至 `0.8.6`，`sharp` 升至 `0.35.6`；`app.asar`（`+7.0%`/`+6.8%`）新增模块 `335`（`projectTurnMetadata`）、重编 `AsbRpcClient`/`PortalProtocol`（`584 → 428`）并新增 `codex-app-{turn-metadata,sidebar-sync}` RPC。
-- **渲染端全量重建（`448563 → 785732`，`+5.1%`，静态接线）**：`webview.asar` 全量重建（双端共享交集 `15,066/15,068` 同字节），新增 `workers/`（`5` 件本地语音/听写音频 worklet）、`_octane/data-worker.js`（`36.2` KB）及 `octane-*`/`unified-sidebar`/`pull-request-search`/`add-dots` 面、扩容 `33` 件 `System.*` `.NET WASM` 程序集并刷新 `orbit-character-*` 资源，同时在 `index.html` CSP 中移除 `wss://realtime.{chatgpt,chatgpt-staging}.com/phone` 并轮换遥测（`grpc_event +214/−83`，退场 `calpico-*` 与旧 `metadata-v1…v9`/`pages`/`Spaces` 引导键）。
-
----
-
 ## 最新 Android 版：1.2026.342（Android，2026-12-13 Play）
 
 核心亮点见 [codex/2026-12-13_android-1.2026.342.md](codex/2026-12-13_android-1.2026.342.md)，完整技术细节见 [full/codex/2026-12-13_android-1.2026.342.md](full/codex/2026-12-13_android-1.2026.342.md)。_（Google Play 美区确认 `1.2026.342`，显示 `"Updated on Dec 12, 2026"`、内嵌时间戳 `1797128188` = 北京时间 `2026-12-13 10:16:28`；APKPure 归档日 `2026-12-13`，对比 `1.2026.335` / `2633521`；Play 无 What's New，官方更新日志无 Android 条目。基于同为 `20` 个 APK 拆分的归档 XAPK 样本只读静态对比，不含 iOS 与桌面端，未运行 APK、未做 `apksigner` 完整 RSA 密码学验签，客户端静态就绪不代表线上已开放。）_
@@ -55,6 +55,12 @@
 ---
 
 ## 其他平台近期重点版本
+
+- **Desktop（macOS / Linux）`26.1212.32238`（2026-12-15）** — [精简版](codex/2026-12-15_26.1212.32238.md) · [完整详情](full/codex/2026-12-15_26.1212.32238.md)
+  - 双端同步小幅更新（macOS `.zip` `+525.9` KB、增量包 `55.5` MB ≈ `7.7%`；Linux `.deb` `+765.0` KB / `Installed-Size +378` KB；双端全包零增删），macOS 专属 `Skydive.app` 重建（`26.1213.1002518 → 26.1214.1002552`，`MacOS/Skydive` `+71.2` KB，刷新 `DockArtwork` plist 与图标），配套 `Codex Computer Use.app` 及四个 macOS 专属 `computer-*` 插件同步轮换 `1002552`；全 `65` 语种 `native-menu-locales` 退场 `sidebarFeatureNavigation.space.newPage` 且主进程 JS 零改动（双端 `app.asar` 同降 `−3,689` B）；`webview.asar` 轻重建（`785732` `+637` B、双端 `15,091/15,093` 同字节，全树新增 `5` 项 model-picker power-slider orbit/lenses `data-*` 属性与 `burst_canceled`/`persistent_mode`，CSP 不变）；更新 `@oai/cua` 与 `@oai/cua-repl` 文档（model change announcement 触发 `await cua.rewriteDocumentation()`）；Codex CLI（`0.178.0-alpha.5`）、Chromium（`159.0.8154.59`）与 MCP（`9` 工具、`server.mjs`）不变。
+
+- **Desktop（macOS / Linux）`26.1212.21740`（2026-12-15）** — [精简版](codex/2026-12-15_26.1212.21740.md) · [完整详情](full/codex/2026-12-15_26.1212.21740.md)
+  - 中大量级更新（macOS `.zip` `+30.4` MB、增量包 `174.4` MB ≈ `24.3%`；Linux `.deb` `+1.36` MB / `Installed-Size +16` MB），macOS 专属引入 `42` 文件伴随应用 `Skydive.app`（`com.openai.sky.dive` `26.1213.1002518`、`LiveKitWebRTC.framework`、`SkydiveHelper.plist` LaunchAgent、`codex-app-skydive` RPC 并退场 `native-companion`），双端新增本地 PDF/XLSX 解析栈（`cmaps/` ×169、`standard_fonts/` ×16、`unpdf`/`ssf`/`sax`）与重构版 `visualize` 插件，Codex CLI 换挡至 `0.178.0-alpha.5`（Chromium `159` 同版壳重编），MCP 新增 `create_side_chat`（`approval_mode: "prompt"`）与 `server.mjs` 六通道 model-context encoder（`+3.4` KB），`app.asar` 新增 `projectTurnMetadata` 与 `codex-app-{turn-metadata,sidebar-sync}`，`webview.asar` 全量重建（`448563 → 785732` `+5.1%`、`workers/` `5` 件音频 worklet、`_octane/data-worker.js`、`33` 件 `System.*` `.NET WASM` 程序集、CSP 移除 `wss://realtime.*.com/phone`、`grpc_event +214/−83`）。
 
 - **Desktop（Windows）`26.1209.5187.0`（2026-12-13）** — [精简版](codex/2026-12-13_26.1209.5187.0.md) · [完整详情](full/codex/2026-12-13_26.1209.5187.0.md)
   - 三端同步小补丁轮（MSIX `+56.5` KB / 解包 `+418.9` KB，内部 `26.1209.41427` / `40556`，零增删、`123` 变），全部 `5` 件 Codex PE 引擎重编升至 `0.177.4`（`codex.exe` `+391.2` KB，Chromium `159.0.8154.59` 纯重签，中级 CA `G 026 [EOC] → G 028 [EOC]`），主 chunk `448563.52dbe3f1e8`（`−1,756` B，闭合三端 `41427` 收敛：Win↔macOS `14,920/14,921`、Win↔Linux `14,903/14,905`）将 `codex_onboarding` 与 `workspace_lookup_result` 下沉至 `942151`、`968828` 与换号 `295540 → 896463` 并落地 `"/"` 路由 `hideFirstNewThreadOnboardingPromos`，主进程新增 `local-work-originator-cutoff-at-ms` 与工作模式 `defaultToEveryday`（`STEPS_PROSE` 回退，渲染端 `925098` 同步跟进），MCP、技能与 `cua_node` 版本零变化。

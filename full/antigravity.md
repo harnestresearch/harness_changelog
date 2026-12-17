@@ -2,9 +2,21 @@
 
 English | [简体中文](../zh-CN/full/antigravity.md) · [Highlight](../antigravity.md) | **Full Detail**
 
-> See [antigravity/README.md](antigravity/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.40.1`)** and **Antigravity IDE (`2.10.0`)**.
+> See [antigravity/README.md](antigravity/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.41.1`)** and **Antigravity IDE (`2.10.0`)**.
 
-## Antigravity Desktop (Hub) 2.40.1 (2026-12-14)
+## Antigravity Desktop (Hub) 2.41.1 (2026-12-15)
+
+See [antigravity/2026-12-15_2.41.1.md](antigravity/2026-12-15_2.41.1.md) for full details.
+
+- **Fifth Version-Only Electron Shell (`1,194` Files, `package.json` Version Line Only) & macOS/Windows Signing Parity**
+  - `app.asar` (`7,675,748` B [`±0` B vs. `2.41.0`], SHA-256 `e74906a2… → e9b27e45…`, byte-identical across all six targets in both versions, extracted `22,440,777` B [`±0`]; Electron `44.9.1`, `app-update.yml`, `default_app.asar`, `node_modules/`, and `chrome-devtools-mcp` `1.12.0` unchanged) differs solely in `package.json` `"version": "2.41.0" → "2.41.1"`. Offline Mach-O verification across all nine non-LS macOS native binaries confirms identical `LC_UUID` and `__TEXT` section hashes (bundle-time re-signing only); Windows offline PE audit confirms `11/11` signed inner application PEs on `windows-x64` (`9` Google LLC/DigiCert rotated per release incl. `resources/elevate.exe` and `2.41.0`-added `agy-desktop-rtc.exe` + `2` byte-identical Microsoft redistributables) and `9/9` on `windows-arm64` (still without `agy-desktop-helper.exe`/`agy-desktop-rtc.exe`).
+- **Same-Branch Go `language_server` Write-Path Re-Landing (`2.41.1-6030960702128128`, `cl/1044616450`, Unrebased Baseline `1043649421`, `+64` B `darwin-arm`) & Frozen Registries**
+  - Verified at `cl/1044616450` across all six targets for a 6th consecutive release (`darwin-arm` `216,971,168` B `+64` B, `darwin-x64` `227,986,800` B `+12,432` B, `linux-x64` `267,985,896` B `+12,288` B, `linux-arm` `251,745,256` B `±0` B [same-size recompile with rotated SHA-256 & updated CL], `windows-x64` `239,346,328` B `+12,800` B, `windows-arm64` `224,192,152` B `+12,288` B; `Built on Dec 14 2026 18:44:40` PST / epoch `1797302680`): complete `google3/` symbol-path diff (`+8 / −1`, `213,838 → 213,845`) is **identical line-for-line to `2.40.0 → 2.40.1`** with all eight additions at `0` hits in `2.41.0` (`taskLogWriter` `flush`/`hasOutput`/`trimPendingErrorBuffer` + `splitCompleteUTF8Bytes` + `BattleModeFS.AppendFile`; `dbtrajectory.buildStepOnConflict` + `stepIndexKey` + SQL predicates `LENGTH(steps.%s) IS NOT LENGTH(excluded.%s)` / `steps.%s IS NOT excluded.%s` + `saveStepToDB`/`TruncateSteps` deferwraps, removing `Close.deferwrap1`).
+  - **Full `Fixes (2)` retrieval, zero drift & `2.41.0` feed removal**: Official `/api/changelog-details/hub.json` returned both `v2.41.1` fix descriptions (plus `v2.40.1`'s near-verbatim pair), triangulating the branch re-landing; Connect-RPCs (`415 = 415`), Mendel-prefixed flags (`135 = 135`), quoted kebab keys (`604 = 604`), CUA enum (`26 = 26`), `*ToolConfig` (`66 = 66`), `*.proto` (`741 = 741`), models (`34 = 34`), and all `15` tracked themes (`±0`) stay strictly frozen; six-target GCS `Last-Modified` (`2026-12-15 12:50:56–12:51:32 UTC+8`) matches download-page release times to the second; intermediate `2.41.0` (`4809739280973824` — archived separately in the `2.41.1` detail page: shell `45` modified / `3` deleted removing `certTrust.js`/`pinnedLsCert.js`/`testCerts.js`, LS `+8,050,000` B rebase `RPC 397 → 415`, macOS `3` companion binaries recompiled, first `windows-x64` `agy-desktop-rtc.exe`) was removed from the releases feed within 17 hours.
+
+---
+
+## Prior Hub Release: 2.40.1 (2026-12-14)
 
 See [antigravity/2026-12-14_2.40.1.md](antigravity/2026-12-14_2.40.1.md) for full details.
 
