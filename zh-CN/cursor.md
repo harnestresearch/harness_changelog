@@ -2,9 +2,21 @@
 
 [English](../cursor.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/cursor.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 455 个历史版本索引（含 435 个桌面版本至 `3.34.23` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 456 个历史版本索引（含 436 个桌面版本至 `3.35.4` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
 
-## 3.34.23（2026-12-15）
+## 3.35.4（2026-12-16）
+
+核心亮点见 [cursor/2026-12-16_3.35.4.md](cursor/2026-12-16_3.35.4.md)，完整技术细节见 [full/cursor/2026-12-16_3.35.4.md](full/cursor/2026-12-16_3.35.4.md)。_（官方 CDN 发布时间：Windows `x64` User Setup 北京时间 `2026-12-16 10:22:54` / `02:22:54` GMT，Windows `x64` System Setup `10:22:53` / `02:22:53` GMT，macOS DMG `10:22:52` / `02:22:52` GMT，Ubuntu/Linux `10:26:39` / `02:26:39` GMT；官方尚未发布 `3.35.4` 更新说明。本篇对比 **`3.34.23 → 3.35.4`**；代码级静态 diff 覆盖 Linux `x86_64` AppImage，Windows 仅作包身份核对，macOS 仅作壳层身份核对，iOS 不在覆盖范围。）_
+
+### 核心亮点
+
+- **Agent Host 默认接管、全套图标重设计与 VS Code `1.150` 重排**：将 `cursor_agent_host` 开关由 `false` 翻转为 `true`（唯一默认行为变化），智能体执行默认交由守护进程承载的 `agent-host`；重设计全尺寸应用图标（深色立方体→黑底白渐变立方体），`resources.pak` 瘦身 `−1.93 MB`，上游 VS Code 由 `1.147.0` 升至 `1.150.0`（内置 Node `24.24.0`），并结束桌面 `nls.keys.json` 冻结（新增 macOS 旧副本切换提示）。
+- **协议大扩容（`+143` 净增 Unary RPC）与 GrokBot 企业化管理**：`3.32.4` 以来最大单版 Unary RPC 增幅（`2,934 → 3,077`，另增 `2` 条服务端流与 `+333 / −129` 条 `aiserver.v1` 消息），新增组织/团队双层 SCIM 目录管理（Okta、Passkey 供应、IP 白名单、健康巡检）、自定义角色、Agentic 设置、`AccountMerge` 账户合并（`6` 条 RPC + 状态/证明/计费枚举）、私有工作器池与流式指令/睡眠编排，以及 App 发布访问请求与公开审查阻断。
+- **记忆同步 / Dream、TLS 1.3、Project 洞察、外部看板与旧协议退役**：`daemon.cjs`（`+2.26 MB`）新增默认关闭的 `memory-sync` / Dream 模块（`AgentHostMemoryService`）；新增 TLS 1.3 最低要求、P-384 签名开关、`remote_agent_host_redial` 重拨退避、`getProjectInsights`、Jira/Linear/Bitbucket DC/ADO 外部任务看板（`board-loader.cjs` `+461 KB`）、Falcon 网络搜索、`9` 条 Windows computer-use 动作级开关、ConPTY DLL 与 Bot MCP OAuth/共享邮箱；退役 RSI 及旧索引/遥测 RPC 族，并移出 `console.statsig.com`、`inference.tesla.com` 与 `tokens.bottlerocket.tesla.com`。
+
+---
+
+## 较早收录版本：3.34.23（2026-12-15）
 
 核心亮点见 [cursor/2026-12-15_3.34.23.md](cursor/2026-12-15_3.34.23.md)，完整技术细节见 [full/cursor/2026-12-15_3.34.23.md](full/cursor/2026-12-15_3.34.23.md)。_（官方 CDN 发布时间：Windows `x64` User Setup 北京时间 `2026-12-15 00:33:46` / `2026-12-14 16:33:46` GMT，Windows `x64` System Setup `00:33:45` / `16:33:45` GMT，macOS `00:33:44` / `16:33:44` GMT，Ubuntu/Linux `00:37:12` / `16:37:12` GMT；官方尚未发布 `3.34.23` 更新说明。本篇对比 **`3.34.14 → 3.34.23`**；代码级静态 diff 覆盖 Linux `x86_64` AppImage，Windows 仅作包身份核对，macOS 仅作壳层身份核对，iOS 不在覆盖范围。）_
 

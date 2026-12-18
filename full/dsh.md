@@ -2,9 +2,24 @@
 
 English | [简体中文](../zh-CN/full/dsh.md) · [Highlight](../dsh.md) | **Full Detail**
 
-> See [dsh/README.md](dsh/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering DeepSeek Harness (`@deepseek-ai/dsh` CLI/Web & `@deepseek-ai/dsh-desktop`, currently tracking prerelease `0.3.0-rc.3`).
+> See [dsh/README.md](dsh/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering DeepSeek Harness (`@deepseek-ai/dsh` CLI/Web & `@deepseek-ai/dsh-desktop`, currently tracking prerelease `0.3.0-rc.4`).
 
-## 0.3.0-rc.3 — Prerelease (2026-12-16)
+## 0.3.0-rc.4 — Prerelease (2026-12-17)
+
+See [dsh/2026-12-17_0.3.0-rc.4.md](dsh/2026-12-17_0.3.0-rc.4.md) for full details.
+
+### Overview
+
+`dsh-v0.3.0-rc.4` (official GitHub Release `published_at` `2026-12-17 19:51:53 UTC+8` / `2026-12-17T11:51:53Z` UTC; git release tag commit `22a53e17f6b` at `2026-12-17 18:45:39 UTC+8`, PR #10727 merging version bump `8039a8d2a74` after functional backport PR #10729 `d775c59e6ca` / `8cf7820f06d`) is the fourth `0.3.0` **release candidate** succeeding ancestor tag `dsh-v0.3.0-rc.3` (`181d6850adc`, published `2026-12-16 16:22:41 UTC+8`) across `4` commits (`2` first-parent merge commits) and `462` modified files (`+526 / -488` lines: `450` version-only `package.json` bumps + `12` non-manifest files, `0` adds/deletes/renames; `509 → 509` packages, `0` `vendor/*` bumps, `0` `pnpm-lock.yaml` changes, `0` added / `0` updated `docs/upgrade-guide` entries; verified strictly from read-only upstream git compare/diff and official Release metadata without runtime execution).
+
+### Optional Runtime `description` for `bash` & Terminal-Card Disambiguation
+
+- **Runtime/Schema Split in `@deepseek-ai/dsh-tool-bash` (`PR #10729`, backport of `#10715` `3461594f0a9`)**: Makes `BashToolArgs.description` optional, checks `args.description?.trim().length === 0` in `validateCommandArgs()`, drops `required: true` from `parameters.description` inside `defineTool(...)` (allowing `undefined` during execution and soft-validated replay across both foreground-only and job-backed `bashTool()` variants), and returns `{ ...tool, parameters: { ...tool.parameters, required: ['description', 'command'] } }` so the model-facing JSON Schema still requires `description` before `command` (explicit `null`/non-string/whitespace-only values remain rejected; `pwsh` is untouched). Updates `presentBashCall()` to accept `BashToolArgs` and omit `content` (background) or `description` (foreground) when `undefined`.
+- **One-Shot Bash Recognition in `@deepseek-ai/dsh-client-ui-tool`, Docs/Tests/Snapshot & Version Bump (`PR #10729`, `#10727`)**: Updates `shellCall(block, parsed)` in `terminal-card-model.ts` (plus its 4 callers), rejects non-string/blank `description` before the `undefined` branch, and treats `description === undefined` as non-persistent **only** when `name === 'bash' && 'kind' in block && recordedAbsolutePath(block.meta, 'cwd') !== undefined` (rendering terminal output/exit status including nested `parentCallId` calls, or `{ cwd, running: false, background: true }` for settled background calls; keeping running calls, `pwsh`, and settled calls without an absolute `meta.cwd` on `persistent: true` / generic fallback). Updates `tool-bash` & `ui-tool` bilingual READMEs (+ `README.i18n.yaml` hashes), unit/integration tests, and `snapshots/session/bash-tool-turn/session.v4.jsonl`; bumps `450` workspace `package.json` manifests (`1` root, `6` `apps/*`, `443` `packages/**`) to `0.3.0-rc.4`.
+
+---
+
+## Prior Prerelease: 0.3.0-rc.3 (2026-12-16)
 
 See [dsh/2026-12-16_0.3.0-rc.3.md](dsh/2026-12-16_0.3.0-rc.3.md) for full details.
 

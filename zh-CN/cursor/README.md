@@ -2,15 +2,15 @@
 
 [English](../../cursor/README.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](../full/cursor/README.md)
 
-覆盖 Cursor 自 `0.7.2`（2023-08-11）至 `3.34.23`（2026-12-15）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **455** 个版本条目的完整演进索引（含 **435** 个桌面/跨端版本与 **20** 个移动端独立版本）。
+覆盖 Cursor 自 `0.7.2`（2023-08-11）至 `3.35.4`（2026-12-16）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端共 **456** 个版本条目的完整演进索引（含 **436** 个桌面/跨端版本与 **20** 个移动端独立版本）。
 
 ## 五端覆盖概览
 
 | 平台 | 分发渠道 / 包名 | 收录版本数 | 版本范围 | 最新版本 |
 |---|---|---|---|---|
-| `mac` | macOS（`Cursor.app` 官方 CDN & Homebrew Cask） | 434 | `0.7.2` → `3.34.23` | [3.34.23](2026-12-15_3.34.23.md) |
-| `win` | Windows（`Anysphere.Cursor` 安装包 & Winget） | 281 | `1.1.3` → `3.34.23` | [3.34.23](2026-12-15_3.34.23.md) |
-| `ubuntu` | Ubuntu / Linux（`cursor` 官方 APT `.deb` 源与 AppImage） | 245 | `0.48.2` → `3.34.23` | [3.34.23](2026-12-15_3.34.23.md) |
+| `mac` | macOS（`Cursor.app` 官方 CDN & Homebrew Cask） | 435 | `0.7.2` → `3.35.4` | [3.35.4](2026-12-16_3.35.4.md) |
+| `win` | Windows（`Anysphere.Cursor` 安装包 & Winget） | 282 | `1.1.3` → `3.35.4` | [3.35.4](2026-12-16_3.35.4.md) |
+| `ubuntu` | Ubuntu / Linux（`cursor` 官方 APT `.deb` 源与 AppImage） | 246 | `0.48.2` → `3.35.4` | [3.35.4](2026-12-16_3.35.4.md) |
 | `ios` | iOS App Store（`co.anysphere.cursor`） | 20 | `ios-1.0.0` → `ios-1.17.0` | [ios-1.17.0](2026-11-07_ios-1.17.0.md) |
 | `android` | 独立 Cursor Android 客户端 | 0 | _暂无独立发布版本_ | — |
 
@@ -18,6 +18,7 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心亮点 |
 |---|---|---|---|
+| [3.35.4](2026-12-16_3.35.4.md) | `mac`、`win`、`ubuntu` | 2026-12-16 | 协议大扩容、VS Code `1.150` 重排与图标重设计（`3.34.23 → 3.35.4`）：唯一默认行为翻转为 `cursor_agent_host` 默认开启（智能体执行默认交由 `agent-host-daemon`）；全尺寸图标重设计（深色立方体→黑底白渐变立方体）且 `resources.pak` 瘦身 `−1.93 MB`；上游 VS Code `1.147.0 → 1.150.0`、内置 Node 升至 `24.24.0`；桌面 `nls.keys.json` 解冻（新增 `5` 条 macOS 旧副本切换提示）；`3.32.4` 以来最大单版 Unary RPC 扩容（`2,934 → 3,077`，`+143` Unary / `+2` 服务端流，`+333 / −129` 条 `aiserver.v1` 消息），新增组织/团队双层 GrokBot SCIM 目录管理（Okta、Passkey 供应、IP 白名单、健康巡检）、自定义角色、`AccountMerge` 账户合并（`6` 条 RPC + 状态/证明/计费枚举）、私有工作器池与流式指令/睡眠编排、`daemon.cjs`（`+2.26 MB`）默认关闭 `memory-sync` / 批处理 Dream（`AgentHostMemoryService`）、TLS 1.3 最低要求与 `remote_agent_host_redial` 重拨退避、`getProjectInsights`、Jira/Linear/Bitbucket DC/ADO 外部任务看板（`board-loader.cjs` `+461 KB`）、Falcon 网络搜索、`9` 条 Windows computer-use 动作级开关 + ConPTY DLL、App 发布访问请求/公开审查阻断及 Bot MCP OAuth/共享邮箱；退役 RSI 及旧索引/遥测 RPC 族，并移出 `console.statsig.com`、`inference.tesla.com` 与 `tokens.bottlerocket.tesla.com` |
 | [3.34.23](2026-12-15_3.34.23.md) | `mac`、`win`、`ubuntu` | 2026-12-15 | 中等功能预埋补丁（`3.34.14 → 3.34.23`）：完整引入 WSL 远程主机子系统（`openWslWorkspace`、发行版枚举/选择器、置顶与最近使用、`wslrelay` 转发、`wsl --install` 安装引导、12 条 `WSL_*` 错误码、聊天导入器 WSL authority 解码，且 UI 文案明示 WSL 1 不支持命令沙盒）、守护进程 SOCKS4/5 隧道（`DAEMON_CAPABILITY_SOCKS_PROXY_V1`）+ 引擎 `TunnelTcp` 四型半关流 + 直连回环优先→降级隧道端口转发（含 `verifyLoopbackOwner` 归属校验与空闲宽限计时）、云端智能体 OS 选择器（`CloudAgentPlatform`：macOS/Ubuntu/Windows）配 `RunTarget` 与环境构建签名钉扎校验、`AvailableModel.requires_upgrade` + 两条 `2026_12` 实验配置展示锁定模型并引导升级、PTY/子进程凭据与环境变量消毒（`BASH_ENV`/`OPENSSL_*`/`CURSOR_*`/`GROK_BUILD_*`）、守护进程磁盘空间迁移守卫（退役旧版迁移）、默认关闭后台唤醒移交、HTTP/2 错误分类及私有推理 `WebFetch` 守卫铺开；`82` 项服务、`2,934` 个 Unary RPC、桌面 NLS（`nls.keys.json`）、Electron `43.8.9` 与 `product.json` 键集继续冻结（`cursor-tunnel` 真实重建缩小 `4 KB`） |
 | [3.34.14](2026-12-12_3.34.14.md) | `mac`、`win`、`ubuntu` | 2026-12-12 | 高度收敛的网络可观测性与安全加固补丁（`3.34.8 → 3.34.14`）：智能体与推理双向流新增 LLM Gateway 凭据中途轮换（`+4` 消息，唯一协议语义增量）、守护进程新增本地 `WebFetch` 服务（SSRF 防护：回环/私网 IPv6 封锁与重定向上限）并将统一出站守卫与私有推理拒取铺入引擎/各 worker、跨五模块铺开 errno/TLS/代理故障分类梯子并新增 `4` 项遥测维度（`ARCHS`/`OS`/`FATAL_KINDS`/`START_SIGNALS`）与 `tls_failed` 枚举、补齐聊天导入器守护进程等待观测与旧版会话刷新被拒清令牌硬化、引擎新增免费用户模型服务端锁（`molten_free_model_server_lock`）并预埋 `16` 条默认关闭开关（等待/重连 `9` + 用量上限/升级 CTA `7`），同版工作台移除旧版客户端管理员模型策略与结构化白名单机制；`82` 项服务、`2,934` 个 Unary RPC、四命名空间枚举、桌面 NLS（`nls.keys.json`）、Electron `43.8.9` 与全部原生库全冻结（解包 `+13 KB`，实质差异 `86` 处） |
 | [3.34.8](2026-12-10_3.34.8.md) | `mac`、`win`、`ubuntu` | 2026-12-10 | 品牌回退、全线打包瘦身与协议大扩容版（`3.33.38 → 3.34.8`）：Linux 可执行名由 `grokbuild` 退回 `cursor` 并补齐 Windows `"Cursor"` 品牌元数据（展示品牌 `Grok Build` 与 `grok-build` CLI 不变）；解包内容缩水 `259 MB`（`−24.6%`）、文件数减少 `60.5%`（语言包 `55 → 17`、裁剪约 7,000 个 `node_modules` 文件、不再打包 `cursor-file-service`/`cursor-local-agent-runtime`、移除 Linux 包内 Windows 原生件、原生模块重建缩水如 `file_service −28.9 MB`、Mac DMG 由 `UDZO` 换用 `ULMO`/`lzfse`）；Unary RPC 净增 `+60`（`2,874 → 2,934`，消息 `+294/−133`，枚举 `+61`），主线落地 Origin PR/CI CodeOps（评论线程、评审流、变更栈、CODEOWNERS、合并队列、门禁豁免、`OriginCi` 作业/日志/Trace、GrokBot PR 审查会话）；`agent-host-daemon` 新增六大子系统（Memory V2/Dream、机器级 `/etc/cursor/hooks.json`、`network-relay`、`surface-hub` 多端 epoch 仲裁与推送设置、`codebase-snapshots`、工作区索引及本地 agent mailbox）；引擎新增会话历史树，企业端新增 Admin Setting 审批、团队连接器策略问答、LLM Gateway 状态条、Projects 侧聊及 `42` 条默认关闭开关（混合 TLS、实时语音 Opus、`molten` 看板/多仓库终端、Orbit Airlock）；开关/配置表结构简化清理（开关 `1,143 → 534` 移除 `542` 条默认开启、配置 `308 → 64`）且桌面 NLS 解冻 |

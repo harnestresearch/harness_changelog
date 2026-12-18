@@ -2,9 +2,20 @@
 
 [English](../dsh.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/dsh.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（当前收录预发布版 `0.3.0-rc.3`）见 [dsh/README.md](dsh/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（当前收录预发布版 `0.3.0-rc.4`）见 [dsh/README.md](dsh/README.md)。
 
-## 0.3.0-rc.3 — 预发布版 Prerelease（2026-12-16）
+## 0.3.0-rc.4 — 预发布版 Prerelease（2026-12-17）
+
+承接 `dsh-v0.3.0-rc.3`（`2026-12-16`）的 `0.3.0` 第四个候选版本（`dsh-v0.3.0-rc.4`，官方 GitHub Release `published_at`：`2026-12-17 19:51:53 UTC+8` / `2026-12-17T11:51:53Z` UTC；对应 git 标签提交 `22a53e17f6b` 于 `2026-12-17 18:45:39 UTC+8`）。增量亮点、官方与源码对照及实证边界见 [dsh/2026-12-17_0.3.0-rc.4.md](dsh/2026-12-17_0.3.0-rc.4.md)，完整技术细节见 [full/dsh/2026-12-17_0.3.0-rc.4.md](full/dsh/2026-12-17_0.3.0-rc.4.md)。_（仅基于只读上游 git 标签 diff 与官方 Release 元数据核验，未做运行时或构建/测试验证。）_
+
+### 核心亮点
+
+- **Bash 工具执行时允许省略 `description`（无破坏性变化）**：`bash` 工具在仅前台与支持后台任务两种模式下，均允许执行时省略（`undefined`）`description` 并直接运行命令，同时**保留**面向模型 Schema 中 `description` 排在 `command` 之前的必填声明（显式传入 `null`、非字符串或空白字符串仍会报错拒绝；`pwsh` 未改动）。
+- **省略 `description` 的终端卡片与回放展示**：前台调用卡片省略空 `description`，后台启动卡片省略说明文本块（均保留命令作为标题）；`@deepseek-ai/dsh-client-ui-tool` 在已完成 `bash` 结果带有绝对路径 `meta.cwd` 时将其识别为一次性命令（正常展示输出、解析后的退出码或后台任务确认，含嵌套调用），而运行中调用及缺少绝对 `cwd` 的已完成调用继续走持久 shell / 通用结果路径，避免为持久 shell 误推断退出状态。
+
+---
+
+## 前序预发布版：0.3.0-rc.3（2026-12-16）
 
 承接 `dsh-v0.3.0-rc.2`（`2026-12-14`）的 `0.3.0` 第三个候选版本（`dsh-v0.3.0-rc.3`，官方 GitHub Release `published_at`：`2026-12-16 16:22:41 UTC+8` / `2026-12-16T08:22:41Z` UTC；对应 git 标签提交 `181d6850adc` 于 `2026-12-16 14:24:43 UTC+8`）。增量亮点、官方与源码对照、门控/平台边界与迁移要点见 [dsh/2026-12-16_0.3.0-rc.3.md](dsh/2026-12-16_0.3.0-rc.3.md)，完整技术细节见 [full/dsh/2026-12-16_0.3.0-rc.3.md](full/dsh/2026-12-16_0.3.0-rc.3.md)。_（仅基于只读 git 标签 diff 与官方 Release 元数据核验，未做运行时或构建/测试验证。）_
 

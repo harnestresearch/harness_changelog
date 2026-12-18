@@ -2,9 +2,22 @@
 
 [English](../../full/cursor.md) | 简体中文 · [精简版 (Highlight)](../cursor.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 455 个历史版本索引（含 435 个桌面版本至 `3.34.23` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 456 个历史版本索引（含 436 个桌面版本至 `3.35.4` 与 20 个 iOS 版本至 `ios-1.17.0`；`3.30.14` 至 `3.32.10` 之间的中间桌面版本含 `3.32.4` 尚未收录至本仓库；独立 Android 端暂未发布）见 [cursor/README.md](cursor/README.md)。
 
-## 3.34.23（2026-12-15）
+## 3.35.4（2026-12-16）
+
+详细改动见 [cursor/2026-12-16_3.35.4.md](cursor/2026-12-16_3.35.4.md)。_（官方 CDN `Last-Modified`：Win User `2026-12-16 02:22:54` GMT / 北京时间 `10:22:54`，Win System `02:22:53` GMT / `10:22:53`，macOS DMG `02:22:52` GMT / `10:22:52` [`.pkg` 未单独 HEAD 校验，xar `creation-time` `2026-12-16T02:02:04`]，Linux `02:26:39` GMT / `10:26:39`；三端统一 API `commitSha` `212f328bc5d0111a7380463c78912885b648b440` 且 `product.json` `commit === realCommit`，回归单哈希模式；官方尚未发布更新说明。本篇对比 **`3.34.23 → 3.35.4`**；Linux `x86_64` AppImage 为全维度代码级静态 diff 载体，Win 仅作包身份核验，Mac 仅作壳层身份核验，iOS 不在覆盖范围。）_
+
+- **协议大扩容（`+143` Unary / `+2` 流式）、GrokBot 企业化管理与旧协议退役**
+  - `3.32.4` 以来最大单版 Unary RPC 增幅：服务 `82 → 82`，Unary **`2,934 → 3,077`（`+143`）**，总方法 `3,074 → 3,219`（`+streamGrokBotWorkerDirectives`、`+connectTargetSSE`）；`aiserver.v1` 消息 `6,670 → 6,874`（`+333 / −129`，约 `185` 条字段级变动），`aiserver.v1` 枚举 `836 → 894`（净增 `58`、删 `30`；`glass` `846 → 904`），`agent.v1` `+4`、`origin.v1` `+8`、`anyrun.v1` 冻结；`molten` 引擎注册表 `3,805 → 3,868`（净增 `63`；唯一名 `+90 / −27`）。新增组织/团队双层 GrokBot SCIM 目录管理（约 30 条 RPC：Okta、Passkey 供应、IP 白名单、签名钥、健康巡检）、`8` 条自定义角色 RPC、组织成员/分组与 Agentic 设置、`AccountMerge`（`6` 条 RPC + `AccountMerge*` 枚举族）、私有工作器池与流式指令/`ackGrokBotWorkerSleep`，以及 App 发布治理（`PageAccess`/`PublishedPageAccess`、`revealGeneratedAppSecret`、`AppPublicReview`）。退役 RSI（`5` RPC + 枚举）、旧索引/Merkle 同步/向量嵌入/文档爬取/上传消息（约 30 对）、旧遥测事件及 `DashboardService` 杂项（`−19` 方法），将 `5` 条 customer-hosted RPC 迁至 `GrokBotService`。
+- **守护进程 `memory-sync`（`daemon.cjs` `+2,255,984` B）、`cursor_agent_host` 默认开启与 TLS 1.3 / 重拨**
+  - 工作台开关 **`cursor_agent_host` 由 `false → true`**（唯一默认翻转；开关 `551 → 557`，`+44` 全 `false`，`−38` 含 `9` 条毕业默认开）。`daemon.cjs`（`+2.26 MB` 最大单体增长；`src/` `229 → 254` 正则口径；`DAEMON_CAPABILITY_*` `85 → 93`；本地开关 `28 → 45`）新增 `7` 个 `memory-sync` 模块 + `memory-access`/`memory-telemetry`/`daemon-memory-gates` + 引擎 `AgentHostMemoryService`（支持撤销删除）、`client-settings-proxy`/`client-transport-pool`、`process/remote-hybrid-tls.ts`、`team-hooks`、`plugin-import-policy`，并复加 `legacy-session-migration.ts`（webpack chunk 重切使 `cursor-agent-host/dist/main.js` `−817.7 KB`）。新增 TLS 1.3 最低要求（`agent_host_tls13_minimum`、`TLS13_REQUIRED_*` 文案）、P-384 签名开关、旧 CNSA 兼容开关与 typed-config **`remote_agent_host_redial`**（`123 → 124`；`agent_store_sync_client_config` 新增 `6` 个可选 `work_slice_ms`/`cleared_files_*` 字段；运行时配置 `66 → 63`）。另增 `getProjectInsights`、Jira/Linear/Bitbucket DC/ADO 外部任务看板（`board-loader.cjs` `+461.3 KB`）、`AiService.runFalconWebSearch`、`9` 条 `windows_computer_use_*` 开关、`cursor_conpty_dll_enabled` + `node-pty` 重做，以及 MCP 共享邮箱/工具调用审批/Bot OAuth。
+- **VS Code `1.150` 重排、图标重设计、主机集与二进制增量（解包 `+128,313` B）**
+  - `product.json`（`110 → 110`，`+win32ToastActivatorClsid`/`−webExtensionTips`）更新 `vscodeVersion` `1.147.0 → 1.150.0` 与 `bundledNodeVersion` `24.22.3 → 24.24.0`（`helpers/node` `+434.2 KB`），配套 `undici`/`ws`/`body-parser`/`node-pty` 升级与 `resources.pak` `−1,926,930` B。全套图标重设计（`code.png` `48.2 → 515.5 KB`、`512px` `23.0 → 62.3 KB`）。桌面 `nls.keys.json` 解冻（`1,374 → 1,367` 组，`+7 / −27` 键含 `5` 条 `darwinLegacyBundleCheck`）；`molten` `zh-CN` `14,985 → 16,853`（`+2,141 / −273`）。主机：`main.js` `29 → 28`（`−console.statsig.com`），工作台 `66 → 65`（`+bitbucket.org`、`−inference.tesla.com`、`−tokens.bottlerocket.tesla.com`）；`x-cursor-*` `12→13`/`38→38`，DPoP `32→32`/`10→13`。Electron `43.8.9` 主二进制连续第四版逐字节相同；重建 `cursor-tunnel`（`+4,096` B）、`file_service.node`（`+8,304` B）、`pty.node`（`+4,272` B）、`cursorsandbox`（`+3,824` B）与 `crepectl`（同尺寸）。文件 `5,044 → 4,940`（`304` 处实质差异）；AppImage `+417.8 KB`、Win `−352.7/−354.6 KB`（两版首次下降；版本串移位至 `1,158,404`/`1,159,024`；Authenticode 连续七版 `15,656` B）、Mac DMG `+2.96 MB`（`1,069` 个 `ULMO` 块，连续四版不可读）+ `.pkg` `+3.05 MB`（xar TOC 逐项一致）。
+
+---
+
+## 较早收录版本：3.34.23（2026-12-15）
 
 详细改动见 [cursor/2026-12-15_3.34.23.md](cursor/2026-12-15_3.34.23.md)。_（官方 CDN `Last-Modified`：Win User `2026-12-14 16:33:46` GMT / 北京时间 `2026-12-15 00:33:46`，Win System `16:33:45` GMT / `00:33:45`，macOS DMG 与 `.pkg` `16:33:44` GMT / `00:33:44`，Linux `16:37:12` GMT / `00:37:12`；三端统一 API `commitSha` / `realCommit` `33714e40ca193af7d35bce37ea8f21bc8f26ec32` vs. `product.json` `commit` `33714e40…ec30`，延续双哈希模式；官方尚未发布更新说明。本篇对比 **`3.34.14 → 3.34.23`**；Linux `x86_64` AppImage 为全维度代码级静态 diff 载体，Win 仅作包身份核验，Mac 仅作壳层身份核验，iOS 不在覆盖范围。）_
 

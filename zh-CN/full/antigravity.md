@@ -2,9 +2,21 @@
 
 [English](../../full/antigravity.md) | 简体中文 · [精简版 (Highlight)](../antigravity.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（覆盖 **Antigravity Desktop / Hub `2.41.1`** 与 **Antigravity IDE `2.10.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（覆盖 **Antigravity Desktop / Hub `2.41.2`** 与 **Antigravity IDE `2.10.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
 
-## Antigravity Desktop（Hub）2.41.1（2026-12-15）
+## Antigravity Desktop（Hub）2.41.2（2026-12-15）
+
+详细改动见 [antigravity/2026-12-15_2.41.2.md](antigravity/2026-12-15_2.41.2.md)。
+
+- **第六个纯版本号 Electron 壳层（`1,194` 文件，仅 `package.json` 版本行）与 macOS/Windows 签名核验**
+  - `app.asar`（`7,675,748` B［相对 `2.41.1` `±0` B］，SHA-256 `e9b27e45… → e1544160…`，两版均六端逐字节一致，提取 `22,440,777` B［`±0`］；`dist/`［`93` 顶层 JS］、`node_modules/`［`20` 顶层目录］、Electron `44.9.1`、`app-update.yml`、`default_app.asar`、`app.asar.unpacked/icon.ico` 与 `chrome-devtools-mcp` `1.12.0` 均不变）唯一差异为 `package.json` `"version": "2.41.1" → "2.41.2"`。macOS 除 LS 外全部**十个**原生件（`Antigravity`、`Electron Framework`、`4` 个 Helper app 可执行件与 `bin/` 四副件）离线 Mach-O 核验 `LC_UUID` 与 `__TEXT` 哈希双一致（仅捆绑期重签名）；Windows 离线 PE 普查确认 `windows-x64` 内层应用 PE `11/11` 全签（`9` 件 Google LLC/DigiCert 每版轮换 + `2` 件微软运行库 `d3dcompiler_47.dll`/`dxil.dll` 跨版全同）与 `windows-arm64` `9/9` 全签（仍无 `agy-desktop-helper.exe`/`agy-desktop-rtc.exe`）。
+- **同分支 Go `language_server` 移除 Clearcut 失效路径（`2.41.2-6477684595884032`，`cl/1045694864`，基线 `1043649421` 未 rebase，`darwin-arm` `−32` B）与全量注册表冻结**
+  - 连续七版全六端核实 `cl/1045694864`（`darwin-arm` `216,971,136` B `−32` B、`darwin-x64` `227,982,656` B `−4,144` B、`linux-x64` `267,981,800` B `−4,096` B、`linux-arm` `251,745,256` B `±0` B［连续第二版同大小重编译，SHA-256 与 CL 切换］、`windows-x64` `239,342,232` B `−4,096` B、`windows-arm64` `224,188,056` B `−4,096` B；六端构建窗口 `2026-12-15 20:16:34–20:47:15 PST` / `2026-12-16 04:16:34–04:47:15 UTC`，`darwin-arm` epoch `1797396435`）：`google3/` 符号路径全集差集仅为 **`+0 / −5`**（`213,845 → 213,840`），移除 `(*CodeAssistClient).InvalidateClearcutOAuthToken`（含 `.deferwrap1`、`.func1`）、`(*CodeAssistClient).suppressClearcutInvalidation` 与 `language_server.setUpClients.func3`，同步消失 `Suppressing Clearcut OAuth token invalidation for credential epoch %d after post-refresh HTTP 401` 与 `#clearcutInvalidationSuppressedEpoch`（`Clearcut` `119 → 112`、小写 `clearcut` `262 → 261`，**零新增完整句**；`"Authentication expired"` 两版各保持 `1` 命中不变）。
+  - **唯一 `Fixes (1)` 文案、零漂移与 `2.41.0` changelog 撤除**：官方 `/api/changelog-details/hub.json` 返回 *“Fixed an issue that could cause unexpected \"Authentication expired\" errors and sign-outs during active sessions.”*（与移除失效路径的因果对应属高置信推断）；Connect-RPC（`415 = 415`）、Mendel 前缀开关（`135 = 135`）、引号 kebab 键（`604 = 604`）、CUA 枚举（`26 = 26`，连续第七版）、`*ToolConfig`（`66 = 66` 含计数）、`*.proto`（`741 = 741`）与模型（`34 = 34`）逐字节全等（七口径均先对 `2.41.1` 重生成并复现一致），十五项主题 `14/15` 全 `±0`、仅 `credential` `1,999 → 1,998`（`−1`）；六端 GCS 入桶（`2026-12-16 06:33:02–06:33:30 GMT` / `14:33:02–14:33:30 UTC+8`）与下载页发布时刻逐秒吻合（比 changelog 日期 `December 15` 晚一天）；`v2.41.0` 独立条目已从 changelog 页撤除（`releases["2.41.0"] = null`）并并入 `v2.41.1`（`13` 项改进 + `26` 项修复），releases feed 亦维持 `2.41.0` 撤下（`2.41.2` / `2.41.1` / `2.40.1`）。
+
+---
+
+## 前序 Hub 版本：2.41.1（2026-12-15）
 
 详细改动见 [antigravity/2026-12-15_2.41.1.md](antigravity/2026-12-15_2.41.1.md)。
 

@@ -2,9 +2,24 @@
 
 [English](../../full/dsh.md) | 简体中文 · [精简版 (Highlight)](../dsh.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（当前收录预发布版 `0.3.0-rc.3`）见 [dsh/README.md](dsh/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（当前收录预发布版 `0.3.0-rc.4`）见 [dsh/README.md](dsh/README.md)。
 
-## 0.3.0-rc.3 — 预发布版 Prerelease（2026-12-16）
+## 0.3.0-rc.4 — 预发布版 Prerelease（2026-12-17）
+
+详细改动见 [dsh/2026-12-17_0.3.0-rc.4.md](dsh/2026-12-17_0.3.0-rc.4.md)。
+
+### 版本概览
+
+`dsh-v0.3.0-rc.4`（官方 GitHub Release `published_at` `2026-12-17 19:51:53 UTC+8` / `2026-12-17T11:51:53Z` UTC；对应 git 标签提交 `22a53e17f6b` 于 `2026-12-17 18:45:39 UTC+8`，由 PR #10727 在功能回移 PR #10729 `d775c59e6ca` / `8cf7820f06d` 之后合入升版提交 `8039a8d2a74`）是承接祖先标签 `dsh-v0.3.0-rc.3`（`181d6850adc`，官方发布于 `2026-12-16 16:22:41 UTC+8`）的第四个 `0.3.0` **候选版本（Release Candidate）**，涵盖 `4` 个提交（`2` 个 first-parent 合并提交）与 `462` 个修改文件（`+526 / -488` 行：`450` 个仅版本号升版的 `package.json` + `12` 个非清单文件，`0` 新增/删除/重命名；包总数 `509 → 509`，`vendor/*` 零升版，`pnpm-lock.yaml` 零改动，新增 `0` 条并更新 `0` 条 `docs/upgrade-guide`；严格基于只读上游 git 对比 diff 与官方 Release 元数据核验，未执行动态运行）。
+
+### `bash` 运行时可选 `description` 与终端卡片区分逻辑
+
+- **`@deepseek-ai/dsh-tool-bash` 模型 Schema 与执行/回放校验分离（PR #10729，回移 `#10715` `3461594f0a9`）**：将 `BashToolArgs.description` 改为可选，`validateCommandArgs()` 改为 `args.description?.trim().length === 0`，移除 `defineTool(...)` 内 `parameters.description` 的 `required: true`（使仅前台与任务注册表两个 `bashTool()` 变体在执行与软校验回放中接受 `undefined`），并在返回时保留 `{ ...tool, parameters: { ...tool.parameters, required: ['description', 'command'] } }`（面向模型 Schema 仍要求在 `command` 前提供 `description`；显式 `null`/非字符串/空白字符串仍被拒绝；`pwsh` 未改动）。`presentBashCall()` 改为接收 `BashToolArgs`，在 `description === undefined` 时省略后台 `content` 或前台 `description`。
+- **`@deepseek-ai/dsh-client-ui-tool` 一次性 Bash 识别、文档/测试/快照与发版升版（PR #10729、#10727）**：`terminal-card-model.ts` 将 `shellCall(block, parsed)` 改为接收完整 `block`（同步更新 4 处调用），前移非字符串/空白 `description` 拒绝逻辑，且**仅**在 `name === 'bash' && 'kind' in block && recordedAbsolutePath(block.meta, 'cwd') !== undefined` 时将省略 `description` 的调用判定为非持久命令（渲染终端输出/退出码，含 `parentCallId` 嵌套调用，或已完成后台 `{ cwd, running: false, background: true }`；运行中、`pwsh` 及缺少绝对 `meta.cwd` 的已完成调用保持 `persistent: true` / 通用回退）。同步更新 `tool-bash` 与 `ui-tool` 双语 README（及 `README.i18n.yaml` 哈希）、单元/集成测试与 `snapshots/session/bash-tool-turn/session.v4.jsonl`；`450` 个工作区 `package.json`（根目录 `1`、`apps/*` `6`、`packages/**` `443`）升至 `0.3.0-rc.4`。
+
+---
+
+## 前序预发布版：0.3.0-rc.3（2026-12-16）
 
 详细改动见 [dsh/2026-12-16_0.3.0-rc.3.md](dsh/2026-12-16_0.3.0-rc.3.md)。
 

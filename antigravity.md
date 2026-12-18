@@ -2,9 +2,20 @@
 
 English | [简体中文](zh-CN/antigravity.md) · **Highlight** | [Full Detail](full/antigravity.md)
 
-> See [antigravity/README.md](antigravity/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.41.1`)** and **Antigravity IDE (`2.10.0`)**.
+> See [antigravity/README.md](antigravity/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.41.2`)** and **Antigravity IDE (`2.10.0`)**.
 
-## Antigravity Desktop (Hub) 2.41.1 (2026-12-15)
+## Antigravity Desktop (Hub) 2.41.2 (2026-12-15)
+
+See [antigravity/2026-12-15_2.41.2.md](antigravity/2026-12-15_2.41.2.md) for highlights, or [full/antigravity/2026-12-15_2.41.2.md](full/antigravity/2026-12-15_2.41.2.md) for full technical details. _(Single-point maintenance patch for unexpected `"Authentication expired"` errors / sign-outs, wholly in Go `language_server`: sixth version-only Electron shell [`package.json` version line only; all ten non-LS macOS binaries `LC_UUID`/`__TEXT` identical] + same-branch Go `language_server` patch [`−32` B, build `2.41.2-6477684595884032`, `cl/1045694864` on unrebased baseline `1043649421` verified across all six targets for a 7th release]; GCS `Last-Modified` `2026-12-16 14:33:02–14:33:30 UTC+8` matches download-page release times to the second [one day after the `December 15` changelog date]; Windows inner PE signing `11/11` on `x64` / `9/9` on `arm64`; offline signature parse only.)_
+
+### Highlights
+
+- **Single-Point Fix for Unexpected Sign-Outs (Clearcut OAuth Token Invalidation Path Removed)**: Official `/api/changelog-details/hub.json` describes the sole fix as resolving unexpected `"Authentication expired"` errors and sign-outs during active sessions. Inside Go `language_server` (`−32` B `darwin-arm`), the complete `google3/` symbol-path diff is **`+0 / −5`** (`213,845 → 213,840`), removing the entire Clearcut OAuth token invalidation and epoch-suppression chain present in `2.41.1` (`InvalidateClearcutOAuthToken` + `.deferwrap1` + `.func1`, `suppressClearcutInvalidation`, and `setUpClients.func3`), along with its suppression log line (`Suppressing Clearcut OAuth token invalidation for credential epoch %d after post-refresh HTTP 401`) and `#clearcutInvalidationSuppressedEpoch` counter tag, with **zero new complete prose sentences** (causal attribution is a high-confidence static inference; the `"Authentication expired"` string remains at `1` hit in both versions).
+- **Version-Only Shell, Zero Registry Drift & Changelog Removal of `2.41.0`**: Across all `1,194` extracted `app.asar` files (byte-identical across all six targets), only `package.json` `version` changes (`2.41.1` → `2.41.2`), and every tracked `language_server` static registry stays frozen (`415` RPCs, `135` Mendel-prefixed flags, `604` quoted kebab keys, `26` CUA actions, `66` `*ToolConfig` incl. counts, `741` `*.proto`, `34` models, Electron `44.9.1`, `chrome-devtools-mcp` `1.12.0`, and `14/15` themes `±0`, with `credential` `−1` matching the removed log sentence). On the official changelog page and details API (`2026-12-17 10:02–10:04 UTC+8`), the standalone `v2.41.0` entry has now also been removed (`releases["2.41.0"] = null`) with its `13` improvements + `24` fixes merged into `v2.41.1` (`13 + 26`), leaving `2.41.0` absent from both feed and changelog.
+
+---
+
+## Prior Hub Release: 2.41.1 (2026-12-15)
 
 See [antigravity/2026-12-15_2.41.1.md](antigravity/2026-12-15_2.41.1.md) for highlights, or [full/antigravity/2026-12-15_2.41.1.md](full/antigravity/2026-12-15_2.41.1.md) for full technical details. _(Branch re-landing of `2.40.1`'s background disk-write patch onto `2.41.x`: fifth version-only Electron shell [`package.json` version line only; all nine non-LS macOS binaries `LC_UUID`/`__TEXT` identical] + same-branch Go `language_server` patch [`+64` B, build `2.41.1-6030960702128128`, `cl/1044616450` on unrebased `2.41.0` baseline `1043649421` verified across all six targets for a 6th release]; GCS `Last-Modified` `2026-12-15 12:50:56–12:51:32 UTC+8` matches download-page release times to the second; Windows inner PE signing `11/11` on `x64` / `9/9` on `arm64`; offline signature parse only.)_
 

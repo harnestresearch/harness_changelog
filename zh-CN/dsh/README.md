@@ -2,15 +2,15 @@
 
 [English](../../dsh/README.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](../full/dsh/README.md)
 
-覆盖 **DSH (DeepSeek Harness)**（`@deepseek-ai/dsh` CLI/Web 与 `@deepseek-ai/dsh-desktop`，`https://github.com/deepseek-ai/deepseek-harness`）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端的版本演进索引，当前已收录 **11** 个预发布版本（`0.2.2-rc.3` – `0.3.0-rc.3`，2026-11-13 至 2026-12-16）。
+覆盖 **DSH (DeepSeek Harness)**（`@deepseek-ai/dsh` CLI/Web 与 `@deepseek-ai/dsh-desktop`，`https://github.com/deepseek-ai/deepseek-harness`）在 `mac`、`win`、`ubuntu`、`ios`、`android` 五端的版本演进索引，当前已收录 **12** 个预发布版本（`0.2.2-rc.3` – `0.3.0-rc.4`，2026-11-13 至 2026-12-17）。
 
 ## 五端覆盖概览
 
 | 平台 | 分发渠道 / 包名 | 收录版本数 | 版本范围 | 最新版本 |
 |---|---|---|---|---|
-| `mac` | macOS（`@deepseek-ai/dsh` npm CLI/Web 与 `@deepseek-ai/dsh-desktop` `mac-arm64` / `mac-x64`） | 11 | `0.2.2-rc.3` – `0.3.0-rc.3` | [0.3.0-rc.3](2026-12-16_0.3.0-rc.3.md)（预发布） |
-| `win` | Windows（`@deepseek-ai/dsh` npm CLI/Web 与 `@deepseek-ai/dsh-desktop` `win-x64` NSIS） | 11 | `0.2.2-rc.3` – `0.3.0-rc.3` | [0.3.0-rc.3](2026-12-16_0.3.0-rc.3.md)（预发布） |
-| `ubuntu` | Ubuntu / Linux（`@deepseek-ai/dsh` npm CLI/Web，自 `0.3.0-alpha.1` 新增 `@deepseek-ai/dsh-desktop` `linux-x64` AppImage） | 11 | `0.2.2-rc.3` – `0.3.0-rc.3` | [0.3.0-rc.3](2026-12-16_0.3.0-rc.3.md)（预发布） |
+| `mac` | macOS（`@deepseek-ai/dsh` npm CLI/Web 与 `@deepseek-ai/dsh-desktop` `mac-arm64` / `mac-x64`） | 12 | `0.2.2-rc.3` – `0.3.0-rc.4` | [0.3.0-rc.4](2026-12-17_0.3.0-rc.4.md)（预发布） |
+| `win` | Windows（`@deepseek-ai/dsh` npm CLI/Web 与 `@deepseek-ai/dsh-desktop` `win-x64` NSIS） | 12 | `0.2.2-rc.3` – `0.3.0-rc.4` | [0.3.0-rc.4](2026-12-17_0.3.0-rc.4.md)（预发布） |
+| `ubuntu` | Ubuntu / Linux（`@deepseek-ai/dsh` npm CLI/Web，自 `0.3.0-alpha.1` 新增 `@deepseek-ai/dsh-desktop` `linux-x64` AppImage） | 12 | `0.2.2-rc.3` – `0.3.0-rc.4` | [0.3.0-rc.4](2026-12-17_0.3.0-rc.4.md)（预发布） |
 | `ios` | 独立 DSH iOS 客户端 | 0 | _暂无独立移动端版本_ | — |
 | `android` | 独立 DSH Android 客户端 | 0 | _暂无独立移动端版本_ | — |
 
@@ -18,6 +18,7 @@
 
 | 版本 | 覆盖平台 | 发布日期 | 核心亮点 |
 |---|---|---|---|
+| [0.3.0-rc.4](2026-12-17_0.3.0-rc.4.md) _（预发布）_ | `mac`、`win`、`ubuntu` | 2026-12-17 | 优化 `bash` 工具参数兼容性（`@deepseek-ai/dsh-tool-bash`）：在仅前台与支持后台任务两种模式下，执行时允许省略（`undefined`）`description` 直接运行命令，同时**保留**面向模型 Schema 中 `description` 排在 `command` 之前的必填声明（显式 `null`、非字符串或空白字符串仍会报错拒绝；`pwsh` 未改动）。前台调用卡片省略空描述、后台启动卡片省略说明文本块（均保留命令作为标题）；更新 `@deepseek-ai/dsh-client-ui-tool`，当省略 `description` 的已完成 `bash` 调用带有绝对路径 `meta.cwd` 时按一次性终端卡片展示（输出、解析退出码或后台任务确认，含嵌套调用），运行中及缺少绝对 `cwd` 的已完成调用继续走持久 shell / 通用结果路径（无破坏性变化/升级指南） |
 | [0.3.0-rc.3](2026-12-16_0.3.0-rc.3.md) _（预发布）_ | `mac`、`win`、`ubuntu` | 2026-12-16 | macOS 与 Windows 上**默认启用自动电脑操作**（`ui-cua.enabled`，Linux 仍不加载，保留显式 `false` 与已保存授权）并默认注册内置 `computer-use` 技能（`offerSkill: true`，更新干扰分级/失败处理/审批规则与强制阅读说明）；首次请求应用前在输入框新增一次性首次使用引导卡片（8 种语言，macOS 突出辅助功能与屏幕录制权限）以及由 Host 强制执行的 **30 秒**超时自动拒绝倒计时（鼠标移入/聚焦/按键/切入该会话永久取消；手动关闭首次提示免除紧随的应用审批超时）；桌面端投屏预览内嵌渲染虚拟指针（移动轨迹、拖拽虚线、点击涟漪与减弱动态静态态），无需额外捕获流；修复浮窗拖拽/缩放指针捕获丢失（含嵌入式页面遮罩）并复用 macOS 活跃父窗口预览；内置 **聊天模式**（Web、桌面端、`sdk-preset`）严格限定为 `web_search` 与 `web_fetch`（其余返回 `UNKNOWN_TOOL`）并省略常规 `Current working directory` 行；macOS 截图窗口选择器排除指针/流光面板；Windows 统一跟踪并逆序释放已入队窗口消息与系统键鼠按住状态；排除 Windows 顶级临时 UWP `CoreWindow` 并移除缩放截图尺寸误报；`18` 个 `vendor/*` 包补丁升版（新增 `3` 条升级指南） |
 | [0.3.0-rc.2](2026-12-14_0.3.0-rc.2.md) _（预发布）_ | `mac`、`win`、`ubuntu` | 2026-12-14 | **自动电脑操作（Computer Use）** 从实验组合包 `@deepseek-ai/dsh-cua-bundle`（退役并支持首次启动自动迁移，**自动评审** 回到插件主列表）转入 **插件 → 内置插件配置**（`ui-cua.enabled`，仍默认关闭，仅 macOS/Windows 显示；浏览器 Web 端隐藏仅限桌面端的 **显示实时预览**）；新增官方 `cua-mcp` profile 模板（`dsh --profile cua-mcp`）与中英双语使用指南；经 npm 发布的 Windows `win-x64` CUA 辅助程序接入 Authenticode 签名与发布前 SHA-256 校验；兼容旧版 profile 弃用 `agents` 配置不再启动报错；修复会话面板展开折叠活动分区误展开其他分区的问题；修复 Windows `toggleMouse` 系统鼠标释放、子智能体委派 CUA 应用活动/图标、拖拽动画投递与冷却时机、DeepSeek 模型列表日志去噪及飞书/Lark CommonMark 强调空格（新增 `2` 条、更新 `7` 条升级指南） |
 | [0.3.0-rc.1](2026-12-12_0.3.0-rc.1.md) _（预发布）_ | `mac`、`win`、`ubuntu` | 2026-12-12 | `0.3.0` 首个候选版本（官方发布说明累计汇总 `0.2.2-rc.5 → 0.3.0-rc.1`；相较 `0.3.0-alpha.1` 的增量）：**Computer use**（`@deepseek-ai/dsh-cua-bundle`，仍默认关闭）升至插件页主列表首位（**自动评审** 移至 **更多**）；macOS/Windows 拆分独立 CUA **偏好设置** 分区、预览开关翻转为正向 **显示实时预览**（默认开）、新增默认开启的 **显示操作动画**（关闭切静态减弱动态模式）并润色系统键鼠文案与模型提示；CUA 桌面浮窗关闭后在当前会话内存内不再重弹直至重启；CUA 动画器改为回合结束（`turn/end`）即淡出、回合内指针停留 `10 秒 → 30 秒`、改用事件驱动窗口跟踪与原生告警转发；Windows CUA 共享服务接入 Host 持有的 kill-on-close Job 解决桌面端自动更新 `.exe` 占用；会话面板新增行尾操作槽位恢复子智能体 **在右侧栏打开** 按钮；移除命令行独立实验包 `@deepseek-ai/dsh-client-ui-rewind`（新增 `1` 条破坏性升级指南，既有 `origin: 'rewind'` 会话仍可读）；`18` 个 `vendor/*` 包全部转正为稳定版本号 |

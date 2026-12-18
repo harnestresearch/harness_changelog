@@ -2,9 +2,20 @@
 
 English | [简体中文](zh-CN/dsh.md) · **Highlight** | [Full Detail](full/dsh.md)
 
-> See [dsh/README.md](dsh/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering DeepSeek Harness (`@deepseek-ai/dsh` CLI/Web & `@deepseek-ai/dsh-desktop`, currently tracking prerelease `0.3.0-rc.3`).
+> See [dsh/README.md](dsh/README.md) for the five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering DeepSeek Harness (`@deepseek-ai/dsh` CLI/Web & `@deepseek-ai/dsh-desktop`, currently tracking prerelease `0.3.0-rc.4`).
 
-## 0.3.0-rc.3 — Prerelease (2026-12-16)
+## 0.3.0-rc.4 — Prerelease (2026-12-17)
+
+Prerelease (`dsh-v0.3.0-rc.4`, official GitHub Release `published_at`: `2026-12-17 19:51:53 UTC+8` / `2026-12-17T11:51:53Z` UTC; git release tag commit `22a53e17f6b` at `2026-12-17 18:45:39 UTC+8`) succeeding `dsh-v0.3.0-rc.3` (`2026-12-16`). See [dsh/2026-12-17_0.3.0-rc.4.md](dsh/2026-12-17_0.3.0-rc.4.md) for highlights, official-vs-source comparison, and verified boundaries, or [full/dsh/2026-12-17_0.3.0-rc.4.md](full/dsh/2026-12-17_0.3.0-rc.4.md) for full technical details. _(Read-only upstream git tag diff and official Release metadata only; no runtime execution or build/test verification.)_
+
+### Highlights
+
+- **Bash Tool Accepts Omitted `description` at Execution Time (`0` Breaking Changes)**: Allows the `bash` tool to run directly when `description` is omitted (`undefined`) across both foreground-only and job-backed/background modes, while **keeping** `description` listed as required before `command` in the model-facing schema (explicit `null`, non-string, or blank/whitespace-only values are still rejected; `pwsh` is untouched).
+- **Clean Terminal-Card Rendering & Replay for Description-Less Bash Calls**: Omits the empty description field on foreground cards and the description text block on background launch cards (keeping the command as title); on settled results in `@deepseek-ai/dsh-client-ui-tool`, identifies a description-less `bash` call as a one-shot command when its recorded `meta.cwd` is an absolute path (displaying output, parsed exit status, or background job acknowledgement, including nested calls), while keeping running calls and settled calls without an absolute `cwd` on the persistent-shell/generic path so no exit status is invented for persistent shells.
+
+---
+
+## Prior Prerelease: 0.3.0-rc.3 (2026-12-16)
 
 Prerelease (`dsh-v0.3.0-rc.3`, official GitHub Release `published_at`: `2026-12-16 16:22:41 UTC+8` / `2026-12-16T08:22:41Z` UTC; git release tag commit `181d6850adc` at `2026-12-16 14:24:43 UTC+8`) succeeding `dsh-v0.3.0-rc.2` (`2026-12-14`). See [dsh/2026-12-16_0.3.0-rc.3.md](dsh/2026-12-16_0.3.0-rc.3.md) for highlights, official-vs-source comparison, gating/platform boundaries, and migration summaries, or [full/dsh/2026-12-16_0.3.0-rc.3.md](full/dsh/2026-12-16_0.3.0-rc.3.md) for full technical details. _(Read-only git tag diff and official Release metadata only; no runtime execution or build/test verification.)_
 

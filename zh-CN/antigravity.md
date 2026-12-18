@@ -2,9 +2,20 @@
 
 [English](../antigravity.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/antigravity.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（覆盖 **Antigravity Desktop / Hub `2.41.1`** 与 **Antigravity IDE `2.10.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（覆盖 **Antigravity Desktop / Hub `2.41.2`** 与 **Antigravity IDE `2.10.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
 
-## Antigravity Desktop（Hub）2.41.1（2026-12-15）
+## Antigravity Desktop（Hub）2.41.2（2026-12-15）
+
+核心亮点见 [antigravity/2026-12-15_2.41.2.md](antigravity/2026-12-15_2.41.2.md)，完整技术细节见 [full/antigravity/2026-12-15_2.41.2.md](full/antigravity/2026-12-15_2.41.2.md)。_（针对意外 `"Authentication expired"` 与掉登录的单点维护补丁，落点全在 Go `language_server`：第六个纯版本号 Electron 壳层［仅 `package.json` version 行；macOS 全部十件非 LS 原生件 `LC_UUID`/`__TEXT` 全等］+ 同基线 Go `language_server` 补丁［`−32` B，构建 `2.41.2-6477684595884032`，连续七版全六端核实 `cl/1045694864`、沿用基线 `1043649421` 未 rebase］；六端 GCS 入桶 `2026-12-16 14:33:02–14:33:30 UTC+8` 与下载页发布时刻逐秒吻合［比 changelog 日期 `December 15` 晚一天］；Windows 内层 PE `x64` `11/11` / `arm64` `9/9` 全签；签名仅离线解析。）_
+
+### 核心亮点
+
+- **针对意外掉登录的单点修复（整链移除 Clearcut OAuth token 失效路径）**：官方 `/api/changelog-details/hub.json` 唯一修复全文为解决活跃会话期间意外出现 `"Authentication expired"` 错误与掉登录。Go `language_server`（`darwin-arm` `−32` B）的 `google3/` 符号路径全集差集仅为 **`+0 / −5`**（`213,845 → 213,840`），整链移除 `2.41.1` 中存在的 Clearcut OAuth token 失效与按 epoch 抑制路径（`InvalidateClearcutOAuthToken` + `.deferwrap1` + `.func1`、`suppressClearcutInvalidation` 与 `setUpClients.func3`），配套抑制日志句（`Suppressing Clearcut OAuth token invalidation for credential epoch %d after post-refresh HTTP 401`）与 `#clearcutInvalidationSuppressedEpoch` 标签同步消失，**零条新增完整语义句**（因果归因为高置信静态推断；`"Authentication expired"` 错误串两版各保持 `1` 命中不变）。
+- **壳层纯版本号递增、全量注册表零漂移与 changelog 撤除 `2.41.0`**：`app.asar` 全部 `1,194` 文件（六端逐字节一致）仅 `package.json` 版本号更新（`2.41.1` → `2.41.2`），全部追踪 `language_server` 静态注册表零漂移（`415` RPC、`135` Mendel 前缀开关、`604` 引号 kebab 键、`26` CUA、`66` `*ToolConfig`［含计数］、`741` proto、`34` 模型、Electron `44.9.1`、`chrome-devtools-mcp` `1.12.0`，以及 `14/15` 主题 `±0`，仅 `credential` `−1` 对应被移除日志句）。官网 changelog 页与明细接口（`2026-12-17 10:02–10:04 UTC+8` 观测）已撤除 `v2.41.0` 独立条目（`releases["2.41.0"] = null`），其 `13` 项改进 + `24` 项修复并入 `v2.41.1`（`13 + 26`），`2.41.0` 当前在 feed 与 changelog 两处均无独立存在。
+
+---
+
+## 前序 Hub 版本：2.41.1（2026-12-15）
 
 核心亮点见 [antigravity/2026-12-15_2.41.1.md](antigravity/2026-12-15_2.41.1.md)，完整技术细节见 [full/antigravity/2026-12-15_2.41.1.md](full/antigravity/2026-12-15_2.41.1.md)。_（`2.40.1` 同款后台磁盘写入补丁在 `2.41.x` 分支的重落：第五个纯版本号 Electron 壳层［仅 `package.json` version 行；macOS 全部九件非 LS 原生件 `LC_UUID`/`__TEXT` 全等］+ 同基线 Go `language_server` 补丁［`+64` B，构建 `2.41.1-6030960702128128`，连续六版全六端核实 `cl/1044616450`、沿用 `2.41.0` 基线 `1043649421` 未 rebase］；六端 GCS 入桶 `2026-12-15 12:50:56–12:51:32 UTC+8` 与下载页发布时刻逐秒吻合；Windows 内层 PE `x64` `11/11` / `arm64` `9/9` 全签；签名仅离线解析。）_
 

@@ -2,9 +2,21 @@
 
 English | [简体中文](../zh-CN/full/antigravity.md) · [Highlight](../antigravity.md) | **Full Detail**
 
-> See [antigravity/README.md](antigravity/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.41.1`)** and **Antigravity IDE (`2.10.0`)**.
+> See [antigravity/README.md](antigravity/README.md) for the five-platform technical index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering both Antigravity desktop tracks: **Antigravity Desktop (`antigravity-hub`, `2.41.2`)** and **Antigravity IDE (`2.10.0`)**.
 
-## Antigravity Desktop (Hub) 2.41.1 (2026-12-15)
+## Antigravity Desktop (Hub) 2.41.2 (2026-12-15)
+
+See [antigravity/2026-12-15_2.41.2.md](antigravity/2026-12-15_2.41.2.md) for full details.
+
+- **Sixth Version-Only Electron Shell (`1,194` Files, `package.json` Version Line Only) & macOS/Windows Signing Parity**
+  - `app.asar` (`7,675,748` B [`±0` B vs. `2.41.1`], SHA-256 `e9b27e45… → e1544160…`, byte-identical across all six targets in both versions, extracted `22,440,777` B [`±0`]; `dist/` [`93` top-level JS], `node_modules/` [`20` top-level entries], Electron `44.9.1`, `app-update.yml`, `default_app.asar`, `app.asar.unpacked/icon.ico`, and `chrome-devtools-mcp` `1.12.0` unchanged) differs solely in `package.json` `"version": "2.41.1" → "2.41.2"`. Offline Mach-O verification across all **ten** non-LS macOS native binaries (`Antigravity`, `Electron Framework`, `4` Helper app executables, and `4` `bin/` companion binaries) confirms identical `LC_UUID` and `__TEXT` section hashes (bundle-time re-signing only); Windows offline PE audit confirms `11/11` signed inner application PEs on `windows-x64` (`9` Google LLC/DigiCert rotated per release + `2` byte-identical Microsoft redistributables `d3dcompiler_47.dll`/`dxil.dll`) and `9/9` on `windows-arm64` (still without `agy-desktop-helper.exe`/`agy-desktop-rtc.exe`).
+- **Same-Branch Go `language_server` Clearcut Invalidation Removal (`2.41.2-6477684595884032`, `cl/1045694864`, Unrebased Baseline `1043649421`, `−32` B `darwin-arm`) & Frozen Registries**
+  - Verified at `cl/1045694864` across all six targets for a 7th consecutive release (`darwin-arm` `216,971,136` B `−32` B, `darwin-x64` `227,982,656` B `−4,144` B, `linux-x64` `267,981,800` B `−4,096` B, `linux-arm` `251,745,256` B `±0` B [2nd consecutive same-size recompile with rotated SHA-256 & updated CL], `windows-x64` `239,342,232` B `−4,096` B, `windows-arm64` `224,188,056` B `−4,096` B; 6-target build window `2026-12-15 20:16:34–20:47:15 PST` / `2026-12-16 04:16:34–04:47:15 UTC`, `darwin-arm` epoch `1797396435`): complete `google3/` symbol-path diff is **`+0 / −5`** (`213,845 → 213,840`), removing `(*CodeAssistClient).InvalidateClearcutOAuthToken` (`.deferwrap1`, `.func1`), `(*CodeAssistClient).suppressClearcutInvalidation`, and `language_server.setUpClients.func3`, plus `Suppressing Clearcut OAuth token invalidation for credential epoch %d after post-refresh HTTP 401` and `#clearcutInvalidationSuppressedEpoch` (`Clearcut` `119 → 112`, lowercase `clearcut` `262 → 261`, **zero new complete prose sentences**; `"Authentication expired"` stays at `1` hit in both versions).
+  - **Sole `Fixes (1)` text, zero drift & `2.41.0` changelog removal**: Official `/api/changelog-details/hub.json` returns *"Fixed an issue that could cause unexpected \"Authentication expired\" errors and sign-outs during active sessions."* (inferred causal link to removing the invalidation path); Connect-RPCs (`415 = 415`), Mendel-prefixed flags (`135 = 135`), quoted kebab keys (`604 = 604`), CUA enum (`26 = 26`, 7th release), `*ToolConfig` (`66 = 66` incl. counts), `*.proto` (`741 = 741`), and models (`34 = 34`) stay byte-for-byte frozen (all 7 extractors first verified byte-identical against `2.41.1`), with `14/15` themes `±0` and `credential` `1,999 → 1,998` (`−1`); six-target GCS `Last-Modified` (`2026-12-16 06:33:02–06:33:30 GMT` / `14:33:02–14:33:30 UTC+8`) matches download-page release times to the second (one day after the `December 15` changelog date); standalone `v2.41.0` was removed from the changelog page (`releases["2.41.0"] = null`) and folded into `v2.41.1` (`13` improvements + `26` fixes), while staying absent from the releases feed (`2.41.2` / `2.41.1` / `2.40.1`).
+
+---
+
+## Prior Hub Release: 2.41.1 (2026-12-15)
 
 See [antigravity/2026-12-15_2.41.1.md](antigravity/2026-12-15_2.41.1.md) for full details.
 

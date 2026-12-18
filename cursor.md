@@ -2,9 +2,21 @@
 
 English | [简体中文](zh-CN/cursor.md) · **Highlight** | [Full Detail](full/cursor.md)
 
-> See [cursor/README.md](cursor/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 455 releases (435 Desktop releases up to `3.34.23` + 20 iOS releases up to `ios-1.17.0`; intermediate desktop releases between `3.30.14` and `3.32.10`—including `3.32.4`—are not yet cataloged in this repository; standalone Android unreleased).
+> See [cursor/README.md](cursor/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 456 releases (436 Desktop releases up to `3.35.4` + 20 iOS releases up to `ios-1.17.0`; intermediate desktop releases between `3.30.14` and `3.32.10`—including `3.32.4`—are not yet cataloged in this repository; standalone Android unreleased).
 
-## 3.34.23 (2026-12-15)
+## 3.35.4 (2026-12-16)
+
+See [cursor/2026-12-16_3.35.4.md](cursor/2026-12-16_3.35.4.md) for highlights, or [full/cursor/2026-12-16_3.35.4.md](full/cursor/2026-12-16_3.35.4.md) for full technical details. _(Official CDN release times: Windows `x64` User Setup `2026-12-16 10:22:54` UTC+8 / `02:22:54` GMT, Windows `x64` System Setup `10:22:53` UTC+8 / `02:22:53` GMT, macOS DMG `10:22:52` UTC+8 / `02:22:52` GMT, Ubuntu/Linux `10:26:39` UTC+8 / `02:26:39` GMT; no official release notes published for `3.35.4`. Compares **`3.34.23 → 3.35.4`**. Code-level static diff covers Linux `x86_64` AppImage; Windows verified for package identity and macOS for shell-level identity only; iOS out of scope.)_
+
+### Highlights
+
+- **Default Agent Host, Redesigned Icons & VS Code `1.150` Rebase**: Flips `cursor_agent_host` from `false` to `true` (sole default-behavior change), moving agent execution onto the daemon-hosted `agent-host` by default; redesigns all app icons (dark cube → white-gradient cube on black), shrinks `resources.pak` by `−1.93 MB`, updates upstream VS Code `1.147.0 → 1.150.0` and bundled Node to `24.24.0`, and unfreezes desktop `nls.keys.json` (adding macOS legacy-bundle switch prompts).
+- **Major Protocol Expansion (`+143` Net Unary RPCs) & Enterprise Admin**: Largest unary RPC jump since `3.32.4` (`2,934 → 3,077`, plus `2` server-streaming methods and `+333 / −129` `aiserver.v1` messages), adding org/team GrokBot SCIM directory management (Okta, passkey provisioning, IP allowlists, health checks), custom roles, Agentic settings, `AccountMerge` (`6` RPCs + state/proof/billing enums), private worker pools with streamed directives/sleep orchestration, and App publish access requests/public review blocking.
+- **Memory Sync / Dream, TLS 1.3, Project Insights, External Boards & Legacy Retirement**: Expands `daemon.cjs` (`+2.26 MB`) with gated `memory-sync` / batch Dream modules (`AgentHostMemoryService`), adds gated TLS 1.3 minimum enforcement, P-384 signature gates, `remote_agent_host_redial` backoff, `getProjectInsights`, Jira/Linear/Bitbucket DC/ADO external task boards (`board-loader.cjs` `+461 KB`), Falcon web search, `9` granular Windows computer-use gates, ConPTY DLL support, and bot MCP OAuth/shared mailboxes; retires RSI plus legacy indexing/telemetry RPC families and removes `console.statsig.com`, `inference.tesla.com`, and `tokens.bottlerocket.tesla.com` from HTTPS host lists.
+
+---
+
+## Earlier Cataloged Release: 3.34.23 (2026-12-15)
 
 See [cursor/2026-12-15_3.34.23.md](cursor/2026-12-15_3.34.23.md) for highlights, or [full/cursor/2026-12-15_3.34.23.md](full/cursor/2026-12-15_3.34.23.md) for full technical details. _(Official CDN release times: Windows `x64` User Setup `2026-12-15 00:33:46` UTC+8 / `2026-12-14 16:33:46` GMT, Windows `x64` System Setup `00:33:45` UTC+8 / `16:33:45` GMT, macOS `00:33:44` UTC+8 / `16:33:44` GMT, Ubuntu/Linux `00:37:12` UTC+8 / `16:37:12` GMT; no official release notes published for `3.34.23`. Compares **`3.34.14 → 3.34.23`**. Code-level static diff covers Linux `x86_64` AppImage; Windows verified for package identity and macOS for shell-level identity only; iOS out of scope.)_
 
