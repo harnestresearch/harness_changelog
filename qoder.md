@@ -2,7 +2,19 @@
 
 English | [简体中文](zh-CN/qoder.md) · **Highlight** | [Full Detail](full/qoder.md)
 
-> See [qoder/README.md](qoder/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 69 releases (up to `0.6.9` Desktop across `mac`/`win`/`ubuntu`, `1.46.0` iOS, and `2.2.0` Android; intermediate desktop versions between `0.5.13` and `0.5.20`, unannounced CDN `0.6.0`, `0.6.3`–`0.6.5`, and `0.6.7`, and intermediate Android `0.11.0` were never cataloged in this repository—Android `2.0.0` covers strictly `0.11.0 → 2.0.0`).
+> See [qoder/README.md](qoder/README.md) for the complete five-platform index (`mac`, `win`, `ubuntu`, `ios`, `android`) covering all 70 releases (up to `0.6.11` Desktop across `mac`/`win`/`ubuntu`, `1.46.0` iOS, and `2.2.0` Android; intermediate desktop versions between `0.5.13` and `0.5.20`, unannounced CDN `0.6.0`, `0.6.3`–`0.6.5`, `0.6.7`, and `0.6.10`, and intermediate Android `0.11.0` were never cataloged in this repository—Android `2.0.0` covers strictly `0.11.0 → 2.0.0`).
+
+## Latest Desktop Release: 0.6.11 (macOS / Windows / Linux, 2026-12-18)
+
+See [qoder/2026-12-18_0.6.11.md](qoder/2026-12-18_0.6.11.md) for highlights, or [full/qoder/2026-12-18_0.6.11.md](full/qoder/2026-12-18_0.6.11.md) for full technical details. _(Official changelog *"Custom Instructions and Sites in the Cloud"* on `2026-12-18`; updater manifest `releaseDate` `2026-12-18T04:34:33.057Z` macOS / `04:45:58.088Z` Windows [`latest.yml`] / `04:26:48.784Z` Linux; shared build commit `129ce44bd8d15f038b50eeb23099e0a98e9921db`. Multi-version static diff `0.6.9 → 0.6.11` across versioned `releases/0.6.11/` macOS `arm64`, Windows `x64`, and Linux `amd64` `.deb`, skipping unannounced CDN `0.6.10` [`2026-12-17`, no official changelog entry, manifest-only]; `.rpm` manifest SHA-256 only, macOS `x64`, Windows `arm64`, and Linux `arm64` not analyzed, NSIS not disassembled, Android/iOS uncovered, not executed at runtime.)_
+
+### Highlights
+
+- **Six Official Features Statically Verified**: **Custom Instructions** (`11` `CUSTOM_INSTRUCTIONS_*` codes, `AGENTS.md` `×16`, device-global & per-workspace dual-scope `24 KiB` editor); **Sites in the Cloud** (`CLOUD_INVALID_BROWSER_ANNOTATION` + `26` annotation error strings + `plugin:sites:qoder_sites` MCP allowlist; `/sites` already existed in `0.6.9`); **Device Mentions** (`DEVICE_REFERENCES_*`, `2` telemetry events, takeover refs `17 → 31`); **One-Click Bailian Authorization** (`6` new preload IPC channels `byok:integration-*`, `byok.integrationAuth` capability, `14` `INTEGRATION_*` codes, SDK `byok_catalog_strict_errors_v1`/`byok_enterprise_multimodal`); **Enterprise Proxy Authentication** (cross-platform `proxy_tunnel.node`, Windows `qoder_proxy_curl.dll`, Linux `.deb` `Depends` adds `libcurl4 | libcurl4t64`, replaced `NETWORK_PROXY_*` codes supporting Negotiate/Digest/NTLMv2/Basic + OS credential store); and **Qoder Bot Enterprise Trusted Cloud Computer** (complete renderer UI flow in `ClIt9L5o.js`, server-orchestrated).
+- **Improvements, Fixes & Evidence Boundaries**: Strong/moderate evidence for Agent task rename & messaging (`rename_chat_session`, `SendMessage` partial-progress strings, `--forward-subagent-text`), Qoder Helper local folder workspaces (`WORKSPACE_ROOT_*`, `workspace_creation_trust`), Tab-accept suggestions (`SUPPORTS_PROMPT_SUGGESTION_APPEND`), clearer custom-model switch errors, image generation (`imageGen`/`image_understand`), JPEG validation (`validate_image_format`), and cloud task uploads (`NATIVE_HTTP_UPLOAD_*`). Mobile Steer/Queue shows only `default_dispatch_mode` on desktop; dragging side-task tabs, missing Git commit messages (`daemon.record_ai_code_modification` is unrelated telemetry), and dropped consecutive `@` mentions are **not verifiable at the string level**.
+- **Major Footprint, Stack Upgrades & Unannounced Changes**: Packages grow `+7.93`–`+10.44` MB (`electronMain.js +236,819` B, macOS `app.asar +1,017,141` B, preload IPC `+6/−0`, SQLite `167 === 167`, `exposeInMainWorld` `8 === 8`). Electron stays `43.8.4` (macOS `Electron Framework` shrinking rebuild `−1,137,216` B, `dock/cursor.node` `~3.6×`; Linux `Qoder` binary byte-identical for the 3rd release); Agent SDK bumps `1.0.63-alpha.8`, `qodercli` `1.1.112-hotfix.6` (`+200/−187` decoded strings, OTEL swap to `ProtobufWriter`, model retirement notices), `cu-sdk` `2.0.0-dev.0` (+ `qoder.computer-control` CU host wire protocol), `browser-use-sdk` `0.5.0`, `sharp` `0.35.5` (`libvips` `8.18.7`), and `semver` `7.8.6`. Also reworks MCP managed-auth codes (`−19/+3`), adds `170+` `qoder.canvas` isometric assets, swaps `4/5` bundled plugins (`office-xlsx` 14th swap; `forge-team` unchanged), updates `DeepSeek-V4.1-Flash` copy (`-1017 → -1214`), and adds `QODER_DISABLE_REMOTE_CAPABILITIES`.
+
+---
 
 ## Latest Android Release: 2.2.0 (Android, 2026-12-14)
 
@@ -16,7 +28,7 @@ See [qoder/2026-12-14_2.2.0.md](qoder/2026-12-14_2.2.0.md) for highlights, or [f
 
 ---
 
-## Latest Desktop Release: 0.6.9 (macOS / Windows / Linux, 2026-12-11)
+## Previous Desktop Release: 0.6.9 (macOS / Windows / Linux, 2026-12-11)
 
 See [qoder/2026-12-11_0.6.9.md](qoder/2026-12-11_0.6.9.md) for highlights, or [full/qoder/2026-12-11_0.6.9.md](full/qoder/2026-12-11_0.6.9.md) for full technical details. _(Official changelog *"Everyday Polish"* / 「日常优化」 on `2026-12-11`; updater manifest `releaseDate` `2026-12-11T11:20:16.395Z` macOS / `10:50:51.970Z` Windows [`latest.yml`, while `latest-win.yml` returns 404] / `10:19:55.800Z` Linux; shared build commit `66064d24f486b6aee69eeecd42dc839294620170`. Strictly adjacent static diff `0.6.8 → 0.6.9` across versioned `releases/0.6.9/` macOS `arm64`, Windows `x64`, and Linux `amd64` `.deb`; `.rpm` manifest SHA-256 only, macOS `x64`, Windows `arm64`, and Linux `arm64` not analyzed, NSIS not disassembled, Android/iOS uncovered, not executed at runtime.)_
 

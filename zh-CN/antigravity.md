@@ -2,9 +2,20 @@
 
 [English](../antigravity.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/antigravity.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（覆盖 **Antigravity Desktop / Hub `2.41.2`** 与 **Antigravity IDE `2.10.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）版本索引（覆盖 **Antigravity Desktop / Hub `2.42.0`** 与 **Antigravity IDE `2.10.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
 
-## Antigravity Desktop（Hub）2.41.2（2026-12-15）
+## Antigravity Desktop（Hub）2.42.0（2026-12-17）
+
+核心亮点见 [antigravity/2026-12-17_2.42.0.md](antigravity/2026-12-17_2.42.0.md)，完整技术细节见 [full/antigravity/2026-12-17_2.42.0.md](full/antigravity/2026-12-17_2.42.0.md)。_（继 `2.41.2` 单点补丁后回归壳层与 LS 双侧大功能版：Electron 壳层 `+14` 新 / `−5` 删 / `56` 改［`app.asar` `+584,321` B，六端逐字节一致；macOS `7/10` 非 LS 原生件同构建重签、`3/10` 重编译（`helper` `+24.1%`、`script` `+30.1%`、`rtc` `+0.1%`）；`windows-x64` `helper.exe` `+72.0%`］+ Go `language_server` rebase［`darwin-arm` `+11.66` MB，构建 `2.42.0-6194469217894400`，连续八版全六端核实 `cl/1047352452`，自 `2.41.0` 后首次基线 rebase `1043649421 → 1046641005`］；六端 GCS 入桶 `2026-12-17 21:42:40–21:43:16 GMT` / `2026-12-18 05:42:40–05:43:16 UTC+8` 与下载页发布时刻逐秒吻合；Windows 内层 PE `x64` `11/11` / `arm64` `9/9` 全签；签名仅离线解析。）_
+
+### 核心亮点
+
+- **官方 `v2.42.0` 亮点（`17` 项改进、`21` 项修复）与安全策略加固**：新增 `enable-browser-site-data-controls`（`language_server` Mendel 开关 `135 → 136`）及 vault/区域银行域清单（`1password`/`bitwarden`/`lastpass`/`dashlane` 各跳至 `13`）、`guestNetworkSanitizer.js`（`+30,355` B）与 `wcvZOrderController.js` 粘贴快捷键无条件拦截（改进 #8）；实证企业 LLM Gateway 模型目录槽位/前缀校验（改进 #13）与 `remotecontrol.(*Backend).{Complete,Disconnect}McpOAuth`（修复 #12）；更新浏览器元素选择器 `Add to Chat`（`wcvBrowserRegistry.js`，改进 #2）、图像双指缩放/实时预览（`previewManager.js` `+40,311` B + 新 `localPreviewPort.js`，改进 #3 / 修复 #15）、多文件上传审批（`preload.js` `+17,959` B，改进 #7）及 `scriptJail`（`4` 件共 `+72,341` B，含 `scriptJailLockdown.js` 与双 `scriptJailRunner.js`，与修复 #21 为推断关联）。其余 UI/插件商店条目（分区设置、交互式自动化卡片、配额自动刷新、RTL、`2000` px 图片、提速、`16` 家新伙伴插件）多位于 Hub webapp/商店，静态不可证。
+- **未公告 CUA 架构重构、`browserEngine/` 撤除与 `language_server` 扩容（`RPC 415 → 426`，`+11 / −0`）**：新增 `intentFacade.js`/`intentMediator.js`/`intentPolicy.js`（`167,135` B）承载 13 动词纯后台 `Two-Mode API`（`#16934`，contract v2）及 `occludedFreezePolicy.js`（`7,317` B），以 OS 无关的 `agy-desktop-helper serve` JSON-lines stdio 驱动（`desktopHelperContract.js` + `desktopHelperDriver.js`，`105,640` B）替代被删的 `macComputerDriver.js` 与 `windowsComputerDriver.js`，整体撤除 `dist/browserEngine/` 本地 Chrome 发现栈（`3` 件，`18,179` B），新增 CUA 动作 `KEY_DOWN`/`KEY_UP`（`26 → 28`）与 `ComputerAxBaseline`/`ComputerFailedOp` proto，并加入 Windows computer-use 子代理提示词与沙箱拒绝话术。`language_server` 新增 `8` 项 RemoteControl 配对/会话 RPC + `3` 项 NUX/输入建议 RPC（`remotecontrol` `+1,243`）、`5` 项引号 kebab 键（含 `computer-subagent-default-model`）及 `1` 条真实独立模型串 `gemini-helium-medium`（其余原始正则差异系 `.rodata` 粘连/文件名噪声）；`go_lsp_dev` 升 `v0 → v1`、`golang/zap` 退役（`−762`）、`policyguardian` 重组为 `policyguardian_core`、`openai_go v3` 入列；`66` 个 `*ToolConfig` 名称（引用 `+13`）、Electron `44.9.1` 与 `chrome-devtools-mcp` `1.12.0` 保持冻结。feed 次位新现未公告中间版 **`2.41.3`**（`4519145484713984`，早于 `2.42.0` 约 1.6 小时入桶，`releases["2.41.3"] = null`），仅做 HEAD/range 探测未下载对比；`2.41.0` 在 feed 与 changelog 两处维持无独立存在。
+
+---
+
+## 前序 Hub 版本：2.41.2（2026-12-15）
 
 核心亮点见 [antigravity/2026-12-15_2.41.2.md](antigravity/2026-12-15_2.41.2.md)，完整技术细节见 [full/antigravity/2026-12-15_2.41.2.md](full/antigravity/2026-12-15_2.41.2.md)。_（针对意外 `"Authentication expired"` 与掉登录的单点维护补丁，落点全在 Go `language_server`：第六个纯版本号 Electron 壳层［仅 `package.json` version 行；macOS 全部十件非 LS 原生件 `LC_UUID`/`__TEXT` 全等］+ 同基线 Go `language_server` 补丁［`−32` B，构建 `2.41.2-6477684595884032`，连续七版全六端核实 `cl/1045694864`、沿用基线 `1043649421` 未 rebase］；六端 GCS 入桶 `2026-12-16 14:33:02–14:33:30 UTC+8` 与下载页发布时刻逐秒吻合［比 changelog 日期 `December 15` 晚一天］；Windows 内层 PE `x64` `11/11` / `arm64` `9/9` 全签；签名仅离线解析。）_
 

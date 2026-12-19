@@ -2,7 +2,17 @@
 
 [English](../../full/qoder.md) | 简体中文 · [精简版 (Highlight)](../qoder.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 69 个历史版本索引（桌面端 `mac`/`win`/`ubuntu` 最新 `0.6.9`、iOS 最新 `1.46.0`、Android 最新 `2.2.0`；`0.5.13` 至 `0.5.20` 之间的中间桌面版本、无官方 changelog 条目的 `0.6.0`、`0.6.3`–`0.6.5` 与 `0.6.7` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）见 [qoder/README.md](qoder/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 70 个历史版本索引（桌面端 `mac`/`win`/`ubuntu` 最新 `0.6.11`、iOS 最新 `1.46.0`、Android 最新 `2.2.0`；`0.5.13` 至 `0.5.20` 之间的中间桌面版本、无官方 changelog 条目的 `0.6.0`、`0.6.3`–`0.6.5`、`0.6.7` 与 `0.6.10` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）见 [qoder/README.md](qoder/README.md)。
+
+## 最新桌面版本：0.6.11（macOS / Windows / Linux，2026-12-18）
+
+详细改动见 [qoder/2026-12-18_0.6.11.md](qoder/2026-12-18_0.6.11.md)。基于跨版本对 **`0.6.9 → 0.6.11`** 官方带版本路径 `releases/0.6.11/` 三端双包（macOS `arm64` / Windows `x64` / Linux `amd64` `.deb`）的静态对比（官方 changelog `2026-12-18` *"Custom Instructions and Sites in the Cloud"*；更新清单 `releaseDate` 为 macOS `2026-12-18T04:34:33.057Z` / Windows `04:45:58.088Z`［`latest.yml`］/ Linux `04:26:48.784Z`；三端共享提交 `129ce44bd8d15f038b50eeb23099e0a98e9921db`，`buildNumber` macOS `103925002` / Windows `103924999`；跨过无官方 changelog 条目的中间 CDN 版本 `0.6.10`［`2026-12-17`，提交 `274c6e16eea16daee854ea0a62653d877129f148`，仅记清单］；`.rpm` 仅记清单 SHA-256，macOS `x64`、Windows `arm64` 与 Linux `arm64` 未分析；NSIS 未反汇编；不涵盖 Android/iOS；未运行客户端）：
+
+- **六大官方功能、MCP 托管认证重做与证据边界**：**Custom Instructions**（`11` 条 `CUSTOM_INSTRUCTIONS_*` 码、`customInstructions` `×18` / `AGENTS.md` `×16`、`customInstructions.files`、设备/工作区双层 `24 KiB` 编辑面）；**Sites in the Cloud**（`CLOUD_INVALID_BROWSER_ANNOTATION`、`26` 条批注错误文案、`plugin:sites:qoder_sites` MCP 白名单；`/sites` `0.6.9` 已有）；**Device Mentions**（`DEVICE_REFERENCES_{REGISTERED,REJECTED}`、`CHAT_SESSION_DEVICE_REFERENCE_*`、`2` 条遥测、takeover `17 → 31`）；**一键百炼授权**（`6` 条 preload 通道 `byok:integration-{authorize,auth-result,cancel,confirm,disconnect,status}`、`integrationAuth` `×89`、`byok.integrationAuth` 能力声明、`14` 条 `INTEGRATION_*` 码、SDK `byok_catalog_strict_errors_v1`/`byok_enterprise_multimodal`/`external_models`、约 `40` 条 worker 串）；**Qoder Bot 企业可信云电脑**（渲染层 `ClIt9L5o.js` UI 流程，无独立主进程/worker 码族）；**企业代理认证**（三端 `resources/bin/proxy_tunnel.node`、Windows `qoder_proxy_curl.dll` `592,880` B、Linux `.deb` `Depends` 新增 `libcurl4 | libcurl4t64`、`NETWORK_PROXY_*` `−8/+7`、Negotiate/Digest/NTLMv2/Basic + 系统凭据存储）及 `MCP_MANAGED_*` 重做（`−19/+3`）。优化/修复落点覆盖 `rename_chat_session`/`SendMessage`/`--forward-subagent-text`、`WORKSPACE_ROOT_*`/`workspace_creation_trust`、`SUPPORTS_PROMPT_SUGGESTION_APPEND`、模型切换报错、`imageGen`/`image_understand`、JPEG（`validate_image_format`）与 `NATIVE_HTTP_UPLOAD_*`；侧任务标签拖拽、Git 提交信息缺失（`daemon.record_ai_code_modification` 无关）与连续 `@` 丢提及静态不可证。
+- **大型功能包体与构建轮换面**：macOS zip `+7,933,455` B（`app.asar +1,017,141` B，清单 `+384/−217/~209`）、Windows `.exe +8,054,016` B / `app.zip +10,441,384` B（`1,377 → 1,540` 文件）、Linux `.deb +9,849,260` B（`data.tar.xz +9,844,504` B、`1,368 → 1,531` 文件、`Installed-Size +25,299` KB）。`electronMain.js` 增 `14,907,325 → 15,144,144` B（`+236,819` B）、preload IPC `+6/−0`（`239 → 245` / `276 → 282`）、SQLite `167 === 167`、`exposeInMainWorld` `8 === 8`、扩展目录 `12 === 12`（哈希清单 `+20,678` B）、单行过滤渲染层中文串 `26,908 → 27,221`（`+405/−92`）。Electron 维持 `43.8.4`：macOS `Electron Framework` 收缩 `−1,137,216` B、`dock/cursor.node` 增 `99,328 → 353,984` B（约 `3.6` 倍）、`QoderDockTilePlugin +18,000` B；Windows `Qoder.exe` 维持 `239,196,144` B 重签（Authenticode `14,832` B @ `239,181,312`）；Linux `Qoder`（`224,689,400` B、`8404250f…`）连续三版逐字节不变。
+- **SDK、Worker、依赖与扩展升级**：Agent SDK `1.0.62-alpha.35 → 1.0.63-alpha.8`（`dist/index.js +6,360` B）；`qodercli` `1.1.107-hotfix.6 → 1.1.112-hotfix.6`（`+17,714` B，解码串 `14,181 → 14,194`［`+200/−187`］，密钥 `JFFVKW7U3ttB → e2XXa634VYt4`，提交 `8633d5bd → 9a197a64`：百炼、模型下线、`imageGen`/`imageUnderstand`、`daemon.record_ai_code_modification`、JEV 预算、Windows Bash 加固、OTEL `ProtobufWriter` 替换约 `90` 条 `.opentelemetry.proto.*` 串）；`pdf-process.mjs +15,870` B、`codemode-worker.mjs +56` B。`cu-sdk` `1.2.0 → 2.0.0-dev.0`、`browser-use-sdk` `0.4.3 → 0.5.0`、`sharp` `0.34.5 → 0.35.5`（`libvips` `8.18.7`）、`semver` `7.7.4 → 7.8.6`。扩展更新 `qoder.office`（`main.cjs +54,493` B）、`qoder.computer-control`（`main.cjs` `24,948 → 56,408` B，CU host wire 协议）、`qoder.knowledge.wiki`（`view.cjs +24,719` B）与 `qoder.canvas`（`170+` 等轴示例）；内置插件 `4/5` 换包（`computer-use` `2.3.4`、`context-plugin` `1.0.148`、`memory-plugin` `0.1.6`、`office-xlsx` 第 14 次连换；`forge-team` `0.2.6` 零变化）；`DeepSeek-V4.1-Flash` `-1017 → -1214` 文案更新与 `QODER_DISABLE_REMOTE_CAPABILITIES`。
+
+---
 
 ## 最新 Android 版本：2.2.0（Android，2026-12-14）
 
@@ -14,7 +24,7 @@
 
 ---
 
-## 最新桌面版本：0.6.9（macOS / Windows / Linux，2026-12-11）
+## 前序桌面版本：0.6.9（macOS / Windows / Linux，2026-12-11）
 
 详细改动见 [qoder/2026-12-11_0.6.9.md](qoder/2026-12-11_0.6.9.md)。基于严格相邻对 **`0.6.8 → 0.6.9`** 官方带版本路径 `releases/0.6.9/` 三端双包（macOS `arm64` / Windows `x64` / Linux `amd64` `.deb`）的静态对比（官方 changelog `2026-12-11`「日常优化」/ *"Everyday Polish"*；更新清单 `releaseDate` 为 macOS `2026-12-11T11:20:16.395Z` / Windows `10:50:51.970Z`［`latest.yml`，`latest-win.yml` 返回 404 `NoSuchKey`］/ Linux `10:19:55.800Z`；三端共享提交 `66064d24f486b6aee69eeecd42dc839294620170`，`buildNumber` macOS `100926966` / Windows `100910319`；`.rpm` 仅记清单 SHA-256，macOS `x64`、Windows `arm64` 与 Linux `arm64` 未分析；NSIS 未反汇编；不涵盖 Android/iOS；未运行客户端）：
 

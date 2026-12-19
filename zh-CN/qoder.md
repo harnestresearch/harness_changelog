@@ -2,7 +2,19 @@
 
 [English](../qoder.md) | 简体中文 · **精简版 (Highlight)** | [完整详情 (Full Detail)](full/qoder.md)
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 69 个历史版本索引（桌面端 `mac`/`win`/`ubuntu` 最新 `0.6.9`、iOS 最新 `1.46.0`、Android 最新 `2.2.0`；`0.5.13` 至 `0.5.20` 之间的中间桌面版本、无官方 changelog 条目的 `0.6.0`、`0.6.3`–`0.6.5` 与 `0.6.7` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）见 [qoder/README.md](qoder/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）完整 70 个历史版本索引（桌面端 `mac`/`win`/`ubuntu` 最新 `0.6.11`、iOS 最新 `1.46.0`、Android 最新 `2.2.0`；`0.5.13` 至 `0.5.20` 之间的中间桌面版本、无官方 changelog 条目的 `0.6.0`、`0.6.3`–`0.6.5`、`0.6.7` 与 `0.6.10` 以及 Android `0.11.0` 从未入仓，Android `2.0.0` 仅覆盖 `0.11.0 → 2.0.0`）见 [qoder/README.md](qoder/README.md)。
+
+## 最新桌面版本：0.6.11（macOS / Windows / Linux，2026-12-18）
+
+核心亮点见 [qoder/2026-12-18_0.6.11.md](qoder/2026-12-18_0.6.11.md)，完整技术细节见 [full/qoder/2026-12-18_0.6.11.md](full/qoder/2026-12-18_0.6.11.md)。_（官方 changelog `2026-12-18` *"Custom Instructions and Sites in the Cloud"*；三端更新清单 `releaseDate` 为 macOS `2026-12-18T04:34:33.057Z` / Windows `04:45:58.088Z`［`latest.yml`］/ Linux `04:26:48.784Z`，三端共享构建提交 `129ce44bd8d15f038b50eeb23099e0a98e9921db`。覆盖 `releases/0.6.11/` 的 `0.6.9 → 0.6.11` 跨版本三端双包静态差分，跳过无官方 changelog 条目的 `0.6.10`［`2026-12-17`，仅记清单］；`.rpm` 仅记清单 SHA-256，macOS `x64`、Windows `arm64` 与 Linux `arm64` 未分析，NSIS 未反汇编，不涵盖 Android/iOS，未运行验证。）_
+
+### 核心亮点
+
+- **六大官方 Feature 全部静态命中**：**Custom Instructions**（`11` 条 `CUSTOM_INSTRUCTIONS_*` 码、`AGENTS.md` `×16`、设备/工作区双层 `24 KiB` 编辑面）；**Sites in the Cloud**（`CLOUD_INVALID_BROWSER_ANNOTATION` + `26` 条批注错误文案 + `plugin:sites:qoder_sites` MCP 白名单；`/sites` `0.6.9` 已有）；**Device Mentions**（`DEVICE_REFERENCES_*`、`2` 条遥测、takeover 引用 `17 → 31`）；**一键百炼授权**（`6` 条新 preload 通道 `byok:integration-*`、`byok.integrationAuth` 能力声明、`14` 条 `INTEGRATION_*` 码、SDK `byok_catalog_strict_errors_v1`/`byok_enterprise_multimodal`）；**企业代理认证**（三端 `proxy_tunnel.node`、Windows `qoder_proxy_curl.dll`、Linux `.deb` `Depends` 新增 `libcurl4 | libcurl4t64`、`NETWORK_PROXY_*` 码族换代支持 Negotiate/Digest/NTLMv2/Basic 与系统凭据存储）；**Qoder Bot 企业可信云电脑**（渲染层 `ClIt9L5o.js` 完整 UI 流程，服务端主导）。
+- **官方优化、修复与证据边界**：强/中等证据覆盖 Agent 重命名任务与互发消息（`rename_chat_session`、`SendMessage` 部分进度协议、`--forward-subagent-text`）、Helper 添加本地文件夹工作区（`WORKSPACE_ROOT_*`、`workspace_creation_trust`）、跟进建议 Tab 接受（`SUPPORTS_PROMPT_SUGGESTION_APPEND`）、自定义模型切换失败报错、图片生成（`imageGen`/`image_understand`）、JPEG 校验（`validate_image_format`）与云任务上传（`NATIVE_HTTP_UPLOAD_*`）。移动端 Steer/Queue 桌面侧仅见 `default_dispatch_mode`；侧任务标签拖拽、Git 提交信息缺失（`daemon.record_ai_code_modification` 非该修复证据）与连续 `@` 丢提及**字符串级不可证**。
+- **大型功能版包体、底层换代与未公告变化**：三端包体增 `+7.93`～`+10.44` MB（`electronMain.js +236,819` B、macOS `app.asar +1,017,141` B、preload IPC `+6/−0`、SQLite `167 === 167`、`exposeInMainWorld` `8 === 8`）。Electron 维持 `43.8.4`（macOS `Electron Framework` 收缩型重构建 `−1,137,216` B、`dock/cursor.node` 约 `3.6` 倍；Linux `Qoder` 主二进制连续三版零变化）；Agent SDK 升至 `1.0.63-alpha.8`、`qodercli` `1.1.112-hotfix.6`（解码串 `+200/−187`，OTEL 换 `ProtobufWriter`，模型下线提醒）、`cu-sdk` `2.0.0-dev.0`（配套 `qoder.computer-control` CU host wire 协议）、`browser-use-sdk` `0.5.0`、`sharp` `0.35.5`（`libvips` `8.18.7`）与 `semver` `7.8.6`。同期重做 MCP 托管认证码族（`−19/+3`），`qoder.canvas` 新增 `170+` 等轴示例，内置插件 `4/5` 换包（`office-xlsx` 第 14 次连换、`forge-team` 零变化），更新 `DeepSeek-V4.1-Flash` 文案（`-1017 → -1214`）并新增 `QODER_DISABLE_REMOTE_CAPABILITIES`。
+
+---
 
 ## 最新 Android 版本：2.2.0（Android，2026-12-14）
 
@@ -16,7 +28,7 @@
 
 ---
 
-## 最新桌面版本：0.6.9（macOS / Windows / Linux，2026-12-11）
+## 前序桌面版本：0.6.9（macOS / Windows / Linux，2026-12-11）
 
 核心亮点见 [qoder/2026-12-11_0.6.9.md](qoder/2026-12-11_0.6.9.md)，完整技术细节见 [full/qoder/2026-12-11_0.6.9.md](full/qoder/2026-12-11_0.6.9.md)。_（官方 changelog `2026-12-11`「日常优化」/ *"Everyday Polish"*；三端更新清单 `releaseDate` 为 macOS `2026-12-11T11:20:16.395Z` / Windows `10:50:51.970Z`［`latest.yml`，`latest-win.yml` 返回 404］/ Linux `10:19:55.800Z`，三端共享构建提交 `66064d24f486b6aee69eeecd42dc839294620170`。覆盖 `releases/0.6.9/` 的严格相邻 `0.6.8 → 0.6.9` 三端双包静态差分；`.rpm` 仅记清单 SHA-256，macOS `x64`、Windows `arm64` 与 Linux `arm64` 未分析，NSIS 未反汇编，不涵盖 Android/iOS，未运行验证。）_
 

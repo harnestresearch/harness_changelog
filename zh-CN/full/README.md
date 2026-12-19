@@ -10,14 +10,14 @@
 
 | Harness | 最新版本 | 发布日期 | 最新技术摘要 | 完整技术索引 | 对应精简版（Highlight） |
 |---|---|---|---|---|---|
-| **Antigravity** | `2.41.2`（Hub）/ `2.10.0`（IDE） | 2026-12-15 / 2026-12-04 | [antigravity.md](antigravity.md) | [antigravity/](antigravity/README.md)（共 18 个版本） | [../antigravity/](../antigravity/README.md) |
-| **Claude** | `19.28495.1`（`mac`、`win`）/ `5.11492.5`（`ubuntu`）/ `1.261215.19`（`android`）/ `1.261109.19`（`ios`） | 2026-12-16 | [claude.md](claude.md) | [claude/](claude/README.md)（共 557 个版本） | [../claude/](../claude/README.md) |
-| **ChatGPT / Codex** | `26.1212.42035`（`mac`、`ubuntu`）/ `26.1212.5555.0`（`win`）/ `1.2026.342`（`android`）/ `1.2026.307`（`ios`） | 2026-12-17 | [codex.md](codex.md) | [codex/](codex/README.md)（共 445 个统一版本） | [../codex/](../codex/README.md) |
+| **Antigravity** | `2.42.0`（Hub）/ `2.10.0`（IDE） | 2026-12-17 / 2026-12-04 | [antigravity.md](antigravity.md) | [antigravity/](antigravity/README.md)（共 19 个版本） | [../antigravity/](../antigravity/README.md) |
+| **Claude** | `19.39161.1`（`mac`、`win`）/ `5.11492.5`（`ubuntu`）/ `1.261216.19`（`android`）/ `1.261109.19`（`ios`） | 2026-12-18 | [claude.md](claude.md) | [claude/](claude/README.md)（共 559 个版本） | [../claude/](../claude/README.md) |
+| **ChatGPT / Codex** | `26.1215.22330`（`mac`、`ubuntu`）/ `26.1215.2850.0`（`win`）/ `1.2026.342`（`android`）/ `1.2026.307`（`ios`） | 2026-12-18 | [codex.md](codex.md) | [codex/](codex/README.md)（共 447 个统一版本） | [../codex/](../codex/README.md) |
 | **Cursor** | `3.35.4` / `1.17.0`（`ios`） | 2026-12-16 | [cursor.md](cursor.md) | [cursor/](cursor/README.md)（共 456 个版本） | [../cursor/](../cursor/README.md) |
 | **DSH (DeepSeek Harness)** | `0.3.0-rc.4`（预发布） | 2026-12-17 | [dsh.md](dsh.md) | [dsh/](dsh/README.md)（共 12 个版本） | [../dsh/](../dsh/README.md) |
-| **Grok Bot** | `1.12.1` / `1.31.0`（`android`）/ `1.25.0`（`ios`） | 2026-12-17 | [grok-bot.md](grok-bot.md) | [grok-bot/](grok-bot/README.md)（共 129 个版本） | [../grok-bot/](../grok-bot/README.md) |
+| **Grok Bot** | `1.13.1` / `1.32.0`（`android`）/ `1.25.0`（`ios`） | 2026-12-18 | [grok-bot.md](grok-bot.md) | [grok-bot/](grok-bot/README.md)（共 131 个版本） | [../grok-bot/](../grok-bot/README.md) |
 | **Kimi** | `3.2.33`（`mac`、`win`）/ `3.2.1`（`android`）/ `3.1.8`（`ios`） | 2026-12-10 | [kimi.md](kimi.md) | [kimi/](kimi/README.md)（共 190 个版本） | [../kimi/](../kimi/README.md) |
-| **Qoder** | `0.6.9`（`mac`、`win`、`ubuntu`）/ `1.46.0`（`ios`）/ `2.2.0`（`android`） | 2026-12-14 | [qoder.md](qoder.md) | [qoder/](qoder/README.md)（共 69 个版本） | [../qoder/](../qoder/README.md) |
+| **Qoder** | `0.6.11`（`mac`、`win`、`ubuntu`）/ `1.46.0`（`ios`）/ `2.2.0`（`android`） | 2026-12-18 | [qoder.md](qoder.md) | [qoder/](qoder/README.md)（共 70 个版本） | [../qoder/](../qoder/README.md) |
 | **WorkBuddy** | `5.9.4`（国内 `5.11.0`）/ `2.9.1` | 2026-11-13 | [workbuddy.md](workbuddy.md) | [workbuddy/](workbuddy/README.md)（共 133 个版本） | [../workbuddy/](../workbuddy/README.md) |
 | **ZCode** | `4.2.1` | 2026-12-15 | [zcode.md](zcode.md) | [zcode/](zcode/README.md)（共 126 个版本） | [../zcode/](../zcode/README.md) |
 

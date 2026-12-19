@@ -2,9 +2,22 @@
 
 [English](../../full/antigravity.md) | 简体中文 · [精简版 (Highlight)](../antigravity.md) | **完整详情 (Full Detail)**
 
-> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（覆盖 **Antigravity Desktop / Hub `2.41.2`** 与 **Antigravity IDE `2.10.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
+> 五端（`mac`、`win`、`ubuntu`、`ios`、`android`）技术版本索引（覆盖 **Antigravity Desktop / Hub `2.42.0`** 与 **Antigravity IDE `2.10.0`** 两条独立桌面产品线）见 [antigravity/README.md](antigravity/README.md)。
 
-## Antigravity Desktop（Hub）2.41.2（2026-12-15）
+## Antigravity Desktop（Hub）2.42.0（2026-12-17）
+
+详细改动见 [antigravity/2026-12-17_2.42.0.md](antigravity/2026-12-17_2.42.0.md)。
+
+- **Electron 壳层 —— CUA 架构重构、`scriptJail` 加固与 `browserEngine/` 撤除（`1,194 → 1,203` 文件；`+14` 新 / `−5` 删 / `56` 改）**
+  - `app.asar`（`7,675,748 → 8,260,069` B［`+584,321` B］，SHA-256 `e1544160… → bbf8e02c…`，六端逐字节一致，提取 `du -sb` `22,440,777 → 23,018,662` B［`+577,885` B］；`node_modules/`［`20` 目录］、Electron `44.9.1`、`app-update.yml`、`default_app.asar`、`icon.ico` 内容与 `chrome-devtools-mcp` `1.12.0` 不变）新增 `intentFacade.js`/`intentMediator.js`/`intentPolicy.js`（合计 `167,135` B —— 13 动词纯后台 `Two-Mode API`，`#16934`，`script_contract_version = 2`）、`occludedFreezePolicy.js`（`7,317` B，`E1_SOURCE_OCCLUDED_FROZEN` 的 Route-1 升级策略），以及 OS 无关的 `desktopHelperContract.js` + `desktopHelperDriver.js`（`105,640` B，对接 `agy-desktop-helper serve` JSON-lines stdio）替代被删的 `macComputerDriver.js`（`79,992` B）与 `windowsComputerDriver.js`（`25,076` B）；另增 `appIconCache.js`、`appIconFormat.js`、`appIdCodec.js`、`browserDeniedNotice.js` 与 `ComputerAxBaseline`/`ComputerFailedOp` proto（`computerActuatorHandler.js` `+82,294` B、`host.js` `+22,192` B、`scriptMediator.js` `+16,516` B、`rtcSender.js` `+16,043` B、`fgStage.js` `+12,212` B）。
+  - 加固 `scriptJail`（`scriptJail.js` `+31,800` B + `scriptJailLockdown.js` `9,148` B + 双 `scriptJailRunner.js` `3,109`/`28,284` B —— 与修复 #21 推断关联），扩容预览/上传（`previewManager.js` `+40,311` B、`localPreviewPort.js` `8,447` B、`preload.js` `+17,959` B、`webviewUploadValidation.js` `+130` B）与浏览器安全（`guestNetworkSanitizer.js` `+30,355` B、`wcvZOrderController.js` 粘贴快捷键无条件拦截、`wcvBrowserRegistry.js` `+1,696` B），并整体删除 `dist/browserEngine/`（`3` 件，`18,179` B；`main.js` 引用清零）。macOS 离线 Mach-O 核验 `10` 件非 LS 原生件确认 `7/10` 仅同构建重签（`Antigravity`、`Electron Framework`、`4` 个 Helper、`cable_ble_scanner`）、`3/10` 真实重编译（`agy-desktop-helper` `+1,605,216` B / `+24.1%`、`agy-desktop-script` `+49,248` B / `+30.1%`、`agy-desktop-rtc` `+16,080` B / `+0.1%` 且 `__TEXT` 变化）；Windows 离线 PE 普查确认 `windows-x64` `11/11` 全签（`agy-desktop-helper.exe` `+1,532,928` B / `+72.0%`、`agy-desktop-rtc.exe` `+31,232` B / `+0.2%`）、`windows-arm64` `9/9` 全签（仍无 helper/RTC）。
+- **Go `language_server` rebase（`2.42.0-6194469217894400`，`cl/1047352452`，基线 `1043649421 → 1046641005`，`darwin-arm` `+11.66` MB）**
+  - 连续八版全六端同构建核实（`darwin-arm` `228,630,976` B `+11,659,840` B、`darwin-x64` `240,057,520` B `+12,074,864` B、`linux-x64` `280,519,656` B `+12,537,856` B、`linux-arm` `263,934,952` B `+12,189,696` B、`windows-x64` `251,691,160` B `+12,348,928` B、`windows-arm64` `236,017,304` B `+11,829,248` B；六端构建窗口 `2026-12-17 11:53:15–12:35:51 PST` / `19:53:15–20:35:51 UTC`，`darwin-arm` epoch `1797537967`）：`google3/` 符号路径差集 `+12,030 / −3,024`，含 `go_lsp_dev` `v0 → v1`（`+3,811 / −349`）、`golang/zap` 退役（`−762 / +0`）、`segmentio/encoding` JSON `−251`、`openai_go v3` `+344`、`policyguardian` → `policyguardian_core`（`+385` 相对 `−396`/`−84`）及 `cortex/ext/plugins/computer` `+422`（`computerpb` `+60`）。Connect-RPC 扩至 **`415 → 426`（`+11 / −0`）**：`8` 项 RemoteControl 配对/会话 RPC + `3` 项 NUX/输入建议 RPC（`SubscribeToNuxes`、`DismissNuxEvent`、`GetSuggestedUserInput`）。
+  - **开关、模型、官方 `38` 条对照与 feed-only `2.41.3`**：Mendel 前缀开关 `135 → 136`（`+enable-browser-site-data-controls` + vault/银行域清单）；kebab 键 `604 → 609`（`+5`，含 `computer-subagent-default-model`）；CUA 枚举 `26 → 28`（`+KEY_DOWN`/`+KEY_UP`）；模型串新增独立 `gemini-helium-medium`（原始 `−gemini-3-flash`/`+gemini-3-flashvideo`、`+gemini-credentials`、`+gemini-pluginprocess` 系 `.rodata` 粘连 / `gemini-credentials.json` 噪声）；`*ToolConfig` 维持 `66 = 66` 名称（引用 `924 → 937`，`+13`）；`*.proto` 新增 `command_signal`、`schedule_signal`、`schedule_task`、`task_actor`、`lsp`、`search_compliance_capability_exemption`；主要主题增量 `remotecontrol` `+1,243`、`computer` `+661`、`pairing` `+402`、`nux` `+232`、`automation` `+164`、`sensitivity` `−88`。对照 `/api/changelog-details/hub.json`（`17` 项改进 + `21` 项修复）：双落点 `1` 条（改进 #8）、LS 落点 `2` 条（改进 #13、修复 #12）、壳层面级 `4` 条（改进 #2、#3、#7、修复 #21）。GCS 入桶（`2026-12-17 21:42:40–21:43:16 GMT` / `2026-12-18 05:42:40–05:43:16 UTC+8`）与下载页发布时刻逐秒吻合；feed-only **`2.41.3`**（`4519145484713984`，`releases["2.41.3"] = null`，`darwin-arm` `258,018,533` B @ `20:06:10 GMT`）位列 feed 次位（仅 HEAD/range 探测未下载）；`2.41.0` 在 feed 与 changelog 两处维持无独立存在。
+
+---
+
+## 前序 Hub 版本：2.41.2（2026-12-15）
 
 详细改动见 [antigravity/2026-12-15_2.41.2.md](antigravity/2026-12-15_2.41.2.md)。
 
